@@ -53,8 +53,8 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   },
   '/services/prototype-to-ship': {
     kind: 'service',
-    title: 'Prototype to Ship | Barsky Design',
-    description: 'From nothing to a live v1 in six to twelve weeks, designed and built by the same hands — a hard-scoped engagement that finishes with deployed software instead of a handoff file.'
+    title: 'Prototype to Shipped v1 in 6–12 Weeks | Barsky Design',
+    description: 'From nothing to a live v1 in six to twelve weeks, designed and built by the same hands. Hard-scoped, and it ends in deployed software, not a handoff file.'
   },
   '/services': {
     kind: 'page',
@@ -109,7 +109,7 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   '/services/web-development': {
     kind: 'service',
     title: 'Web Development — React & Frontend | Barsky Design',
-    description: 'React and TypeScript front ends and the thin backend behind them — database, deploy pipeline, and the prerendering most React sites get wrong. A new build, or a codebase you inherited.',
+    description: 'React and TypeScript front ends and the thin backend behind them: database, deploy pipeline, and the prerendering most React sites get wrong. New or inherited.',
     image: 'https://barskydesign.pro/images/og/service-web-development.png'
   }
 };
