@@ -6,7 +6,8 @@ import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useBlogPostMetadata } from '@/hooks/usePageMetadata';
-import { blogPosts } from '@/data/blogData';
+import { blogPosts, isBuilderPost } from '@/data/blogData';
+import WorkWithMe from '@/components/blog/WorkWithMe';
 import { InternalLinkEnhancer, RelatedPosts } from '@/components/blog/InternalLinkEnhancer';
 import BlogBreadcrumbs from '@/components/seo/BlogBreadcrumbs';
 
@@ -143,6 +144,9 @@ const BlogPostPage: React.FC = () => {
                     </div>
                   )}
                   
+                  {/* The next step, on the buyer-facing track only. */}
+                  {staticPost && isBuilderPost(staticPost.slug) && <WorkWithMe />}
+
                   {/* Related posts section for additional internal linking */}
                   {staticPost && (
                     <RelatedPosts currentSlug={staticPost.slug} maxPosts={3} />

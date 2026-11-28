@@ -2794,6 +2794,9 @@ export const builderPosts: BlogPost[] = BUILDER_SLUGS
   .filter((post): post is BlogPost => Boolean(post));
 
 /** Everything else — craft, career, tooling — newest first. */
+/** True for the buyer-facing track. Used by the end-of-post block on /blog/:slug. */
+export const isBuilderPost = (slug: string): boolean => builderSet.has(slug);
+
 export const practicePosts: BlogPost[] = blogPosts.filter(
   post => !builderSet.has(post.slug)
 );
