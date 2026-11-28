@@ -142,7 +142,11 @@ const BlogLanding: React.FC = () => {
                   key={post.slug}
                   post={post}
                   index={index}
-                  priority={index === 0}
+                  /* The grid is 3-up at lg, so the first row is three cards,
+                     not one. With index === 0 the other two above-the-fold
+                     covers loaded lazily — measured at 1440: two
+                     LAZY-ABOVE-FOLD images in the first viewport. */
+                  priority={index < 3}
                 />
               ))}
             </div>
