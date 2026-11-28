@@ -79,7 +79,11 @@ const RecentAdventuresSection: React.FC = () => {
           </p>
           <a
             href="#bio"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary-glow transition-colors duration-300 font-medium"
+            /* Was 160x24 at 375 and 768 — a standalone CTA under the 44px
+               touch floor this site holds everywhere else. The padding grows
+               the target without moving the text off its own baseline. */
+            className="inline-flex min-h-[44px] items-center gap-2 px-3 py-2 -mx-3 rounded-sm
+                       text-primary hover:text-primary-glow transition-colors duration-300 font-medium"
           >
             Read my full story
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
