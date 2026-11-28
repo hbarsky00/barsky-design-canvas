@@ -44,13 +44,15 @@ const PostCard: React.FC<{ post: BlogPost; index: number; priority: boolean }> =
     /* Capped at 5 steps. The old 0.1-per-card stagger was unbounded, so a long
        list turned into a visible queue rather than a sequence. */
     transition={{ duration: 0.5, delay: Math.min(index, 5) * 0.06 }}
-    className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+    className="relative bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl
+               transition-shadow duration-300 flex flex-col
+               focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
   >
     {post.coverImage && (
       <div className="w-full h-48 overflow-hidden">
         <img {...imgDims(post.coverImage)}
           src={post.coverImage}
-          alt={post.title}
+          alt=""
           className="w-full h-full object-cover motion-safe:hover:scale-105 transition-transform duration-300"
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined} />
@@ -70,9 +72,14 @@ const PostCard: React.FC<{ post: BlogPost; index: number; priority: boolean }> =
       </div>
 
       <h3 className="heading-card text-gray-900 mb-3 text-balance">
+        {/* Stretched link: the anchor's ::after covers the whole card, so the
+            tap target is the card rather than one line of heading text (23px
+            tall at 375px). The card is `relative`; the ring is drawn by
+            `focus-within` on the card, so the outline follows the hit area. */}
         <Link
           to={`/blog/${post.slug}`}
-          className="hover:text-blue-600 transition-colors"
+          className="hover:text-blue-600 transition-colors focus-visible:outline-none
+                     after:absolute after:inset-0 after:content-['']"
         >
           {post.title}
         </Link>
