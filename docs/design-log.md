@@ -2701,3 +2701,108 @@ at 22:56:39 against my 22:57:33, in disjoint files, and it committed `4f057e12`
 mid-flight. Only my own paths were staged. `public/llms.txt` is generator
 output and carries both changes; that is named in `fd9fec60` so the client-URL
 removal is not mistaken for mine.
+
+---
+
+## 2026-11-28 — morning run (v2.0, dual mandate)
+
+Morning run: commits locally, does not push. Growth half of this run is in
+`docs/growth-log.md`.
+
+**Five UI/UX improvements against a target of ten.** The honest reason is below,
+under "Why five".
+
+### Diagnosis first
+
+Built, served `dist` on 4197, and swept ten routes × 375 / 768 / 1440 in Chrome
+(`playwright` with `channel: 'chrome'`, per the note in the loop doc).
+
+What came back **clean**, and is worth recording because it is the result of
+earlier runs: zero horizontal overflow, zero elements wider than the viewport,
+zero missing `alt` attributes, exactly one `h1` per route with no skipped
+heading levels, no duplicate ids, no `target="_blank"` without `rel=noopener`,
+no generic "read more"/"click here" link text, and every one of the first 22
+focusable elements on `/`, `/services`, `/contact` and `/blog` draws a visible
+focus ring. `npm run check:contrast` passes on all 14 route/width pairs;
+`check-content-dates` reports 51 routes with none stale.
+
+### 1. Blog cards: the card is the tap target, not 23px of title
+
+At 375 the only clickable thing on a post card was the title link — measured
+292×23 and 234×23 on the two single-line titles. The image, the excerpt and the
+meta row all sit inside something that looks tappable and was not. Only two
+surfaced in the sweep because every other title wraps to two lines and clears
+44px by accident.
+
+Stretched link: the anchor's `::after` over the now-`relative` card. The focus
+ring moved to `focus-within` on the card so the outline follows the new hit
+area rather than the text. The cover takes `alt=""` — it duplicated the title
+the link already announces, and with one link per card it is decorative.
+
+### 2. Eager-load the first *row* of covers, not the first card
+
+`priority={index === 0}` on a grid that is `lg:grid-cols-3`. At 1440 cards 1
+and 2 are above the fold and were still `loading="lazy"` — the sweep named
+`why-enterprise-tools-lose-to-excel-cover.jpg` and `hero.webp` in the first
+viewport. `index < 3` covers the first row at every breakpoint the grid uses.
+
+### 3. `aria-current="page"` in both navs
+
+No element in the header carried `aria-current` on any of the ten routes swept.
+The active page was marked by colour alone, which leaves out screen-reader
+users and anyone who cannot separate the active blue from the rest.
+`isLinkActive` already computes the boolean for the class; this is the same
+boolean spoken out loud, in `Navigation.tsx` and `MobileMenu.tsx`.
+
+### 4. "Read my full story" raised to the 44px floor
+
+160×24 at 375 and 768 on `/` and `/projects` — the last standalone control
+below the floor this site holds everywhere else. Padding plus a negative margin
+so the text keeps its optical position. The `#bio` target was checked and
+exists (`HomepageLayout.tsx:73`).
+
+### 5. The end of a buyer-facing post now offers a next step
+
+Measured across all 49 built post pages: **48 of 49 linked to no `/services`
+page from inside `<main>`, and 0 of 49 linked to `/contact` from inside
+`<main>`.** Contact is in the header and footer on every one, so the journey
+was never broken — the step was missing. A post ended with three more posts.
+
+`WorkWithMe.tsx`, rendered on the buyer-facing track only. `builderPosts`
+already draws that line for the /blog index, so `isBuilderPost()` cost one
+line and the practice-track posts — written to people who design and build for
+a living — get nothing. No popup, no urgency, no invented proof: a heading, the
+settled positioning sentence, and two links at the 44px floor.
+
+### Also: one dead file deleted
+
+`public/js/analytics-bootstrap.js` is byte-identical to the live
+`gtag-init.js` minus its comment and referenced by nothing in the repo,
+`index.html`, `netlify.toml` or `dist`. Left behind by `3315aade`. Harmless
+only while nobody loads it; loaded, it would fire a second
+`gtag('config', 'G-VYKW0Y9K0T')` and double every pageview.
+
+### Why five and not ten
+
+Four runs a day have been working this site since 2026-11-26 and it shows. The
+sweep above found almost nothing left in the classes that are mechanically
+detectable. Of the two batches that *are* still open, neither could be shipped
+honestly this morning:
+
+- **Nine blog covers have no `coverCaption`** (`npm run check:captions`). A
+  caption has to say something true about the image it sits under. Writing nine
+  without opening the nine images is the exact fabrication this loop forbids —
+  and the 2026-11-27 entry is a reminder of what happens when a check is
+  trusted over the thing it checks. Carried to the evening run, images first.
+- **Thirteen `/blog/*` routes fail a metadata length check.** Blog SEO title
+  *is* the post `title` and the description *is* the `excerpt`; there are no
+  separate fields, so this is a nine-post prose rewrite on URLs indexed for up
+  to a year, not a metadata tidy-up. `docs/growth-backlog.md` item 4 has the
+  low-risk alternative.
+
+One more observation, written down rather than acted on: the tag pills on post
+cards and post headers (`bg-blue-100 text-blue-700 rounded-full`) are `<span>`s
+styled exactly like interactive filter chips, and nothing happens when you
+press one. That is a false affordance. Fixing it means either making tags real
+(a new filtered view) or restyling them to stop reading as controls — a
+judgement call with a visible footprint, not a defect to quietly patch.
