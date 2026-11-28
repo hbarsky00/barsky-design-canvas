@@ -1,5 +1,17 @@
 # Autonomous improvement loop — barskydesign.pro
 
+> **MANDATE CHANGED 2026-11-28.** The prompt is now dual-mandate: ten UI/UX
+> improvements **and** five growth initiatives per run, plus prospect research.
+> Everything in this file still holds for the UI/UX half and for the ship gate;
+> what it no longer describes is the whole job. The growth half has its own
+> records: `docs/growth-log.md`, `docs/growth-backlog.md`,
+> `docs/keyword-map.md`, `docs/growth-metrics.md`, and a private prospect store
+> at `~/barsky-growth-private/` that must never reach this repo.
+>
+> One thing from that split is load-bearing enough to repeat here: **the site
+> collects analytics and this loop cannot read them.** Never report a growth
+> result, never represent missing data as zero. See `docs/growth-metrics.md`.
+
 > **TERMS CHANGED 2026-11-26.** Hiram moved this loop to **twice every day**
 > (09:00 and 21:00), **ten UI/UX improvements per run**, and **one push per day**
 > — the morning run commits locally and does not push; the evening run commits

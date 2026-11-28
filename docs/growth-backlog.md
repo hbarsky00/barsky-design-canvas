@@ -1,0 +1,109 @@
+# Growth backlog — ranked, with the evidence that put each item here
+
+Established 2026-11-28. Ranked by evidence strength × expected impact ÷ risk.
+Items leave this list only when shipped and verified live, or when a run proves
+they are not worth doing and says why.
+
+No item here may be reported as a growth *result*. See `docs/growth-metrics.md`:
+this loop can verify that a change is live, not that it worked.
+
+---
+
+## 1. The 49:9 ratio — the ceiling on everything else
+
+**Evidence (2026-11-28, measured on `dist/`):** 49 of 67 routes are blog posts.
+Before this run, **48 of 49 posts linked to no `/services` page from inside
+`<main>`, and 0 of 49 linked to `/contact` from inside `<main>`.** A reader who
+finished a post was offered three more posts.
+
+**Shipped this run:** an end-of-article block on the buyer-facing track only
+(17 posts), linking to `/contact` and `/services`. The practice track — posts
+written to people who design and build for a living — is deliberately excluded.
+
+**Still open:** the ratio itself. The content library is five times the size of
+the commercial surface and the commercial surface is where a buyer converts.
+The fix is not more posts.
+
+## 2. A page that answers "a designer who also ships the code"
+
+**Evidence:** the settled positioning is exactly this, and five live products
+back it (firelion.me, catchbuddy.fit, herbalink.live, stips.bet,
+ringrival.today). HN comment 50369593, Nov 2026: *"Do you have any product
+designers as part of the team? Looking for any who are able to ship code as
+well?"* ORFF Maestra (HN 50339081) split that same job across two part-time
+contracts because it could not find one person.
+
+**Status:** candidate, not approved. One comment and one posting are a signal,
+not demand data. Needs either a second independent signal or Search Console
+access before a page is built. Check `docs/keyword-map.md` first — this must
+not become a second `/services` hub.
+
+## 3. Four service titles are leaving SERP width unused
+
+**Evidence:** `/services/design-systems` 30 chars, `/services/ai-product-design`
+33, `/services/ux-strategy-research` 42, against a ~60-char useful limit. All
+four read `<Service> | Barsky Design` and say nothing about who the service is
+for. `/services/prototype-to-ship` was the fifth and was fixed this run (33 →
+53) by surfacing a span its own description already stated.
+
+**Constraint:** each rewrite must draw on a claim already settled on that page.
+No invented timelines, no invented outcomes.
+
+## 4. Thirteen routes still fail a metadata length check
+
+**Evidence:** `python3 scripts/seo_audit_all_routes.py`, 2026-11-28 — 13
+problems, all on `/blog/*`, down from 15 after the two service pages were
+fixed.
+
+**Why it was not fixed this run, and this is a deliberate hold.** Blog SEO
+title = the post's `title`, and the meta description = its `excerpt`. They are
+not separate fields. Fixing the length therefore means rewriting the H1 and the
+card blurb of nine posts, in Hiram's voice, on URLs that have been indexed for
+up to a year. That is a **growth experiment with a ranking risk**, not a
+metadata tidy-up, and this loop has no CTR baseline to judge it against.
+
+Two honest routes forward, in order of preference:
+1. Add optional `seoTitle` / `seoDescription` fields to `BlogPost` and let the
+   SERP snippet be trimmed while the page copy stays exactly as written. Small
+   plumbing change, no prose touched, no ranking risk.
+2. Rewrite the nine. Needs Search Console access first.
+
+Affected: `ai-enhanced-ux-designer-future`, `building-products-nobody-asked-for`,
+`case-study-writing`, `design-systems-that-get-used`, `finding-first-ux-job-guide`,
+`one-person-or-a-team`, `research-without-users`, `user-research-shoestring-budget`,
+`wireframes-to-wow-visual-hierarchy`.
+
+## 5. Twelve routes share one OG card
+
+**Evidence:** `seo_audit_all_routes.py` — `site.png` is the social preview for
+12 routes. Every share of those twelve looks identical in a feed.
+`scripts/generate-og-images.py` already exists, so this is generation work, not
+new tooling.
+
+## 6. The other studies' unsourced percentages
+
+**Carried from the private growth log, 2026-11-27 item 6.** Blue Sky's numbers
+were softened because they had been *flagged*, not because they were the only
+ones. The same class survives on `dae-search` (20% ROI, 90% satisfaction),
+ManuscriptRx (40% faster campaigns), investor-loan (35%/40%), and "small
+business owners waste 23% of their week" on the business-management card — which
+may have a real external source and is a market statistic rather than a client
+outcome.
+
+**This is Hiram's call, not the loop's.** Softening a case study's numbers is
+not a change a scheduled run makes unasked. Flag; do not act.
+
+## 7. Analytics access
+
+See `docs/growth-metrics.md`. Needs a GA4 service account and a GSC grant that
+a scheduled run can read. Until then items 2, 3, 4 and 5 are prioritised by
+evidence of a problem, never by projected lift. **Blocked — needs Hiram.**
+
+---
+
+## Closed this run
+
+- **HN "Freelancer? Seeking freelancer?" as a prospect source.** Does not exist
+  any more: no such thread from `author_whoishiring` in June–November 2026, and
+  nothing newer than 2020 by title. Verified against the Algolia API
+  2026-11-28. Do not look for it again. Detail in the private store.

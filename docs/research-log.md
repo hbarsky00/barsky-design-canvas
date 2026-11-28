@@ -1218,6 +1218,15 @@ sentence, which this loop does not have.
    dead end; it still did not add a reason to call.
 4. **`/services` says "we" twice** under "designed and built by one person".
    Flagged 2026-11-19, still unfixed, copy is settled.
-5. **Still no analytics.** Fifth run carrying this. Every finding in this log
-   is desk research or a deterministic check, because there is no other kind
-   available.
+5. ~~**Still no analytics.**~~ **Corrected 2026-11-28 — the wording was wrong
+   five runs running.** The site *has* analytics: GA4 `G-VYKW0Y9K0T` loads from
+   `index.html:113`, is configured by the deferred same-origin
+   `/js/gtag-init.js`, and the enforced CSP in `netlify.toml` names
+   `googletagmanager.com` and `google-analytics.com` in both `script-src` and
+   `connect-src`. Search Console is verified at `index.html:5`. What is missing
+   is **access**: no GA4 Data API or Search Console credentials are reachable
+   from a scheduled run, so this loop cannot read what the site collects.
+   The conclusion that followed is unchanged and still true — every finding in
+   this log is desk research or a deterministic check — but "no analytics" and
+   "no key" are different problems with different fixes, and only one of them
+   is Hiram's to unblock. Full detail in `docs/growth-metrics.md`.
