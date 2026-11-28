@@ -72,6 +72,9 @@ const Navigation: React.FC<NavigationProps> = ({
               }
             } : undefined}
             aria-label={link.name.toLowerCase().includes('contact') ? 'Contact' : link.name}
+            /* The active page was marked by colour alone. isLinkActive already
+               knows which one it is; aria-current says so to a screen reader. */
+            aria-current={isLinkActive(link.href) ? 'page' : undefined}
             className={cn(
               "nav-link nav-clean flex items-center py-2 px-1 transition-colors duration-200",
               isLinkActive(link.href) && "active text-primary"

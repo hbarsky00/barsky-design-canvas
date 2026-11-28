@@ -172,6 +172,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                       toggleMobileMenu();
                     }}
                     aria-label={link.name.toLowerCase().includes('contact') ? 'Contact' : link.name}
+                    aria-current={isLinkActive(link.href) ? 'page' : undefined}
                     className={cn(
                       "nav-link w-full text-base flex items-center justify-start px-3 py-2 rounded-md transition-colors",
                       isLinkActive(link.href)
