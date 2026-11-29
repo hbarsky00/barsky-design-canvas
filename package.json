@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts",
     "dev": "vite",
-    "prebuild": "node scripts/generate-image-dimensions.mjs && npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts",
+    "prebuild": "node scripts/generate-image-dimensions.mjs && node scripts/check-image-captions.mjs && npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts",
     "build": "vite build",
     "postbuild": "npx tsx scripts/inject-seo-html.ts && node scripts/inline-critical-css.mjs && node scripts/check-internal-links.mjs && node scripts/check-prose-integrity.mjs && node scripts/check-visible-content.mjs",
     "build:dev": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts && vite build --mode development",
