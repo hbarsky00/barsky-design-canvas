@@ -7,6 +7,8 @@ interface SEOData {
   image?: string;
   type?: 'website' | 'article';
   kind?: 'page' | 'post' | 'project' | 'service' | 'home';
+  /** The entity's own name, when `title` is a SERP headline rather than a name. */
+  entityName?: string;
   publishedTime?: string;
   published?: string;
   modifiedTime?: string;
@@ -196,13 +198,20 @@ export const generateStructuredData = (seoData: SEOData) => {
   // described themselves to a machine as nothing in particular.
   // Every field below already exists in seoData; nothing here is new copy.
   if (seoData.kind === 'service') {
-    const serviceName = (seoData.title || '').split('|')[0].trim();
+    // The <title> is tuned for the SERP line, not for the entity. Stripping the
+    // brand suffix off it used to be enough, back when the titles were bare
+    // service names -- but once they carry a qualifier ("... for AI-First
+    // Products", "... in React & TypeScript"), the stripped title is a headline
+    // and `name`/`serviceType` stop being the service's name. The LocalBusiness
+    // block lists the same services cleanly, so the page was describing them two
+    // different ways to the same reader. entityName is that clean name, taken
+    // from services.ts; the stripped title stays as the fallback.
+    const serviceName =
+      seoData.entityName || (seoData.title || '').split('|')[0].trim();
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": canonicalUrl ? `${canonicalUrl}#service` : undefined,
-      // seoData.title is the <title>, which carries the " | Barsky Design"
-      // suffix. That belongs in a SERP headline, not in a service's name.
       name: serviceName,
       description: seoData.description,
       url: canonicalUrl,

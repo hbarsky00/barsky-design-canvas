@@ -12,6 +12,10 @@ export type SEOInput = {
   published?: string;         // ISO
   modified?: string;          // ISO
   robots?: string;
+  /** Schema.org entity name for this page's own entity, when the <title> is a
+      SERP headline rather than a name. Service pages need it: `title` is tuned
+      for the search result and `Service.name` must stay the service's name. */
+  entityName?: string;
 };
 
 export type BuiltSEO = {
@@ -20,6 +24,9 @@ export type BuiltSEO = {
   // studies fell through to BlogPosting instead of Article, and the service
   // pages matched nothing at all. Carried through rather than re-derived.
   kind?: SEOInput["kind"];
+  // Carried through for the same reason `kind` is: generateStructuredData is
+  // the only consumer, and anything buildSEO drops here is invisible to it.
+  entityName?: string;
   title: string;
   description: string;
   canonical: string;
@@ -82,6 +89,7 @@ export function buildSEO(input: SEOInput): BuiltSEO {
 
   return {
     kind: input.kind,
+    entityName: input.entityName,
     title: fitTitle(input.title ?? SEO_CONSTANTS.SITE_NAME),
     description: input.description ?? SEO_CONSTANTS.DEFAULT_DESCRIPTION,
     canonical,

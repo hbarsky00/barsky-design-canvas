@@ -38,24 +38,28 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   // and descriptions are each service's own metaTitle/metaDescription.
   '/services/ai-product-design': {
     kind: 'service',
+    entityName: 'AI Product Design',
     title: 'AI Product Design for AI-First Products | Barsky Design',
     description: 'End-to-end design for AI-first products: the interaction model, the interface, and how the AI behaves when it’s confident, uncertain, or wrong.',
     image: 'https://barskydesign.pro/images/og/service-ai-product-design.png'
   },
   '/services/design-systems': {
     kind: 'service',
+    entityName: 'Design Systems',
     title: 'Design Systems in React & TypeScript | Barsky Design',
     description: 'Design systems that survive contact with a real codebase: token architecture, component libraries built in React and TypeScript, and governance that holds.',
     image: 'https://barskydesign.pro/images/og/service-design-systems.png'
   },
   '/services/ux-strategy-research': {
     kind: 'service',
+    entityName: 'UX Strategy & Research',
     title: 'UX Strategy, Research & Journey Mapping | Barsky Design',
     description: 'Research and strategy that ends in a decision, not a deck: user research, journey mapping, and a roadmap tied to numbers a finance team will accept.',
     image: 'https://barskydesign.pro/images/og/service-ux-strategy-research.png'
   },
   '/services/prototype-to-ship': {
     kind: 'service',
+    entityName: 'Prototype to Ship',
     title: 'Prototype to Shipped v1 in 6–12 Weeks | Barsky Design',
     description: 'From nothing to a live v1 in six to twelve weeks, designed and built by the same hands. Hard-scoped, and it ends in deployed software, not a handoff file.',
     image: 'https://barskydesign.pro/images/og/service-prototype-to-ship.png'
@@ -100,18 +104,21 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   },
   '/services/ux-ui-design': {
     kind: 'service',
+    entityName: 'Product Design Services',
     title: 'Product Design Services — Research to Code | Barsky Design',
     description: 'Research, interface design and a working front end — from one person who sees the decision through to production. 15+ years in fintech and healthcare.',
     image: 'https://barskydesign.pro/images/og/service-ux-ui-design.png'
   },
   '/services/mobile-app-design': {
     kind: 'service',
+    entityName: 'Mobile App Design Services',
     title: 'Mobile App Design — iOS & Android UX/UI | Barsky Design',
     description: 'Design and build for phone-first products: the interface, the interaction model and the front end. Designed at phone width first, tested on a real device.',
     image: 'https://barskydesign.pro/images/og/service-mobile-app-design.png'
   },
   '/services/web-development': {
     kind: 'service',
+    entityName: 'Web Development Services',
     title: 'Web Development — React & Frontend | Barsky Design',
     description: 'React and TypeScript front ends and the thin backend behind them: database, deploy pipeline, and the prerendering most React sites get wrong. New or inherited.',
     image: 'https://barskydesign.pro/images/og/service-web-development.png'
