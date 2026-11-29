@@ -175,9 +175,17 @@ different reason each way:
   haven't linked your Figma account to Weave yet"* -- needs linking at
   app.weavy.ai profile settings.
 
-So all three generation routes need one thing only Hiram can do. In
-increasing order of effort: paste an editable Figma file URL; link Figma
-to Weave; or reconnect ElevenLabs with image scope.
+All three generation routes need one thing only Hiram can do: paste an
+editable Figma file URL, link Figma to Weave, or reconnect ElevenLabs
+with image scope.
+
+**PARKED 2026-11-28 on his "ok move on". Do not raise this again.** The
+seven images stay exactly as they are. A scheduled run must not re-ask
+about them, must not drop them, and must not go looking for a fourth
+generation route. If Hiram wants them changed he will say so -- same
+handling as the business-management question, which got raised three
+times before it was closed. The research above is kept so that whenever
+he does ask, no run has to rediscover any of it.
 
 **The seven images stay live until then.** They were NOT dropped, because
 drop was the option he turned down.
