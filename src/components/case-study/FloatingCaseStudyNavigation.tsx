@@ -55,11 +55,45 @@ const FloatingCaseStudyNavigation: React.FC<FloatingCaseStudyNavigationProps> = 
     setIsOpen(false);
   };
 
+  /* This control is `fixed`, so at the bottom of the page it parked itself on
+     top of the footer. At 375px the "Sections" pill covered the middle of
+     "Engineered with precision and passion" — the contrast walk read that
+     overlap as neutral-200 on the pill's grey, 1.80:1, and it was right: the
+     words underneath are genuinely unreadable there.
+
+     Once the footer is on screen the reader has reached the end and a jump-to-
+     section control has nothing left to offer, so it stands down.
+     `visibility: hidden` rather than a fade: it also takes the trigger out of
+     the tab order, and nothing moves, so there is no motion to suppress under
+     prefers-reduced-motion. (A `transition-opacity` + `opacity-0` version was
+     tried first and measured — computed opacity stayed 1 on the live page, so
+     the fade never ran and only `invisible` was doing the work. Dead code
+     removed rather than left in looking load-bearing.) */
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { rootMargin: '0px 0px -8px 0px' }
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
+  // An open drawer stays open even if the footer scrolls in behind it.
+  const hidden = footerVisible && !isOpen;
+
   const activeIndex = navigation.findIndex(item => item.anchor === activeSection);
   const progress = activeIndex >= 0 ? ((activeIndex + 1) / navigation.length) * 100 : 0;
 
   return (
-    <div className="fixed bottom-6 left-4 z-50 flex items-center gap-2">
+    <div
+      className={`fixed bottom-6 left-4 z-50 flex items-center gap-2 ${
+        hidden ? 'invisible pointer-events-none' : ''
+      }`}
+      aria-hidden={hidden || undefined}
+    >
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
         <DrawerTrigger asChild>
           <motion.button
