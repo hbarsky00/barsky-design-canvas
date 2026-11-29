@@ -38,19 +38,19 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   // and descriptions are each service's own metaTitle/metaDescription.
   '/services/ai-product-design': {
     kind: 'service',
-    title: 'AI Product Design | Barsky Design',
+    title: 'AI Product Design for AI-First Products | Barsky Design',
     description: 'End-to-end design for AI-first products: the interaction model, the interface, and how the AI behaves when it’s confident, uncertain, or wrong.',
     image: 'https://barskydesign.pro/images/og/service-ai-product-design.png'
   },
   '/services/design-systems': {
     kind: 'service',
-    title: 'Design Systems | Barsky Design',
+    title: 'Design Systems in React & TypeScript | Barsky Design',
     description: 'Design systems that survive contact with a real codebase: token architecture, component libraries built in React and TypeScript, and governance that holds.',
     image: 'https://barskydesign.pro/images/og/service-design-systems.png'
   },
   '/services/ux-strategy-research': {
     kind: 'service',
-    title: 'UX Strategy & Research | Barsky Design',
+    title: 'UX Strategy, Research & Journey Mapping | Barsky Design',
     description: 'Research and strategy that ends in a decision, not a deck: user research, journey mapping, and a roadmap tied to numbers a finance team will accept.',
     image: 'https://barskydesign.pro/images/og/service-ux-strategy-research.png'
   },
