@@ -119,6 +119,15 @@ mandatory steps, not advice.
   component in `src/`. 24 captions were dead data for as long as they had
   existed. After a check passes, grep for a consumer and confirm the thing
   appears in `dist/`.
+- **A markup-only change still needs `capture-bodies`.** Found on production,
+  2026-11-28: a tag restyle shipped, the build passed every gate, and the live
+  page still served 32 old pills because 50 prerendered bodies carried the old
+  class names. **No gate catches this** — `check-prose-integrity` compares
+  *text* and a class name is not text; `check-visible-content` looks for
+  opacity-0, not stale markup. Rule: if the change alters rendered HTML *at
+  all* — copy, classes, elements, attributes — run `capture-bodies` and
+  rebuild before committing. Verifying on the live URL is what caught it; a
+  local build would not have.
 - **Check a hold's premise before inheriting it.** `growth-backlog.md` item 4
   had deferred a fix for being "a nine-post prose rewrite with ranking risk".
   It was not: those posts already had head-only SEO overrides. The hold had
