@@ -18,6 +18,8 @@ survives being shown as a 400px-wide thumbnail in a feed.
 Run:  python3 scripts/generate-og-images.py
 """
 
+import re
+
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from pathlib import Path
 
@@ -92,6 +94,38 @@ def rounded(img, radius):
     return out
 
 
+def subtitle(excerpt, budget=175):
+    """Whole sentences, as many as the card's three lines hold.
+
+    This used to be `excerpt.split(". ")[0]` -- the first full stop and
+    nothing after it. That quietly broke every excerpt written as a setup
+    and a payoff, which is most of them. Ten live cards shipped a subtitle
+    that said the opposite of the post it linked to:
+
+        designing-trust-into-ai   "Users do not lose trust when AI is wrong."
+        trust-is-a-design-material "Products don't fail because they're wrong."
+        solo-building-with-ai     "Not a course."
+
+    The half carrying the meaning was always the second sentence. There was
+    room for it the whole time -- the description block draws up to three
+    four lines (~175 characters at 25px over 520px), and one sentence
+    rarely filled two. Take sentences while they fit; never fewer than one.
+
+    Four lines and not three: a 3-line title ends at y=372 and four
+    description lines end at y=520, clear of the footer rule at y=538.
+    """
+    parts = re.split(r"(?<=[.?!])\s+", excerpt.strip())
+    out = ""
+    for p in parts:
+        cand = f"{out} {p}".strip() if out else p
+        if out and len(cand) > budget:
+            break
+        out = cand
+    if out and not out.endswith((".", "?", "!")):
+        out += "."
+    return out
+
+
 def card(title, desc, tag, art_path, out_name):
     canvas = backdrop()
 
@@ -138,7 +172,7 @@ def card(title, desc, tag, art_path, out_name):
     # ── description ───────────────────────────────────────────────────────
     f_desc = font(BODY, 25)
     y += 16
-    for ln in wrap(d, desc, f_desc, max_w)[:3]:
+    for ln in wrap(d, desc, f_desc, max_w)[:4]:
         d.text((x, y), ln, font=f_desc, fill=INK_SOFT)
         y += 37
 
@@ -232,6 +266,27 @@ STATIC_PAGES = [
     ("service-web-development", "Web Development",
      "React and TypeScript web apps, built by the person who designed them.",
      "Service", "/images/dae-search/hero.webp"),
+    # The four long-form service pages had no card at all and fell through to
+    # site.png. Copy here is each page's own metaDescription from seoData.ts,
+    # verbatim -- nothing written for the card. (2026-11-28)
+    ("service-ai-product-design", "AI Product Design",
+     "End-to-end design for AI-first products: the interaction model, the "
+     "interface, and how the AI behaves when it’s confident, uncertain, or wrong.",
+     "Service", "/images/dae-search/hero-explorer.webp"),
+    ("service-design-systems", "Design Systems",
+     "Design systems that survive contact with a real codebase: token "
+     "architecture, component libraries built in React and TypeScript, and "
+     "governance that holds.",
+     "Service", "/images/bz-essentials/card-product.webp"),
+    ("service-ux-strategy-research", "UX Strategy & Research",
+     "Research and strategy that ends in a decision, not a deck: user research, "
+     "journey mapping, and a roadmap tied to numbers a finance team will accept.",
+     "Service", "/images/farmflow/card-hero.webp"),
+    ("service-prototype-to-ship", "Prototype to Shipped v1",
+     "From nothing to a live v1 in six to twelve weeks, designed and built by "
+     "the same hands. Hard-scoped, and it ends in deployed software, not a "
+     "handoff file.",
+     "Service", "/images/recast/card-product.webp"),
 ]
 
 def blog_posts():
@@ -242,7 +297,6 @@ def blog_posts():
     they drift the first time a post is edited, and the failure is silent —
     the card keeps rendering, just with last month's headline on it.
     """
-    import re
 
     src = (ROOT / "src" / "data" / "blogData.ts").read_text()
     posts, seen = [], set()
@@ -302,12 +356,7 @@ if __name__ == "__main__":
 
     print("Blog cards:")
     for slug, title, excerpt, art_path in blog_posts():
-        # One sentence is all that fits at a legible size; the excerpts run
-        # long, so cut at the first full stop rather than mid-clause.
-        first = excerpt.split(". ")[0].strip()
-        if first and not first.endswith("."):
-            first += "."
-        card(title, first, "Writing", art_path, f"blog-{slug}.png")
+        card(title, subtitle(excerpt), "Writing", art_path, f"blog-{slug}.png")
 
     print("Site card:")
     card("I design AI-first products that ship.",
