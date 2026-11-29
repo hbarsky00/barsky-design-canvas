@@ -233,49 +233,49 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "AI ate the entry-level job",
     description: "AI didn\u2019t kill junior designers and developers. It killed the boring tasks that used to teach them the job \u2014 and that gap shows up years later.",
     published: "2026-08-07",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "what-is-an-ai-first-product-designer": {
     title: "What is an AI-first product designer?",
     description: "An AI-first product designer owns the whole experience of a product whose core value comes from AI \u2014 including how the model behaves when it\u2019s wrong.",
     published: "2026-07-18",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "portfolio-proof-not-pictures": {
     title: "Build a portfolio for robots and humans",
     description: "By 2026 most portfolios are parsed by an AI screener before a person opens them, and the human bar moved from pretty mockups to proof you can ship.",
     published: "2026-07-11",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "designers-shipping-ai-code": {
     title: "Half of designers now ship AI code. Good.",
     description: "The State of AI in Design 2026 report says the designer-who-ships is now the norm. What separates shipped from slop is the taste layer.",
     published: "2026-07-08",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "designing-ai-first-products-that-ship": {
     title: "Designing AI-first products that ship",
     description: "Most AI features stall in the demo phase. Here\u2019s the design discipline that gets them into people\u2019s hands.",
     published: "2026-06-18",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "trust-is-a-design-material": {
     title: "Trust is a design material",
     description: "Products don\u2019t fail because they\u2019re wrong. They fail because nobody can defend acting on them. Trust is a material you design with, not a feeling.",
     published: "2026-05-02",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "solo-building-with-ai": {
     title: "Ship something small: the fastest way to grow",
     description: "The fastest way to grow as a designer or developer right now is to ship one small thing end to end \u2014 and AI just removed every excuse.",
     published: "2026-03-11",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
   "the-business-case-for-design": {
     title: "Making the business case for design",
     description: "Leaders approve what they can measure. How to put a defensible number on design work.",
     published: "2026-01-27",
-    modified: "2026-11-27"
+    modified: "2026-11-28"
   },
 
   // SERP title only — the post keeps its full headline on the page. With the
@@ -285,7 +285,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "Designing Trust into AI: Handling Hallucinations",
     description:
       "What to show a user when the model is not sure, and how to design the moment an AI gets something wrong.",
-    modified: "2026-10-13"
+    modified: "2026-11-28"
   },
   "a-filter-nobody-opens": {
     title: "A Filter Nobody Opens Isn't a Feature",
@@ -502,32 +502,32 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   "learning-ai-design-with-claude": {
     title: "Learning AI Design with Claude: A Designer's Starter Kit",
     description: "How to get from zero to shipping AI-assisted design work using Claude as your daily thinking partner.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "prompt-engineering-for-designers": {
     title: "Prompt Engineering for Designers: From Brief to Pixel",
     description: "Prompts are the new design brief. Here is the structure that consistently turns a vague ask into usable output.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "designing-ai-native-interfaces": {
     title: "Designing AI-Native Interfaces: Patterns Beyond the Chatbox",
     description: "The chat bubble is the iframe of the AI era — useful, lazy, and rarely the right answer.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "chatgpt-vs-claude-vs-gemini-for-ux": {
     title: "ChatGPT vs Claude vs Gemini for UX Workflows — Barsky Design",
     description: "I ran the same week of design work through all three. Here is where each one actually pulled its weight.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "ai-powered-prototype-weekend": {
     title: "Building Your First AI-Powered Prototype in a Weekend",
     description: "A two-day plan to go from idea to a working AI prototype your users can actually click through.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "figma-to-production-with-ai": {
     title: "From Figma to Production with AI: A Modern Designer's Stack",
     description: "The handoff is dead. Here is the AI-assisted stack I use to ship designs straight into a live React app.",
-    modified: "2026-09-24"
+    modified: "2026-11-28"
   },
   "what-ai-changed-and-what-it-didnt": {
     title: "What AI Changed About Design Work, and What It Didn't",
