@@ -60,11 +60,11 @@ const PostCard: React.FC<{ post: BlogPost; index: number; priority: boolean }> =
     )}
 
     <div className="p-6 flex flex-col flex-1">
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4">
         {post.tags.slice(0, 2).map((tag) => (
           <span
             key={tag}
-            className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
           >
             {tag}
           </span>

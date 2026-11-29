@@ -217,11 +217,11 @@ export const RelatedPosts: React.FC<RelatedPostsProps> = ({
               {post.excerpt}
             </p>
             
-            <div className="flex flex-wrap gap-1 mb-3">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mb-3">
               {post.tags.slice(0, 2).map((tag) => (
                 <span 
                   key={tag}
-                  className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                 >
                   {tag}
                 </span>

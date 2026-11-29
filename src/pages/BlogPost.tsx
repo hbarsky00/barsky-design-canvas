@@ -123,11 +123,11 @@ const BlogPostPage: React.FC = () => {
                   </div>
                   
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
                     {(metadata?.tags || staticPost?.tags || []).map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
+                        className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                       >
                         {tag}
                       </span>

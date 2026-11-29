@@ -107,8 +107,8 @@ const BlogPreview: React.FC<BlogPreviewProps> = ({
                   {post.excerpt}
                 </p>
                 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {post.tags.slice(0, 2).map(tag => <span key={tag} className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4">
+                  {post.tags.slice(0, 2).map(tag => <span key={tag} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       {tag}
                     </span>)}
                 </div>
