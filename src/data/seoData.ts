@@ -164,6 +164,18 @@ export const PROJECT_SEO_MAP: Record<string, { title: string; description: strin
 
 // Blog post image mappings with enhanced SEO-optimized data
 export const BLOG_IMAGE_MAP: Record<string, string> = {
+  // The seven posts built through the wrap() helper in blogData.ts were added
+  // after this map and never got entries, so all seven fell through to
+  // site.png -- one identical card for seven different posts in any feed
+  // they were shared into. Their generated 1200x630 cards already existed
+  // in public/images/og/; only the wiring was missing. (2026-11-28)
+  "learning-ai-design-with-claude": "https://barskydesign.pro/images/og/blog-learning-ai-design-with-claude.png",
+  "prompt-engineering-for-designers": "https://barskydesign.pro/images/og/blog-prompt-engineering-for-designers.png",
+  "designing-ai-native-interfaces": "https://barskydesign.pro/images/og/blog-designing-ai-native-interfaces.png",
+  "chatgpt-vs-claude-vs-gemini-for-ux": "https://barskydesign.pro/images/og/blog-chatgpt-vs-claude-vs-gemini-for-ux.png",
+  "ai-powered-prototype-weekend": "https://barskydesign.pro/images/og/blog-ai-powered-prototype-weekend.png",
+  "designing-trust-into-ai": "https://barskydesign.pro/images/og/blog-designing-trust-into-ai.png",
+  "figma-to-production-with-ai": "https://barskydesign.pro/images/og/blog-figma-to-production-with-ai.png",
 // Every entry here used to point at /images/blog-*.jpg. None of those files
 // exist, so ten posts shipped an og:image that 404s. These are the generated
 // 1200x630 cards from scripts/generate-og-images.py, which is also what the
