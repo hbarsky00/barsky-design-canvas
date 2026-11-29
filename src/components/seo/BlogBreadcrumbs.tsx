@@ -23,44 +23,51 @@ export const BlogBreadcrumbs: React.FC<BlogBreadcrumbsProps> = ({
       className="mb-6"
     >
       <ol className="flex items-center text-sm text-gray-600 space-x-2">
-        {/* Home */}
-        <li>
-          <Link 
-            to="/" 
-            className="flex items-center hover:text-blue-600 transition-colors duration-200"
+        {/* Home. min-h-[44px] with -my-3 grows the tap area to the 44px house
+            minimum while the negative margin cancels it again in flow, so the
+            trail still draws at its original 20px height. */}
+        <li className="flex items-center">
+          <Link
+            to="/"
+            className="inline-flex items-center min-h-[44px] -my-3 hover:text-blue-600 transition-colors duration-200"
             title="Return to homepage"
           >
             <Home className="w-4 h-4 mr-1" />
             Home
           </Link>
         </li>
-        
-        <li>
+
+        <li className="flex items-center">
           <ChevronRight className="w-4 h-4 text-gray-400" />
         </li>
-        
+
         {/* Blog */}
-        <li>
+        <li className="flex items-center">
           {isOnBlogPage ? (
             <span className="font-medium text-gray-900">Writing</span>
           ) : (
-            <Link 
-              to="/blog" 
-              className="hover:text-blue-600 transition-colors duration-200"
+            <Link
+              to="/blog"
+              className="inline-flex items-center min-h-[44px] -my-3 hover:text-blue-600 transition-colors duration-200"
               title="View all blog posts"
             >
               Writing
             </Link>
           )}
         </li>
-        
-        {/* Current Post */}
+
+        {/* Current post, hidden below `sm`. At 375px it rendered as "When…" —
+            109px of a 279px trail spent on one clipped word, sitting directly
+            above an <h1> that states the whole title. The BreadcrumbList
+            JSON-LD below is untouched, so search engines still read all three
+            levels; this is the same visible/structured split the case studies
+            already use (see CaseStudyBreadcrumbs). */}
         {currentTitle && currentSlug && (
           <>
-            <li>
+            <li className="hidden sm:flex items-center">
               <ChevronRight className="w-4 h-4 text-gray-400" />
             </li>
-            <li>
+            <li className="hidden sm:flex items-center">
               <span 
                 className="font-medium text-gray-900 line-clamp-1"
                 title={currentTitle}
