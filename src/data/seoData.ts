@@ -408,20 +408,20 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     modified: "2026-11-27"
   },
   "one-person-or-a-team": {
-    title: "When One Person Should Build Your Product, and When They Shouldn't — Barsky Design",
-    description: "A designer then a developer, an agency, or one person who does both? What the handoff actually costs, where one person genuinely wins, and four situations where it is the wrong call.",
+    title: "One Person or a Team? When Each Is the Right Call — Barsky Design",
+    description: "A designer then a developer, an agency, or one person who does both? What the handoff costs, where one person wins, and four times it is the wrong call.",
     published: "2026-11-17",
     modified: "2026-11-17"
   },
   "finding-first-ux-job-guide": {
-    title: "The Take-Home Test Stopped Proving Anything | Design Hiring in 2026 — Barsky Design",
-    description: "Every candidate now submits work a model helped produce, so the artefact tells you almost nothing. What a design hiring process has to measure instead, and what that means if you are applying.",
+    title: "The Take-Home Test Stopped Proving Anything | Design Hiring — Barsky Design",
+    description: "Every candidate now submits work a model helped produce, so the artefact tells you little. What a design hiring process has to measure instead.",
     published: "2026-11-10",
     modified: "2026-11-12"
   },
   "design-systems-that-get-used": {
     title: "Design Systems Now Have Two Readers, One Is a Model — Barsky Design",
-    description: "Component libraries used to be written for the developer who opened the docs. Now a model reads them at volume and generates code against whatever it inferred. What that changes about good documentation.",
+    description: "Component libraries used to be written for the developer who opened the docs. Now a model reads them at volume. What that changes about documentation.",
     published: "2026-11-03",
     modified: "2026-11-12"
   },
@@ -430,14 +430,14 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     description: "Common UX portfolio mistakes that kill your chances. Learn what hiring managers look for and how to showcase your UX process effectively."
   },
   "ai-enhanced-ux-designer-future": {
-    title: "What I Actually Use AI For, Hour by Hour | Designer's Inventory — Barsky Design",
-    description: "An honest inventory rather than a prediction: where a model genuinely saves hours in design and front-end work, where it quietly costs more than it saves, and the line between the two.",
+    title: "What I Actually Use AI For, Hour by Hour — Barsky Design",
+    description: "An inventory, not a prediction: where a model genuinely saves hours in design and front-end work, where it quietly costs more, and the line between the two.",
     published: "2026-10-20",
     modified: "2026-11-12"
   },
   "user-research-shoestring-budget": {
     title: "User Research With No Budget | And the Shortcut to Avoid — Barsky Design",
-    description: "You can afford real research. What you cannot afford is the convincing substitute. How to run five useful conversations for nothing, and where a model legitimately helps.",
+    description: "You can afford real research. What you cannot afford is the convincing substitute. How to run five useful conversations for nothing.",
     published: "2026-10-13",
     modified: "2026-11-12"
   },
@@ -449,19 +449,19 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   },
   "building-products-nobody-asked-for": {
     title: "Five Products Nobody Asked For | What Side Projects Teach — Barsky Design",
-    description: "Five live products no client commissioned, and the honest accounting: what building them taught about shipping and finishing, and what it taught about demand (nothing).",
+    description: "Five live products no client commissioned, and the honest accounting: what building them taught about shipping and finishing, and about demand (nothing).",
     published: "2026-09-22",
     modified: "2026-11-12"
   },
   "wireframes-to-wow-visual-hierarchy": {
-    title: "Generated Layouts All Have the Same Problem | Visual Hierarchy — Barsky Design",
-    description: "Ask for a page and you get something clean, balanced and completely flat. Why hierarchy is the judgement that does not come in the box, and the edit that fixes most of it.",
+    title: "Generated Layouts Have the Same Problem | Visual Hierarchy — Barsky Design",
+    description: "Ask for a page and you get something clean, balanced and completely flat. Why hierarchy is the judgement that does not come in the box.",
     published: "2026-10-06",
     modified: "2026-11-12"
   },
   "case-study-writing": {
     title: "A Case Study Is a Record of Decisions | How to Write One — Barsky Design",
-    description: "Most portfolio case studies describe a process and never say what was at stake. The structure that forces out the decisions, the constraint and the trade — the parts a reader is actually testing for.",
+    description: "Most portfolio case studies describe a process and never say what was at stake. The structure that forces out the decisions, the constraint and the trade.",
     published: "2026-10-27",
     modified: "2026-11-12"
   },
@@ -477,7 +477,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   },
   "research-without-users": {
     title: "Synthetic Users Will Agree With You | AI and Research — Barsky Design",
-    description: "You can generate a persona and interview it. The one thing it will almost never do is tell you that you are wrong. Where synthetic research legitimately helps, and where it is a trap.",
+    description: "You can generate a persona and interview it. The one thing it will not do is tell you that you are wrong. Where synthetic research helps, and where it traps.",
     published: "2026-09-08",
     modified: "2026-11-12"
   },
