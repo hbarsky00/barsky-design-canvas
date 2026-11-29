@@ -260,7 +260,7 @@ const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
           >
             <p
               className={`text-[0.68rem] font-semibold uppercase tracking-[0.16em] sm:text-xs sm:tracking-[0.18em] ${
-                dark ? "text-white/60" : "text-slate-500"
+                dark ? "text-white/60" : "text-slate-600"
               }`}
             >
               {config.eyebrow}
@@ -308,7 +308,7 @@ const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
                   <div key={metric.label} className="flex flex-col sm:min-w-[8.5rem]">
                     <dt
                       className={`order-2 mt-1.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] ${
-                        dark ? "text-white/60" : "text-slate-500"
+                        dark ? "text-white/60" : "text-slate-600"
                       }`}
                     >
                       {metric.label}
