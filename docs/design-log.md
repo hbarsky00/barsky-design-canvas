@@ -2963,3 +2963,97 @@ a control.
 The seven garbled AI-generated stock images in the `wrap()` posts. Replacing
 them means generating new images, which spends his credits, so it was not done
 unasked. Everything else on the flagged list is now shipped.
+
+---
+
+# 2026-11-29 — morning run
+
+Five improvements, all from measurement rather than opinion. The run began by
+building a sweep that audits **every route at 375 and 1440** for horizontal
+overflow, sub-44px targets, missing `alt`, `h1` count and heading-level jumps
+(CDP against the built `dist/`, the same way `contrast-walk.mjs` drives Chrome;
+the throwaway script stayed in the scratchpad and is not in the repo).
+
+**Result across 66 routes × 2 widths: zero overflow, zero missing alt, zero
+heading-order problems, exactly one `h1` everywhere.** The only category that
+came back populated was touch-target size, and most of that was legitimate —
+inline links inside prose are exempt under WCAG 2.5.8. Separating the exempt
+from the real is what produced items 1 and 2.
+
+### 1. The desktop nav was 4px under this site's own rule
+
+Every link in the desktop nav measured **40px** tall on all 66 routes at 1440,
+against the established **44px** touch-target preference. `py-2` → `py-2.5`.
+
+The header is 97px around a 40px nav, so there was 57px of slack and the links
+grew inside it: **header height unchanged at 97px**, all six links now 44px.
+
+### 2. The third breadcrumb said "When…"
+
+On a 375px blog post the current-post crumb rendered as a single clipped word —
+**109px of a 279px trail**, line-clamped to nothing useful, sitting directly
+above an `<h1>` that states the whole title. Hidden below `sm`, returns in full
+at 768px. The `BreadcrumbList` JSON-LD is untouched at three levels, so this
+costs search engines nothing — the same visible/structured split the case
+studies already use.
+
+The two surviving links were **20px and 17px** tall. `min-h-[44px]` with `-my-3`
+grows the tap area to 44px while the negative margin cancels it in flow, so the
+trail still draws at its original 20px.
+
+**What was measured and deliberately not "fixed":** the breadcrumb links pass
+WCAG 2.5.8 AA already, via the spacing exception — 85.1px between target
+centres, far more than the 24px circles need. They were enlarged because they
+are below the *house* 44px rule and fiddly on a thumb, **not** because they
+failed AA. Writing that down so no later run repeats the claim as a failure.
+
+### 3–5. What extending the contrast gate found
+
+`contrast-walk.mjs` walked **7 of 67 routes**. Outside the walk: the four
+long-form service pages, all 49 blog posts, and all five case studies — the
+pages a buyer actually lands on. Thirteen routes now, one per layout, including
+one light and one dark case study because `CaseStudyHero` picks different
+colours per theme.
+
+The first run with that list found **two real AA failures**, both on case
+studies at 375px:
+
+- **The hero eyebrow and every metric label, 4.13:1.** `text-slate-500` at
+  10.88px on the light hero tint, under the 4.5 AA needs. It hit four of the
+  five case studies. `slate-600` takes it to **6.57:1**. Confirmed twice — by
+  the walk against the composited background, and by reading the computed
+  colour off the live page and scoring it directly. On plain white slate-500 is
+  only 4.76:1, so this was always one tinted hero away from failing.
+- **The floating section nav parked on the footer, 1.80:1.** `fixed bottom-6
+  left-4` with nothing to tell it when to stop, so at the end of every case
+  study the "Sections" pill covered the middle of "Engineered with precision
+  and passion". It now stands down once the footer intersects; an open drawer
+  stays open; `visibility: hidden` so the trigger also leaves the tab order.
+
+### The near-miss worth recording
+
+The footer finding was **nearly dismissed as a measurement artefact**. The
+reasoning was plausible: identical numbers on two different pages, a background
+colour the footer cannot produce (`bg-neutral-900` is 13:1 against its own
+text), and a known hazard in this very script about media-heavy routes
+reflowing. A guard against layout drift was written and the commit message was
+half-composed.
+
+Then `CONTRAST_DEBUG_DIR` was used — the facility this script has precisely for
+this — and the frame showed the pill sitting on the words. **The gate was right
+and the diagnosis was wrong.** The drift guard was reverted; shipping it would
+have meant a plausible comment blaming a cause that did not exist.
+
+The script's own header already says it: *every wrong answer this script has
+given was a frame that did not show what the coordinates said it showed, and
+that is only visible by looking.* It is equally true in the other direction.
+Look at the frame before deciding a finding is fiction.
+
+### Also removed: a transition that never ran
+
+The floating-nav fix was first written as `transition-opacity` +
+`opacity-0`/`opacity-100`. Measured on the live page, computed opacity stayed
+**1** while `opacity-0` was in the class list — the fade never ran and only
+`invisible` was doing the work. Deleted rather than left in looking
+load-bearing. Why `.opacity-0` loses in the cascade here is **not understood**
+and is not claimed to be; it is written up in the backlog instead.

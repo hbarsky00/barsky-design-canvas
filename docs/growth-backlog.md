@@ -38,7 +38,21 @@ not demand data. Needs either a second independent signal or Search Console
 access before a page is built. Check `docs/keyword-map.md` first — this must
 not become a second `/services` hub.
 
-## 3. Four service titles are leaving SERP width unused
+## 3. ~~Four service titles are leaving SERP width unused~~ CLOSED 2026-11-29
+
+**Closed in the 2026-11-29 morning run.** All three rewritten from each page's
+own metaDescription, verbatim: 33→55, 30→56, 38→59. H1s verified byte-identical
+in the built output; audit still 0 problems.
+
+**And it did not close cleanly — read this before reusing the move.** Lengthening
+a service `<title>` silently corrupted `Service.name` and `serviceType`, which
+were derived as `title.split('|')[0]`. The fix (`entityName`, see
+`docs/aeo-log.md` 2026-11-29) also revealed the same defect already live on the
+other four service pages. **A title change on a service page is an entity change
+until proven otherwise.**
+
+<details><summary>Original entry, kept for the record</summary>
+
 
 **Evidence:** `/services/design-systems` 30 chars, `/services/ai-product-design`
 33, `/services/ux-strategy-research` 42, against a ~60-char useful limit. All
@@ -48,6 +62,8 @@ for. `/services/prototype-to-ship` was the fifth and was fixed this run (33 →
 
 **Constraint:** each rewrite must draw on a claim already settled on that page.
 No invented timelines, no invented outcomes.
+
+</details>
 
 ## 4. ~~Thirteen routes still fail a metadata length check~~ CLOSED 2026-11-28
 
@@ -202,3 +218,41 @@ Confirmed and worse than the one sample: **ten** cards, not one. Cause was
 `excerpt.split(". ")[0]` -- first sentence only -- against excerpts written
 as a setup and a payoff. Fixed to take whole sentences over four lines, all
 73 cards regenerated, 10 dangling subtitles down to 0 that matter.
+
+---
+
+## Added 2026-11-29 (morning)
+
+## 10. `LocalBusiness.serviceType` disagrees with the site about its own services
+
+**Evidence (built output, 2026-11-29):** the `LocalBusiness` block on every
+service page lists `['AI Product Design', 'UX Strategy & Research', 'Design
+Systems', 'Prototype to Production']` — **four** names, while **seven** service
+pages exist, and one of them is called *"Prototype to Production"* where the
+route, `services.ts` and the new `Service.name` all say *"Prototype to Ship"*.
+
+The per-page `Service` entities were made consistent this run. This block was
+not touched, deliberately: deciding which services the business advertises, and
+under what names, is a positioning decision. **Hiram's call. Flag, do not act.**
+
+## 11. `.opacity-0` does not take effect on at least one element — cause unknown
+
+**Evidence:** on `/project/herbalink`, an element carrying `opacity-0` in its
+class list computed to `opacity: 1` on the live page. `.opacity-0{opacity:0}`
+**is** present in the built CSS. Measured, not inferred, and reproduced.
+
+Worked around (the element uses `visibility` instead, which is the better tool
+there anyway), so nothing is broken today. But a utility class that silently
+does nothing is the kind of thing that makes a later fix look applied when it
+is not. Worth ~20 minutes with the cascade and the inlined critical CSS.
+
+**Not urgent. Not guessed at.** Recorded with the cause explicitly unknown
+rather than a plausible story attached.
+
+## 12. `servicesDetail.ts` `metaTitle` is dead
+
+Four `metaTitle` values are defined and consumed nowhere — the only other
+occurrence in the repo is a comment in `seoData.ts` referring to them. They
+also disagree with what ships (`"Prototype to Ship"` there vs the live title).
+A field that looks authoritative and feeds nothing. Delete it or wire it;
+either is better than leaving it to mislead the next reader.

@@ -424,3 +424,59 @@ on the task itself and reused by every future run.
   Running it first silently recaptures stale output and the postbuild gates then
   fail on things already fixed in source. Order is build → capture → build.
   Cost two wasted build cycles on 2026-11-27.
+
+## Set in stone 2026-11-29
+
+- **Look at the frame before calling a finding fiction.** The contrast walk
+  reported the footer tagline at 1.80:1 on two different case studies, with
+  identical numbers and a background colour the footer cannot produce. Every
+  signal said measurement artefact, and a "fix" to the gate was already written.
+  `CONTRAST_DEBUG_DIR` showed the floating "Sections" pill sitting on the words.
+  **The gate was right.** The script's header warns that every wrong answer it
+  ever gave was a frame that did not show what the coordinates claimed — that
+  cuts both ways, and the debug frames are cheap. Use them before editing the
+  checker.
+
+- **When a gate is green, suspect its coverage before congratulating the code.**
+  `contrast-walk.mjs` had been reporting "no text box fails" while walking 7 of
+  67 routes. Widening it to 13 — one per layout — found two real AA failures
+  immediately. Ask of every gate: *which routes does this not look at?* This is
+  the companion to "prove the checker can fail": a checker that cannot fail and
+  a checker that never looks are indistinguishable from a clean site.
+
+- **A service `<title>` change is an entity change.** `Service.name` and
+  `serviceType` are derived from the title. Lengthening three titles for SERP
+  width silently turned three entity names into marketing headlines, and
+  exposed four more already broken. `entityName` now decouples them — but the
+  general rule stands: **follow a field to its consumers before calling the
+  change done.** Grep for who reads it.
+
+- **`$?` after a pipe is the pipe's exit code.** `npm run typecheck 2>&1 | tail -4;
+  echo "TC:$?"` printed `TC:0` **while tsc was reporting an error four lines
+  above it.** The error was visible only because the tail happened to include
+  it. Redirect to a file and read the exit code from the command itself:
+  `npm run typecheck > /tmp/tc.log 2>&1; echo "EXIT:$?"`. Same family as the
+  `| tail` trap already recorded — it keeps recurring because the pipeline
+  looks like it is checking something.
+
+- **Match ld+json on `<script[^>]*application/ld\+json[^>]*>`.** The injected
+  block is `<script data-rh="true" type="application/ld+json" ...>` — attribute
+  order puts `data-rh` first, so a regex anchored on `<script type=` misses it
+  entirely. During this run that briefly looked like the `Service` schema had
+  vanished from the build. It had not; the regex had.
+
+- **Separate the WCAG exemption from the house rule before reporting either.**
+  The route sweep flagged 121 route-viewport pairs for sub-44px targets. Most
+  were inline links inside prose, which WCAG 2.5.8 exempts outright. The blog
+  breadcrumb links pass AA too — via the *spacing* exception, 85.1px between
+  target centres against a 24px requirement — and were enlarged only because
+  they sit under this site's own 44px preference. Measure the exception before
+  calling anything a failure; "fails our rule" and "fails WCAG" are different
+  sentences and only one of them is a compliance claim.
+
+- **A stale `vite preview` on 4199 can be left to serve.** One was found running
+  from the previous evening. `vite preview` is a static file server reading
+  `dist/` from disk, so after a rebuild it serves the fresh bytes — verified by
+  md5, served file against `dist/` file, identical. It does **not** need killing
+  before `capture-bodies`, which matters because killing it was refused by the
+  sandbox this run. Still check that nothing else is mid-write in the repo.

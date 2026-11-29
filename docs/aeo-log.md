@@ -1405,3 +1405,69 @@ no `aggregateRating` — none of that is verifiable from here.
   loop, not changed by it.
 - The 49:18 post-to-commercial ratio is unchanged. Sitemap is 49 blog, 5
   project, 8 services, 5 other = 67.
+
+---
+
+## 2026-11-29 (morning) — the entity was saying two different things
+
+`Service.name` and `serviceType` on all seven service pages were derived as
+`title.split('|')[0].trim()` — the `<title>` with the brand suffix stripped.
+
+That derivation was correct when it was written, and the note above this entry
+says why: *"the `" | Barsky Design"` suffix is stripped for `name` /
+`serviceType`; it belongs in a SERP headline, not in a service's name."* The
+intent was right. What it did not anticipate is that the **rest** of the title
+would become a headline too, as soon as titles were tuned for SERP width.
+
+Measured in the built output before the fix:
+
+```
+/services/ux-ui-design        serviceType = "Product Design Services — Research to Code"
+/services/prototype-to-ship   serviceType = "Prototype to Shipped v1 in 6–12 Weeks"
+/services/ai-product-design   serviceType = "AI Product Design for AI-First Products"
+```
+
+Meanwhile the `LocalBusiness` block **on the same page** carries the clean list:
+`['AI Product Design', 'UX Strategy & Research', 'Design Systems', 'Prototype to
+Production']`. Every service page was describing its own offering two different
+ways to the same machine reader — on a site whose AEO case rests on saying one
+thing everywhere.
+
+**Fixed** by adding `entityName` to `SEOInput` / `BuiltSEO` / `SEOData` and
+preferring it over the stripped title. Names taken from `services.ts` (the four
+long-form) and from each page's own `<h1>` (the other three). No new copy.
+
+Verified in `dist/`: **7/7 Service entities carry a clean `name`, with
+`name === serviceType`**, and no `<title>` changed.
+
+### Carried through buildSEO on purpose
+
+`buildSEO` has dropped a field before — `kind`, which left the case-study and
+service schema branches dead at prerender and went unnoticed for a long time.
+`entityName` is passed through explicitly and commented there for that reason.
+
+### A measurement note for whoever reads this next
+
+Three `ld+json` blocks ship per service page, and the third is the injected one:
+
+```html
+<script data-rh="true" type="application/ld+json" data-seo-route="/services/...">
+```
+
+`data-rh` comes **before** `type`. A regex anchored on
+`<script type="application/ld\+json">` silently misses it — which happened
+during this run and briefly looked like the `Service` block had disappeared
+from the build. Match on `<script[^>]*application/ld\+json[^>]*>`.
+
+### Still open (unchanged this run)
+
+- `LocalBusiness.serviceType` lists **four** services while seven pages exist,
+  and calls one of them *"Prototype to Production"* where every other surface
+  says *"Prototype to Ship"*. Not changed here: redefining the business's
+  advertised service list is Hiram's call, not a scheduled run's. **Flagged.**
+- The three decisions carried from the previous entry (llms.txt client host,
+  `/project/business-management` indexability, the llms.txt 60% metric) are
+  unchanged and were not re-raised this run.
+- No AI-search observation queries were run. This session has no connector to
+  ChatGPT, Perplexity or Copilot; a "we appeared / we did not" line would be
+  invented. **Recorded as not-run, not as a null result.**

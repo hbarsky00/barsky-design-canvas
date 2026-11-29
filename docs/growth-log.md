@@ -204,3 +204,225 @@ should not be read as one.
 **Analytics review.** Still blocked, unchanged: no GA4 service account, no
 Search Console grant a scheduled run can read (`docs/growth-backlog.md` item 7).
 Every item above is prioritised by evidence of a defect, never by projected lift.
+
+---
+
+# 2026-11-29 — morning run
+
+Three growth initiatives shipped, three prospects recorded, one weekly review.
+**No growth result is claimed below.** This loop can verify a change is live;
+it cannot verify it worked. `docs/growth-metrics.md` is unchanged and still
+blocked on analytics access (backlog item 7).
+
+### G1. Three service titles stop wasting half the SERP line — backlog item 3, CLOSED
+
+`/services/design-systems` spent **30** characters of a ~60-character line,
+`/services/ai-product-design` **33**, `/services/ux-strategy-research` **38**,
+and all three read `<Service> | Barsky Design` — the page's own name and
+nothing a buyer can act on.
+
+| route | before | after | len |
+|---|---|---|---|
+| `/services/ai-product-design` | AI Product Design | …**for AI-First Products** | 33 → 55 |
+| `/services/design-systems` | Design Systems | …**in React & TypeScript** | 30 → 56 |
+| `/services/ux-strategy-research` | UX Strategy & Research | UX Strategy, **Research & Journey Mapping** | 38 → 59 |
+
+Every addition is verbatim from that page's own `metaDescription`: *"end-to-end
+design for AI-first products"*, *"component libraries built in React and
+TypeScript"*, *"user research, journey mapping, and a roadmap"*. Nothing
+invented, which was the constraint the backlog set.
+
+`STATIC_PAGE_SEO` feeds `<head>` only. **All three H1s verified byte-identical
+in the built output before and after.** The full-route audit still reports 0
+problems. The two titles carrying `&` measure 4 longer there because the audit
+counts `&amp;` — worst case 59, inside the 60 limit.
+
+**Measurement:** none available. The claim is "the line is used", not "more
+clicks". There is no CTR baseline to judge the second claim against.
+
+### G2. The entity was describing each service two different ways
+
+Found by following G1 through to its consumers rather than stopping at the
+`<title>` — and it is the reason G1 could not have been shipped alone.
+
+`Service.name` and `serviceType` were derived as `title.split('|')[0]`. That
+was correct while titles were bare service names. The moment a title earns its
+keep in the SERP line, the stripped title is a *headline*, and it was going out
+as the service's name.
+
+**All seven service pages had it, not only the three touched this morning.**
+`/services/ux-ui-design` has been emitting *"Product Design Services — Research
+to Code"* as a `serviceType`; `prototype-to-ship` a name with a delivery window
+in it, since last run. Meanwhile the `LocalBusiness` block on the same page
+lists those services cleanly — so each page told a machine reader two different
+things about its own offering. For a site whose AEO argument rests on entity
+consistency, that is the defect, not the title length.
+
+`entityName` splits them: the `<title>` stays tuned for search, the entity keeps
+its name. The four long-form names come from `services.ts`, where the hub
+already names them; the other three from their own H1s. **7/7 Service entities
+verified clean in the built output, `name === serviceType`, no `<title>`
+changed.**
+
+It is carried explicitly through `buildSEO` and commented there, because that
+function has silently dropped a field before — `kind`, which left two schema
+branches dead at prerender time and was only caught much later.
+
+### G3. The contrast gate now covers the pages that sell
+
+Counted as growth as well as design: the four long-form service pages, the blog
+layout and the case studies were all outside the quality gate that speaks for
+them. See the design log for the two failures this surfaced on its first run.
+
+### Prospect research — three recorded, and the previous run's zero is now addressed
+
+Last run reported **zero prospects researched** and was explicit that this was
+"the honest number; it is not zero prospects *available*". This run looked.
+
+Source: the November 2026 *Who is hiring?* thread (HN 50338728 — 237 top-level,
+10 mention a designer) and the **October 2026** thread (HN 49922569 — 251
+top-level, 17 mention a designer), which no previous run had read. Pulled from
+the Algolia item API 2026-11-29. No December thread exists yet; it posts on the 1st.
+
+Recorded in the **private store only** (`~/barsky-growth-private/prospects.md`),
+never in this repo:
+
+- **P4 Antithesis — 88, qualified.** Design engineer to build their design
+  system and *"improve AI's ability to generate high-quality interfaces"*.
+  **Remote US open.** The hiring manager published his own address and asked
+  for exactly one thing: a link to your website. Fresh (Nov).
+- **P5 Vuetech — 83, qualified, blocked.** 1099 contract, ongoing, one design
+  system across several B2B products, Tailwind tokens — the closest service
+  match in the database. Blocked on *"SF Bay Area, hybrid, in-person working
+  sessions"*. Hiram's call, not the loop's.
+- **P6 Sundream Studio — 70, borderline.** Contract named, NYC/Remote, product
+  designer for a complex workflow. 8 weeks old and one of five roles.
+
+Deduplicated against P1–P3: Memorang and Scholarly both reappear in the
+November thread and are already recorded.
+
+**Scored down for age, deliberately.** October postings are ~8 weeks old and
+may be filled; that is reflected in "evidence of active need", not hidden.
+
+One outreach draft prepared (Antithesis) and **not sent**. One deliberately
+*not* drafted (Vuetech) because writing a persuasive email against a constraint
+Hiram may not be able to meet wastes everyone's time. **Nothing has been sent to
+anyone. No account was created. No form was submitted.**
+
+### Not done this run
+
+- **Analytics review.** Still blocked, unchanged. No GA4 service account, no
+  Search Console grant a scheduled run can read.
+- **AI-search observation queries.** Not run: this session has no connector to
+  ChatGPT, Perplexity or Copilot, so any "we appeared / we did not" line would
+  be invented. Recording the absence rather than the guess.
+- **New commercial landing pages.** Backlog item 2 still needs a second
+  independent demand signal before a page is built. Not manufactured to hit a
+  count.
+
+---
+
+# Weekly executive review — week ending 2026-11-29
+
+First one under Version 2.0. Sunday cadence.
+
+## What the numbers are, and what they are not
+
+| | 7 days | 28 days | 90 days |
+|---|---|---|---|
+| Commits | 106 | 145 | 309 |
+| Traffic / impressions / clicks | — | — | — |
+| Inquiries · discovery calls · clients | — | — | — |
+
+**The second and third rows are empty because the data is not reachable, not
+because the numbers are zero.** No GA4 service account, no Search Console grant
+a scheduled run can read. Backlog item 7, blocked on Hiram, and it is now the
+single largest constraint on this mandate: every growth item is prioritised by
+evidence of a *defect*, never by projected lift, and no shipped change can be
+evaluated after the fact.
+
+73 of the 106 weekly commits landed in three days (26–28 Nov). The loop's output
+is concentrated, not steady.
+
+## Site shape — unchanged, and this is the finding
+
+**49 blog · 7 services · 5 case studies · 67 sitemap URLs.** Identical to last
+week.
+
+Backlog item 1 — the content library is five times the commercial surface, and
+the commercial surface is where a buyer converts — **has not moved in a week of
+heavy activity.** Everything shipped this week improved pages that already
+existed. That is the right instinct when defects exist, and defects did exist.
+But it should be named: *polish is not the same as reach,* and seven weeks of
+twice-daily polish will not change a 49:7 ratio.
+
+## Design performance
+
+Strong week, and the well is running dry in a specific, useful way.
+
+A sweep of **all 66 routes at two viewports** returned **zero** horizontal
+overflow, **zero** missing `alt`, **zero** heading-order problems and exactly
+one `h1` per page. The automated defect classes this loop knows how to look for
+are, on the pages it was looking at, **exhausted**.
+
+That is why the week's two most valuable finds came from **widening what gets
+checked**, not from checking harder: the contrast gate covered 7 of 67 routes,
+and the moment it covered 13 it found two real AA failures on case studies —
+one of them a floating control sitting on top of the footer, shipped and
+unnoticed for as long as that control has existed.
+
+**The lesson to carry: when a gate is green, suspect its coverage before
+congratulating the code.**
+
+## Growth performance
+
+Three initiatives, all structural rather than additive: SERP line length on
+three commercial pages, entity consistency across all seven, and gate coverage.
+
+The entity finding is the one worth remembering. It was only visible because
+G1 was followed through to its consumers — the title change *caused* a
+regression in `Service.name`, and chasing it exposed that four other pages had
+the same defect already. **Shipping G1 without G2 would have degraded the
+entity on three commercial pages while the run reported a win.**
+
+## Business development
+
+| | this week |
+|---|---|
+| Prospects discovered | 3 (P4–P6) |
+| Qualified (70+) | 3 |
+| Outreach drafts prepared | 1 |
+| **Messages sent** | **0** |
+| Responses · calls · proposals · clients | 0 · 0 · 0 · 0 |
+
+Six prospects now on file, all discovered, none contacted. **A discovered
+prospect is not a lead and a draft is not a sent message** — the pipeline below
+"draft ready" is empty and has always been empty.
+
+**This is the bottleneck, and it is not a website problem.** Two runs have now
+produced qualified prospects with public contact channels and a prepared draft;
+none has been sent, because this loop does not send and must not. The site can
+keep getting better indefinitely without that changing.
+
+## What is working · not working · inconclusive
+
+- **Working:** widening coverage of existing gates. Highest yield per hour this
+  week by a distance.
+- **Working:** refusing to accept a green checker at face value — one finding
+  was nearly discarded as an artefact and turned out to be a real defect.
+- **Not working:** the 49:7 ratio, untouched for a week.
+- **Not working:** outreach, which cannot move without Hiram.
+- **Inconclusive, and permanently so until item 7 clears:** every SEO and AEO
+  change shipped since this loop began. Live ≠ working, and nothing here can
+  close that gap.
+
+## Next week
+
+1. **Do not respond to a quiet week by polishing more.** Diagnose the
+   bottleneck: it is reach and outreach, not page quality.
+2. Widen the remaining gates the way contrast was widened — ask of each one
+   which routes it does *not* cover.
+3. Backlog item 2 still needs a second independent demand signal. Look for it;
+   do not build the page without it.
+4. Two decisions sitting with Hiram: the Vuetech location constraint, and the
+   Antithesis draft. Both are one sentence from him.
