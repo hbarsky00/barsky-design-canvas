@@ -150,12 +150,32 @@ editor whose entire chrome is non-words; chat bubbles of gibberish; a
 confidence panel reading "Tcraracigye - & confititence". They pass at a
 glance and fail a look, on a site whose argument is that the work is real.
 
-**Still open and still Hiram's call** -- the one item from the 2026-11-28
-flagged list that was not actioned on his "act upon everything". Replacing
-them means *generating* new images, which spends his credits, and media
-replacement is his decision under `feedback_barskydesign_media_rules`.
-Needs a yes on (a) generate replacements, (b) swap to licensed stock, or
-(c) drop the inline image from those seven posts.
+**DECIDED 2026-11-28: Hiram chose "generate replacements"** over dropping
+the images or leaving them. **BLOCKED on a reconnect only he can do.**
+
+The ElevenLabs connector reports `connected` with 248 tools, but
+`creative_generate_image` returns *"This connector requires additional
+permissions. The user needs to reconnect it from connector settings with
+the appropriate access."* Image generation is a scope the current grant
+does not carry. Claude cannot start that OAuth flow.
+
+To unblock: `/mcp` in the session (or Connectors) -> reconnect ElevenLabs
+granting image access. Then this is ~7 generations.
+
+The Figma connector *can* generate images and is authorised, but it was
+deliberately not used: `generate_image` there requires an editable Figma
+file, so it would create a new file in his Figma workspace and bill Figma
+AI credits against that plan -- a different pot and a different footprint
+from what he approved. Worth offering, not worth assuming.
+
+**The seven images stay live until then.** They were NOT dropped, because
+drop was the option he turned down.
+
+Prompt direction already settled, to avoid repeating the original defect:
+abstract or photographic subjects with **no UI, no lettering, no signage,
+no screens** -- rendered text is exactly what these models get wrong, and
+it is what made the current seven unusable. Fallback if any generation
+still comes back garbled: drop that post's inline image.
 
 ## 9. ~~The OG card generator's subtitle extraction~~ CLOSED 2026-11-28
 
