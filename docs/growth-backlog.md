@@ -88,14 +88,17 @@ Affected: `ai-enhanced-ux-designer-future`, `building-products-nobody-asked-for`
 
 </details>
 
-## 5. ~~Twelve routes share one OG card~~ MOSTLY CLOSED 2026-11-28
+## 5. ~~Twelve routes share one OG card~~ CLOSED 2026-11-28
 
 Seven of the twelve were `wrap()` posts missing from `BLOG_IMAGE_MAP`;
-their cards already existed and only the wiring was absent. 12 routes -> 5.
-**Remaining: four `/services/*` pages with no card at all.** Generating
-them needs Pillow, which is not installed here -- a dependency an
-unattended run should not add. Needs either Hiram installing Pillow or an
-attended session. The homepage is the fifth and is correct as is.
+their cards already existed and only the wiring was absent. The remaining
+four `/services/*` pages had no card at all and now have one, generated
+from each page's own metaDescription.
+
+**Shared OG cards across the site: 12 routes -> 0.** Every route has its
+own. Pillow was installed into a throwaway venv in the scratchpad to run
+the generator and deliberately NOT added to the repo -- anyone
+regenerating cards has to do the same.
 
 <details><summary>Original entry, kept for the record</summary>
 
@@ -147,13 +150,16 @@ editor whose entire chrome is non-words; chat bubbles of gibberish; a
 confidence panel reading "Tcraracigye - & confititence". They pass at a
 glance and fail a look, on a site whose argument is that the work is real.
 
-**Not a loop decision.** Replacing case-study or post media is Hiram's call
-(`feedback_barskydesign_media_rules`). Flagged, not acted on.
+**Still open and still Hiram's call** -- the one item from the 2026-11-28
+flagged list that was not actioned on his "act upon everything". Replacing
+them means *generating* new images, which spends his credits, and media
+replacement is his decision under `feedback_barskydesign_media_rules`.
+Needs a yes on (a) generate replacements, (b) swap to licensed stock, or
+(c) drop the inline image from those seven posts.
 
-## 9. The OG card generator's subtitle extraction
+## 9. ~~The OG card generator's subtitle extraction~~ CLOSED 2026-11-28
 
-`blog-designing-trust-into-ai.png` reads "Users do not lose trust when AI is
-wrong." The post argues trust turns on how the system handles being wrong.
-One sample, so this is a hypothesis about `scripts/generate-og-images.py`,
-not a confirmed bug -- worth checking the other generated subtitles before
-regenerating anything.
+Confirmed and worse than the one sample: **ten** cards, not one. Cause was
+`excerpt.split(". ")[0]` -- first sentence only -- against excerpts written
+as a setup and a payoff. Fixed to take whole sentences over four lines, all
+73 cards regenerated, 10 dangling subtitles down to 0 that matter.
