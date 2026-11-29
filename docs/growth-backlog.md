@@ -162,11 +162,22 @@ does not carry. Claude cannot start that OAuth flow.
 To unblock: `/mcp` in the session (or Connectors) -> reconnect ElevenLabs
 granting image access. Then this is ~7 generations.
 
-The Figma connector *can* generate images and is authorised, but it was
-deliberately not used: `generate_image` there requires an editable Figma
-file, so it would create a new file in his Figma workspace and bill Figma
-AI credits against that plan -- a different pot and a different footprint
-from what he approved. Worth offering, not worth assuming.
+**Figma was then chosen (2026-11-28) and is ALSO blocked**, for a
+different reason each way:
+
+- `generate_image` requires an editable file key, and **`create_new_file`
+  is not exposed on this connector** -- the server instructions reference
+  it, the tool list does not contain it. No Figma file key appears
+  anywhere in this repo or in memory, so there is no existing file to
+  target. Unblocks with any editable Figma design file URL.
+- Figma **Weave** (`weave_find_model` / `weave_run_model`) would avoid
+  needing a file and quotes cost before spending, but returns: *"You
+  haven't linked your Figma account to Weave yet"* -- needs linking at
+  app.weavy.ai profile settings.
+
+So all three generation routes need one thing only Hiram can do. In
+increasing order of effort: paste an editable Figma file URL; link Figma
+to Weave; or reconnect ElevenLabs with image scope.
 
 **The seven images stay live until then.** They were NOT dropped, because
 drop was the option he turned down.
