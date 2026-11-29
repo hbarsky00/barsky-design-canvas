@@ -2375,7 +2375,7 @@ Auditing `public/llms.txt` for the AEO surface (all 8 URLs in it return 200, no
 retired `/case-studies/*` paths) turned up line 97:
 
 ```
-- BZ Essentials — https://az-essentials.netlify.app — enterprise knowledge portal prototype
+- BZ Essentials — [client prototype host — redacted 2026-11-28] — enterprise knowledge portal prototype
 ```
 
 That host returns 200 and carries the client's initials. The site writes their

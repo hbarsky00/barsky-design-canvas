@@ -626,7 +626,7 @@ from being live. Recoverable from git.
   | check | result |
   |---|---|
   | internal paths in `llms.txt` vs `sitemap.xml` | **44 / 44, both directions** — 0 in one and not the other |
-  | outbound product URLs (7) | **all 200**: recastvid.com, ringrival.today, catchbuddy.fit, firelion.me, herbalink.live, stips.bet, az-essentials.netlify.app |
+  | outbound product URLs (7) | **all 200**: recastvid.com, ringrival.today, catchbuddy.fit, firelion.me, herbalink.live, stips.bet, [client prototype host — redacted 2026-11-28] |
   | `sameAs` targets | github.com/hbarsky00 **200**; LinkedIn **999**, which is their bot block, not a dead link |
   | `robots.txt` | every AI crawler token explicitly allowed (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, anthropic-ai, PerplexityBot, Google-Extended), 0 `Disallow`, sitemap declared |
 
@@ -1396,7 +1396,7 @@ no `aggregateRating` — none of that is verifiable from here.
 ### Still open
 
 - **Decision needed:** `public/llms.txt` line 97 publishes
-  `BZ Essentials — https://az-essentials.netlify.app` (200), carrying the
+  `BZ Essentials — [client prototype host — redacted 2026-11-28]` (200), carrying the
   client's initials. Second session raising it.
 - **Decision needed:** `/project/business-management` is 200, `index, follow`
   and in the sitemap while the guardrails call it retired. Fifth session.

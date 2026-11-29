@@ -1177,7 +1177,7 @@ sentence, which this loop does not have.
    **DONE 2026-11-27 morning run** (`c53013ac`, guard `1077ec8d`). All six
    handled exactly as decided below. One correction to the decision: BZ
    Essentials is NOT merely "no public destination" — `public/llms.txt` line 97
-   publishes `https://az-essentials.netlify.app` and it returns 200. It must
+   publishes `[client prototype host — redacted 2026-11-28]` and it returns 200. It must
    stay unlinked for a stronger reason: the host carries the client's initials,
    the client is anonymous on this site, and that llms.txt line is the only
    thing tying the two together. Raised for Hiram's decision; the real reason is

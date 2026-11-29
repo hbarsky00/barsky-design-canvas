@@ -654,11 +654,11 @@ Hiram's move, not the loop's.
 
   **Also verified this run — no link rot.** All seven `liveUrl` targets across
   the studies return 200: catchbuddy.fit, firelion.me, herbalink.live,
-  ringrival.today, stips.bet, recastvid.com, az-essentials.netlify.app. Worth
+  ringrival.today, stips.bet, recastvid.com, [client prototype host — redacted 2026-11-28]. Worth
   re-running each cycle; a dead link on a case study is the one credibility
   failure that costs nothing to prevent.
 
-  **One thing to check, not acted on.** `az-essentials.netlify.app` is linked
+  **One thing to check, not acted on.** `[client prototype host — redacted 2026-11-28]` is linked
   from the bz-essentials study as a live product. It resolves, but it is a
   prototype rather than a shipped product. Whether it should sit alongside
   catchbuddy.fit and stips.bet under the same affordance is a positioning call
@@ -1215,7 +1215,7 @@ Hiram's move, not the loop's.
   (region as a lens over a filter nobody opens, browse-first over the faster
   search-first build, the metadata panel over the download) and the
   how-I-worked diagram literally greys out the steps that were built and taken
-  out. Q3 holds: `az-essentials.netlify.app` returns 200 and all eleven assets
+  out. Q3 holds: `[client prototype host — redacted 2026-11-28]` returns 200 and all eleven assets
   the page references exist in `public/`. Q1's concrete harm (follow a link,
   land on a guideline that does not apply to your market) is real but sits in
   block 2. Q4 is honest about being a prototype and silent about the client.
