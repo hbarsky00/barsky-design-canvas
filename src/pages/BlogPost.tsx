@@ -83,13 +83,20 @@ const BlogPostPage: React.FC = () => {
             >
               {/* Featured Image */}
               {(metadata?.featuredImage || staticPost?.coverImage) && (
-                <div className="w-full h-96 overflow-hidden">
-                  <img {...imgDims(metadata?.featuredImage || staticPost?.coverImage)}
-                    src={metadata?.featuredImage || staticPost?.coverImage}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <figure className="m-0">
+                  <div className="w-full h-96 overflow-hidden">
+                    <img {...imgDims(metadata?.featuredImage || staticPost?.coverImage)}
+                      src={metadata?.featuredImage || staticPost?.coverImage}
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  {staticPost?.coverCaption && (
+                    <figcaption className="px-8 lg:px-12 pt-4 text-sm leading-relaxed text-muted-foreground">
+                      {staticPost.coverCaption}
+                    </figcaption>
+                  )}
+                </figure>
               )}
               
               {/* Article Content */}
