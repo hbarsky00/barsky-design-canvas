@@ -94,10 +94,11 @@ export interface BlogPost {
   slug: string;
 }
 
-const wrap = (intro: string, inline: string, alt: string, body: string) => `
+const wrap = (intro: string, inline: string, alt: string, caption: string, body: string) => `
   <p>${intro}</p>
   <figure class="my-8">
     <img src="${inline}" alt="${alt}" loading="lazy" width="1280" height="720" class="w-full h-auto rounded-xl shadow-md" />
+    <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">${caption}</figcaption>
   </figure>
   ${body}
 `;
@@ -184,6 +185,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "August 7, 2026",
     readTime: "4 min read",
     coverImage: "/blog/ai-ate-the-junior-job.jpg",
+    coverCaption: "The desks where people used to learn the job by doing the dull parts of it. The bill for skipping that arrives a promotion cycle later.",
     tags: ["Training"],
     slug: "ai-ate-the-junior-job",
     content: `
@@ -191,6 +193,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="801" src="/blog/ai-ate-the-junior-job-body.jpg" alt="Two colleagues sharing a desk, both looking at the same screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">The part that actually taught the job: someone watching over a shoulder while the dull work got done.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">The busywork was the curriculum</h2>
@@ -202,8 +205,6 @@ const postsInFileOrder: BlogPost[] = [
       <p>Here’s what makes this dangerous: it doesn’t show up on anyone’s dashboard this quarter. A junior who gets skipped straight to ambiguous, senior-shaped work without the reps to handle it either fakes it, burns out, or quietly leaves the field. A junior who gets nothing to do because a senior just prompts the AI directly learns nothing at all. Either way, the damage is invisible for a couple years. Then it’s 2030, every team wants to hire a senior, and there’s no mid-level bench because nobody spent two years doing the unglamorous work that actually builds instinct. You can’t prompt your way into judgment. It has to be earned slowly, on real stakes, over real time.</p>
 
       <blockquote class="my-6 border-l-4 border-primary/40 pl-5 italic text-muted-foreground">Every senior you’ll want to hire in five years is a junior somebody has to actually train today.</blockquote>
-
-      <figure class="my-8"><img width="1200" height="801" src="/blog/ai-ate-the-junior-job-body.jpg" alt="Two colleagues sharing a desk, both looking at the same screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">If you’re the junior: stop waiting to be handed reps</h2>
 
@@ -232,6 +233,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "July 18, 2026",
     readTime: "4 min read",
     coverImage: "/blog/what-is-an-ai-first-product-designer-hero.jpg",
+    coverCaption: "The chip is the part everyone points at. The role is mostly about what the product does when the thing on it is unsure.",
     tags: ["Craft"],
     slug: "what-is-an-ai-first-product-designer",
     content: `
@@ -239,6 +241,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="900" src="/blog/what-is-an-ai-first-product-designer-body.jpg" alt="Hand-drawn mobile wireframes on paper, a pen resting on one screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">The screens are the visible half. The role is mostly decisions about behaviour that never reach paper.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">AI-first vs. regular UX, the real difference</h2>
@@ -250,8 +253,6 @@ const postsInFileOrder: BlogPost[] = [
       <p>Four jobs, at the same time. You design the back-and-forth between a person and a model — how they take turns and build up context. You design for failure, because 90% right means one in ten is wrong, and that tenth time is where you keep someone or lose them for good. You design the trust surface — the cues and sources that tell people when to lean in and when to slow down. And you design the loop that makes the whole thing smarter the more it gets used. None of that is decoration. That is the product.</p>
 
       <blockquote class="my-6 border-l-4 border-primary/40 pl-5 italic text-muted-foreground">A demo shows what the AI can do. A product decides what happens when it doesn’t.</blockquote>
-
-      <figure class="my-8"><img width="1200" height="900" src="/blog/what-is-an-ai-first-product-designer-body.jpg" alt="Hand-drawn mobile wireframes on paper, a pen resting on one screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Why it’s suddenly its own job</h2>
 
@@ -278,6 +279,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "July 11, 2026",
     readTime: "4 min read",
     coverImage: "/blog/portfolio-proof-not-pictures-hero.jpg",
+    coverCaption: "Two screens: the one written to be parsed, and the one that proves the thing runs. The job now needs both open.",
     tags: ["Strategy"],
     slug: "portfolio-proof-not-pictures",
     content: `
@@ -285,6 +287,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="800" src="/blog/portfolio-proof-not-pictures-body.jpg" alt="Someone working at a laptop by a window at dusk, a coffee cup beside it" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">Two readers now, and only one of them can be charmed. The other is looking for evidence it can parse.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Two readers, two jobs</h2>
@@ -298,8 +301,6 @@ const postsInFileOrder: BlogPost[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4">Proof means it runs, not that it’s pretty</h2>
 
       <p>The word running 2026 hiring is proof. Not 'here’s how I’d approach a flow.' Not a screenshot of a screen that never existed. Something a stranger can open and use, right now. The portfolio guides this year all keep landing on the same thing: clickable prototypes, video walkthroughs, and links to stuff that actually works aren’t nice-to-haves anymore. They’re the difference between telling someone how your work behaves and just showing them.</p>
-
-      <figure class="my-8"><img width="1200" height="800" src="/blog/portfolio-proof-not-pictures-body.jpg" alt="Someone working at a laptop by a window at dusk, a coffee cup beside it" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <p>This is the part AI made non-negotiable. When anyone can generate a gorgeous static mockup in a minute, a gorgeous static mockup proves nothing. What a model can’t fake is a working product with your judgment baked into the hard parts — the empty states, the error states, the moment the AI has no idea what the user meant. I learned how much of the job lives in those edges building a natural-language reminder app: the clean-input demo hid everything that actually mattered.</p>
 
@@ -334,6 +335,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "July 8, 2026",
     readTime: "3 min read",
     coverImage: "/blog/designers-shipping-ai-code-hero.jpg",
+    coverCaption: "Gradients and blur filters, written out as code. Producing this got cheap; knowing which version to keep did not.",
     tags: ["Training"],
     slug: "designers-shipping-ai-code",
     content: `
@@ -343,6 +345,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="801" src="/blog/designers-shipping-ai-code-body.jpg" alt="Syntax-highlighted source code filling a dark monitor, close up" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">Generating this is free now. Deciding which version survives is the part that still costs something.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">What changes when generation is free</h2>
@@ -354,8 +357,6 @@ const postsInFileOrder: BlogPost[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4">The taste layer</h2>
 
       <p>Ship AI-written code with no quality gate and you get slop with a deploy timestamp. Across everything I have shipped, my gate settled into four checks, and none are optional. One: does it hold to the system? AI will cheerfully invent a fourth shade of blue and a brand-new button on every screen — audit every output against your tokens or entropy wins. Two: does it feel right? Working code and good-feeling interaction are two different wins, and the gap is usually milliseconds of timing and a pixel of spacing. No model feels that for you. Three: what happens when it breaks? AI writes happy paths. Empty states, error states, ambiguous input — that’s your job, and it’s exactly where trust is won or lost. Four: can everyone actually use it? Generated markup passes a glance and fails a screen reader. Accessibility is an audit, not a vibe.</p>
-
-      <figure class="my-8"><img width="1200" height="801" src="/blog/designers-shipping-ai-code-body.jpg" alt="Syntax-highlighted source code filling a dark monitor, close up" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Shipping code changes what you design, not just how fast</h2>
 
@@ -380,6 +381,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "June 18, 2026",
     readTime: "3 min read",
     coverImage: "/blog/designing-ai-first-products-that-ship-hero.jpg",
+    coverCaption: "A wall of ideas is where most AI features stop. The discipline is in what comes off it.",
     tags: ["AI Design"],
     slug: "designing-ai-first-products-that-ship",
     content: `
@@ -387,6 +389,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="900" src="/blog/designing-ai-first-products-that-ship-body.jpg" alt="A hand holding a phone showing a live dashboard, desktop screens behind it" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">A demo has to work once. A product has to be predictable about the times it doesn't.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">1. Design the failure, not just the magic</h2>
@@ -398,8 +401,6 @@ const postsInFileOrder: BlogPost[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4">2. Ship the layered version, not the perfect one</h2>
 
       <p>Teams stall when they treat an AI feature as one giant bet that has to be right on day one. Don’t. Design it in layers: a version that works with zero intelligence, then a smarter layer on top, then another. Each layer stands on its own and degrades on its own — so you’ve got something shippable at every stage instead of a two-year roadmap with nothing usable in the middle. And this is a design call, not an engineering one. Figuring out the dumbest useful version of a feature takes more product judgment than dreaming up the smartest one.</p>
-
-      <figure class="my-8"><img width="1200" height="900" src="/blog/designing-ai-first-products-that-ship-body.jpg" alt="A hand holding a phone showing a live dashboard, desktop screens behind it" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Why the demo lied to you</h2>
 
@@ -424,6 +425,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "May 2, 2026",
     readTime: "3 min read",
     coverImage: "/blog/trust-is-a-design-material-hero.jpg",
+    coverCaption: "Structure you can see holding itself up. Trust works the same way — built into the thing, not applied afterwards.",
     tags: ["Craft"],
     slug: "trust-is-a-design-material",
     content: `
@@ -431,6 +433,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="887" src="/blog/trust-is-a-design-material-body.jpg" alt="Someone concentrating at a laptop, lit blue by the screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">Being right is not the bar. People act on what they can defend to somebody else.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Correctness isn’t the problem</h2>
@@ -438,8 +441,6 @@ const postsInFileOrder: BlogPost[] = [
       <p>Search results people scroll right past because they can’t tell where the data came from. Marketplaces where the qualified provider goes unbooked because a first-timer can’t tell an expert from a confident hobbyist. AI answers that are correct and ignored anyway. Same missing ingredient every time: the interface hands over information without handing over any reason to believe it. Where’d it come from? Who’s behind it? How fresh is it? What happens if it’s wrong? People are silently asking that at every decision point, and most interfaces answer exactly none of it.</p>
 
       <blockquote class="my-6 border-l-4 border-primary/40 pl-5 italic text-muted-foreground">Users don’t act on information. They act on information they can defend — to their boss, or to themselves.</blockquote>
-
-      <figure class="my-8"><img width="1200" height="887" src="/blog/trust-is-a-design-material-body.jpg" alt="Someone concentrating at a laptop, lit blue by the screen" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">You design trust in, you don’t bolt it on</h2>
 
@@ -466,6 +467,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "March 11, 2026",
     readTime: "3 min read",
     coverImage: "/blog/solo-building-with-ai-hero.jpg",
+    coverCaption: "One person and one laptop is now enough to finish something small end to end. Starting is the part that stayed hard.",
     tags: ["Workflow"],
     slug: "solo-building-with-ai",
     content: `
@@ -473,13 +475,12 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="798" src="/blog/solo-building-with-ai-body.jpg" alt="Hands typing on a laptop at a wooden desk, a second screen behind" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">A course teaches a tool. Finishing one small thing teaches the judgment the tool can't.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Why shipping beats studying</h2>
 
       <p>A course teaches you a tool. Shipping teaches you judgment — and judgment is the part AI can’t commoditize. Take even a tiny product from idea to live and you’re forced through every decision a real product demands: what to cut, what 'done' means, how it should feel, what happens when it breaks, what to call it, how anyone finds it. No tutorial simulates that, because the whole point is living with your own tradeoffs. And AI makes it newly doable solo — it generates the scaffolding, drafts the copy, writes the code you couldn’t, while every decision that makes the thing good stays yours. That split is exactly the skill the next decade pays for.</p>
-
-      <figure class="my-8"><img width="1200" height="798" src="/blog/solo-building-with-ai-body.jpg" alt="Hands typing on a laptop at a wooden desk, a second screen behind" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Keep the scope embarrassingly small</h2>
 
@@ -512,6 +513,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "January 27, 2026",
     readTime: "3 min read",
     coverImage: "/blog/the-business-case-for-design-hero.jpg",
+    coverCaption: "The room where design work gets approved or deferred. Nothing in it responds to taste.",
     tags: ["Strategy"],
     slug: "the-business-case-for-design",
     content: `
@@ -519,6 +521,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <figure class="my-8">
         <img width="1200" height="800" src="/blog/the-business-case-for-design-body.jpg" alt="A hand holding a printed chart over a desk with a calculator and a laptop" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">The numbers are already there. Somebody has to draw the line from the decision to the metric.</figcaption>
       </figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">The numbers exist. Designers just don’t claim them.</h2>
@@ -526,8 +529,6 @@ const postsInFileOrder: BlogPost[] = [
       <p>Design work moves real metrics — I’ve spent a career watching it happen. A 40% engagement boost and 25% satisfaction lift on a banking platform. A 15% error reduction. A 30% satisfaction jump in healthcare. Not one of those numbers announced itself as 'design impact.' Somebody had to draw the line from the design decision to the metric — and if designers don’t draw it, nobody does. The work gets filed as a cost line, and next year’s budget gets smaller.</p>
 
       <blockquote class="my-6 border-l-4 border-primary/40 pl-5 italic text-muted-foreground">Good work loses budget fights to weaker work with better spreadsheets.</blockquote>
-
-      <figure class="my-8"><img width="1200" height="800" src="/blog/the-business-case-for-design-body.jpg" alt="A hand holding a printed chart over a desk with a calculator and a laptop" loading="lazy" class="w-full h-auto rounded-xl shadow-md" /></figure>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Model the levers, not the pixels</h2>
 
@@ -561,6 +562,7 @@ const postsInFileOrder: BlogPost[] = [
       "Short answer: pick one boring task, give Claude a role/goal/constraint instead of a vague ask, move that workflow into a Project once it's part of your week, then repeat with the next task. Claude is not a magic button — it is a junior collaborator that never gets tired. The designers getting real leverage from it treat it like a teammate with a clear brief, not a search engine you yell at.",
       claudeStarterInline,
       "Designer chatting with Claude AI on a laptop",
+      "The difference between a useful answer and a shrug is usually the brief, not the model.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">The starter path, in order</h2>
       <ol class="list-decimal pl-6 mb-4">
@@ -598,6 +600,7 @@ const postsInFileOrder: BlogPost[] = [
       "Most bad AI output is a bad brief in disguise. Designers already know how to write briefs — we just have to apply that muscle to prompts.",
       promptEngInline,
       "Notebook with prompt templates next to a tablet showing AI-generated UI",
+      "Designers already know how to write a brief. A prompt is the same muscle, pointed somewhere new.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">The four-part prompt</h2>
       <ol class="list-decimal pl-6 mb-4">
@@ -629,6 +632,7 @@ const postsInFileOrder: BlogPost[] = [
       "Slapping a chat panel on every product is the 2026 equivalent of putting a hamburger menu on every page. AI-native design starts when the model disappears into the workflow instead of demanding its own room.",
       aiNativeInline,
       "Inline AI suggestions inside a document editor interface",
+      "The model working inside the document, rather than in a panel waiting to be talked to.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">Inline over modal</h2>
       <p>Suggestions that appear next to the cursor outperform suggestions hidden behind a button — every time we have tested it. Reduce the distance between intent and answer.</p>
@@ -655,6 +659,7 @@ const postsInFileOrder: BlogPost[] = [
       "Short answer: there is no single best AI model for UX work — Claude wins at structured synthesis and IA, ChatGPT wins at fast generalist ideation, and Gemini wins at reasoning over screenshots. After a week of running the same prompts through all three, my workflow now uses each one on purpose instead of picking one and forcing every task through it.",
       modelCompareInline,
       "Three laptops side by side running ChatGPT, Claude, and Gemini",
+      "Three of them open at once, which is the honest setup. The question is never which wins, only which you reach for.",
       `
       <table class="w-full my-8 border-collapse text-left">
         <thead>
@@ -711,6 +716,7 @@ const postsInFileOrder: BlogPost[] = [
       "You do not need an engineering team to test an AI idea anymore. A weekend, an API key, and a willingness to break things is enough to ship a prototype real users can react to.",
       weekendInline,
       "AI-powered mobile app prototype shown on two phone screens",
+      "Rough, running, and in front of someone by Sunday. That beats a polished thing nobody has reacted to.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">Saturday — define the bet</h2>
       <p>Write one sentence: <em>"I believe [user] will [behavior] if we [AI capability]."</em> That sentence is the only spec you need. Everything else is in service of testing it.</p>
@@ -740,6 +746,7 @@ const postsInFileOrder: BlogPost[] = [
       "Every AI-powered product I have shipped lives or dies on one design decision: how it behaves when it is uncertain. Get this right and users forgive almost anything else.",
       trustInline,
       "AI response UI showing citations, confidence indicator, and regenerate button",
+      "A confidence signal and a way to try again — both built for the moment the model is unsure, which is the moment that decides the rest.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">What users actually punish</h2>
       <p>I have watched people shrug off an AI getting something badly wrong, and watched the same people abandon a product over a smaller mistake a week later. The difference was never the size of the error. It was whether the interface had given them any reason to doubt the answer before they acted on it.</p>
@@ -792,6 +799,7 @@ const postsInFileOrder: BlogPost[] = [
       "The classic handoff — designer ships a Figma file, dev rebuilds it from scratch — is the most expensive ritual in software. AI tools finally let designers close that loop themselves.",
       figmaProdInline,
       "Figma design on one screen and rendered React app on the other",
+      "The design and the running build on one desk. The trip between them is the ritual this is trying to end.",
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">Design in Figma, structure for code</h2>
       <p>Name your layers like a developer would name components. Auto-layout everything. The cleaner your file, the better AI translates it.</p>
@@ -2536,6 +2544,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "September 29, 2026",
     readTime: "7 min read",
     coverImage: "/blog/built-product-without-real-data-cover.jpg",
+    coverCaption: "Every model-backed feature is at its worst on day one. Designing that week is the feature.",
     tags: ["AI", "Product Design", "Cold Start", "Shipping"],
     slug: "built-product-without-real-data",
     content: `
@@ -2579,6 +2588,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "September 22, 2026",
     readTime: "7 min read",
     coverImage: "/blog/building-products-nobody-asked-for-cover.jpg",
+    coverCaption: "Nobody commissioned any of them, which is exactly what makes the accounting honest.",
     tags: ["Side Projects", "Product Development", "Lessons Learned", "Shipping"],
     slug: "building-products-nobody-asked-for",
     content: `
@@ -2624,6 +2634,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "September 15, 2026",
     readTime: "7 min read",
     coverImage: "/blog/beautiful-interface-doesnt-convert-cover.jpg",
+    coverCaption: "A redesign is the most comfortable thing to blame, which is most of why it keeps getting blamed.",
     tags: ["Conversion", "Product Design", "Trust", "UX"],
     slug: "beautiful-interface-doesnt-convert",
     content: `
@@ -2669,6 +2680,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "September 8, 2026",
     readTime: "6 min read",
     coverImage: "/blog/research-without-users-cover.jpg",
+    coverCaption: "A generated participant gives fluent, well-organised answers. Disagreement is the one thing you still have to go outside for.",
     tags: ["User Research", "AI", "Validation", "Process"],
     slug: "research-without-users",
     content: `
