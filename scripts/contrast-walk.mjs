@@ -82,6 +82,12 @@ const argVal = (name) => {
   return hit ? hit.slice(name.length + 3) : null;
 };
 
+// Seven routes covered 7 of 67, and the gaps were not random: the four
+// long-form service pages carried over from barsky.design, all 49 blog posts,
+// and all five case studies sat outside the walk. Those are the pages a buyer
+// lands on. A page type nobody walks is a page type this gate cannot speak for
+// -- the first run with the list below found two real AA failures on a case
+// study, one of them a floating control parked on top of the footer.
 const DEFAULT_ROUTES = [
   "/",
   "/about",
@@ -90,6 +96,18 @@ const DEFAULT_ROUTES = [
   "/store",
   "/blog",
   "/services/ux-ui-design",
+  // The four long-form service pages: own hero, own pill row, own prose block.
+  "/services/ai-product-design",
+  "/services/design-systems",
+  "/services/ux-strategy-research",
+  "/services/prototype-to-ship",
+  // One post, standing in for the 49 that share the BlogPost layout.
+  "/blog/taste-is-the-whole-job",
+  // Two case studies, one per CaseStudyHero theme branch -- the light and dark
+  // variants pick different colours from the same component, so one alone
+  // leaves half the hero untested.
+  "/project/herbalink",
+  "/project/catchbuddy",
 ];
 
 // ---------------------------------------------------------------- static host
