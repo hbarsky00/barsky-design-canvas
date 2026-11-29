@@ -2806,3 +2806,81 @@ styled exactly like interactive filter chips, and nothing happens when you
 press one. That is a false affordance. Fixing it means either making tags real
 (a new filtered view) or restyling them to stop reading as controls — a
 judgement call with a visible footprint, not a defect to quietly patch.
+
+---
+
+## 2026-11-28 — evening run
+
+Five improvements. The thread running through all of them is one finding:
+**`check-image-captions.mjs` was not wired into the build.** `docs/` and the
+project memory both state it runs in `prebuild` and fails the build. It does
+not — `package.json` carried it only as a standalone `npm run check:captions`.
+So the gate had been silently not running, and 23 violations had accumulated
+behind it. Everything below is what was sitting there.
+
+### 1. Eight posts printed the same photograph twice
+
+`ai-ate-the-junior-job`, `what-is-an-ai-first-product-designer`,
+`portfolio-proof-not-pictures`, `designers-shipping-ai-code`,
+`designing-ai-first-products-that-ship`, `trust-is-a-design-material`,
+`solo-building-with-ai`, `the-business-case-for-design`.
+
+Each had its one body image rendered in two separate `<figure>` blocks a few
+paragraphs apart — byte-identical `src` and `alt`, the first multi-line, the
+second collapsed onto one line. Hiram's standing media rule is *"never show the
+same screen twice on a page"*; this is the blog-side instance of it. Second
+copy removed in all eight.
+
+This was only visible because the morning run's `tail -30` of the checker cut
+the list off at six. The real count was eight. Read the whole output.
+
+### 2. Twelve posts had no `coverCaption`
+
+The item the morning run carried forward, explicitly "images first". Every one
+of the twelve images was opened before its caption was written. Four of the
+twelve turned out to be generated typographic title cards rather than
+photographs, which is why none of the captions describe the picture — the house
+pattern in this file is a thesis sentence the title does not already say, and
+that is what a title card needs. None repeats its alt text.
+
+### 3. The `wrap()` helper rendered a figure with no caption at all
+
+Seven posts build their entire body through `wrap()` in `blogData.ts`, and the
+helper emitted `<figure><img></figure>` with no `<figcaption>` slot. It now
+takes a `caption` argument and each of the seven supplies one.
+
+Worth recording and **not** acted on: all seven of those inline images are
+AI-generated stock with garbled text baked in — a notebook captioned "DESINER
+TEMPLATES", document-editor chrome made of non-words, chat bubbles of nonsense.
+They read as real screenshots at a glance and do not survive a look. Replacing
+them is a media decision for Hiram, not an unattended one.
+
+### 4. `coverCaption` was rendered by nothing
+
+The field is on the `BlogPost` type, populated on 36 posts, and enforced by a
+build gate — and no component in `src/` read it. Every one of those captions was
+dead data: written, committed, checked, never shown. **Twenty-four of them
+predate this run.** The cover image in `BlogPost.tsx` is now a `<figure>` with
+the caption under it, in the same muted style the body figcaptions use. Checked
+at 375 and 1440 in the local build; 36 built pages carry it.
+
+### 5. The gate now runs, and it was proved it can fail
+
+Added to `prebuild`. Then, before trusting it: removed one `coverCaption`, ran
+`npm run build`, got exit 1 naming the line; restored it, exit 0. A gate nobody
+has watched fail is a gate nobody knows is running — which is exactly how this
+one got here.
+
+### Why five and not ten
+
+Same answer as the morning, with a correction to it. The mechanically detectable
+classes really are close to empty on this site. But the morning run concluded
+that from a truncated checker output, and the untruncated one had eight
+duplicated images and a helper emitting uncaptioned figures in it. The limit
+this run hit was not a shortage of defects; it was that one unwired gate
+accounted for all of them, and fixing it properly was worth more than finding
+five unrelated small things.
+
+Still open and deliberately untouched: the tag pills that look like filter chips
+and do nothing (raised by the morning run, still a judgement call with a visible
+footprint), and the seven garbled AI stock images above.

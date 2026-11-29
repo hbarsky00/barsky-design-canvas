@@ -130,3 +130,77 @@ put in them.
   fabrication this loop forbids. Carried to the evening run with the images
   opened first.
 - **The twelve routes sharing `site.png`** as their OG card. Backlog item 5.
+
+---
+
+## 2026-11-28 — evening run
+
+Three initiatives. No growth *result* is claimed in any of them: this loop can
+verify a change is live, not that it worked. See `docs/growth-metrics.md`.
+
+### G1. Nine blog snippets trimmed to the width Google shows
+
+**Evidence:** `python3 scripts/seo_audit_all_routes.py` — 13 problems, all
+`/blog/*`. Four titles at 62–67 against a 60 limit, all nine descriptions at
+168–203 against 160. Google was truncating every one mid-sentence. **Now 0.**
+
+**This reverses the hold in `docs/growth-backlog.md` item 4, which was based on
+a wrong premise.** That item said blog SEO title = the post `title` and
+description = the `excerpt`, making any fix a nine-post prose rewrite on indexed
+URLs — a ranking risk the loop had no baseline to judge. Checked it instead of
+inheriting it: all nine posts already have `BLOG_SEO_MAP` overrides, which
+`getBlogSEO` spreads over the post fields and which feed `<head>` only. The H1
+and the card blurb are untouched, and that was verified in the built HTML rather
+than assumed.
+
+Item 4 also proposed adding `seoTitle`/`seoDescription` fields to `BlogPost` as
+the low-risk route. That plumbing already exists and did not need building.
+
+**Measurement:** none available. No CTR baseline, no Search Console. The claim
+here is "no longer truncated", which is measurable in the built output, not
+"more clicks", which is not.
+
+### G2. Seven posts stopped sharing one social card
+
+**Evidence:** same audit — `site.png` was the `og:image` for 12 routes. Seven
+are the `wrap()` posts, added after `BLOG_IMAGE_MAP` was written and never given
+entries. Shared into any feed, seven different posts looked like the same link.
+
+Their own 1200x630 cards already existed in `public/images/og/` with the right
+title on each. Only the map entry was missing. Verified in built HTML; the seven
+files ship in `dist/`. **Shared cards: 12 routes → 5.**
+
+**Still open:** the remaining five are the homepage, which correctly uses the
+site card, and four `/services/*` pages that have no card at all. Generating
+those needs Pillow, which is not installed on this machine. Not installed
+unattended — carried to the backlog.
+
+One quality note on the cards that were wired: `blog-designing-trust-into-ai.png`
+reads *"Users do not lose trust when AI is wrong."* The post argues close to the
+opposite — that trust turns on how the system handles being wrong. The card is
+better than a generic one either way, so it was wired, but the generator's
+subtitle extraction is worth a look.
+
+### G3. Fifteen stale `modified` dates corrected
+
+**Evidence:** `node scripts/check-content-dates.mjs` went 0 → 15 stale during
+this run, and all fifteen are exactly the posts that gained a caption. A caption
+is visible copy a reader did not have before, so these are content changes and
+the date moves — not `STYLE_ONLY`.
+
+Verified it reaches both consumers rather than stopping at the source: 15
+`<lastmod>` entries in `dist/sitemap.xml` and `"dateModified":"2026-11-28"` in
+the page JSON-LD. Back to 0 stale.
+
+### Not done this run, and not faked
+
+**Prospect research.** The mandate asks for up to five qualified prospects per
+run. This run found none, because it did not look — the whole budget went to the
+carried-forward caption batch and the two top backlog items, and the unwired
+gate behind them turned out to be worth finishing properly. Zero prospects
+researched is the honest number; it is not zero prospects *available*, and it
+should not be read as one.
+
+**Analytics review.** Still blocked, unchanged: no GA4 service account, no
+Search Console grant a scheduled run can read (`docs/growth-backlog.md` item 7).
+Every item above is prioritised by evidence of a defect, never by projected lift.

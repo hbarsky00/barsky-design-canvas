@@ -49,7 +49,20 @@ for. `/services/prototype-to-ship` was the fifth and was fixed this run (33 →
 **Constraint:** each rewrite must draw on a claim already settled on that page.
 No invented timelines, no invented outcomes.
 
-## 4. Thirteen routes still fail a metadata length check
+## 4. ~~Thirteen routes still fail a metadata length check~~ CLOSED 2026-11-28
+
+**Closed in the evening run, and the reasoning below was wrong.** The hold
+rested on "blog SEO title = the post title, description = the excerpt, so
+fixing length means rewriting nine posts' prose on indexed URLs". It does
+not: all nine already carry `BLOG_SEO_MAP` overrides that feed `<head>`
+only. Trimming them touched no page copy -- H1s verified unchanged in the
+built output -- and the audit went 13 problems to 0. The proposed
+`seoTitle`/`seoDescription` plumbing was never needed; `getBlogSEO` already
+spreads exactly that override. Lesson: check a hold's premise before
+inheriting it.
+
+<details><summary>Original entry, kept for the record</summary>
+
 
 **Evidence:** `python3 scripts/seo_audit_all_routes.py`, 2026-11-28 — 13
 problems, all on `/blog/*`, down from 15 after the two service pages were
@@ -73,12 +86,26 @@ Affected: `ai-enhanced-ux-designer-future`, `building-products-nobody-asked-for`
 `one-person-or-a-team`, `research-without-users`, `user-research-shoestring-budget`,
 `wireframes-to-wow-visual-hierarchy`.
 
-## 5. Twelve routes share one OG card
+</details>
+
+## 5. ~~Twelve routes share one OG card~~ MOSTLY CLOSED 2026-11-28
+
+Seven of the twelve were `wrap()` posts missing from `BLOG_IMAGE_MAP`;
+their cards already existed and only the wiring was absent. 12 routes -> 5.
+**Remaining: four `/services/*` pages with no card at all.** Generating
+them needs Pillow, which is not installed here -- a dependency an
+unattended run should not add. Needs either Hiram installing Pillow or an
+attended session. The homepage is the fifth and is correct as is.
+
+<details><summary>Original entry, kept for the record</summary>
+
 
 **Evidence:** `seo_audit_all_routes.py` — `site.png` is the social preview for
 12 routes. Every share of those twelve looks identical in a feed.
 `scripts/generate-og-images.py` already exists, so this is generation work, not
 new tooling.
+
+</details>
 
 ## 6. The other studies' unsourced percentages
 
@@ -107,3 +134,26 @@ evidence of a problem, never by projected lift. **Blocked — needs Hiram.**
   any more: no such thread from `author_whoishiring` in June–November 2026, and
   nothing newer than 2020 by title. Verified against the Algolia API
   2026-11-28. Do not look for it again. Detail in the private store.
+
+---
+
+## Added 2026-11-28 (evening)
+
+## 8. Seven inline blog images are AI-generated stock with garbled text
+
+**Evidence:** the seven `wrap()` posts' inline images, opened one by one
+while captioning them. A notebook headed "DESINER TEMPLATES"; a document
+editor whose entire chrome is non-words; chat bubbles of gibberish; a
+confidence panel reading "Tcraracigye - & confititence". They pass at a
+glance and fail a look, on a site whose argument is that the work is real.
+
+**Not a loop decision.** Replacing case-study or post media is Hiram's call
+(`feedback_barskydesign_media_rules`). Flagged, not acted on.
+
+## 9. The OG card generator's subtitle extraction
+
+`blog-designing-trust-into-ai.png` reads "Users do not lose trust when AI is
+wrong." The post argues trust turns on how the system handles being wrong.
+One sample, so this is a hypothesis about `scripts/generate-og-images.py`,
+not a confirmed bug -- worth checking the other generated subtitles before
+regenerating anything.
