@@ -39,22 +39,26 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   '/services/ai-product-design': {
     kind: 'service',
     title: 'AI Product Design | Barsky Design',
-    description: 'End-to-end design for AI-first products: the interaction model, the interface, and how the AI behaves when it’s confident, uncertain, or wrong.'
+    description: 'End-to-end design for AI-first products: the interaction model, the interface, and how the AI behaves when it’s confident, uncertain, or wrong.',
+    image: 'https://barskydesign.pro/images/og/service-ai-product-design.png'
   },
   '/services/design-systems': {
     kind: 'service',
     title: 'Design Systems | Barsky Design',
-    description: 'Design systems that survive contact with a real codebase: token architecture, component libraries built in React and TypeScript, and governance that holds.'
+    description: 'Design systems that survive contact with a real codebase: token architecture, component libraries built in React and TypeScript, and governance that holds.',
+    image: 'https://barskydesign.pro/images/og/service-design-systems.png'
   },
   '/services/ux-strategy-research': {
     kind: 'service',
     title: 'UX Strategy & Research | Barsky Design',
-    description: 'Research and strategy that ends in a decision, not a deck: user research, journey mapping, and a roadmap tied to numbers a finance team will accept.'
+    description: 'Research and strategy that ends in a decision, not a deck: user research, journey mapping, and a roadmap tied to numbers a finance team will accept.',
+    image: 'https://barskydesign.pro/images/og/service-ux-strategy-research.png'
   },
   '/services/prototype-to-ship': {
     kind: 'service',
     title: 'Prototype to Shipped v1 in 6–12 Weeks | Barsky Design',
-    description: 'From nothing to a live v1 in six to twelve weeks, designed and built by the same hands. Hard-scoped, and it ends in deployed software, not a handoff file.'
+    description: 'From nothing to a live v1 in six to twelve weeks, designed and built by the same hands. Hard-scoped, and it ends in deployed software, not a handoff file.',
+    image: 'https://barskydesign.pro/images/og/service-prototype-to-ship.png'
   },
   '/services': {
     kind: 'page',
