@@ -92,6 +92,38 @@ Deploy: `git push origin main` → Netlify `incredible-griffin-66e664` auto-buil
    then confirm it with a real request. Never report "done" off a local build.
 8. **Append to the log** — what changed, what was measured, what is still open.
 
+## Checking a check (added 2026-11-28, after four of these in one run)
+
+Every one of these cost real time or shipped a real defect. They are now
+mandatory steps, not advice.
+
+- **A gate on disk is not a gate in the build.** `check-image-captions.mjs`
+  sat in `scripts/` and was documented here as running in `prebuild`. It was
+  not in `package.json` at all, so it never ran, and 23 violations piled up
+  behind a gate everyone believed was holding. **Read `package.json`, not the
+  docs.** The same class killed `tsc --noEmit` for months and killed the
+  scheduled task itself twice.
+- **Prove a gate can fail before trusting it.** Whenever a gate is added,
+  re-enabled or fixed: break the thing it checks, run the build, confirm a
+  non-zero exit that names the problem, restore, confirm zero. Write the
+  result in the log.
+- **Never read a checker through `tail`.** The 2026-11-28 morning run piped
+  the caption checker through `tail -30`, saw 6 duplicated images and
+  concluded the site was nearly clean. There were 8, plus a helper emitting
+  uncaptioned figures. Truncation cuts the *start*, which is where the first
+  failures are. Redirect to a file, `grep -c`, then read it.
+  Also: `npm run x | tail` returns **tail's** exit code. Use
+  `npm run x > /tmp/out.log 2>&1; echo $?`.
+- **A field being enforced does not mean it is rendered.** `coverCaption` was
+  on the type, populated on 36 posts, checked by the gate, and read by no
+  component in `src/`. 24 captions were dead data for as long as they had
+  existed. After a check passes, grep for a consumer and confirm the thing
+  appears in `dist/`.
+- **Check a hold's premise before inheriting it.** `growth-backlog.md` item 4
+  had deferred a fix for being "a nine-post prose rewrite with ranking risk".
+  It was not: those posts already had head-only SEO overrides. The hold had
+  outlived its reason and cost several runs.
+
 ## Hard rules
 
 - **Never invent a fact.** Especially these three, still unconfirmed:
@@ -117,6 +149,16 @@ Deploy: `git push origin main` → Netlify `incredible-griffin-66e664` auto-buil
   counts, no client outcomes that do not trace to something in this repo. The
   2026-07-15 honesty pass and the 2026-08-22 sweep both existed because this
   site had accumulated exactly that. Do not regress it to look productive.
+- **Never show the same image twice on one page.** Hiram's standing media rule
+  for case studies; it applies to posts too. Eight posts were found printing
+  one photograph in two `<figure>` blocks a few paragraphs apart
+  (2026-11-28). Removing a duplicate *instance* is not removing content and
+  is in scope; removing the last instance of anything is not.
+- **A row of filled pills is a control.** Tags rendered as
+  `bg-* text-* rounded-full` in a row read as filter chips. If there is no
+  filter behind them, that is a false affordance -- use the kicker treatment
+  (uppercase, tracked, muted) instead. A single section eyebrow is fine; a
+  row is not.
 - **Never delete case-study content** — images, sections, or copy — without
   Hiram. Adding and improving is fine. Removing is not.
 - **Five products are live**: firelion.me, catchbuddy.fit, herbalink.live,

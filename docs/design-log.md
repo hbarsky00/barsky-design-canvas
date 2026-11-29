@@ -2884,3 +2884,82 @@ five unrelated small things.
 Still open and deliberately untouched: the tag pills that look like filter chips
 and do nothing (raised by the morning run, still a judgement call with a visible
 footprint), and the seven garbled AI stock images above.
+
+---
+
+## 2026-11-28 — evening run, part two (Hiram: "act upon everything and set that in stone")
+
+Everything flagged in part one that could be acted on without spending his
+money, plus the rules written into the playbook so the next run inherits them.
+
+### 6. Tags stopped pretending to be filter chips
+
+Four components rendered post tags as a row of filled blue pills
+(`bg-blue-100 text-blue-700 rounded-full`): `BlogLanding`, `BlogPreview`,
+`InternalLinkEnhancer`, `BlogPost`. They are plain `<span>`s, and there is no
+tag route, tag filter or tag state anywhere in `src/` — confirmed by grep, not
+assumed.
+
+The morning run called this a judgement call, correctly: the two honest fixes
+are *build real tag filtering* or *stop drawing a control*. Nobody asked for
+tag filtering, so the fill and the pill radius come off and the tags use the
+kicker treatment the brand already uses on its own OG cards — uppercase,
+tracked, muted — with the gap widened so two adjacent tags read as two things.
+Contrast measured: no text box fails AA against its real painted background.
+A single section eyebrow still reads as a label, so the case-study eyebrows
+are untouched.
+
+### 7. Ten social cards argued against the post they linked to
+
+Part one flagged one bad card subtitle as a hypothesis. Audited all 49 and it
+was **ten**, with a single mechanical cause: the generator took
+`excerpt.split(". ")[0]` — the first sentence and nothing after it. Most of
+these excerpts are a setup and a payoff, so the half carrying the meaning was
+dropped every time:
+
+| card | shipped | actually means |
+|---|---|---|
+| `designing-trust-into-ai` | "Users do not lose trust when AI is wrong." | …they lose it when it is wrong **and pretends to be sure** |
+| `trust-is-a-design-material` | "Products don't fail because they're wrong." | …they fail because nobody can **defend acting on them** |
+| `ai-ate-the-junior-job` | "AI didn't kill junior designers and developers." | …it killed **the tasks that taught them the job** |
+| `solo-building-with-ai` | "Not a course." | …**ship one small thing end to end** |
+
+There was room for the rest the whole time — the description block drew three
+lines and one sentence rarely filled two. It now takes whole sentences while
+they fit, over four lines. The geometry was checked rather than guessed: a
+3-line title ends at y=372, four description lines end at y=520, the footer
+rule is at y=538.
+
+All 73 cards regenerated. Dangling subtitles: **10 → 0 that matter**. (Two
+posts still show only their first sentence; both are complete thoughts that
+happen to contain the word "not".)
+
+### 8. The four service pages that had no card at all
+
+`/services/ai-product-design`, `/services/design-systems`,
+`/services/ux-strategy-research`, `/services/prototype-to-ship` had no `image`
+in `STATIC_PAGE_SEO` and fell through to `site.png`. Cards generated from each
+page's **own `metaDescription`, verbatim** — nothing written for the card — and
+art picked to avoid the pulled (`investor-loan`) and hidden (`splittime`)
+studies.
+
+**Shared OG cards across the whole site: 12 routes → 0.** Every route now has
+its own.
+
+Pillow was the blocker in part one and is still not a repo dependency: it was
+installed into a throwaway venv in the scratchpad, used, and left out of
+`package.json` and `requirements`. Anyone regenerating cards needs to do the
+same.
+
+### Set in stone
+
+`docs/auto-improve-loop.md` gained a **"Checking a check"** section — the four
+ways this run was nearly fooled, written as mandatory steps — and two new hard
+rules: never show the same image twice on a page, and a row of filled pills is
+a control.
+
+### Still not done, and still Hiram's call
+
+The seven garbled AI-generated stock images in the `wrap()` posts. Replacing
+them means generating new images, which spends his credits, so it was not done
+unasked. Everything else on the flagged list is now shipped.
