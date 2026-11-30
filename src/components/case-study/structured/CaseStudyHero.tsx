@@ -113,7 +113,13 @@ const HeroImage: React.FC<HeroImageProps> = ({
         alt={small.alt}
         width={smallDims.width || undefined}
         height={smallDims.height || undefined}
-        loading={priority ? "eager" : "lazy"}
+        /* Both HeroImage call sites are inside the hero, so neither is ever
+           below the fold and neither should be deferred. `priority` picks which
+           of the two outranks the other as the LCP candidate; it does not
+           decide whether the image loads at all. The inset was `loading="lazy"`
+           while sitting 352px down /project/business-management — the only
+           above-the-fold lazy image left on the site (measured 2026-11-30). */
+        loading="eager"
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         className={`block ${sizing} ${chrome} ${className}`}
