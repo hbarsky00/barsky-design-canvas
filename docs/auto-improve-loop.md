@@ -480,3 +480,42 @@ on the task itself and reused by every future run.
   md5, served file against `dist/` file, identical. It does **not** need killing
   before `capture-bodies`, which matters because killing it was refused by the
   sandbox this run. Still check that nothing else is mid-write in the repo.
+
+## Set in stone 2026-11-29 (evening)
+
+- **Sweep tag-stripped text, never raw HTML.** `SectionHeader` splits its title
+  into one `<span>` per word to animate the reveal, so
+  `grep -c "AI Developer" dist/index.html` returns **0** while the homepage
+  plainly renders "Product Designer & AI Developer". That is how a retired
+  positioning claim survived a deliberate honesty sweep and every grep since.
+  It is the second finding this trap has cost — `Recentadventures` was the
+  first — so it is a rule now, not an anecdote: strip tags, unescape entities,
+  collapse whitespace, *then* search. One `python3` pass over `dist/**/*.html`
+  does it.
+
+- **A checker that flags 100% of a category is reporting on itself.** A focus
+  sweep using `el.focus()` flagged every interactive element on the site as
+  having no focus indicator. **Programmatic `.focus()` does not set
+  `:focus-visible`**, so Tailwind's `focus-visible:outline-*` never applies and
+  the checker measures a state no user is ever in. Real
+  `keyboard.press('Tab')` gives the honest answer: zero failures. Before
+  believing a sweep that condemns everything, ask what it is doing that a user
+  never does.
+
+- **`| tail` hid a finding again — the third time this is written down.** The
+  first focus sweep was read through `tail -60`, which cut off the
+  largest finding group, since findings were sorted most-routes-first. The run
+  briefly concluded "zero focus problems" from output whose top half it had not
+  read. Redirect to a file, `wc -l` it, then read it.
+
+- **Separate positioning from biography before "fixing" either.** The
+  tag-stripped sweep flagged five `Lead Product Designer` hits. Those are his
+  actual Verisk job title in the employment history — biography, and true.
+  The retired *positioning* was "Lead UX Designer" as a site-wide identity.
+  An entity sweep that cannot tell the two apart will quietly damage the CV.
+
+- **Record a clean gate as a result.** Contrast at 768px and keyboard focus
+  had never been measured anywhere on this site. Both came back clean. That is
+  worth a log line, because "never ran here" and "passes here" look identical
+  from the outside — which is the same argument as "when a gate is green,
+  suspect its coverage", seen from the other side.

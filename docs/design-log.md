@@ -2966,6 +2966,144 @@ unasked. Everything else on the flagged list is now shipped.
 
 ---
 
+# 2026-11-29 — evening run
+
+Five improvements. The run opened by widening two gates that had never looked
+at a whole viewport class, found both clean, and then found the real defect
+somewhere no automated gate could see it: **the site was calling Hiram three
+different things on two pages, and every previous grep for it had returned
+zero.**
+
+## Coverage first: two gates that were never looking
+
+Both of these came back clean. Recording a pass is the point — a gate that has
+never run on a viewport is indistinguishable from a gate that passes on it.
+
+- **Contrast at 768px, across all 13 walked routes: no failures.**
+  `contrast-walk.mjs` defaults to `--widths=375,1440`. Tablet had therefore
+  never been measured anywhere on this site. It is now measured and clean.
+- **Focus visibility, real Tab walk, 6 routes × 45 stops: zero elements
+  without a visible indicator.** Never measured here before.
+
+The focus result took two attempts, and the first one was wrong in a way worth
+writing down. A sweep using `el.focus()` flagged *every* interactive element on
+the site as having no focus ring. That is a measurement artefact:
+**programmatic `.focus()` does not set `:focus-visible`**, so Tailwind's
+`focus-visible:outline-*` rules never apply and the checker sees a bare
+element. Driving real `keyboard.press('Tab')` gives the honest answer. A
+checker that flags 100% of a category is reporting on itself, not the site.
+
+## And a `tail` that hid the finding
+
+That first focus sweep was read through `tail -60`. The findings were sorted
+most-routes-first, so the biggest group was cut off the top and the run briefly
+concluded "zero focus problems" from output whose first half it had not seen.
+This is the trap already written down twice in `auto-improve-loop.md`, made
+again. It is now made three times. **Redirect to a file; read the whole thing.**
+
+## 1. A comment pointing at two fields that fed nothing
+
+`servicesDetail.ts` carried `metaTitle` and `metaDescription` on all four
+long-form service entries. Nothing in `src/` read either. The only other
+mention in the repo was a comment in `seoData.ts` claiming service titles and
+descriptions come from them — so the dead fields did not read as dead, they
+read as authoritative, and their `metaTitle` values disagreed with what ships.
+
+Deleted both members and all eight values; rewrote the comment to name the real
+source and point at `entityName`. Closes backlog item 12. `44535968`
+
+## 2–4. The site said three different things about who he is
+
+This is the run's real finding, and it survived four months and at least one
+deliberate sweep because of how the markup is built.
+
+| where | said | |
+|---|---|---|
+| Person schema, every page | Product Designer & Front-End Developer | the settled one |
+| homepage hero eyebrow | Independent Product Designer & Developer | consistent |
+| **homepage About heading** | **Product Designer & AI Developer** | retired positioning |
+| **/about H1** | **UX/UI Designer & AI Developer** | retired positioning |
+| **/about "My Story" body** | "my passion now is for integrating generative AI", "harness AI to boost engagement", "AI isn't just hype — it's a game-changer" | retired positioning |
+
+The 2026-11-16 honesty sweep retired exactly this "AI Developer" identity claim
+from `Footer.tsx`, `PersonalStory.tsx`'s intro paragraph, `WorkingWithMe`,
+`ScrollEngagement` and `SeoFaqSection`. It missed the H1 in the same file it
+edited, the homepage heading, and the body prose underneath the paragraph it
+rewrote.
+
+**Why every grep missed the homepage one.** `SectionHeader` splits its title
+into one `<span>` per word to animate the reveal. So:
+
+    grep -c "AI Developer" dist/index.html   ->   0
+
+while the page plainly renders "Product Designer & AI Developer". It is only
+visible after stripping tags from the prerendered body. This is the same
+markup-between-words trap already recorded for `Recentadventures` — it has now
+cost two separate findings, which makes it a method rule rather than an
+anecdote: **a positioning or copy sweep runs against tag-stripped text, never
+against raw HTML.**
+
+Re-run that way across all 68 built pages, the sweep is now clean for every
+retired term. It also correctly left five `Lead Product Designer` hits alone —
+that is his actual Verisk job title in the employment history, which is
+biography, not positioning. Separating those two is the whole job here.
+
+- `863cab9a` — /about H1, now byte-identical to the schema `jobTitle`
+- `a04d9d71` — homepage About heading, same string
+- `1932d4b8` — the My Story body, rewritten
+
+On that last one: it is a prose change on an indexed page, so it is its own
+commit and reverts alone. It asserts nothing new — "one person, end to end"
+and the discipline list are the claim the homepage already makes, and the live
+products referred to are the ones this site links. No metric, client,
+testimonial, timeline, rate or availability was introduced; all of those stay
+on the FLAGGED list. It was done rather than flagged because fixing the H1
+above it made the page contradict itself inside one screen, and half-fixed was
+worse than either end.
+
+## 5. Two of 24 photo credits were passing link equity to Unsplash
+
+22 of 24 outbound Unsplash attribution links in blog figcaptions carried
+`rel="noopener noreferrer nofollow"`; two carried `rel="noopener noreferrer"`.
+Same component, same caption shape — drift, not a decision. Normalised.
+
+Deliberately left followed: the eleven remaining no-`nofollow` anchors in that
+file, every one pointing at Hiram's own live products (ringrival.today,
+firelion.me, stips.bet, recastvid.com). The rule in that data is now coherent
+instead of accidental: third-party credits are `nofollow`, his own work is not.
+`5658d87a`
+
+## Looked at, measured, and deliberately not changed
+
+Four findings from the sweeps that turned out to be correct code. Each is here
+so a later run does not "fix" them:
+
+- **17 `<img>` with empty `alt` on `/blog`.** Deliberate and correct — they are
+  decorative covers sitting next to the post title link, and `alt=""` is the
+  right call there, not a gap.
+- **Blog card title links measure 292×23.** The card uses a stretched link
+  (`after:absolute after:inset-0`), so the hit area is the whole card. The
+  anchor's own box is not the target.
+- **`H2 "… Section"` reported as clipped at `clientWidth: 1`.** That is the
+  `sr-only` pattern. The "clipped" category of that sweep is dominated by
+  sr-only false positives.
+- **Photo-credit links at 15px.** Inline links inside a caption sentence —
+  exempt under WCAG 2.5.8, and enlarging them would look wrong.
+
+Also retested: the scroll-reveal pattern. Everything below the fold sits at
+`opacity: 0` until it scrolls into view, which is the intended behaviour, and
+it reveals correctly under **both** `prefers-reduced-motion: no-preference`
+and `reduce` — 0 text elements stranded at opacity 0 after a full scroll on
+`/` and `/services`. That failure mode is real on sites that use this pattern;
+it is not present here.
+
+## Open, and not this loop's call
+
+`/about`'s employment history and the case studies still carry unsourced
+percentages (backlog item 6). Untouched, as before.
+
+---
+
 # 2026-11-29 — morning run
 
 Five improvements, all from measurement rather than opinion. The run began by

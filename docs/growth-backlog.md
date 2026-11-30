@@ -235,7 +235,33 @@ The per-page `Service` entities were made consistent this run. This block was
 not touched, deliberately: deciding which services the business advertises, and
 under what names, is a positioning decision. **Hiram's call. Flag, do not act.**
 
-## 11. `.opacity-0` does not take effect on at least one element — cause unknown
+## 11. ~~`.opacity-0` does not take effect on at least one element~~ CLOSED 2026-11-29 (evening)
+
+**It does take effect. The utility is not broken.** Tested directly against the
+built site rather than reasoned about:
+
+- Every element carrying `opacity-0` on `/project/herbalink` — one `<video>`
+  and seven `<button>`s — computes to `opacity: 0`. None has an inline style.
+- On the exact element the morning run measured, the floating section-nav
+  container (`div.fixed.bottom-6.left-4`, which only mounts after you scroll
+  past the overview), adding the class live takes computed opacity **1 → 0**.
+- Exactly two `.opacity-0 {opacity: 0}` rules are in play, one from the inlined
+  critical CSS and one from the external sheet. They agree. No specificity
+  fight, no inline override.
+
+So the morning reading was a timing artefact, not a cascade defect — the class
+was read in a state where it was not yet applied. **Nothing to fix, and
+nothing in the CSS to distrust.** The `visibility` approach that shipped is
+still the better tool there for its own reasons (it leaves the tab order),
+so the shipped code does not change.
+
+Worth keeping as a method note: the backlog entry was written honestly with
+"cause unknown" rather than a plausible story, and that is exactly why it was
+cheap to close — there was no wrong explanation to unpick first.
+
+<details><summary>Original entry, kept for the record</summary>
+
+
 
 **Evidence:** on `/project/herbalink`, an element carrying `opacity-0` in its
 class list computed to `opacity: 1` on the live page. `.opacity-0{opacity:0}`
@@ -249,10 +275,33 @@ is not. Worth ~20 minutes with the cascade and the inlined critical CSS.
 **Not urgent. Not guessed at.** Recorded with the cause explicitly unknown
 rather than a plausible story attached.
 
-## 12. `servicesDetail.ts` `metaTitle` is dead
+</details>
+
+## 12. ~~`servicesDetail.ts` `metaTitle` is dead~~ CLOSED 2026-11-29 (evening)
+
+**Closed, and it was worse than the entry said.** `metaDescription` was dead
+too — eight values across four service entries, read by nothing in `src/`.
+The only other occurrence of either name in the repo was a comment in
+`seoData.ts` asserting that service titles and descriptions *come from* them.
+They do not: `seoData.ts` is the sole source of those pages' `<head>`, and the
+dead `metaTitle` values disagreed with what ships.
+
+Both type members and all eight values deleted; the comment rewritten to say
+where the metadata actually comes from and to point at `entityName`, which is
+what `Service.name` reads. No content lost — `seoData.ts` already carries the
+same description strings verbatim. Commit `44535968`. typecheck clean.
+
+Lesson for the next reader: a dead field is not neutral. This one had a comment
+pointing at it, so it did not read as dead — it read as authoritative.
+
+<details><summary>Original entry, kept for the record</summary>
+
+
 
 Four `metaTitle` values are defined and consumed nowhere — the only other
 occurrence in the repo is a comment in `seoData.ts` referring to them. They
 also disagree with what ships (`"Prototype to Ship"` there vs the live title).
 A field that looks authoritative and feeds nothing. Delete it or wire it;
 either is better than leaving it to mislead the next reader.
+
+</details>

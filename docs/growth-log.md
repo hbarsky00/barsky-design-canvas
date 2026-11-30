@@ -11,6 +11,103 @@ result. This loop can prove a change is live. It cannot prove it worked; see
 
 ---
 
+## 2026-11-29 — evening run
+
+Evening run: reconciles the morning's commits, adds its own, pushes the day's
+batch once, verifies production.
+
+**Reconciliation: no dead runs.** The last five scheduled executions all
+produced work. The 2026-11-29 morning run (`local_005ce6ab`) shipped five
+improvements in nine local commits, all present and unpushed at the start of
+this run. Nothing to recover.
+
+### Growth initiative 1 — entity consistency, and the sweep method that finds it
+
+**Category:** AEO / entity hardening. **Objective:** one answer to "who is
+this" across the visible page and the structured data.
+
+**Evidence, measured on the built output:** three visible identity statements
+disagreed with the `jobTitle` in the Person schema injected into those same
+documents.
+
+| page | visible | schema on that page |
+|---|---|---|
+| `/` (About section heading) | Product Designer & AI Developer | Product Designer & Front-End Developer |
+| `/about` (H1) | UX/UI Designer & AI Developer | Product Designer & Front-End Developer |
+| `/about` (My Story body) | "passion … integrating generative AI", "harness AI", "game-changer" | — |
+
+All three carried the positioning this site **retired on 2026-11-16**. Fixed in
+three separate commits (`a04d9d71`, `863cab9a`, `1932d4b8`); detail and the
+reasoning for touching body prose are in `docs/design-log.md`.
+
+**The method finding, which outlasts the fix.** The homepage instance was
+invisible to every grep ever run against it, because `SectionHeader` splits its
+title into one `<span>` per word for the reveal animation:
+
+    grep -c "AI Developer" dist/index.html   ->   0      (page renders it)
+
+A positioning sweep must therefore run against **tag-stripped** text. Re-run
+that way over all 68 built pages, the site is now clean for every retired term
+— and the sweep correctly left the five `Lead Product Designer` hits alone,
+because those are his real Verisk job title in the employment history. An
+entity sweep that cannot tell positioning from biography will damage the
+biography.
+
+**Status:** implemented, committed, deployed and verified live this run.
+**Not a result.** Entity coherence is a precondition for being cited
+correctly, not evidence that anything was cited. There is no measurement
+behind it and none is claimed.
+
+### Growth initiative 2 — two outbound links were leaking equity
+
+22 of 24 Unsplash photo-credit links carried `nofollow`; two did not.
+Normalised, and the eleven links to Hiram's own live products deliberately
+left followed. `5658d87a`. Small, but it makes the rule in that data
+intentional rather than accidental.
+
+### Growth initiative 3 — a dead metadata field removed from the commercial pages
+
+`metaTitle` / `metaDescription` on all four long-form service entries fed
+nothing while a comment claimed they were the source of those pages' `<head>`.
+Deleted, comment corrected. `44535968`. Closes backlog item 12.
+
+### Growth initiative 4 — coverage, not features
+
+Two gates that had never looked at a whole class of visitor were widened and
+run: contrast at **768px** (never measured anywhere on this site before) and
+**keyboard focus visibility** (never measured before). Both clean. Written up
+in `docs/design-log.md` with the two measurement artefacts that had to be
+cleared first.
+
+This is growth work, not housekeeping: the tablet width and the keyboard are
+how a share of buyers actually read these pages, and neither had evidence
+behind it until now.
+
+### Growth initiative 5 — prospect research, recorded as a null result
+
+HN "Ask HN: Who is hiring? (November 2026)" (`50338728`), all 377 comments
+pulled via the Algolia API and filtered for design × contract.
+**0 new qualified prospects.** The one design role found (Perry, `50349660`)
+is an onsite full-time headcount req, not an engagement; the already-recorded
+ORFF Maestra (P1) was the only other design hit. Full rejection table and the
+reasoning in the private store.
+
+Honest read, also recorded there: two runs over that one thread have produced
+exactly one qualified prospect. "Who is hiring" is a headcount board and Hiram
+sells engagements; scanning it harder will not fix that mismatch. The December
+2026 thread posts on or about Dec 1 and is worth one pass, but a different
+source class should be weighed above it.
+
+### Measurement, unchanged
+
+Still no GA4 Data API or Search Console credentials available to a scheduled
+run. No traffic, ranking, CTR or conversion number appears anywhere in this
+entry, and missing data is not reported as zero. See `docs/growth-metrics.md`.
+**Blocked — needs Hiram.** This is the single highest-value unblock available
+and it has been open since 2026-11-28.
+
+---
+
 ## 2026-11-28 — morning run · first run under the dual-mandate prompt (v2.0)
 
 Morning run: commits locally, does not push. The day's batch goes out on the
