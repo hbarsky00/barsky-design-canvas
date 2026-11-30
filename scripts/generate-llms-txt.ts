@@ -38,6 +38,10 @@ const PREAMBLE = `# Barsky Design
 - [Design Services — UX/UI](/services/ux-ui-design): UX research, interaction design, and UI systems.
 - [Design Services — Mobile App Design](/services/mobile-app-design): iOS and Android app design, plus the build to go with it.
 - [Design Services — Web Development](/services/web-development): React and TypeScript web apps, designed and built by the same person.
+- [Design Services — Prototype to Ship](/services/prototype-to-ship): Design and build by the same hands — through to a production React front end, database and deploy, not a handoff file.
+- [Design Services — UX Strategy & Research](/services/ux-strategy-research): Turn an ambiguous brief into a plan — research tied to a decision, mapped flows, and a prioritised roadmap.
+- [Design Services — AI Product Design](/services/ai-product-design): End-to-end design for products whose core value comes from a model — including how it behaves when it is unsure or wrong.
+- [Design Services — Design Systems](/services/design-systems): Token architecture and a component library that keeps a growing product consistent, with the governance to keep it that way.
 - [Store](/store): Downloadable design templates and resources.
 - [Blog](/blog): Articles on UX, design systems, AI, and career growth.
 - [Contact](/contact): Project inquiries and consultation requests.`;
@@ -75,12 +79,25 @@ const CASE_STUDY_NAMES: Record<string, string> = {
   stips: "Stips",
 };
 
+// Three live case studies are served by the generic /project/:projectId
+// catch-all rather than by a literal <Route path="/project/x">, so scraping
+// App.tsx cannot see them. generate-sitemap.ts hit exactly this and solved it
+// by naming them explicitly (see its STATIC list); this file had no equivalent,
+// so llms.txt advertised 2 of the 5 case studies for as long as it has existed.
+// Measured 2026-11-30: build said "llms.txt written (2 case studies)" while the
+// sitemap carried five. Their names and blurbs were already defined below —
+// only the discovery step was missing.
+//
+// Keep this list in step with generate-sitemap.ts. If a case study ever gets
+// its own <Route>, the Set below de-duplicates it.
+const CATCH_ALL_PROJECT_IDS = ["dae-search", "catchbuddy", "email-creation-ai"];
+
 // Same per-line check as generate-sitemap.ts: a <Navigate> on one route's line
 // must not exclude an unrelated route a line or two below it.
 function getProjectIds(): string[] {
   const appPath = resolve("src/App.tsx");
   const src = existsSync(appPath) ? readFileSync(appPath, "utf8") : "";
-  const found = new Set<string>();
+  const found = new Set<string>(CATCH_ALL_PROJECT_IDS);
   for (const line of src.split("\n")) {
     const m = /<Route\s+path="\/project\/([a-z0-9-]+)"/i.exec(line);
     if (m && !line.includes("Navigate") && !/^\s*(\{\/\*|\/\/|\/\*|\*)/.test(line)) found.add(m[1]);
