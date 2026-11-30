@@ -15,6 +15,7 @@ const STYLE_ONLY = new Set([
   "62ad56ba", // 2026-09-14 four inline Investor Loan links unlinked; the words stayed
   "c15f7d2f", // 2026-09-25 dead /project/* links unwrapped across 7 posts; every word identical
   "850d2417", // 2026-09-25 the CatchBuddy links put back; again only the <a>, not the copy
+  "5658d87a", // 2026-11-29 two photo-credit links gained rel=nofollow; no visible word changed
 ]);
 
 const seo = readFileSync("src/data/seoData.ts", "utf8");
