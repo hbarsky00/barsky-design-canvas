@@ -7,6 +7,40 @@ Levers: 1 entity hardening · 2 extractable Q&A · 3 citable resource content ·
 4 structured-data validation sweep · 5 llms.txt / cross-web consistency ·
 6 content freshness / gap-fill
 
+## 2026-11-29 (evening) — lever 1, entity hardening — logged in full elsewhere
+
+Recorded here so a run reading only this file does not miss it. The work and
+the evidence are in `docs/growth-log.md` (initiative 1) and
+`docs/design-log.md` (items 2–4) rather than duplicated.
+
+**What it was:** three visible identity claims on two pages contradicted the
+`jobTitle` in the Person schema injected into those same documents, and all
+three carried the positioning this site retired on 2026-11-16 —
+"Product Designer & AI Developer" as the homepage About heading,
+"UX/UI Designer & AI Developer" as the `/about` H1, and a My Story body about
+generative AI being his passion. Fixed in three separate commits
+(`a04d9d71`, `863cab9a`, `1932d4b8`); all three verified gone from the
+prerendered bodies and from production.
+
+**The part that matters for every future AEO sweep on this site:**
+`SectionHeader` splits its title into one `<span>` per word for the reveal
+animation, so `grep -c "AI Developer" dist/index.html` returns **0** while the
+page renders it in full. Any entity, positioning or claim sweep here must run
+against **tag-stripped** text. That rule is now in `auto-improve-loop.md`
+under "Set in stone 2026-11-29 (evening)".
+
+A tag-stripped pass over all 68 built pages is now clean for every retired
+term, and correctly leaves the five `Lead Product Designer` hits alone —
+those are his real Verisk job title in the employment history. **Entity
+consistency is a precondition for correct citation, not evidence of one.**
+No AI-search visibility claim is made or implied here.
+
+**Flagged facts: unchanged.** Hourly rate, WCAG credential wording, Blue Sky
+numbers, pricing shape, availability shape and the what-I-don't-do list all
+remain unpopulated. Nothing in this run touched any of them.
+
+---
+
 ## Dead-run ledger — reconciled 2026-11-17
 
 Step 0 of the task prompt asks every run to reconcile the previous ones against
