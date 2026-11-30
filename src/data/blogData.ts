@@ -1246,12 +1246,12 @@ const postsInFileOrder: BlogPost[] = [
 <p>That's the whole point of picking it. You can't describe your way to good game feel. There's no prompt for "make the jump satisfying". You build it, play it, notice it's slightly wrong, and change one number. Then again. Then again.</p>
 
 <figure class="my-8">
-  <img src="/images/firelion-gameplay-lavagod.webp" alt="Fire Lion mid-flight — spelling a word to cast a spell" class="w-full rounded-xs" width="490" height="688" loading="lazy" />
+  <img src="/images/firelion-gameplay-lavagod.webp" alt="Fire Lion mid-flight — spelling a word to cast a spell" class="mx-auto w-full max-w-[490px] rounded-xs" width="490" height="688" loading="lazy" />
   <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">Spelling a word mid-flight to cast a spell. If this felt wrong everyone would know instantly, which is exactly why I picked it.</figcaption>
 </figure>
 
 <figure class="my-8">
-  <img src="/images/firelion-lionwars-combat.webp" alt="Lion Wars — the strategic mode, isolated in its own component so refactors cannot reach it" class="w-full rounded-xs" width="488" height="680" loading="lazy" />
+  <img src="/images/firelion-lionwars-combat.webp" alt="Lion Wars — the strategic mode, isolated in its own component so refactors cannot reach it" class="mx-auto w-full max-w-[488px] rounded-xs" width="488" height="680" loading="lazy" />
   <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">Lion Wars in its own isolated component, so a refactor in one mode can't quietly break the other two.</figcaption>
 </figure>
 
@@ -1872,7 +1872,7 @@ const postsInFileOrder: BlogPost[] = [
       <p>If a feature only survives on the grounds that it was easy to build, that is not a reason. That is the absence of one.</p>
 
       <figure class="my-8">
-        <img src="/images/firelion-spelling-combo.webp" alt="Fire Lion mid-combo — what survived after the daily missions, streaks and upgrade screens were cut" class="w-full rounded-xs" width="500" height="692" loading="lazy" />
+        <img src="/images/firelion-spelling-combo.webp" alt="Fire Lion mid-combo — what survived after the daily missions, streaks and upgrade screens were cut" class="mx-auto w-full max-w-[500px] rounded-xs" width="500" height="692" loading="lazy" />
         <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">What was left after the daily missions, streaks and upgrade screens came out. The game got better every time I cut one.</figcaption>
       </figure>
 
