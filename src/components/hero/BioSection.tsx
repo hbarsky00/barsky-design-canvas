@@ -22,10 +22,22 @@ const BioSection: React.FC = () => {
         >
           <Card className="p-8 lg:p-12 bg-white/80 backdrop-blur-sm shadow-xl border-0">
             <div className="space-y-8">
-              {/* Header with badge */}
+              {/* Header with badge.
+                  The title was "Product Designer & AI Developer" -- the retired
+                  positioning, rendering as the About section heading on the
+                  homepage, the highest-traffic page on the site. It contradicted
+                  the Person schema in this same document (jobTitle "Product
+                  Designer & Front-End Developer") and the hero eyebrow one
+                  section above ("Independent Product Designer & Developer").
+                  The 2026-11-16 honesty sweep missed it because SectionHeader
+                  splits the title into one <span> per word for the reveal
+                  animation, so grepping the built HTML for the phrase returns
+                  zero -- the same markup-between-words trap already recorded
+                  for "Recent adventures". Verified by stripping tags from
+                  dist/index.html, which rendered it in full. */}
               <SectionHeader
                 eyebrow="About Me"
-                title="Product Designer & AI Developer"
+                title="Product Designer & Front-End Developer"
                 className="text-center"
               />
 
