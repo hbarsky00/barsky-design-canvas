@@ -11,8 +11,18 @@ const PersonalStory: React.FC = () => {
       className="mb-16"
     >
       <div className="text-center mb-12">
+        {/* Was "About Hiram Barsky - UX/UI Designer & AI Developer". That H1
+            contradicted two things on its own page: the Person schema injected
+            into this same document says jobTitle "Product Designer &
+            Front-End Developer", and the paragraph immediately below already
+            states the settled positioning. The 2026-11-16 honesty sweep
+            retired this exact "AI Developer" identity claim from the footer,
+            this file's intro paragraph, WorkingWithMe, ScrollEngagement and
+            SeoFaqSection -- the H1 was missed, so the most prominent identity
+            line on the About page kept the retired wording for 13 days.
+            Now byte-identical to SEO_CONSTANTS.SITE_NAME's job title. */}
         <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 font-display">
-          About Hiram Barsky - UX/UI Designer & AI Developer
+          About Hiram Barsky — Product Designer &amp; Front-End Developer
         </h1>
         <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto">
           Independent product designer and developer. I design and build SaaS, web apps,
