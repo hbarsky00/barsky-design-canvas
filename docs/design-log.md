@@ -3061,6 +3061,14 @@ on the FLAGGED list. It was done rather than flagged because fixing the H1
 above it made the page contradict itself inside one screen, and half-fixed was
 worse than either end.
 
+**APPROVED BY HIRAM 2026-11-29, after the fact and after being shown exactly
+what changed: "Keep it."** The rewrite was offered for reversion in the run
+report and he chose to keep it. So the `/about` My Story copy is now settled
+prose, on the same footing as the case-study text: **a later run must not
+rewrite it again, must not revert it to the generative-AI version, and must
+not re-raise the question.** Same handling as the business-management page and
+the seven `wrap()` images — asked once, answered, closed.
+
 ## 5. Two of 24 photo credits were passing link equity to Unsplash
 
 22 of 24 outbound Unsplash attribution links in blog figcaptions carried

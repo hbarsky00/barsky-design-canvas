@@ -519,3 +519,10 @@ on the task itself and reused by every future run.
   worth a log line, because "never ran here" and "passes here" look identical
   from the outside — which is the same argument as "when a gate is green,
   suspect its coverage", seen from the other side.
+
+- **The `/about` "My Story" copy is settled (Hiram, 2026-11-29).** The evening
+  run rewrote two paragraphs that still carried the retired generative-AI
+  positioning, flagged the rewrite in its report as revertable, and he said
+  "Keep it." That copy is now in the same category as the case-study prose:
+  **do not rewrite it, do not revert it, do not raise it again.** A positioning
+  sweep that re-flags those paragraphs is reading its own earlier work.
