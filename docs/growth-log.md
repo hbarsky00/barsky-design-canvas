@@ -1,5 +1,110 @@
 # Growth log — barskydesign.pro
 
+## 2026-11-30 — morning run
+
+Four growth initiatives and one qualified prospect. One of them is a real
+defect in how this site presents itself to AI crawlers; the other three are
+measurements, two of which are null results recorded rather than padded.
+
+**Nothing here is a growth result.** This loop still cannot read GA4 or Search
+Console. See `docs/growth-metrics.md`.
+
+### G1. llms.txt was advertising 2 of the 5 case studies — fixed
+
+**Evidence (build output, 2026-11-30):** `llms.txt written (2 case studies, 49
+blog posts)` while `dist/sitemap.xml` carries five `/project/*` URLs.
+
+**Cause, confirmed in the generator rather than guessed.**
+`scripts/generate-llms-txt.ts` discovers case studies by scraping `src/App.tsx`
+for literal `<Route path="/project/x">` lines. Three live case studies —
+**dae-search, catchbuddy, email-creation-ai** — are served by the generic
+`/project/:projectId` catch-all and have no literal route, so the scrape cannot
+see them. `generate-sitemap.ts` hit this exact problem and solved it by naming
+those three explicitly in its `STATIC` list. This file had no equivalent.
+
+Their display names and blurbs were **already defined in the same file** and had
+simply never been emitted. The fix is the discovery step, not new copy.
+
+So the file an AI crawler reads for an authoritative summary of this business
+listed HerbaLink and Business Management and omitted DAE Search, CatchBuddy and
+ManuscriptRx — including the two enterprise studies that carry the strongest
+evidence for the settled positioning.
+
+**Also fixed in the same file: 4 of 7 service pages were missing** from the
+`## Pages` block — `prototype-to-ship`, `ux-strategy-research`,
+`ai-product-design` and `design-systems`, which are the four long-form service
+pages. Added using each service's own `description` from `src/data/services.ts`
+**verbatim**. No new claim, no paraphrase, nothing invented.
+
+**What this is not.** Per the standing rule: an llms.txt entry does not
+guarantee an AI citation and none is claimed. What is claimed is narrower and
+checkable — the file now describes the site that exists instead of 40% of it.
+
+### G2. Blog-to-case-study linking: measured, and deliberately not changed
+
+**Evidence (measured on `dist/`, inside `<main>`, 2026-11-30):**
+
+| | |
+|---|---|
+| Posts linking to at least one `/project/*` case study | **10 of 49** |
+| Posts linking to `/services` | 18 of 49 |
+| Posts linking to `/contact` | 17 of 49 |
+
+The `/services` and `/contact` numbers are the `WorkWithMe` block from
+2026-11-28 working as designed on the buyer track. The case-study number is the
+gap: the studies are the strongest evidence on the site and 39 of 49 posts never
+point at one.
+
+**Not changed, on purpose.** The obvious move — add a case-study link to
+`WorkWithMe` — requires choosing *which* study is relevant per post. That is
+editorial judgement about the argument each post is making, and a scheduled run
+picking it unasked would be inventing an information architecture. The existing
+block is also deliberately spare ("two links and the settled positioning
+sentence"); a third link dilutes it. **Added to the backlog with the numbers,
+for Hiram or for a run with a defensible per-post mapping.**
+
+### G3. Prospect research — a new source class, and one qualified prospect
+
+**P7 — Contrast UX, score 92, QUALIFIED.** Freelance, remote, posted 2026-11-24,
+and gated on *"demonstrated experience in AI assisted product building"* — which
+is the one requirement Hiram answers with five shipped products rather than a
+claim. Full record, both source URLs and the scoring breakdown are in the
+private store. **No outreach drafted, nothing sent.**
+
+**Two corrections worth carrying, because the first read was wrong both times.**
+A web search presented this as two separate listings; fetching both showed
+**one job mirrored** on Dribbble and IxDF, identical text. And the listing does
+**not** ask for "production code" — it says "functional prototypes and digital
+products". The search summary implied otherwise and the pages did not.
+Consequence: this is **one** more signal of the same kind as HN 50369593 and
+ORFF Maestra, **not** the second independent signal backlog item 2 requires.
+**Item 2 stays candidate, not approved.**
+
+### G4. Two null results, recorded rather than padded
+
+- **HN December "Who is hiring" is not up yet.** Verified against the Algolia
+  API today: the newest `author_whoishiring` story is still November
+  (`50338728`, 2026-11-02). It posts on or about Dec 1 — the **evening run** is
+  the first that can mine it. The November thread is exhausted (twice).
+- **HN comments outside the hiring threads are not a design-buying source.**
+  Eight phrase searches since 2026-10-01 — `"design partner"`,
+  `"freelance designer"`, `"contract designer"`, `"fractional designer"`,
+  `"looking for a designer"`, `"need a designer"`, `"UX debt"`, `"redesign our"`
+  — returned **3 comments in total across all eight**, none of them a buying
+  signal. Recorded so no later run repeats these eight queries. The yield for
+  P7 came from searching the *positioning* on the open web, not from HN.
+
+### Competitive note
+
+Searching the open web for how a buyer would phrase this need returns
+marketplaces first — Toptal, Contra, Upwork, Dribbble, Arc, Codementor — not
+independent sites. Contra's own guide asserts that designers do not write
+production code. That is the market's default assumption, and it is the thing
+the five live products contradict. Recorded as positioning context; no claim is
+made here about search volume, ranking or traffic, none of which this loop can
+see.
+
+
 Public half of the growth record. Prospects, contact details and outreach
 drafts live in `~/barsky-growth-private/` and never reach this repo
 (`prospects.md`, `growth-log.md` there).

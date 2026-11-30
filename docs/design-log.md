@@ -1,5 +1,185 @@
 # Design log — barskydesign.pro
 
+# 2026-11-30 — morning run
+
+Seven improvements. The run opened by re-running every existing gate — all seven
+came back clean — and then went looking in the one viewport class and the one
+defect category that no gate on this site has ever covered.
+
+## Coverage first: 768 had never been swept for geometry
+
+`contrast-walk.mjs` was extended to 768 on 2026-11-29 and found it clean. The
+*geometry* sweep built on 2026-11-29 (overflow, touch targets, alt, h1, heading
+order) ran at **375 and 1440 only**. Tablet had therefore never been measured
+for layout at all. It is now, across all 67 routes, and it is where improvement
+3 came from.
+
+Clean at 768 across 67 routes: **zero horizontal overflow, zero missing
+landmarks, a skip link everywhere, zero unnamed buttons or icon links, zero
+vague link text** ("read more" / "click here" / "learn more": none on the site).
+`aria-current` is present on every nav link that matches the current path.
+
+Also clean, from a second sweep: **0 images missing width/height** (so no CLS
+from that), and **0 stale time claims**. The date-pattern sweep returned 39
+hits and every one was either employment history on `/` and `/about` — dated
+ranges, which is biography — or authored prose in a post. Nothing to fix, and
+worth recording so a later run does not re-flag the employment dates.
+
+### 1. Five links on the homepage all said "View case study"
+
+The homepage renders five case-study sections, each with a standalone
+`View case study` link, and two of them add `View live`. The headings are not
+inside those links — `Actions` and `Copy` are separate components — so a reader
+navigating by link, which is how a screen-reader user skims, got **"view case
+study" five times, pointing at five different projects**, and "view live"
+twice. Measured, not assumed: a per-page sweep for identical link text
+resolving to different hrefs flagged `/` and only `/`.
+
+Fixed with an `sr-only` span carrying `project.title` verbatim, so the visible
+text and the layout are untouched and the accessible name becomes
+"View case study: CatchBuddy: Trust Is the Product, Not a Settings Page".
+`View live` gets the same treatment, before its existing "(opens in a new tab)".
+
+Title used verbatim rather than split at the colon on purpose: deriving a short
+name with `title.split(":")[0]` is exactly the move that corrupted `Service.name`
+on 2026-11-29. A longer accessible name is a cheaper problem than a derived one.
+
+### 2. Three Fire Lion screenshots were being blown up ~1.5x
+
+`/blog/a-to-do-app-doesnt-prove-anything` (two) and
+`/blog/scope-discipline-when-building-is-cheap` (one) carry portrait phone
+screenshots at 490x688, 488x680 and 500x692, each with `class="w-full"` inside
+a prose column that caps at 736px. Measured rendered-vs-intrinsic width:
+
+| image | natural | rendered @1440 | ratio |
+|---|---|---|---|
+| firelion-lionwars-combat.webp | 488 | 736 | 1.51 |
+| firelion-gameplay-lavagod.webp | 490 | 736 | 1.50 |
+| firelion-spelling-combo.webp | 500 | 736 | 1.47 |
+
+On a 2x display that is ~3x their real pixels. They are the evidence that the
+game is real, rendered soft. Capped at their own natural width and centred
+(`mx-auto w-full max-w-[490px]`), which also stops a phone screenshot drawing
+736px wide — the correct size for the artefact as well as the sharp one.
+`CaseStudyHero` already does exactly this for hero art ("Cap at the source's
+own pixel width so nothing is ever blown up past native"); this brings blog
+figures in line with it.
+
+Site-wide there are now **0 images rendered above their intrinsic width** at
+either 768 or 1440.
+
+**And the check on this nearly reported the opposite.** The first verification
+grepped `dist/assets/*.css` for `max-w-[490px]` and got **0**, which read as
+"Tailwind never scanned `src/data/blogData.ts`, the fix is a no-op". The grep
+was wrong, not the fix: CSS escapes the brackets, so the rule ships as
+`.max-w-\[490px\]{max-width:490px}`. Re-grepped with the escaping, all three
+are present — and a negative control (`max-w-[777px]`, a class nothing uses)
+returns 0, which is what proves the check can actually fail. The lesson already
+in this file cuts both ways: verify the checker before believing either answer.
+
+### 3. The footer dropped to 24px targets on tablets
+
+Nine footer links — the six nav links plus the email address and phone number —
+are `min-h-11` (44px) and then `md:min-h-6`, so from **768px up they measure
+exactly 24px tall**. 768 is a tablet: a touch device, getting 24px targets.
+
+They pass WCAG 2.5.8 AA — 24px tall on a 36px pitch, so the 24px circles never
+overlap — and they are **not** being called a failure. They are 20px under this
+site's own 44px house rule, the same rule that took the desktop nav from 40px
+to 44px on 2026-11-29.
+
+Changed `md:` to `lg:` rather than removing the tightening. The justification is
+the site's own breakpoint: `Navigation.tsx` is `hidden lg:flex`, so this site
+already treats everything below 1024px as its mobile layout. The footer's
+touch-target rule now agrees with the nav's. Desktop is byte-identical; 768-1023
+keeps the 44px targets it already had below 768.
+
+### 4. The homepage hero offered a thumb four rows that do nothing
+
+The four capability rows (`Product Design`, `Full-Stack`, `AI Product Work`,
+`15+ Years`) each carried a `ChevronRight`, `sm:hidden` — so it appeared **on
+phones only**. Measured: all four are plain `<li>`, `cursor: auto`, with no
+anchor, button or `role` ancestor. A right chevron at the end of a full-width
+row is the strongest "tap to drill in" affordance a phone has, and the first
+thing the homepage offered a thumb was four rows that go nowhere.
+
+Removed rather than linked. Three of the four have a plausible destination and
+the fourth, "15+ Years Experience", has none, so linking them would have been an
+invented information architecture as well as an inconsistent one.
+
+**Swept the whole site for the same defect** rather than fixing only the page it
+was spotted on: every non-interactive chevron/arrow glyph, 67 routes x 2 widths.
+151 hits, 6 groups — 147 of them are breadcrumb separators, which are correctly
+non-interactive and `aria-hidden`. The hero rows were the only real instance, so
+this fix closes the category.
+
+### 5. The same duplicate-link defect on every case-study page
+
+Re-running the duplicate-link sweep after fix 1 took the site from 7 instances
+to 2 — and the 2 that survived were a different component. On
+`/project/catchbuddy` and `/project/herbalink` the page's own `View live` CTA
+and the related-study preview's `View live` are two links with the same name
+pointing at two different products.
+
+Fixed in `SingleCaseStudyPreview` the same way, with `relatedStudy.title`, and
+on its `View Case Study` link too — which had the same problem and simply had no
+second instance on the page to collide with. The sweep is now **0** at both 768
+and 1440.
+
+Its `ArrowRight` was also the one decorative icon in these CTAs without
+`aria-hidden`, unlike the matching icons in `CaseStudyFeature` and
+`ProjectActionsCompact`. Added, so the glyph is not announced as content.
+
+**This is why the sweep got re-run instead of the fix being called done.** Fix 1
+was verified by looking at the homepage, which was where the defect was found;
+the same defect in a second component would have survived untouched.
+
+### 6. One above-the-fold image was still lazy
+
+The hero inset on `/project/business-management` sits 352px down the page and
+was `loading="lazy"`. It is the only above-the-fold lazy image left on the site
+(swept, all 67 routes at 1440).
+
+`HeroImage` has exactly two call sites and both are inside the hero, so neither
+is ever below the fold. `priority` now controls only `fetchPriority` — which of
+the two outranks the other as the LCP candidate — and `loading` is always
+`eager`. The inset no longer competes at `high`, it just stops being deferred.
+
+### 7. llms.txt was advertising 2 of 5 case studies
+
+See the growth log — generator fix, same run.
+
+## Looked at, measured, and deliberately not changed
+
+- **The four "What this includes" links on `/services`.** They *look* like four
+  identical links in a screenshot. They are not: the whole card is one `<Link>`
+  and the `<h3>` service title is inside it, so each accessible name already
+  begins with the service name. The duplicate-link-text sweep agreed — it
+  flagged `/` and never `/services`. **The sweep was right and the eyeball was
+  wrong.** Noted because the visual read was convincing enough to nearly ship a
+  change that would have made the names worse.
+- **Eight "0x0" interactive elements** across `/` at 768 and 1440. All are
+  correctly hidden: the desktop nav links below `lg`, and the mobile menu
+  trigger above it. `getComputedStyle` on a child of a `display: none` parent
+  reports the child's own `display`, which is what made them look live.
+- **The contact form inputs on the case-study pages**, reported at 44px by a
+  `>= 44` test. Sub-pixel rounding, and the form is settled either way.
+- **17 empty-alt images on `/blog`, blog card title links at 292x23, sr-only
+  headings reported as clipped, 15px photo-credit links.** All four were already
+  on this list from 2026-11-29 and all four came back again. Still correct code.
+
+## A capture note
+
+`npm run capture-bodies` takes roughly 30 seconds per route — about 35 minutes
+for 67. Budget for it; it is not hung.
+
+## Open, and not this loop's call
+
+`/about`'s employment history and the case studies still carry unsourced
+percentages (backlog item 6). Untouched, as before.
+
+---
+
 Companion to `docs/aeo-log.md`. The auto-improve loop splits effort ~50/50
 between SEO/AEO and design; this log is the design half's memory. One
 substantial improvement per run, measured before and after.

@@ -305,3 +305,53 @@ A field that looks authoritative and feeds nothing. Delete it or wire it;
 either is better than leaving it to mislead the next reader.
 
 </details>
+
+---
+
+## Added 2026-11-30 (morning)
+
+## 13. ~~llms.txt advertised 2 of the 5 case studies~~ CLOSED 2026-11-30
+
+`generate-llms-txt.ts` discovered case studies by scraping `src/App.tsx` for
+literal `<Route path="/project/x">` lines; dae-search, catchbuddy and
+email-creation-ai are served by the `/project/:projectId` catch-all and so were
+invisible to it. Their names and blurbs were already in the same file and had
+never been emitted. `generate-sitemap.ts` had already solved the identical
+problem with an explicit list; this file now does the same. Four of seven
+service pages were missing from the `## Pages` block too, and were added from
+each service's own `description` verbatim. Detail in `docs/growth-log.md`.
+
+## 14. 39 of 49 blog posts link to no case study
+
+**Evidence (measured on `dist/`, inside `<main>`, 2026-11-30):** 10 of 49 posts
+link to at least one `/project/*` case study. For comparison, 18 link to
+`/services` and 17 to `/contact` — the `WorkWithMe` block doing its job on the
+buyer track.
+
+The case studies are the strongest evidence on the site and four fifths of the
+content library never points at one. This is the same shape as item 1 (the 49:9
+ratio) one level down: the commercial surface is reachable, the *evidence* is
+not.
+
+**Deliberately not done this run.** Adding a case-study link to `WorkWithMe`
+means choosing which study is relevant to each post — editorial judgement about
+the argument a given post makes, which a scheduled run should not invent. The
+block is also deliberately spare by design (two links, one sentence) and a third
+link dilutes it.
+
+**Two honest routes, in order of preference:**
+1. A per-post mapping Hiram confirms, or one derived from an existing explicit
+   relationship in the data rather than from topic similarity.
+2. Leave it. The header, footer and `WorkWithMe` already reach the commercial
+   pages; this is about evidence, not reachability.
+
+## 15. Backlog item 2 got a third data point, not a second source
+
+The Contrast UX listing (P7, private store) is freelance, current, and gated on
+demonstrated AI-assisted product building. It reads like demand for item 2's
+page — but it is **one posting mirrored on two boards**, and it asks for
+"functional prototypes and digital products", not production code. It is one
+more signal of the same kind as HN 50369593 and ORFF Maestra.
+
+**Item 2 remains candidate, not approved.** The bar is a second *independent*
+signal or Search Console access, and this clears neither.
