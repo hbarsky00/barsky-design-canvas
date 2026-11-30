@@ -105,6 +105,7 @@ const Actions: React.FC<{ project: CaseStudyFeatureProject; tone?: "light" | "da
                     }`}
       >
         View case study
+        <span className="sr-only">: {project.title}</span>
         <ArrowRight
           className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover/cta:translate-x-1"
           aria-hidden="true"
@@ -125,7 +126,7 @@ const Actions: React.FC<{ project: CaseStudyFeatureProject; tone?: "light" | "da
                     }`}
       >
         View live
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only">: {project.title} (opens in a new tab)</span>
         <ArrowUpRight
           className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover/live:-translate-y-0.5"
           aria-hidden="true"
