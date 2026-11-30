@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown, ChevronRight, Layers, Monitor, Sparkles, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, Layers, Monitor, Sparkles, Users } from "lucide-react";
 import { imgDims } from "@/utils/imageDims";
 
 /**
@@ -308,10 +308,16 @@ const EditorialHero: React.FC = () => {
                     className="block text-sm leading-snug text-white/55"
                   />
                 </span>
-                <ChevronRight
-                  className="h-5 w-5 shrink-0 text-white/30 sm:hidden"
-                  aria-hidden="true"
-                />
+                {/* A right chevron used to sit here, `sm:hidden`, so it showed
+                    on phones only. These <li> are not interactive — measured
+                    2026-11-30: `cursor: auto`, no anchor or button ancestor on
+                    any of the four. A right chevron at the end of a full-width
+                    row is the strongest "tap to drill in" affordance there is
+                    on a phone, so the first thing the homepage offered a thumb
+                    was four rows that do nothing. Removed rather than linked:
+                    three of the four have a plausible destination and the
+                    fourth ("15+ Years Experience") has none, so linking them
+                    would have been inconsistent as well as invented. */}
               </li>
             );
           })}
