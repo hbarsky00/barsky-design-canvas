@@ -166,6 +166,7 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
                 <Button asChild variant="case-study" size="default">
                   <Link to={relatedStudy.url}>
                     View Case Study
+                    <span className="sr-only">: {relatedStudy.title}</span>
                   </Link>
                 </Button>
                 {relatedStudy.liveUrl && (
@@ -177,8 +178,8 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
                       className="flex items-center justify-center gap-2"
                     >
                       View live
-                      <span className="sr-only"> (opens in a new tab)</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span className="sr-only">: {relatedStudy.title} (opens in a new tab)</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   </Button>
                 )}
