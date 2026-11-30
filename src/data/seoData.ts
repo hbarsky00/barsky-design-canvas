@@ -34,8 +34,12 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
     description: 'Explore UX case studies in healthcare, fintech, co-parenting, and AI platforms — measurable impact, user outcomes, and strategic design thinking.',
     image: 'https://barskydesign.pro/images/og/page-projects.png'
   },
-  // The four long-form service pages carried over from barsky.design. Titles
-  // and descriptions are each service's own metaTitle/metaDescription.
+  // The four long-form service pages carried over from barsky.design. This
+  // table is the ONLY source of their <head> title and description --
+  // servicesDetail.ts carries the page body, not the metadata. It used to
+  // carry dead metaTitle/metaDescription fields that this comment pointed
+  // at; they fed nothing and disagreed with what shipped, so they were
+  // deleted 2026-11-29. `entityName`, not `title`, is what Service.name reads.
   '/services/ai-product-design': {
     kind: 'service',
     entityName: 'AI Product Design',

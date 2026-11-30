@@ -16,8 +16,6 @@ export type Service = {
   blurb: string;
   points: string[];
   // --- Full detail-page content ---------------------------------------------
-  metaTitle: string;
-  metaDescription: string;
   /** One-sentence definition. Written to stand alone if an answer engine lifts it. */
   definition: string;
   /** The situation a buyer is in when they need this. */
@@ -43,9 +41,6 @@ export const services: Service[] = [
     blurb:
       "End-to-end design for AI-first products — from the model’s behavior to the interface people actually touch.",
     points: ["Concept to shipped UI", "Prompt & interaction design", "Trust & safety patterns"],
-    metaTitle: "AI Product Design",
-    metaDescription:
-      "End-to-end design for AI-first products: the interaction model, the interface, and how the AI behaves when it’s confident, uncertain, or wrong.",
     definition:
       "AI product design is the design of a product whose core value comes from a model — covering the interaction model, the interface, and the AI’s behavior when it is confident, uncertain, or wrong, not just the screens around it.",
     problem: [
@@ -107,9 +102,6 @@ export const services: Service[] = [
     blurb:
       "Scalable component libraries and tokens that keep a growing product consistent and fast to build.",
     points: ["Token architecture", "Component libraries", "Governance & docs"],
-    metaTitle: "Design Systems",
-    metaDescription:
-      "Design systems that survive contact with a real codebase: token architecture, component libraries built in React and TypeScript, and governance that holds.",
     definition:
       "A design system is a shared library of tokens, components and rules that lets a team build a consistent product faster — and, when it works, one that stays consistent after the people who built it have moved on.",
     problem: [
@@ -171,9 +163,6 @@ export const services: Service[] = [
     blurb:
       "Turn ambiguity into a plan — research, flows, and a roadmap tied to measurable outcomes.",
     points: ["User research", "Journey mapping", "Roadmap & metrics"],
-    metaTitle: "UX Strategy & Research",
-    metaDescription:
-      "Research and strategy that ends in a decision, not a deck: user research, journey mapping, and a roadmap tied to numbers a finance team will accept.",
     definition:
       "UX strategy and research is the work of turning an ambiguous problem into a defensible plan — what to build, for whom, in what order, and how you will know whether it worked.",
     problem: [
@@ -235,9 +224,6 @@ export const services: Service[] = [
     blurb:
       "I don’t hand off a static file. I build and ship the real thing with React, TypeScript, and modern AI tooling.",
     points: ["React / TypeScript", "Rapid prototyping", "Production frontend"],
-    metaTitle: "Prototype to Ship",
-    metaDescription:
-      "From nothing to a live v1 in six to twelve weeks, designed and built by the same hands — a hard-scoped engagement that finishes with deployed software instead of a handoff file.",
     definition:
       "Prototype-to-ship is a time-boxed design engagement that takes a product from nothing to a deployed v1 — the design and the production React and TypeScript build happen inside one engagement, by the same hands, which removes the handoff entirely.",
     problem: [
