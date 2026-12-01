@@ -230,11 +230,26 @@ export const useHeaderNavigation = () => {
         return;
       }
       
-      // For homepage: show header after the intro section ends
+      // For homepage: show header after the intro section ends, or after one
+      // full screen, whichever comes first.
+      //
+      // Measured 2026-11-30 (evening), #intro's bottom as a multiple of the
+      // viewport height: 1440x900 -> 1.00 screens, 768x1024 -> 1.35,
+      // 390x844 -> 1.64, 375x812 -> 1.68. The intent ("don't cover the hero")
+      // was written against the desktop number, where the two are the same
+      // thing. On a phone the intro is 1361px tall in an 812px window, so the
+      // homepage had no logo, no nav and no menu button for the first ~1.7
+      // screens — and it is the only route that behaves this way; every other
+      // one calls setIsScrolledPastHero(true) immediately above.
+      //
+      // Capping at heroHeight keeps the hero uncovered on every width (a full
+      // viewport has gone past before the header arrives) and makes the phone
+      // match the desktop rule instead of trailing it by two thirds of a
+      // screen. heroHeight was already being computed and used by nothing.
       const introEl = typeof document !== 'undefined' ? document.getElementById('intro') : null;
       if (introEl) {
         const introBottom = introEl.offsetTop + introEl.offsetHeight;
-        setIsScrolledPastHero(scrollPosition >= introBottom - 10);
+        setIsScrolledPastHero(scrollPosition >= Math.min(introBottom - 10, heroHeight));
       } else {
         // Fallback: show after a small scroll
         setIsScrolledPastHero(scrollPosition > 120);
