@@ -91,7 +91,14 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
       <div className="section-container">
         {/* Header - Centered above grid */}
         <div className="text-center mb-8 sm:mb-10 md:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-eyebrow header-spacing min-touch">
+          {/* `min-touch` removed 2026-11-30 (evening). It is a 44px
+              min-width/min-height utility meant for things a thumb aims at,
+              and this is a static label — it was the only `min-touch` left in
+              src/, sitting on the one element in this header that cannot be
+              tapped. The effect was a filled, rounded, 44px-tall pill that
+              reads as a chip and does nothing. The pill itself stays: a single
+              section eyebrow is allowed, a row of them is not. */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-eyebrow header-spacing">
             RESEARCH
           </div>
           <h2 className="text-section-title text-foreground font-display mb-4 content-rail-center">
