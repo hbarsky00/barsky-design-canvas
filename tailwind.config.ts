@@ -182,10 +182,18 @@ const config: Config = {
         'touch': '44px',
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui"],
+        // These must name typefaces this site actually ships. "Inter" and
+        // "Space Grotesk" sat here until 2026-12-01 and were never loaded —
+        // the self-hosting migration replaced them with Fraunces and IBM Plex
+        // Sans in public/fonts/ but left these tokens pointing at the removed
+        // Google families, so every font-sans/font-body/font-display utility
+        // resolved to a system fallback. Only the weights in
+        // public/fonts/fonts.css exist: Fraunces 600/700, IBM Plex Sans
+        // 400/500/600/700. Anything else is synthesised by the browser.
+        sans: ["IBM Plex Sans", "ui-sans-serif", "system-ui"],
         mono: ["ui-monospace", "SFMono-Regular"],
-        display: ["Space Grotesk", "ui-sans-serif", "system-ui"],
-        body: ["Inter", "ui-sans-serif", "system-ui"],
+        display: ["Fraunces", "Georgia", "ui-serif", "serif"],
+        body: ["IBM Plex Sans", "ui-sans-serif", "system-ui"],
       },
       keyframes: {
         "accordion-down": {
