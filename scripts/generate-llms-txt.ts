@@ -26,6 +26,25 @@ import { BLOG_SEO_MAP, PROJECT_SEO_MAP } from "../src/data/seoData";
 // The positioning line and the page list are curated on purpose. Positioning is
 // settled ("I design and develop SaaS, web apps, mobile apps and internal
 // tools") and must not be regenerated or paraphrased by a script.
+//
+// Two of these lines were rewritten 2026-11-30 (evening) because they
+// described a site that is not this one, in the one file written specifically
+// for AI crawlers:
+//
+//   Store  — said "Downloadable design templates and resources". Nothing is
+//            downloadable: productsData.ts carries a FLAGGED note that there
+//            is no file and no payment link yet, and the card on the page says
+//            "Sold by request — tell me which one and I will send a payment
+//            link and the files". Replaced with the page's own metaDescription,
+//            verbatim.
+//   Blog   — said "Articles on UX, design systems, AI, and career growth",
+//            which is not what the library is. Tag counts across the 49 posts:
+//            AI 21, ProductDesign 18, Shipping 7, Workflow 6, Craft 6,
+//            Career 6, Hiring 4, UX 2. "Career growth" was promoted to one of
+//            four headline themes on 6 posts. Replaced with the page's own h1
+//            and metaDescription. Also relabelled "Blog" -> "Writing", which
+//            is what the nav, the breadcrumbs and the h1 all call it — one
+//            name per thing is the whole point of this file.
 const PREAMBLE = `# Barsky Design
 
 > Hiram Barsky designs and develops SaaS, web apps, mobile apps and internal tools — one person, from product design through React front end, database and launch. 15+ years across fintech, healthcare and pharma. Remote, working with teams anywhere.
@@ -42,8 +61,8 @@ const PREAMBLE = `# Barsky Design
 - [Design Services — UX Strategy & Research](/services/ux-strategy-research): Turn an ambiguous brief into a plan — research tied to a decision, mapped flows, and a prioritised roadmap.
 - [Design Services — AI Product Design](/services/ai-product-design): End-to-end design for products whose core value comes from a model — including how it behaves when it is unsure or wrong.
 - [Design Services — Design Systems](/services/design-systems): Token architecture and a component library that keeps a growing product consistent, with the governance to keep it that way.
-- [Store](/store): Downloadable design templates and resources.
-- [Blog](/blog): Articles on UX, design systems, AI, and career growth.
+- [Store](/store): Templates for the two things designers keep rewriting from scratch: case-study structures and the posts that point at them. $10 each, sold by request.
+- [Writing](/blog): Notes from building and shipping products — what goes wrong once a product meets real data, real approval chains and people who already have a way of doing this.
 - [Contact](/contact): Project inquiries and consultation requests.`;
 
 // Hand-written one-liners kept from the previous llms.txt — they read better

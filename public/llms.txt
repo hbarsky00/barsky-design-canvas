@@ -14,8 +14,8 @@
 - [Design Services — UX Strategy & Research](/services/ux-strategy-research): Turn an ambiguous brief into a plan — research tied to a decision, mapped flows, and a prioritised roadmap.
 - [Design Services — AI Product Design](/services/ai-product-design): End-to-end design for products whose core value comes from a model — including how it behaves when it is unsure or wrong.
 - [Design Services — Design Systems](/services/design-systems): Token architecture and a component library that keeps a growing product consistent, with the governance to keep it that way.
-- [Store](/store): Downloadable design templates and resources.
-- [Blog](/blog): Articles on UX, design systems, AI, and career growth.
+- [Store](/store): Templates for the two things designers keep rewriting from scratch: case-study structures and the posts that point at them. $10 each, sold by request.
+- [Writing](/blog): Notes from building and shipping products — what goes wrong once a product meets real data, real approval chains and people who already have a way of doing this.
 - [Contact](/contact): Project inquiries and consultation requests.
 
 ## Case studies
