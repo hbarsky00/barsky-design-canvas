@@ -13,6 +13,18 @@ import { trackPageView } from '@/lib/analytics';
 const Store: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
+  /**
+   * The filter row only renders when filtering can change what you see.
+   *
+   * Measured 2026-11-30 (evening): both products carry category "templates",
+   * and the row offered "All Products" and "Templates" — two filled buttons,
+   * each with a funnel icon, returning the identical two cards. A control that
+   * cannot change its result is a false affordance, the same rule the tag-pill
+   * guidance states. Gating on the data rather than deleting the row means it
+   * comes back on its own the day a product lands in a second category.
+   */
+  const canFilter = new Set(products.map((product) => product.category)).size > 1;
+
   React.useEffect(() => {
     trackPageView('/store', 'Digital Products Store | Barsky Design');
   }, []);
@@ -45,24 +57,29 @@ const Store: React.FC = () => {
             </motion.div>
 
             {/* Category Filter */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-wrap justify-center gap-2 mb-8"
-            >
-              {categories.map((category) => (
-                <Button
-                  key={category.id}
-                  variant={selectedCategory === category.id ? "filled" : "outline"}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className="flex items-center gap-2"
-                >
-                  <Filter className="w-4 h-4" />
-                  {category.name}
-                </Button>
-              ))}
-            </motion.div>
+            {canFilter && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="flex flex-wrap justify-center gap-2 mb-8"
+              >
+                {categories.map((category) => (
+                  <Button
+                    key={category.id}
+                    variant={selectedCategory === category.id ? "filled" : "outline"}
+                    onClick={() => setSelectedCategory(category.id)}
+                    /* Which filter is active was carried by fill colour alone.
+                       aria-pressed says it out loud. (2026-11-30 evening) */
+                    aria-pressed={selectedCategory === category.id}
+                    className="flex items-center gap-2"
+                  >
+                    <Filter className="w-4 h-4" />
+                    {category.name}
+                  </Button>
+                ))}
+              </motion.div>
+            )}
 
             {/* Products Grid */}
             <motion.div
