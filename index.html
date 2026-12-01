@@ -3,6 +3,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- Reload must land at the top of the page.
+         history.scrollRestoration defaults to "auto", so the browser restores
+         the previous scroll offset on refresh: refreshing 7,400px down the
+         12,200px homepage put you straight back at 7,400px. Nothing in the app
+         opposed it — ScrollToTop deliberately skips its scrollTo(0, 0) on the
+         first render (see its isFirstRender guard), because on a cold load you
+         are normally at 0 already. True, unless the browser has just put you
+         somewhere else.
+
+         This costs nothing in back/forward behaviour: ScrollToTop already
+         forces scrollTo(0, 0) on every pathname change, back-navigation
+         included, so position was never being restored there either — verified
+         in a browser, back from a post to /blog landed at y=1.5.
+
+         Inline and first in <head> on purpose. The browser attempts
+         restoration early, so this has to run before the module bundle
+         loads, not inside it. -->
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    </script>
     <meta name="google-site-verification" content="qtRvrh4E-LoAlYx6yBRup7DFikg4HyeElgRyi-ESsPE" />
     
     <!-- Per-page title, description, canonical, og:*, twitter:* are rendered dynamically
