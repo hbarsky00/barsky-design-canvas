@@ -33,6 +33,16 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
   const rowCols = (i: number) =>
     isWideBoard(images?.[i]?.src) ? "md:col-span-full" : "md:col-span-6";
 
+  // The *board* wants the whole rail. The paragraph beside it does not, and it
+  // was inheriting the same span: measured at 1440 on /project/dae-search and
+  // /project/business-management, prose in a stacked row ran 1120px wide —
+  // about 118 characters per line, against 80-87 everywhere else on this site
+  // (the blog sits at 87, the other three case studies at 81-83) and against
+  // the 45-80 a reader can track without losing their place. Capping the text
+  // column only, so the stacked board is untouched.
+  const rowText = (i: number) =>
+    isWideBoard(images?.[i]?.src) ? "md:col-span-full max-w-[46rem]" : "md:col-span-6";
+
   return (
     <section 
       id="sprint-zero" 
@@ -89,7 +99,7 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
             </div>
             
             {/* Text - 50% on desktop */}
-            <div className={`${rowCols(0)} flex flex-col justify-center`}>
+            <div className={`${rowText(0)} flex flex-col justify-center`}>
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -107,7 +117,7 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
           {/* Row 2 - Decision Point (50% text left, 50% image right) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
             {/* Text - 50% on desktop */}
-            <div className={`${rowCols(1)} flex flex-col justify-center order-2 md:order-1`}>
+            <div className={`${rowText(1)} flex flex-col justify-center order-2 md:order-1`}>
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
