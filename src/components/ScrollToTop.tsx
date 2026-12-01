@@ -22,6 +22,23 @@ const ScrollToTop = () => {
 
     if (typeof window === 'undefined') return;
 
+    // Re-assert "manual" on every history entry, and do it before the early
+    // returns below so no navigation path skips it.
+    //
+    // Setting this once in index.html is not enough, which is not obvious:
+    // scrollRestoration is a property of the CURRENT session history entry,
+    // and react-router's history replaces that entry the moment it starts up —
+    //   d == null && (d = 0, l.replaceState({ ...l.state, idx: d }, ""))
+    // because history.state.idx is null on a cold load. The replacement entry
+    // gets the default "auto" back, so the <head> script's value was already
+    // gone by the time anyone could scroll. Verified in a browser: the inline
+    // script is the first script in the document and history.scrollRestoration
+    // still read "auto". Every pushState navigation resets it the same way,
+    // which is why this re-asserts per entry rather than running once.
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     // The header nav handles its own scrolling via state.scrollTo.
     if (state && (state as { scrollTo?: string }).scrollTo) return;
 
