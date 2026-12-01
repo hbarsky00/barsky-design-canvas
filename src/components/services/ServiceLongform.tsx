@@ -158,10 +158,10 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
           <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
             What an engagement looks like
           </h2>
-          <p className="mt-4 leading-relaxed text-slate-600">{service.shape}</p>
+          <p className="mt-4 leading-relaxed text-slate-600 max-w-measure">{service.shape}</p>
           {/* Saying who this is not for stops bad-fit calls before they book —
               that is the whole reason the field exists, so it is not buried. */}
-          <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700">
+          <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700 max-w-measure">
             <span className="font-medium text-slate-900">Not for: </span>
             {service.notFor}
           </p>

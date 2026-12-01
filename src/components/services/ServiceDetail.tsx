@@ -23,7 +23,7 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
     {/* The answer passage. Self-contained on purpose: this is the block an answer
         engine can quote without needing the rest of the page. */}
     <div className="max-w-3xl mx-auto mb-14">
-      <p className="text-lg leading-relaxed text-foreground border-l-4 border-primary pl-6 py-2">
+      <p className="text-lg leading-relaxed text-foreground border-l-4 border-primary pl-6 py-2 max-w-measure">
         {content.answer}
       </p>
     </div>
@@ -32,7 +32,7 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
       {content.sections.map((section) => (
         <section key={section.id} id={section.id}>
           <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">{section.heading}</h2>
-          <div className="space-y-4">
+          <div className="space-y-4 max-w-measure">
             {section.body.map((para, i) => (
               <p key={i} className="text-muted-foreground leading-relaxed">
                 {para}

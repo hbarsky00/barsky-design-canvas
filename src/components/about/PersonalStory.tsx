@@ -33,7 +33,7 @@ const PersonalStory: React.FC = () => {
       
       <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
         <h2 className="text-2xl font-bold text-gray-900 mb-6 font-display">My Story</h2>
-        <div className="prose prose-lg max-w-none">
+        <div className="prose prose-lg max-w-measure">
           {/* Rewritten 2026-11-29. These two paragraphs were the last of the
               retired positioning left anywhere on the site: "my passion now is
               for integrating generative AI", "I help businesses harness AI to

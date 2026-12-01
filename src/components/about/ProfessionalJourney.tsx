@@ -31,7 +31,7 @@ const ProfessionalJourney: React.FC = () => {
               <div className="flex-1">
                 <div className="text-sm text-blue-600 font-medium mb-1">{milestone.year}</div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2 font-display">{milestone.title}</h3>
-                <p className="text-gray-700">{milestone.description}</p>
+                <p className="text-gray-700 max-w-measure">{milestone.description}</p>
               </div>
             </div>
           ))}

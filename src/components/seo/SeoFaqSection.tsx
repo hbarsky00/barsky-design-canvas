@@ -108,7 +108,7 @@ const SeoFaqSection: React.FC<SeoFaqSectionProps> = ({
                 />
               </summary>
 
-              <div className="px-5 pb-5 md:px-6 md:pb-6 text-gray-700">
+              <div className="px-5 pb-5 md:px-6 md:pb-6 text-gray-700 max-w-measure">
                 {faq.answer.split("\n\n").map((paragraph, pIndex, all) => (
                   <p
                     key={pIndex}

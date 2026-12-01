@@ -55,7 +55,7 @@ const ServicePageLayout: React.FC = () => {
           engine lifts it, so it is the first prose on the page. */}
       <SectionTransition variant="fade" delay={0.05} className="px-4 pb-14">
         <div className="mx-auto max-w-4xl">
-          <p className="border-l-4 border-md-sys-primary py-2 pl-6 text-body-large md:text-title-medium leading-relaxed text-foreground">
+          <p className="border-l-4 border-md-sys-primary py-2 pl-6 text-body-large md:text-title-medium leading-relaxed text-foreground max-w-measure">
             {SERVICES_OVERVIEW.answer}
           </p>
         </div>
@@ -131,7 +131,7 @@ const ServicePageLayout: React.FC = () => {
               </h2>
               <div className="space-y-4">
                 {section.body.map((para, i) => (
-                  <p key={i} className="text-body-large leading-relaxed text-muted-foreground">
+                  <p key={i} className="text-body-large leading-relaxed text-muted-foreground max-w-measure">
                     {para}
                   </p>
                 ))}

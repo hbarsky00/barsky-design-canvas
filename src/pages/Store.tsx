@@ -96,7 +96,7 @@ const Store: React.FC = () => {
             <div className="max-w-3xl mx-auto mt-16 space-y-12">
               <section id="why-these">
                 <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Why these exist</h2>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Most portfolio case studies fail the same way. They describe a process
                     — discover, define, design, deliver — and never say what was actually
@@ -120,7 +120,7 @@ const Store: React.FC = () => {
 
               <section id="who-for">
                 <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Who they suit</h2>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Designers writing up work they have already done and getting stuck on
                     how to frame it. People moving into product design who have shipped
@@ -137,7 +137,7 @@ const Store: React.FC = () => {
 
               <section id="read-first">
                 <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Read this first — it's free</h2>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Before buying anything, read the posts. They cover the same ground and
                     may be all you need.
