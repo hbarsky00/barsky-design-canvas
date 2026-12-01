@@ -235,6 +235,13 @@ The per-page `Service` entities were made consistent this run. This block was
 not touched, deliberately: deciding which services the business advertises, and
 under what names, is a positioning decision. **Hiram's call. Flag, do not act.**
 
+**Half closed 2026-12-01.** The *naming* half is fixed: all 68 built pages now
+emit `serviceType: ['AI Product Design', 'UX Strategy & Research', 'Design
+Systems', 'Prototype to Ship']` — "Prototype to Production" appears nowhere in
+the build. The *positioning* half is unchanged and still Hiram's: four names
+advertised against seven service pages that exist. Verified by parsing all 257
+ld+json blocks in `dist/`, not by grep.
+
 ## 11. ~~`.opacity-0` does not take effect on at least one element~~ CLOSED 2026-11-29 (evening)
 
 **It does take effect. The utility is not broken.** Tested directly against the
@@ -420,3 +427,65 @@ supports is how a later run concludes the site has no reveal-dependent content
 and stops checking. Either narrow the wording to what it measures
 ("prerendered bodies: nothing at opacity 0") or extend it to the hydrated DOM.
 Cheap either way; wording alone is five minutes.
+
+## Added 2026-12-01 (morning)
+
+## 19. @tailwindcss/typography is installed and never registered — the largest open finding
+
+**Evidence (built CSS, 2026-12-01):** the package is in `package.json`, but
+`plugins` in `tailwind.config.ts` contains only `tailwindcss-animate`. The only
+`.prose` selectors in `dist/assets/index-*.css` are the nine hand-written ones
+in `src/index.css`. So on every page of this site:
+
+- `prose` and `prose-lg` generate **nothing**. That is why blog body copy is
+  16px where `prose-lg` intends 18px.
+- `prose-headings:text-on-surface`, `prose-p:text-on-surface-variant` and
+  `prose-a:text-primary` in `BlogPost.tsx` are **inert variants**.
+- `max-w-none` was overriding a `65ch` cap that was never applied.
+- Preflight zeroes paragraph margins and nothing restored them, so all 49
+  posts shipped their bodies with `margin: 0` between paragraphs until this
+  morning.
+
+The paragraph-spacing half was fixed this run, scoped to `.article-body
+p:not([class])`, because merged paragraphs are a readability defect rather than
+a style preference.
+
+**The rest is deliberately not done.** Registering the plugin restyles
+headings, links, lists, blockquotes, code and vertical rhythm across 49 posts
+in one change, and it would collide with the hand-written `.prose
+h2.text-section-title` scale overrides and with the md-sys typography tokens.
+That is a design decision about what the blog should look like, not a bug fix.
+
+**Hiram's call.** Three honest options:
+1. Register the plugin and tune its theme against the existing tokens — biggest
+   improvement, needs a real review pass over a sample of posts.
+2. Keep it unregistered and delete the dead `prose*` classes, so the next
+   reader is not misled into thinking they do something.
+3. Leave as is. It is now documented, which is the thing that was missing.
+
+Option 2 is cheap and option 3 is free; only option 1 changes what a visitor
+sees. **Do not pick one in an unattended run.**
+
+## 20. The prospect pipeline's main source no longer exists
+
+**Evidence (2026-12-01):** HN's monthly "Ask HN: Freelancer? Seeking
+freelancer?" thread — the source behind HN 50369593 in the private store — was
+phased out by HN moderation. dang, in the December 2025 edition: the regular
+freelancer thread was removed because most people were cross-posting between it
+and "Who Wants to Be Hired". The February 2026 edition repeats that it "was
+phased out a few months ago".
+
+Sources, read 2026-12-01:
+- https://news.ycombinator.com/item?id=46109141 (December 2025)
+- https://news.ycombinator.com/item?id=46857644 (February 2026)
+
+This reframes "source exhausted, no new qualified prospects" (recorded
+2026-11-29) as **structural, not a quiet month**. Four general searches this
+run returned only aggregator and directory pages — no posting with an
+identifiable company, need and public contact channel.
+
+**Replacement sources to try, all of which returned dated postings rather than
+directory pages:** uiuxjobsboard.com (freelance and remote feeds), twine.net
+(dated daily, per-project rates), woodyjobs.com. None evaluated for quality
+yet; that is the next prospect run's first job, not a conclusion.
+

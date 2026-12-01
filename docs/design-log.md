@@ -3564,3 +3564,145 @@ The floating-nav fix was first written as `transition-opacity` +
 `invisible` was doing the work. Deleted rather than left in looking
 load-bearing. Why `.opacity-0` loses in the cascade here is **not understood**
 and is not claimed to be; it is written up in the backlog instead.
+
+---
+
+## 2026-12-01 — morning run
+
+**Nine improvements, all measured. The run was dominated by one finding.**
+
+### 1. No webfont had loaded on any page since 21 September
+
+The site self-hosts Fraunces and IBM Plex Sans — twelve woff2 files in
+`public/fonts/`, a `fonts.css` that declares them, all of it deployed and
+returning 200 in production. Nothing requested any of it.
+
+Two independent faults, and the second is why the first stayed invisible:
+
+1. `index.html` had no `<link>` to `/fonts/fonts.css`. `e23dae7b` added it when
+   the fonts were self-hosted; `9723d03d` ("Restore the site to May 18 2026",
+   21 Sep) reverted the whole file and took the link with it. A later commit
+   removed the Google Fonts tags that restore had re-introduced, and left a
+   comment saying the typefaces "are self-hosted from /fonts" — true, and the
+   link was still missing.
+2. `tailwind.config.ts` still named `Inter` and `Space Grotesk`, the two
+   families the self-hosting migration had *removed*. So `font-sans`,
+   `font-body` and `font-display` all pointed at absent families.
+
+Measured with CDP `CSS.getPlatformFontsForNode`, which reports the font the
+renderer **used**, not the one the stylesheet asked for:
+
+| | declared | used |
+|---|---|---|
+| `/ h1` before | "Space Grotesk" | **.SF NS** |
+| `/ p` before | Inter | **Inter (locally installed)** |
+| `/ h1` after | Fraunces | **Fraunces** |
+| `/ p` after | "IBM Plex Sans" | **IBM Plex Sans** |
+
+`webfonts loaded` went from **NONE** to Fraunces 600, Fraunces 700, IBM Plex
+Sans.
+
+**Why this survived 71 days and a lot of looking.** The fallback on this Mac is
+a real locally-installed Inter, so every screenshot taken here looked
+deliberate. Everyone without Inter — most visitors — got the OS system sans.
+The site's typography was a function of the visitor's font folder.
+
+**Lesson, and it is the familiar one in a new costume.** `grep "Inter"
+tailwind.config.ts` would have shown the stack and told you nothing, because
+the question is not what the page *declares*. It is what the renderer *used*,
+and only the platform-fonts API answers that. A declared font stack is a
+request, not a result — the same distinction as a gate on disk versus a gate in
+`package.json`.
+
+Verified against production before fixing, not just locally: barskydesign.pro
+served no font stylesheet link while `/fonts/fonts.css` and
+`/fonts/IBMPlexSans-400-latin.woff2` both returned 200.
+
+CSP was a red herring the old comment invited: `style-src 'self' 'unsafe-inline'`
+permits a same-origin stylesheet. Only the cross-origin Google one was blocked.
+
+Swapping the display face changes heading metrics, so all 67 routes were
+re-swept at 768 and 1440 afterwards — zero horizontal overflow, zero missing
+`alt`, zero heading-order breaks, one `h1` per page, contrast walk clean,
+CLS 0 locally.
+
+### 2–9. One measure, applied to the whole site
+
+With the real font rendering, line length was measured properly and was far
+over everywhere. Every page type except the case studies had never been capped.
+
+**How it was measured, after two false starts that are the point of this
+entry:**
+
+- **First attempt — canvas `measureText` against the computed font string.**
+  Inflated by 8-15%, because canvas could not resolve the webfont and silently
+  fell back to a narrower face. It flagged **125 of 132** route-width pairs.
+  A checker that condemns 95% of a category is reporting on itself.
+- **Second attempt — text length ÷ line-box count.** Counts a half-empty last
+  line as a full one, so it reads high, and worst-paragraph selection picks
+  exactly the short paragraphs where the error is largest. It put `/about` at
+  121 against a true 118.
+- **What was used — binary-search the exact number of characters that fit on
+  line one**, using the browser's own line breaking. No font guessing, no
+  division by a count that includes a partial line.
+
+| page type | before (worst/median) | after |
+|---|---|---|
+| blog posts (49) | 113 / 102 | 77 / 68 |
+| `/about` | 118 / 108 | 67 / 65 |
+| `/services` | 116 / 106 | 74 / 64 |
+| service detail (6) | 106-111 / 103-108 | 69-75 / 67 |
+| `/store` | 109 / 104 | 71 / 67 |
+| `/` (FAQ) | 118 / 109 | 69 / 61 |
+| case studies (5) | 84-94 / 82-88 | 63-71 |
+
+The cap is a token — `max-w-measure` = **53ch**, not a pixel value. 53 and not
+Tailwind Typography's 65ch because `ch` is the width of the "0" glyph, and IBM
+Plex Sans's "0" is **1.47x** its own average rendered character (9.6px against
+6.51px at 16px). 65ch renders about 95 characters a line in this face. In `ch`
+the cap holds at any font size.
+
+**The case studies were re-measured, not re-fixed.** Last night's run capped
+two of them and reported all five at 81-83 "inside 45-80". The cap was right;
+the number came from the ÷-line-count method and from a page rendering in a
+fallback face. Actual was 84-94. Now 63-71.
+
+**After: all 60 measurable routes at or under 80 characters at both 1440 and
+768.** Worst on the site is 78.
+
+### The blog had a second, worse problem
+
+Every body paragraph on all 49 posts computed to `margin: 0`. Paragraphs ran
+together and separated only by line-height — a wall of text with line breaks in
+it. Fixed to 1.5em, scoped to `.article-body p:not([class])` so captions keep
+their own spacing.
+
+**Cause of that and of `prose-lg` leaving the body at 16px:**
+`@tailwindcss/typography` is in `package.json` and was **never added to
+`plugins`**. Every `prose`, `prose-lg` and `prose-*` class on this site
+generates nothing. Deliberately not fixed by registering it — that restyles 49
+posts in one unreviewed change. Backlog item 19, Hiram's call.
+
+### Two traps that cost a measurement each
+
+- **`.article-body > p` matched nothing and reported clean.** The body
+  paragraphs are *grandchildren*: `InternalLinkEnhancer` wraps them in a div of
+  its own. A child combinator here fails silently and looks like a pass.
+- **zsh does not word-split unquoted expansions.** `node sweep.mjs 1440
+  $ROUTES` passed all 67 routes as **one** argument. The server 404'd to the
+  SPA shell, the shell has no long paragraphs, the sweep printed its header and
+  exited 0. "Zero routes above 80" and "zero routes measured" are the same
+  output. Count the rows. Use `${=ROUTES}`.
+
+### Measured and deliberately left alone
+
+- **Five images render at 1:1 against their CSS box** rather than the 2x this
+  site targets (`hifi-create-and-community.webp` 1024px, `ideation.webp` 508px,
+  three FireLion captures). Not upscaled — just not retina. Recapturing is the
+  fix, not stretching; no change made.
+- **`/project/dae-search` never reaches `networkidle`.** Two requests for
+  `advanced-search.mp4` stay pending forever. The file exists, is 562 kB and
+  deploys fine. The cause is the local static server in `scripts/_srv.mjs`,
+  which answers with the whole body and ignores `Range`, so the video element
+  waits. **A test-harness artefact, not a site defect** — Netlify serves ranges.
+  Worth knowing before someone "fixes" the page.

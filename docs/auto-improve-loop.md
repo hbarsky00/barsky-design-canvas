@@ -526,3 +526,57 @@ on the task itself and reused by every future run.
   "Keep it." That copy is now in the same category as the case-study prose:
   **do not rewrite it, do not revert it, do not raise it again.** A positioning
   sweep that re-flags those paragraphs is reading its own earlier work.
+
+## Set in stone 2026-12-01 (morning)
+
+- **A declared font stack is a request, not a result.** `tailwind.config.ts`
+  named Inter and Space Grotesk; `index.html` carried a comment saying the
+  fonts were self-hosted; `public/fonts/` held twelve woff2 files; production
+  served every one of them at 200. **No webfont had loaded on any page for 71
+  days.** Reading either file told you a confident, wrong story. The only thing
+  that answers the question is CDP `CSS.getPlatformFontsForNode`, which reports
+  the font the renderer *used* — it said `.SF NS` for headings and a
+  locally-installed Inter for body, which is why the site looked fine on this
+  Mac and rendered as the OS default sans for everyone else. Add
+  `document.fonts` + platform-fonts to any typography check. Grep cannot see
+  this class of defect at all.
+
+- **Measure line length by binary-searching line one. Nothing else works.**
+  Two methods were tried and both lied in a way that looked plausible:
+  canvas `measureText` silently falls back when it cannot resolve a webfont
+  (inflated 8-15%, and flagged **125 of 132** route-width pairs — when a
+  checker condemns 95% of a category, it is describing itself); and
+  text-length ÷ line-count treats a half-empty last line as full, which reads
+  high and is worst on exactly the short paragraphs that "worst paragraph on
+  the page" selects. Extend a Range character by character until
+  `getClientRects()` reports a second line. That is the browser's own answer.
+
+- **`ch` is not a character.** It is the advance of the "0" glyph. In IBM Plex
+  Sans that is **1.47x** the average rendered character (9.6px vs 6.51px at
+  16px), so Tailwind Typography's `65ch` default renders about **95** characters
+  a line here, not 65. The site's measure token is `53ch` ≈ 80 characters.
+  Re-derive that ratio if the body face ever changes.
+
+- **A child combinator fails silently and looks like a pass.**
+  `.article-body > p` matched nothing, because `InternalLinkEnhancer` wraps the
+  body in a div of its own and the paragraphs are grandchildren. The rule
+  shipped, the build was clean, and the computed margin was still 0. After
+  writing a CSS rule, read the computed value off the rendered page. Same
+  family as every other entry here: the thing you wrote is not the thing that
+  ran.
+
+- **zsh does not word-split unquoted parameter expansions.** `node sweep.mjs
+  1440 $ROUTES` passed 67 routes as **one** argument. Every navigation 404'd to
+  the SPA shell, which has no long paragraphs, so the sweep printed its header
+  and exited **0**. "No routes above 80" and "no routes measured" are
+  byte-identical output. **Always print the row count**, and use `${=ROUTES}`.
+  This is the fourth entry in this file about a green checker that measured
+  nothing, and the first where the shell was to blame rather than the script.
+
+- **Check the harness before blaming the page.** `/project/dae-search` never
+  reaches `networkidle`: two requests for `advanced-search.mp4` hang forever.
+  The file exists, is 562 kB, and deploys fine. `scripts/_srv.mjs` answers with
+  the whole body and **ignores `Range`**, so the `<video>` element waits for a
+  partial response that never comes. Netlify serves ranges correctly. A
+  "defect" that only appears under the local static server is a defect in the
+  local static server.

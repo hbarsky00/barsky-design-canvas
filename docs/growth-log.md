@@ -757,3 +757,100 @@ keep getting better indefinitely without that changing.
    do not build the page without it.
 4. Two decisions sitting with Hiram: the Vuetech location constraint, and the
    Antithesis draft. Both are one sentence from him.
+
+---
+
+## 2026-12-01 — morning run
+
+**Five initiatives. Four returned clean, one returned a structural finding
+about the pipeline itself. No new prospects, and that is the honest result.**
+
+### G1. Brand typography was not being delivered (shipped)
+
+Filed here as well as in the design log because it is a brand and entity
+problem, not only a craft one. For 71 days every visitor rendered the site in
+whatever sans their OS supplied; the two typefaces the business had chosen,
+paid attention to and self-hosted never reached a single page. Nothing
+downstream of "what does this business look like" was being controlled.
+
+Measured, not inferred: CDP platform-fonts reporting **.SF NS** for headings
+and a locally-installed **Inter** for body, with `webfonts loaded: NONE`. Now
+Fraunces and IBM Plex Sans. Verified against production first.
+
+No performance regression measured locally: CLS **0**, FCP 44-56ms, LCP
+96-904ms over three runs per page, with `font-display: swap` and preloads on
+the two faces the first screen needs. **Localhost has no network latency, so
+this understates what a real connection costs.** Field impact is unknown and
+stays unknown while item 7 (analytics access) is open.
+
+### G2. Structured data — clean, and half of item 10 closes
+
+All **257 `ld+json` blocks across 68 built pages parsed**, zero failures, zero
+`BlogPosting` missing `headline`/`datePublished`/`author`, zero `Service`
+without a `name`. Counts: 68 LocalBusiness, 68 WebSite, 67 WebPage, 67 Person,
+67 Organization, 54 BreadcrumbList, 49 BlogPosting, 7 Service, 5 Article.
+
+**Backlog item 10 is half closed.** Every page now emits `serviceType:
+[... 'Prototype to Ship']`; "Prototype to Production" is gone from the build.
+The positioning half — four advertised services against seven service pages —
+is unchanged and still Hiram's call.
+
+Worth recording as a coverage note: the tag-stripped entity sweep **strips
+`<script>`**, so it can never see JSON-LD. Two checkers, two blind spots; this
+one needed both.
+
+### G3. Entity and positioning sweep — clean
+
+Tags stripped, entities unescaped, whitespace collapsed, then searched across
+68 built pages. Zero hits for every retired claim: "Lead UX Designer", "AI
+Developer", "Product Designer & AI Developer", "Generative AI", "Prototype to
+Production", SplitTime, splittime, barsky.design.
+
+Four posts mention "investor loan". **Correctly left alone** — they are prose
+about the platform Hiram worked on at a bank, i.e. biography. None links to the
+pulled `/project/investor-loan` route. The five `/images/investor-loan-app/*`
+files those posts reference all exist and return **200 in production**, so the
+pulled study left no broken media behind. A clean result is a result.
+
+### G4. llms.txt — exact correspondence
+
+67 links, all 67 resolve in the build, all 67 in the sitemap, and **zero**
+sitemap routes missing from llms.txt. Correspondence is 1:1 in both directions.
+Given this file's history — it advertised 2 of 5 case studies, then a download
+that did not exist — the reverse direction is the check worth keeping.
+
+### G5. Prospect research — nil, and now we know why
+
+**0 new prospects. 0 qualified. 0 drafts. 0 sent.** Store unchanged at P1-P7.
+
+Four searches returned only aggregators and agency directories — no posting
+with an identifiable company, a stated need and a public contact channel.
+
+The finding that matters is structural. **HN's monthly "Ask HN: Freelancer?
+Seeking freelancer?" thread, the source behind HN 50369593 in the private
+store, has been discontinued.** dang, December 2025: the regular freelancer
+thread was removed because people were cross-posting between it and "Who Wants
+to Be Hired". The February 2026 edition confirms it was phased out.
+
+- https://news.ycombinator.com/item?id=46109141 (read 2026-12-01)
+- https://news.ycombinator.com/item?id=46857644 (read 2026-12-01)
+
+So "source exhausted" on 2026-11-29 was not a quiet month — the source is gone.
+Candidate replacements, named because they returned *dated postings* rather
+than directory pages, none yet assessed: uiuxjobsboard.com, twine.net,
+woodyjobs.com. Backlog item 20.
+
+### Status of the pipeline, unchanged and worth repeating
+
+Seven prospects on file. **Messages sent: 0. Responses: 0. Calls: 0.** Two
+drafts are READY FOR REVIEW and cannot move without Hiram. This loop does not
+send and must not. Nothing shipped to the website changes that number.
+
+### Not done, and why
+
+- **Item 14** (39 of 49 posts link to no case study) — still requires choosing
+  which study each post's argument supports. Editorial judgement; a scheduled
+  run should not invent it. Unchanged from 2026-11-30.
+- **Item 19** (register the typography plugin) — would restyle 49 posts.
+- **Item 10**, positioning half — Hiram's.
+- **Item 2** — still one independent signal short.
