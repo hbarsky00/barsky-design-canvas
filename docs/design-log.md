@@ -1,5 +1,186 @@
 # Design log — barskydesign.pro
 
+# 2026-11-30 — evening run
+
+Five UI/UX improvements, and the honest count is five, not ten. The run opened
+by re-running every gate and then sweeping four defect classes no gate on this
+site has ever covered. Three of the four came back completely clean, and those
+null results are written down below rather than converted into work. What was
+left was found by looking: three false affordances and one measure.
+
+**Also recorded: one finding that was wrong, caught before it was fixed.**
+
+## Coverage first: four sweeps, three clean
+
+### 320px reflow (WCAG 1.4.10) — clean, and had never been measured
+
+Every sweep this site has ever run started at 375. 1.4.10 is written at **320**,
+which is where a 1280px page sits at 400% zoom. All 67 routes at 320 and at 640
+(1280 at 200%): **zero horizontal overflow**, `document.scrollWidth` within 1px
+of the viewport on 134 route-widths.
+
+### Keyboard focus indicators (2.4.7 / 2.4.11) — clean
+
+Tabbed through ten representative routes, up to 60 stops each, reading the
+*real* computed style of `document.activeElement` at every stop rather than
+asserting a selector matches. **Zero stops with neither an outline nor a
+box-shadow.**
+
+### Duplicate ids, alt text, external-link hygiene — clean
+
+67 routes: 0 duplicate `id`s, 0 images without an `alt` attribute, 0 `alt` that
+is its own filename, 0 `target="_blank"` without `rel="noopener"`.
+
+### prefers-reduced-motion — honoured
+
+Loaded `/services` under `reducedMotion: reduce` and read the computed
+transition on every section: `all 1e-05s` against `all 0s` at the default,
+and the scroll reveals still resolve to opacity 1. The preference reaches the
+sections, which is what matters; nothing to fix.
+
+## The near-miss: the mobile menu does NOT leak scroll
+
+Probed the open mobile menu with `window.scrollTo(0, 600)` and the page moved
+to y=588 behind a `position: fixed` panel. That reads as a missing scroll lock
+— the classic one — and `body` really does compute to `overflow: hidden auto`,
+with only `html` locked.
+
+Re-tested with a **real wheel event and a real touch**, over the area below the
+open panel: `scrollY` stayed at **0**, through six wheel ticks. `overflow:
+hidden` on the scroll container stops user input and does not stop
+`scrollTo()`. The lock is fine.
+
+Writing this down because the wrong version was one commit away and would have
+shipped a plausible comment about a defect that does not exist — the same shape
+as the floating-nav near-miss on 2026-11-29, in the opposite direction.
+**Programmatic scrolling is not a test of a scroll lock.**
+
+## 1. Every case study offered three blue hashtags that do nothing
+
+The "More Work" block prints the next study's topics as
+`<span class="text-eyebrow text-primary">#Healthcare</span>`, three in a row.
+`text-primary` is `rgb(49,79,246)` — the exact blue this site paints its links.
+Measured on the built page: `SPAN`, no `href`, `cursor: auto`.
+
+Hash-prefixed words in link blue are the universal shape of a tag link. This is
+the same defect the morning run fixed on the hero (`c149912e`), one component
+over, on the page a founder is most likely to land on cold.
+
+Scoped to `SingleCaseStudyPreview.tsx`. `ProblemCallout` also uses
+`text-eyebrow text-primary`, and stays — it prints **one** section eyebrow,
+which the house rule allows. A row is what reads as a control.
+
+`text-primary` → `text-muted-foreground`: rgb(49,79,246) → rgb(63,69,80),
+verified on catchbuddy and herbalink in `dist/`. `check:contrast` still passes
+on both at 375 and 1440. Commit `e18dbe78`.
+
+## 2. A 44px tap target on the one thing in that header you cannot tap
+
+`ResearchSectionTwoCol`'s "RESEARCH" eyebrow carried `min-touch` — the 44px
+min-width/min-height utility. It is a static `<div>`.
+
+It was also **the only `min-touch` in all of `src/`**, so the sole consumer of
+this site's touch-target utility was a label. Rendered effect: a filled,
+rounded, 44px-tall pill, chip-shaped and chip-sized, inert.
+
+Dropped the class; the pill stays (single eyebrow, allowed). 44px → 29px tall,
+`min-height: 0px`, width unchanged at 109px, on two case studies. Commit
+`91b9343b`. Note for later: `.min-touch` in `index.css` now has zero consumers.
+
+## 3. The store's filter could not filter
+
+`productsData.ts`: two products, both `category: "templates"`. The page offered
+**"All Products"** and **"Templates"** — two buttons, each filled, each with a
+funnel icon — returning the identical two cards either way.
+
+The row now renders only when filtering can change the result, derived from the
+products rather than the category list:
+
+```
+const canFilter = new Set(products.map((p) => p.category)).size > 1;
+```
+
+Gating rather than deleting means it returns by itself the day a product lands
+in a second category. `aria-pressed` added in the same edit: which filter was
+active had been carried by fill colour alone. Verified in `dist/`: `/store`
+renders no buttons in `<main>` and still lists both products. Commit `41e25ab4`.
+
+## 4. On a phone the homepage had no nav for the first 1.7 screens
+
+The homepage holds its header back until `#intro` ends. That rule was written
+against the desktop number, where those are the same thing. Measured tonight,
+`#intro`'s bottom as a multiple of the viewport height:
+
+| viewport | intro bottom | screens |
+|---|---|---|
+| 1440x900 | 900px | **1.00** |
+| 768x1024 | 1385px | 1.35 |
+| 390x844 | 1380px | 1.64 |
+| 375x812 | 1361px | **1.68** |
+
+So on a phone, the one route a founder is most likely to land on had no logo,
+no nav and no menu button for 1361px of scrolling — and it is the only route
+that behaves this way; every other path calls `setIsScrolledPastHero(true)`
+immediately. Reaching "Case Studies" meant scrolling past the whole intro or
+scrolling back up to the hero's own button.
+
+Capped at `heroHeight`, which was already being computed on the line above and
+read by nothing:
+
+```
+scrollPosition >= Math.min(introBottom - 10, heroHeight)
+```
+
+A full viewport still passes before the header arrives, so the hero is as
+uncovered as it was. Header opacity by scroll position in `dist/`:
+
+```
+375x812    0:0  760:0  800:0  820:1     (was 1361)
+1440x900   0:0  800:0  820:0  900:1     (unchanged)
+```
+
+Commit `f7a8df7d`. **Method note:** a wheel-driven probe put the threshold
+between 1200 and 1600 and looked like a failure. Wheel events coalesce; the
+`scrollTo` + settle probe put it at 820 exactly. Drive the state directly when
+measuring a threshold.
+
+## 5. Two case studies ran their prose at 118 characters a line
+
+Worst paragraph per route at 1440, characters per line computed from rendered
+width against the element's own font:
+
+| route | cpl | width |
+|---|---|---|
+| /project/dae-search | **118** | 1120px |
+| /project/business-management | **118** | 1120px |
+| /blog/* | 87 | 736px |
+| /project/herbalink | 83 | 701px |
+| /project/catchbuddy | 81 | 768px |
+
+Cause found in the component, not guessed. When a Sprint Zero row's image is a
+wide board, `rowCols` gives it `md:col-span-full` so the board is legible
+instead of squeezed into half the rail — right, and the comment there says so.
+The row's **text** column used the same helper, so the paragraph took the full
+rail too. Only the two studies with a wide board in Sprint Zero were affected,
+which is why it looked like a per-study quirk.
+
+Split the helper: `rowCols` for the board, `rowText` for the copy, adding
+`max-w-[46rem]` in the stacked case only. The board is untouched. All five case
+studies now read **81–83 cpl** — one measure for one page type. No change below
+`md`. Commit `a8ef2c3f`.
+
+## Measured, deliberately not changed
+
+- **`/services` 107 cpl and `/about` 103 cpl** at 1440. Over measure, but they
+  are different page types with their own layout decisions, and sweeping them
+  into a case-study fix is how a scoped change becomes a restyle. Backlog.
+- **5,237px of `/services` sits at `opacity: 0` until scrolled into view** at
+  375 — two `<section>`s with `translateY(20px)`. It reveals correctly on a
+  real scroll and honours reduced motion, so there is nothing to fix. Worth
+  knowing: `check-visible-content.mjs` reports "nothing shipped at opacity 0"
+  while this is true of the live DOM, because it reads the prerendered HTML.
+  The gate is not wrong, but its sentence is broader than its evidence.
+
 # 2026-11-30 — morning run
 
 Seven improvements. The run opened by re-running every existing gate — all seven

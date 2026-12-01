@@ -7,6 +7,40 @@ Levers: 1 entity hardening · 2 extractable Q&A · 3 citable resource content ·
 4 structured-data validation sweep · 5 llms.txt / cross-web consistency ·
 6 content freshness / gap-fill
 
+## 2026-11-30 (evening) — lever 5, llms.txt / cross-web consistency, and lever 1 — logged in full elsewhere
+
+Recorded here so a run reading only this file does not miss it. Evidence and
+reasoning are in `docs/growth-log.md` (G1–G3), not duplicated.
+
+**Lever 5 — llms.txt.** Two of its page lines described a site that is not this
+one. Store said "Downloadable design templates and resources" against a page
+whose own card says *sold by request* and a data file carrying a FLAGGED note
+that no file and no payment link exist — llms.txt was still carrying the copy
+that the 2026-11-12 cart→contact correction replaced. Blog said "UX, design
+systems, AI, and career growth"; the tag counts across 49 posts are AI 21,
+ProductDesign 18, Shipping 7, Career 6, UX 2. Both replaced with each page's
+own settled copy, verbatim. "Blog" relabelled "Writing", which is what the nav,
+the breadcrumbs and the h1 all call it. Commit `32051f12`.
+
+**Lever 1 — entity hardening (second pass, structured data).** The
+`LocalBusiness` block shipping on all 68 pages advertised an Offer named
+"Prototype to Production". The route, `services.ts`, `servicesDetail.ts`, the
+per-page `Service.name`, llms.txt and the nav all say "Prototype to Ship" — so
+the offer matched no page on the site. 68 pages carried the old name, 0 do now.
+Commit `22a2babf`.
+
+**Lever 4 adjacent — social cards.** Ten routes declared
+`og:image:width=1200 / height=630` while serving 4:3 and 8:5 cover photos; all
+ten correct cards already existed and were simply unwired. 67/67 routes now
+serve a real 1200x630 card. Commit `93a58421`.
+
+**Still FLAGGED, not touched:** which four services the `LocalBusiness` block
+advertises when seven service pages exist (backlog item 10). That is
+positioning. Hiram's call.
+
+**Still true:** an llms.txt entry, a schema fix and an OG card do not buy an AI
+citation, and none is claimed. What is claimed is checkable in `dist/`.
+
 ## 2026-11-29 (evening) — lever 1, entity hardening — logged in full elsewhere
 
 Recorded here so a run reading only this file does not miss it. The work and

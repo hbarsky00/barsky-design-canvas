@@ -355,3 +355,68 @@ more signal of the same kind as HN 50369593 and ORFF Maestra.
 
 **Item 2 remains candidate, not approved.** The bar is a second *independent*
 signal or Search Console access, and this clears neither.
+
+---
+
+## Added 2026-11-30 (evening)
+
+## 16. `/services` and `/about` run prose at 103–107 characters a line
+
+**Evidence (measured at 1440, worst paragraph per route, characters per line
+computed from rendered width against each element's own font):**
+
+| route | cpl | width |
+|---|---|---|
+| `/services` | 107 | 896px |
+| `/about` | 103 | 864px |
+| `/` | 97 | 816px |
+| `/services/*` (the four long-form pages) | 86 | 720px |
+| `/blog/*` | 87 | 736px |
+| `/project/*` | 81–83 | 701–768px |
+
+45–80 is the measure a reader tracks without losing their place, and this
+site's own blog and case studies sit just above it. The three outliers are the
+commercial hub, the credibility page and the homepage — the three pages a
+founder reads most carefully.
+
+**Deliberately not changed this run.** The two case studies at 118 cpl were
+fixed because the cause was a single component helper handing its text column
+the same span as a full-bleed board (`a8ef2c3f`). These three are not that:
+they are page-level layout decisions on three different page types, and
+changing them is a restyle, not a contained fix. One component, one cause, one
+commit is why that fix was safe; this one would not be.
+
+**Route forward:** one page at a time, each with a before/after measurement,
+starting with `/services` — and only if the result still looks right beside the
+long-form service pages, which already sit at 86.
+
+## 17. `.min-touch` now has zero consumers
+
+Removed from the one element carrying it (`91b9343b`) — a static "RESEARCH"
+label that is not tappable. The utility itself still exists in `index.css`
+(`min-width: 44px; min-height: 44px`).
+
+Not deleted, because it is a legitimate utility and the 44px house rule is
+real; a run deleting it would be removing the vocabulary rather than the
+mistake. Worth a decision: either wire it into the interactive elements that
+currently reach 44px by hand (`min-h-[44px] -my-3` in the breadcrumbs,
+`h-11 w-11` on the menu button), or delete it. Leaving a named utility that
+nothing uses is how the next reader mistakes it for the convention.
+
+## 18. `check-visible-content.mjs` says more than it measures
+
+Its line reads *"68 pages, nothing shipped at opacity 0"*. Measured tonight on
+the live DOM at 375: two `<section>`s on `/services`, 1675px and 3562px tall —
+**5,237px of the page** — sit at `opacity: 0` with `translateY(20px)` until
+scrolled into view.
+
+**Nothing is broken.** The reveal fires on a real scroll, honours
+`prefers-reduced-motion` (transition drops to 1e-05s), and the gate is reading
+the *prerendered* HTML, which is the right thing for it to read — a crawler
+gets the text either way.
+
+The problem is the sentence. A gate whose output claims more than its evidence
+supports is how a later run concludes the site has no reveal-dependent content
+and stops checking. Either narrow the wording to what it measures
+("prerendered bodies: nothing at opacity 0") or extend it to the hydrated DOM.
+Cheap either way; wording alone is five minutes.

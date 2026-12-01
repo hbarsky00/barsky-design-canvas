@@ -23,6 +23,51 @@ Rules for this lens:
 
 ---
 
+## 2026-11-30 (evening) — prospect sourcing: a null result, and why it is recorded
+
+**No new prospects. Nothing invented to fill the quota.**
+
+The task targets up to five qualified prospects per run. Tonight produced zero,
+and the reason is about the calendar rather than about effort:
+
+- `Ask HN: Freelancer? Seeking freelancer?` is confirmed dead (verified against
+  the Algolia API 2026-11-28; absent June–November 2026, nothing by that title
+  since 2020). Not re-checked. Confirmed.
+- November's *Who is hiring?* (HN 50338728) was mined on 2026-11-28 and gave
+  P1 and the other HN-sourced rows. The **December thread does not post until
+  2026-12-01 US time** — roughly 21 hours after this run. Confirmed.
+- Algolia, `tags=comment`, `created_at_i` within 30 days, three queries
+  (`product designer contract`, `design partner freelance`,
+  `UX designer contract remote`): every relevant hit was **supply** —
+  designers advertising themselves in *Who wants to be hired?* — not demand.
+  Zero buying signals. Confirmed.
+  Source: `https://hn.algolia.com/api/v1/search_by_date`, retrieved 2026-11-30.
+- One extended web search for current contract postings pairing product design
+  with React returned marketplaces and aggregators only (Arc, Toptal, Upwork,
+  Fiverr, Contra, ZipRecruiter), several with stale listings behind
+  fresh-looking "Nov 2026" labels. No postable prospect. Confirmed.
+
+**Why this is written down rather than quietly skipped.** A dead run and a
+quiet run have to look different — that rule exists because seven weeks passed
+in Sept/Oct with nobody able to tell the loop had stopped. The same applies one
+level down: a run that looked for prospects and found none has to be
+distinguishable from a run that did not look, or the next run repeats the
+search. The next real window is the December HN thread.
+
+**Database stands at 7 prospects, 4 qualified, 0 contacted.** No message has
+been sent to anyone.
+
+### A source-class observation worth keeping
+
+Three of the four sources above are the *same* source wearing different hats:
+HN. The one non-HN attempt returned marketplaces, which are supply-side by
+construction — they sell access to freelancers, so a search for demand lands on
+a page selling the opposite. That is a structural property of the query, not
+bad luck, and it will recur every time. Sources that carry **demand** are job
+boards with dated postings, funding announcements, and public RFPs; the private
+store's P5–P7 all came from that class. Worth biasing toward next run rather
+than re-querying HN from three angles.
+
 ## 2026-11-16 — RESEARCH — what the peers who outrank and outconvert this site actually do
 
 Hiram's ask, verbatim: *"i want to scan others who are doing it way better than

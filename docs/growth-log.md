@@ -1,5 +1,134 @@
 # Growth log — barskydesign.pro
 
+## 2026-11-30 — evening run
+
+Four growth initiatives, all of them accuracy repairs to what this site tells
+machines about itself, plus one null result on prospects that is recorded
+rather than padded.
+
+**Nothing here is a growth result.** This loop still cannot read GA4 or Search
+Console. See `docs/growth-metrics.md`.
+
+### G1. Ten posts' social card was a cropped photo, not their card
+
+**Evidence (built output, 2026-11-30).** Every route was checked for whether
+its `og:image` points inside `/images/og/`. Ten did not — they fell through
+`BLOG_IMAGE_MAP` to a raw cover photo, while `inject-seo-html.ts` hardcodes
+`og:image:width=1200` and `og:image:height=630`. The declared dimensions
+described an image that was not being served:
+
+| served as og:image | intrinsic | ratio |
+|---|---|---|
+| `investor-loan-app/hero.webp` | 1500x1125 | 1.33 |
+| `herbalink/herbalist-directory.webp` | 2880x1800 | 1.60 |
+| `firelion-cubmode-sunset.webp` | 802x656 | 1.22 |
+| `dae-search/hero.webp` | 1763x1121 | 1.57 |
+| `crypto/hero.webp` | 2096x1259 | 1.66 |
+| `ringrival-glassjoe-idle.webp` | 1920x1328 | 1.45 |
+| `catchbuddy-hero-landing.webp` | 1800x1013 | 1.78 |
+| `bz-essentials/home.webp` | 1800x1013 | 1.78 |
+| `stips/markets-board.webp` | 1600x900 | 1.78 |
+| `emailai-screen1-content-planning.webp` | — | — |
+
+None is the ~1.91:1 LinkedIn, X and Slack crop to, so every share of those ten
+was centre-cropped into whatever happened to be in the middle of the artwork.
+One pointed at the **pulled** Investor Loan study's hero.
+
+**Why 2026-11-28 did not catch it.** That pass closed *"twelve routes share one
+card"* — a duplicate check. These ten each served a **different** image, so a
+duplicate check could not see them. The defect was shape, not sameness. A
+measurement closes the thing it measured and no more.
+
+All ten correct 1200x630 cards already existed in `public/images/og/`. No art
+generated; this is wiring.
+
+**Verified:** 67 of 67 routes now serve `/images/og/*`.
+`seo_audit_all_routes.py`: 0 problems, 0 shared cards. Commit `93a58421`.
+
+### G2. llms.txt told AI crawlers about a download that does not exist
+
+Two lines in the file written specifically for AI crawlers described a site
+that is not this one.
+
+**Store** said *"Downloadable design templates and resources."* Nothing is
+downloadable. `productsData.ts` carries a FLAGGED note that the template files
+and a payment link do not exist, and the card on the page says *"Sold by
+request — tell me which one and I will send a payment link and the files."* The
+buy action was deliberately routed to contact rather than a cart on 2026-11-12
+**for exactly this reason**, and llms.txt still carried the version that
+correction replaced.
+
+**Blog** said *"Articles on UX, design systems, AI, and career growth."* Tag
+counts across the 49 posts: AI 21, ProductDesign 18, Shipping 7, Workflow 6,
+Craft 6, **Career 6**, Hiring 4, **UX 2**. Career growth was promoted to one of
+four headline themes on six posts, and UX, which is two, led the sentence —
+which is the audience-mismatch problem stated to a crawler as if it were the
+positioning.
+
+Both replaced with each page's own settled copy, verbatim: the store's
+`metaDescription`, and the blog's h1 plus its `metaDescription`. Nothing new
+written. Also relabelled **Blog → Writing**, which is what the nav, the
+breadcrumbs and the h1 all call it. One name per thing is the point of the file.
+
+No claim is made about citations. The checkable claim is narrower: the file now
+describes what the store sells and what the writing is about. Commit `32051f12`.
+
+### G3. The business advertised an Offer under a name it uses nowhere else
+
+The `LocalBusiness` block in `index.html`, which ships on all 68 pages, named a
+service **"Prototype to Production"** in both `serviceType` and `makesOffer`.
+The route is `/services/prototype-to-ship`. `services.ts`, `servicesDetail.ts`,
+the per-page `Service.name` (fixed 2026-11-29), llms.txt and the nav all say
+**"Prototype to Ship"**.
+
+An aggregator reading the structured data saw an offer matching no page, no
+heading and no link on the site. Entity consistency is most of what structured
+data is for.
+
+Renamed in both places, description untouched. 68 pages carried the old name,
+0 do now. Commit `22a2babf`.
+
+**This is not backlog item 10.** That one — which four services the business
+advertises when seven pages exist — is a positioning decision, Hiram's call,
+still open and deliberately untouched. This changed nothing about the list; it
+spells one existing entry the way the rest of the site already spells it.
+
+### G4. Two posts were about to claim a content update they did not get
+
+`check-content-dates` flagged `a-to-do-app-doesnt-prove-anything` and
+`scope-discipline-when-building-is-cheap` as STALE after the morning's
+`1674ec65`, which capped three Fire Lion screenshots at their natural width.
+That commit changed an `<img>` class and nothing else —
+`check-prose-integrity` confirms all 49 post bodies still match source.
+
+Bumping `modified` would have pushed a fresh `dateModified` into the JSON-LD
+and a fresh `<lastmod>` into the sitemap for two posts whose words did not
+change: the exact drift this script exists to catch, arriving through the
+script itself. Added to `STYLE_ONLY` with the reason. 51 routes, 2 stale → 0,
+and the script was observed in **both** states, so it is passing for a reason
+rather than by default. Commit `933db42e`.
+
+### Prospect research — a null result, recorded not padded
+
+**Zero new prospects tonight, and nothing was invented to fill the slot.**
+
+- HN's `Ask HN: Freelancer? Seeking freelancer?` is confirmed dead (2026-11-28,
+  private store). Not re-checked.
+- November's *Who is hiring?* (50338728) was already mined on 2026-11-28; the
+  December thread does not post until 2026-12-01 US time, ~21 hours out.
+- Algolia, comments created in the last 30 days, three queries
+  (`product designer contract`, `design partner freelance`,
+  `UX designer contract remote`): every relevant hit was **supply** — designers
+  advertising for work in *Who wants to be hired?* — not demand. 0 buying
+  signals.
+- One extended web search for current contract postings pairing product design
+  with React returned marketplaces and aggregators (Arc, Toptal, Upwork,
+  Fiverr, Contra, ZipRecruiter), several with stale listings behind fresh-looking
+  "Nov 2026" labels. No specific postable prospect.
+
+The database stands at **7 prospects, 4 qualified, 0 contacted**. Next real
+window is the December HN thread.
+
 ## 2026-11-30 — morning run
 
 Four growth initiatives and one qualified prospect. One of them is a real
