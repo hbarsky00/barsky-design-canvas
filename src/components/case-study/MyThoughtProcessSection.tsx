@@ -83,8 +83,8 @@ const renderBlock = (block: string, key: string) => {
             key={`${key}-l-${idx}`}
             className={
               isCallout
-                ? "text-base md:text-lg text-foreground/80 italic border-l-2 border-primary/40 pl-4"
-                : "text-base md:text-lg text-muted-foreground leading-relaxed"
+                ? "text-base md:text-lg text-foreground/80 italic border-l-2 border-primary/40 pl-4 max-w-measure"
+                : "text-base md:text-lg text-muted-foreground leading-relaxed max-w-measure"
             }
           >
             {renderInline(line, `${key}-l-${idx}`)}

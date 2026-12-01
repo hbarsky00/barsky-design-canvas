@@ -62,7 +62,7 @@ const WhatDidntWorkSection: React.FC<WhatDidntWorkSectionProps> = ({
       
       {/* Description */}
       <div className="content-rail-left mb-8">
-        <p className="text-lg text-muted-foreground leading-relaxed">
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
           {whatDidntWorkData.content}
         </p>
       </div>

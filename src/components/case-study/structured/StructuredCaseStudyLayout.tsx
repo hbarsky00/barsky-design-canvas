@@ -258,7 +258,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               )}
 
               <div className="content-rail-left mb-8">
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
                   {caseStudyData.userTestingSection.description}
                 </p>
               </div>
@@ -339,7 +339,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               </motion.div>
 
               <div className="content-rail-left mb-8">
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
                   {caseStudyData.finalProductSection.description}
                 </p>
               </div>
@@ -439,7 +439,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                 </motion.div>
 
                 <div className="max-w-3xl">
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                  <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-measure">
                     {caseStudyData.outcomeSection.description}
                   </p>
 

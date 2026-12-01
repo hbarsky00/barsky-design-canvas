@@ -107,7 +107,7 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <h3 className="text-xl font-semibold text-foreground font-display mb-4">Exploration: Initial Concepts & Sketches</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
                   {explorations}
                 </p>
               </motion.div>
@@ -125,7 +125,7 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
                 transition={{ duration: 0.6 }}
               >
                 <h3 className="text-xl font-semibold text-foreground font-display mb-4">Decision Point</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
                   {decisionPoint}
                 </p>
               </motion.div>

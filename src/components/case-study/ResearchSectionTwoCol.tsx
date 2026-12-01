@@ -148,7 +148,7 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
                   <div className="text-xs font-semibold tracking-wide uppercase text-primary mb-2">
                     {theme.eyebrow}
                   </div>
-                  <p className="text-foreground leading-relaxed mb-2 text-base">
+                  <p className="text-foreground leading-relaxed mb-2 text-base max-w-measure">
                     {theme.insight}
                   </p>
                   <p className="text-muted-foreground leading-relaxed text-sm">

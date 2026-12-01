@@ -153,7 +153,7 @@ const StructuredCaseStudyOverview: React.FC<StructuredCaseStudyOverviewProps> = 
         <div className="lg:col-span-3 space-y-8">
           {/* Overview Text */}
           <div>
-            <p className="text-muted-foreground leading-relaxed text-lg font-body">
+            <p className="text-muted-foreground leading-relaxed text-lg font-body max-w-measure">
               {content.overview}
             </p>
           </div>
