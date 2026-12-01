@@ -236,7 +236,29 @@ export const BLOG_IMAGE_MAP: Record<string, string> = {
   "solo-building-with-ai": "https://barskydesign.pro/images/og/blog-solo-building-with-ai.png",
   "the-business-case-for-design": "https://barskydesign.pro/images/og/blog-the-business-case-for-design.png",
   "trust-is-a-design-material": "https://barskydesign.pro/images/og/blog-trust-is-a-design-material.png",
-  "what-is-an-ai-first-product-designer": "https://barskydesign.pro/images/og/blog-what-is-an-ai-first-product-designer.png"
+  "what-is-an-ai-first-product-designer": "https://barskydesign.pro/images/og/blog-what-is-an-ai-first-product-designer.png",
+
+  // Added 2026-11-30 (evening). The 2026-11-28 pass closed "shared OG cards"
+  // — twelve routes serving one identical card — and that measurement could
+  // not see these ten, because each already served a *different* image. It
+  // was the wrong shape. Every one fell back to a raw cover photo while
+  // inject-seo-html.ts hardcodes og:image:width=1200 / height=630, so the
+  // declared dimensions described a card that was not being served:
+  // 1500x1125 (4:3), 2880x1800 (8:5), 802x656 (1.22:1), 1763x1121, and so on
+  // against the 1.91:1 these platforms crop to. One of them pointed at
+  // /images/investor-loan-app/hero.webp — the pulled case study.
+  // All ten correct 1200x630 cards already existed in public/images/og/.
+  // No art was generated; this is the wiring, same as 2026-11-12 and -11-28.
+  "beginner-or-pro-is-a-false-choice": "https://barskydesign.pro/images/og/blog-beginner-or-pro-is-a-false-choice.png",
+  "a-to-do-app-doesnt-prove-anything": "https://barskydesign.pro/images/og/blog-a-to-do-app-doesnt-prove-anything.png",
+  "you-dont-replace-excel-by-being-better": "https://barskydesign.pro/images/og/blog-you-dont-replace-excel-by-being-better.png",
+  "the-work-is-deleting-not-generating": "https://barskydesign.pro/images/og/blog-the-work-is-deleting-not-generating.png",
+  "when-trust-is-the-product": "https://barskydesign.pro/images/og/blog-when-trust-is-the-product.png",
+  "design-for-the-approval-gates": "https://barskydesign.pro/images/og/blog-design-for-the-approval-gates.png",
+  "verification-is-a-door-not-a-sticker": "https://barskydesign.pro/images/og/blog-verification-is-a-door-not-a-sticker.png",
+  "a-filter-nobody-opens": "https://barskydesign.pro/images/og/blog-a-filter-nobody-opens.png",
+  "if-you-make-people-do-math": "https://barskydesign.pro/images/og/blog-if-you-make-people-do-math.png",
+  "finding-the-data-is-half-the-job": "https://barskydesign.pro/images/og/blog-finding-the-data-is-half-the-job.png"
 };
 
 // Enhanced blog post SEO data
