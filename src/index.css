@@ -774,6 +774,32 @@
     }
   }
 
+  /* Blog body paragraphs: vertical rhythm.
+     Every `prose`/`prose-lg`/`prose-*` class on this site is INERT —
+     @tailwindcss/typography is a dependency in package.json but was never
+     added to `plugins` in tailwind.config.ts, so none of those classes
+     generate a single rule (confirmed 2026-12-01: the only `.prose` selectors
+     in the built CSS are the nine below). The consequence is not cosmetic:
+     Tailwind's preflight zeroes paragraph margins, and nothing put them back,
+     so all 21 body paragraphs of every one of the 49 posts rendered at
+     `margin: 0` and ran together — readers saw one wall of text with line
+     breaks, not paragraphs.
+     This restores the separation only, scoped to the article body. It is
+     deliberately NOT a fix for the plugin: registering it would restyle
+     headings, links, lists, quotes and rhythm across all 49 posts at once,
+     which needs Hiram's say-so. Logged in docs/growth-backlog.md.
+     Scoped to unclassed paragraphs — the ones the markdown body produces.
+     Captions, CTAs and anything a component styled carry their own classes
+     and are left alone. (The body paragraphs are grandchildren, not children:
+     InternalLinkEnhancer wraps them in a div of its own, so a `>` selector
+     silently matches nothing here.) */
+  .article-body p:not([class]) {
+    margin-bottom: 1.5em;
+  }
+  .article-body p:not([class]):last-child {
+    margin-bottom: 0;
+  }
+
   /* Ensure section titles inside prose keep intended scale */
   .prose h1.text-section-title,
   .prose h2.text-section-title,

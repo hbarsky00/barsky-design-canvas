@@ -181,6 +181,18 @@ const config: Config = {
       minHeight: {
         'touch': '44px',
       },
+      maxWidth: {
+        // One measure for every body-copy column on this site. 53ch, not the
+        // 65ch Tailwind Typography defaults to, because `ch` is the width of
+        // the "0" glyph and IBM Plex Sans's "0" is 1.47x its own average
+        // rendered character (9.6px vs 6.51px at 16px, measured 2026-12-01).
+        // So 65ch renders ~95 characters a line here and 53ch renders ~80 —
+        // the top of the 45-80 range a reader can track without losing their
+        // place, and the range the case studies were brought into on
+        // 2026-11-30. Being in `ch` it holds at any font size: raise the type
+        // and the column widens with it.
+        measure: '53ch',
+      },
       fontFamily: {
         // These must name typefaces this site actually ships. "Inter" and
         // "Space Grotesk" sat here until 2026-12-01 and were never loaded —

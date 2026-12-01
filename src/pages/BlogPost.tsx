@@ -136,14 +136,14 @@ const BlogPostPage: React.FC = () => {
                 </header>
                 
                 {/* Article Body */}
-                <div className="prose prose-lg max-w-none">
+                <div className="prose prose-lg max-w-measure mx-auto">
                   <p className="text-xl text-gray-700 leading-relaxed mb-8">
                     {metadata?.excerpt || staticPost?.excerpt}
                   </p>
                   
                   {/* Enhanced blog content with internal SEO links */}
                   {staticPost?.content && (
-                    <div className="prose prose-lg max-w-none prose-headings:text-on-surface prose-p:text-on-surface-variant prose-a:text-primary">
+                    <div className="article-body prose prose-lg max-w-measure mx-auto prose-headings:text-on-surface prose-p:text-on-surface-variant prose-a:text-primary">
                       <InternalLinkEnhancer 
                         content={staticPost.content} 
                         currentSlug={staticPost.slug} 
