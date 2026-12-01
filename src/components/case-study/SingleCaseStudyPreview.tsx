@@ -110,10 +110,17 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
       data-section="more-work"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        {/* Eyebrow tags */}
+        {/* Eyebrow tags. Colour changed 2026-11-30 (evening): these were
+            `text-primary`, the exact blue this site uses for links, on text
+            prefixed with `#`. Hash-prefixed brand-blue words are the universal
+            shape of a tag link, and these are inert <span>s — measured on the
+            built page at cursor:auto, no href, three in a row. Same class of
+            defect as the hero's four dead rows (c149912e, this morning), one
+            component over. Muted keeps the kicker treatment the house rule
+            asks for and stops promising a tap. */}
         <div className="flex flex-wrap gap-2 mb-3">
           {relatedStudy.tags.map((tag) => (
-            <span key={tag} className="text-eyebrow text-primary">
+            <span key={tag} className="text-eyebrow text-muted-foreground">
               #{tag}
             </span>
           ))}
