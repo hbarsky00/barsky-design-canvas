@@ -91,28 +91,65 @@ const strProp = (body, name) => {
   return m ? m[2] : null;
 };
 
-/* ── 1. case studies ─────────────────────────────────────────────────────── */
-const caseStudyFiles = fs
-  .readdirSync(path.join(ROOT, 'src/pages'))
-  .filter((f) => /CaseStudy\.tsx$/.test(f))
-  .map((f) => `src/pages/${f}`)
-  .filter((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('SimpleCaseStudyPage'));
+/* ── 1. case studies, measured on the rendered pages ─────────────────────── */
+/* This half scanned `src/pages/*CaseStudy.tsx` for files containing the string
+   `SimpleCaseStudyPage` and required a `caption` on every `{ src, alt }` object
+   it found there.
+ *
+ * `SimpleCaseStudyPage` was deleted from this codebase by `9723d03d` ("Restore
+ * the site to May 18 2026"). The filter has matched **zero files** ever since,
+ * so `caseImages` was 0 and this gate printed
+ * "✓ 0 case-study images ... all captioned" on every build — a green line for a
+ * check that was looking at nothing. Found 2026-12-01 (evening) by asking the
+ * question this file keeps having to be asked: which files does this not look at?
+ *
+ * Rewritten to read the built pages rather than the source, for two reasons.
+ * The data moved to `src/data/structuredCaseStudies.ts` and renders through
+ * `StructuredCaseStudyLayout`, and a source scan there gives the wrong answer:
+ * ten objects under `images`/`researchImages` carry no caption, but four of
+ * them (email-creation-ai) are not rendered as figures at all and one
+ * (`hifi-screens-row.webp`) is that study's hero. A gate that flags a hero for
+ * missing a figcaption is the "enforced field, no consumer" trap running
+ * backwards. The house rule is about what a reader sees, so measure that: every
+ * `<figure>` that contains an `<img>` must contain a non-empty `<figcaption>`.
+ *
+ * It needs `dist/`, so it runs in `postbuild` as well as `prebuild`. When
+ * `dist/` is absent it says it skipped. A skipped check must never read as a
+ * passed one — that is the whole reason this comment exists. */
+const DIST = path.join(ROOT, 'dist');
+const htmlFiles = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory()
+          ? htmlFiles(path.join(dir, e.name))
+          : e.name === 'index.html' ? [path.join(dir, e.name)] : []
+      )
+    : [];
 
+const built = htmlFiles(DIST);
 let caseImages = 0;
-for (const f of caseStudyFiles) {
-  const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  for (const o of imageObjects(src)) {
+let renderedPages = 0;
+
+for (const file of built) {
+  const html = fs.readFileSync(file, 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  if (!main) continue;
+  const route = file.replace(DIST, '').replace(/\/index\.html$/, '') || '/';
+  /* Case studies only. This half of the gate has always been about them, and
+     widening it further in the same change would mix an enforced rule with an
+     open question: blog cover figures are handled in section 3, and the
+     homepage hero is not "an image inside the body of a piece of writing" at
+     all — scoping by route is what keeps the failure list meaningful. */
+  if (!route.startsWith('/project/')) continue;
+  renderedPages++;
+  for (const fig of main[1].match(/<figure\b[\s\S]*?<\/figure>/g) ?? []) {
+    if (!/<img\b/.test(fig)) continue;
     caseImages++;
-    const imgSrc = strProp(o.body, 'src') ?? '(unknown src)';
-    const caption = strProp(o.body, 'caption');
-    const alt = strProp(o.body, 'alt');
-    if (!/\bcaption\s*:/.test(o.body)) {
-      fail(f, `line ${o.line}: ${imgSrc} has no caption`);
-    } else if (!caption || !caption.trim()) {
-      fail(f, `line ${o.line}: ${imgSrc} has an empty caption`);
-    } else if (alt && caption.trim() === alt.trim()) {
-      fail(f, `line ${o.line}: ${imgSrc} repeats its alt text as the caption`);
-    }
+    const src = (fig.match(/<img\b[^>]*\ssrc="([^"]*)"/) ?? [, '(unknown src)'])[1];
+    const cap = fig.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/);
+    const text = cap ? cap[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    if (!cap) fail(route, `${src.split('/').pop()} is in a <figure> with no <figcaption>`);
+    else if (!text) fail(route, `${src.split('/').pop()} has an empty <figcaption>`);
   }
 }
 
@@ -144,14 +181,35 @@ blogLines.forEach((line, idx) => {
 });
 
 /* ── 3. blog cover images ────────────────────────────────────────────────── */
+/* The regex here was `coverImage:\s*["'`]` — a QUOTED path only. Thirteen posts
+ * set `coverImage: blogCaseStudyWriting` — an imported module, not a string —
+ * so they did not match, were never counted, and were never checked. The gate
+ * reported "36 covers — all captioned" on a library of 49 posts and the missing
+ * 13 looked like posts without a cover rather than posts nobody had looked at.
+ * Found 2026-12-01 (evening), the second dead filter in this one file: the
+ * other was `SimpleCaseStudyPage` in section 1. Both printed a tick.
+ *
+ * Why the 13 are reported and not failed. Whether those covers should carry a
+ * caption is an open decision reserved to Hiram — see "Known-open items" 1 in
+ * `docs/auto-improve-loop.md`: four are typographic cards repeating the
+ * headline and the rest are stock, and no caption that "says something the
+ * picture does not" can be written truthfully for either. Failing the build
+ * would block every deploy on a question an unattended run must not answer.
+ * It is a counted, listed warning instead, which is the thing the build was
+ * missing — not a silent pass, and not a decision taken for him. */
 let covers = 0;
+const coversWithoutCaption = [];
 blogLines.forEach((line, idx) => {
-  const m = line.match(/^\s*coverImage:\s*["'`]([^"'`]+)["'`]/);
+  const m = line.match(/^\s*coverImage:\s*(?:["'`]([^"'`]+)["'`]|([A-Za-z_$][\w$]*))\s*,?\s*$/);
   if (!m) return;
   covers++;
-  const next = blogLines.slice(idx + 1, idx + 3).join('\n');
+  const label = m[1] ?? m[2];
+  /* Widened from two lines to six: the field order is not fixed, and a
+     two-line window is how a real caption three lines down would read as
+     missing. */
+  const next = blogLines.slice(idx + 1, idx + 7).join('\n');
   const capM = next.match(/coverCaption:\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/);
-  if (!capM || !capM[2].trim()) fail(blogPath, `line ${idx + 1}: ${m[1]} has no coverCaption`);
+  if (!capM || !capM[2].trim()) coversWithoutCaption.push(`line ${idx + 1}: ${label}`);
 });
 
 /* ── report ──────────────────────────────────────────────────────────────── */
@@ -167,6 +225,27 @@ if (failures.length) {
   process.exit(1);
 }
 
+if (coversWithoutCaption.length) {
+  console.warn(
+    `\n!  ${coversWithoutCaption.length} of ${covers} blog covers have no coverCaption ` +
+    `— OPEN DECISION, see docs/auto-improve-loop.md "Known-open items" 1:`
+  );
+  coversWithoutCaption.forEach((c) => console.warn(`     ${c}`));
+  console.warn('');
+}
+
+/* The summary says exactly what was enforced and names what was not, because a
+   line reading "all captioned" above a warning that thirteen are not is the
+   same defect as any other gate that claims more than it measured. */
+const enforced = `${caseImages} case-study figure images across ${renderedPages} case ` +
+  `${renderedPages === 1 ? 'study' : 'studies'}, ${blogImages} blog body images`;
+const coverNote = coversWithoutCaption.length
+  ? `${covers - coversWithoutCaption.length} of ${covers} covers captioned ` +
+    `(${coversWithoutCaption.length} open, listed above)`
+  : `${covers} covers captioned`;
 console.log(
-  `✓ image captions: ${caseImages} case-study images, ${blogImages} blog images, ${covers} covers — all captioned`
+  built.length
+    ? `✓ image captions: ${enforced} — all captioned. ${coverNote}.`
+    : `✓ image captions: ${blogImages} blog body images captioned. ${coverNote}. ` +
+      `SKIPPED the rendered case-study figure check: no dist/ yet (runs again in postbuild).`
 );
