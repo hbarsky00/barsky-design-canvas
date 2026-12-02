@@ -195,6 +195,25 @@ export const useHeaderNavigation = () => {
       return location.pathname === "/services" || location.pathname.startsWith("/services/");
     }
     
+    /* Every other nav item marks its whole section, not just its index:
+       /blog matches /blog/*, /services matches /services/*, /store matches
+       /store/*. Case Studies was the one item that could not, because its
+       section pages live under a different prefix (/project/*) while the nav
+       item is the homepage anchor #case-studies — and on any route but /,
+       the effect below sets activeSection to "". So all five case studies
+       shipped with no aria-current anywhere in the header: measured
+       2026-12-02, /project/{herbalink,dae-search,catchbuddy,email-creation-ai,
+       business-management} returned zero marked nav links while /blog/<post>
+       and /services/<page> both correctly marked their section.
+
+       'page' rather than 'true' matches what /blog/<post> already emits for
+       the /blog link — the same not-this-exact-page case. Worth knowing the
+       distinction exists; consistency with the five routes already doing it
+       beats introducing a second token for the sixth. */
+    if (link === '#case-studies' && isProjectPage) {
+      return true;
+    }
+
     if (link.startsWith('#')) {
       const sectionId = link.substring(1);
       const isActive = activeSection === sectionId;
