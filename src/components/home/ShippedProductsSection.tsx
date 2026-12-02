@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { imgDims } from "@/utils/imageDims";
 import SectionHeader from "@/components/shared/SectionHeader";
+import { SHIPPED_PRODUCTS } from "@/data/shippedProducts";
 
 /**
  * Replaces "What I'm Working On Now", which carried a hand-typed
@@ -18,52 +19,6 @@ import SectionHeader from "@/components/shared/SectionHeader";
  * screenshots were captured; each image is a real 2x capture of that site, not
  * a mockup. Before adding a row here, load the URL and screenshot it.
  */
-
-interface ShippedProduct {
-  slug: string;
-  name: string;
-  url: string;
-  what: string;
-  stack: string;
-}
-
-const products: ShippedProduct[] = [
-  {
-    slug: "herbalink",
-    name: "HerbaLink",
-    url: "https://herbalink.live",
-    what: "Booking marketplace for certified herbalists, with a searchable herb library behind every recommendation.",
-    stack: "React · Supabase · Stripe",
-  },
-  {
-    slug: "catchbuddy",
-    name: "CatchBuddy",
-    url: "https://catchbuddy.fit",
-    what: "Pickup sports meetups built around a trust layer — you know who you are meeting before you show up at the park.",
-    stack: "React · Supabase · PWA",
-  },
-  {
-    slug: "stips",
-    name: "Stips",
-    url: "https://stips.bet",
-    what: "Prediction markets anyone can open. Buy Yes or No on a real-world event and the price moves as people trade.",
-    stack: "React · Supabase · Edge Functions",
-  },
-  {
-    slug: "ringrival",
-    name: "Ring Rival",
-    url: "https://ringrival.today",
-    what: "Mobile boxing game with a career mode — timing-based combat, opponent AI, persistent rankings.",
-    stack: "React · Canvas · TypeScript",
-  },
-  {
-    slug: "firelion",
-    name: "Fire Lion",
-    url: "https://firelion.me",
-    what: "Canvas arcade game. Hold to fly, spell words mid-flight to evolve, procedural obstacles.",
-    stack: "React · Canvas · TypeScript",
-  },
-];
 
 const ShippedProductsSection: React.FC = () => {
   return (
@@ -84,7 +39,7 @@ const ShippedProductsSection: React.FC = () => {
         </div>
 
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {products.map((product, index) => (
+          {SHIPPED_PRODUCTS.map((product, index) => (
             <motion.li
               key={product.slug}
               initial={{ opacity: 0, y: 24 }}

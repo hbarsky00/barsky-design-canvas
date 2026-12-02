@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Service } from "@/data/servicesDetail";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies";
+import { getShippedProduct } from "@/data/shippedProducts";
 
 /**
  * The long-form service page carried over from barsky.design.
@@ -19,16 +20,50 @@ import { getStructuredCaseStudy } from "@/data/structuredCaseStudies";
  * The source lists proof by case-study slug, and several of those studies
  * (nudgeme, stips, roicalc, ring-rival) were retired on this site — their
  * /project routes 301 to the homepage. Linking at them would ship dead links,
- * so proof is filtered to studies that actually exist here. Nothing is
- * substituted in; a service with no surviving proof simply shows none.
+ * so proof never points at a retired study.
+ *
+ * It used to stop there and drop them. Measured 2026-12-02, that meant
+ * /services/prototype-to-ship — the page that exists to answer "a designer
+ * who also ships the code" — listed four pieces of proof and rendered one,
+ * while its own FAQ told the reader to "ask for a URL you can open, not a
+ * screenshot" and then offered no URL.
+ *
+ * Two of the dropped slugs are not missing evidence; they are evidence in a
+ * different shape. Stips and Ring Rival have no case study here but are live
+ * products, and a running product a buyer can open is a better answer to "do
+ * you actually ship" than a write-up about one. A proof slug now resolves in
+ * order: the case study if it survives here, else the live product, else
+ * nothing. Still nothing substituted in — nudgeme and roicalc are neither and
+ * are still dropped.
+ *
+ * All five product URLs were verified HTTP 200 on 2026-12-02. Re-check before
+ * trusting this to keep pointing somewhere real.
  */
-const liveProof = (slugs: string[]) =>
-  slugs
-    .map((slug) => ({ slug, study: getStructuredCaseStudy(slug) }))
-    .filter(
-      (p): p is { slug: string; study: NonNullable<ReturnType<typeof getStructuredCaseStudy>> } =>
-        Boolean(p.study)
-    );
+type ProofItem = {
+  slug: string;
+  title: string;
+  description: string;
+  /** Present only for a live product; absent for a case study. */
+  url?: string;
+};
+
+const liveProof = (slugs: string[]): ProofItem[] =>
+  slugs.flatMap((slug) => {
+    const study = getStructuredCaseStudy(slug);
+    if (study) {
+      return [{ slug, title: study.title, description: study.description }];
+    }
+    const product = getShippedProduct(slug);
+    if (product) {
+      return [{
+        slug,
+        title: product.name,
+        description: `${product.what} Built with ${product.stack}.`,
+        url: product.url,
+      }];
+    }
+    return [];
+  });
 
 const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
   const proof = liveProof(service.proof);
@@ -129,27 +164,59 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
               Where this shows up in the work
             </h2>
             <ul className="mt-5 space-y-3">
-              {proof.map(({ slug, study }) => (
-                <li key={slug}>
-                  <Link
-                    to={`/project/${slug}`}
-                    className="group flex items-start gap-3 rounded-xl border border-slate-900/10 bg-white p-5 transition-colors hover:border-primary/40"
-                  >
+              {proof.map((item) => {
+                const cardClass =
+                  "group flex items-start gap-3 rounded-xl border border-slate-900/10 bg-white p-5 transition-colors hover:border-primary/40";
+                const body = (
+                  <>
                     <span className="flex-1">
                       <span className="block font-medium text-slate-900 group-hover:text-primary">
-                        {study.title}
+                        {item.title}
+                        {/* The space is load-bearing: without a text node
+                            between the two, the computed accessible name came
+                            out "StipsLIVE". Measured 2026-12-02. */}
+                        {item.url && " "}
+                        {item.url && (
+                          <span className="ml-2 align-middle rounded-full border border-primary/30 bg-primary/5 px-2 py-0.5 text-[0.68rem] font-medium uppercase tracking-[0.1em] text-primary">
+                            Live
+                          </span>
+                        )}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-slate-600">
-                        {study.description}
+                        {item.description}
                       </span>
                     </span>
                     <ArrowRight
                       className="mt-1 h-4 w-4 shrink-0 text-slate-400 group-hover:text-primary"
                       aria-hidden="true"
                     />
-                  </Link>
-                </li>
-              ))}
+                  </>
+                );
+
+                return (
+                  <li key={item.slug}>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cardClass}
+                      >
+                        {body}
+                        {/* No aria-label here, deliberately: one would replace
+                            the whole card as the accessible name and swallow
+                            this warning — the exact defect fixed in
+                            ProjectActionsCompact on 2026-12-02. */}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <Link to={`/project/${item.slug}`} className={cardClass}>
+                        {body}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}
