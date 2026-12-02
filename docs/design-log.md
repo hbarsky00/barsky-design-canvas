@@ -3868,3 +3868,161 @@ Each cost a probe, and each is a trap worth not re-walking:
   "learn more", no "click here", and no case of one link text pointing at two
   destinations.
 - Images missing `width`/`height` across all 67 pages: **zero**.
+
+---
+
+# 2026-12-02 — morning run
+
+**Seven UI/UX improvements in six commits, held locally. No push (morning).**
+
+Reconciliation first: the last five scheduled runs are accounted for. No dead
+runs. One `skipped` row remains at 2026-11-26T02:10Z with reason
+`not_recorded`, unchanged and still benign. Working tree was clean at start,
+nothing unpushed, and a stale `vite preview` on 4199 was left running by last
+night's run — killed before anything was captured, since a reused preview
+serving a stale build is one of this playbook's own traps.
+
+The deterministic surface was already clean before this run touched anything:
+metadata 0 problems across 67 routes, 0 shared OG cards, 0 routes where git is
+newer than the declared date, contrast clean at 375 and 1440. So every
+improvement below came out of inspection, not out of a checker.
+
+### 1–2. The main menu had no name, and told voice users the wrong one (`37088773`)
+
+Two defects in the header, both measured across all 67 built routes.
+
+**The primary desktop `<nav>` was the site's only unnamed landmark.** Four of
+the five name themselves — "Footer navigation", "Site navigation" (the mobile
+twin of this same menu), "Breadcrumb navigation", "Case study sections". A
+screen-reader user listing landmarks heard one bare "navigation" among the two
+or three on every page. It takes the mobile menu's name because it is the same
+menu, and only one of the two is ever in the accessibility tree.
+
+**`aria-label={... ? 'Contact' : link.name}` on the nav links.** For every link
+but one it restated the visible text verbatim; for "Contact Me" it shortened it
+to "Contact" — **WCAG 2.5.3 Label in Name, Level A, on all 67 routes.** The
+concrete cost is a voice-control user reading the screen, saying "click Contact
+Me", and not matching. Deleted rather than corrected in both menus, which
+shared the expression: the link text was already a correct name.
+
+Verified with Chrome's own accessibility tree rather than inferred from markup.
+The footer's "Contact" link is unchanged and correct — its visible text *is*
+"Contact".
+
+### 3. "Opens in a new tab" was written, shipped, and never announced (`f6ca5053`)
+
+`aria-label="View the live site"` on the case studies' outbound button. An
+aria-label replaces the element's entire contents as its accessible name, so it
+was doing two kinds of damage at once:
+
+- The visible "View live" was absent from the name — 2.5.3 again. A previous
+  run had deliberately settled on "View live" as the site's one wording for
+  this action; the attribute contradicted that decision silently.
+- The `<span class="sr-only"> (opens in a new tab)</span>` directly beneath it
+  was **unreachable**. Someone added that warning on purpose and no screen
+  reader had ever read it.
+
+**Same family as `coverCaption`:** a thing populated, enforced, and consumed by
+nothing. The general lesson, worth more than the fix: *after you set an
+accessible name, check what it replaced.* Deleting the attribute restores both
+— Chrome now computes "View live (opens in a new tab)".
+
+Site-wide sweep of all 67 routes for this class: **2 violations before, 0
+after**, and **1 aria-label swallowing an sr-only child before, 0 after**.
+
+### 4. Five case studies told the header nothing about where the reader was (`285944f0`)
+
+Every other nav item marks its whole section — `/blog` matches `/blog/*`,
+`/services` matches `/services/*`, `/store` matches `/store/*`. Case Studies
+could not, because it is the only item whose section pages live under a
+different prefix (`/project/*`) while the nav item is the homepage anchor
+`#case-studies`, and on any route but `/` the scroll effect sets
+`activeSection` to `""`.
+
+Measured: all five of `/project/{herbalink,dae-search,catchbuddy,
+email-creation-ai,business-management}` returned **zero** `aria-current` links
+in the header, while `/blog/<post>` and `/services/<page>` both correctly
+marked their section. The case studies are the strongest evidence on the site
+and were the one page type giving no sense of place.
+
+`isProjectPage` was already computed one scope up and used by nothing but the
+header visibility rule. Both menus share `isLinkActive`, so one change fixed
+desktop and mobile.
+
+Recorded honestly: `'page'` is not strictly the right token for a link that is
+not this exact page — `'true'` is. But `/blog/<post>` has emitted `'page'` for
+`/blog` for as long as it has worked, and introducing a second token for the
+sixth route is worse than matching the five.
+
+### 5. The header and the footer called the same destination two things (`61242925`)
+
+`/#case-studies` is "Case Studies" in the header and was "Projects" in the
+footer — on all 67 pages, in the two pieces of furniture present on every one.
+The anchor is `#case-studies` and the section it lands on is the case studies;
+the footer was the only thing on the site using that word.
+
+Found by collecting every link text per href across all 67 routes. **The same
+sweep is the reason this fix is one word and not twelve:** it also surfaced
+"Get in touch", "Start a conversation", "Tell me about the project" and six
+more for `/contact`. Those are deliberate in-prose voice and were left alone.
+Flattening them would have been the wrong reading of the finding. The defect is
+the *permanent chrome* disagreeing with itself, where a reader is entitled to
+assume one name means one place.
+
+### 6–7. Proof that the reader can actually open (`a4eb9cff`)
+
+Logged in full in `docs/growth-log.md` — it closes backlog item 21 and the
+interesting measurement is commercial. In UI terms: the proof cards on three
+service pages went 1 → 3, 1 → 2 and 1 → 2, external ones carry a visible
+"Live" badge, `rel="noopener noreferrer"`, and an sr-only new-tab warning with
+**deliberately no aria-label**, applying improvement 3's lesson in the same
+run.
+
+One self-inflicted defect, caught and fixed before commit: with no text node
+between the title and the badge, the computed name came out `"StipsLIVE"`. The
+separating space is load-bearing. Measured, not assumed.
+
+### Measured clean, and recorded as a result
+
+- **Reflow at 320px across 13 routes: zero horizontal overflow.** (WCAG 1.4.10)
+- Heading order: no skipped levels, no empty headings, exactly one `<main>`, `lang="en"` everywhere.
+- Duplicate `id`s across the sweep: zero. Focusable elements inside `aria-hidden`: zero.
+- Iframes without a `title`: zero. Autoplay videos anywhere on the site: **zero** — so WCAG 2.2.2 does not arise, and the `EditableVideo` autoplay branch is dead code rather than a defect.
+- `div`/`span` carrying a click handler with no role and no tab stop: zero.
+- Focus indicators: no interactive element lost its indicator across 30 focusables per route at both widths.
+
+### Triaged to artefact — seven findings that were not findings
+
+Each cost a probe. Each is a trap worth not re-walking.
+
+1. **`/project/dae-search` never reached `networkidle`, both viewports**, with
+   a 550 KB mp4 requested twice and unfinished after 12 s. Not a site defect:
+   **`scripts/_srv.mjs` does not implement HTTP Range.** It answers a
+   `Range:` request with `200` and the full `Content-Length`; production
+   answers `206` with `accept-ranges: bytes`. Chrome stalls on the local
+   server only. **Any page with a `<video>` will hang `networkidle` under
+   `_srv.mjs` — use `waitUntil: 'load'`.** This is now the second tooling
+   artifact in this log to masquerade as a page bug.
+2. **39 elements "still invisible after a full scroll" on the homepage**,
+   including the whole live-products section. The probe scrolled 500px every
+   120 ms and outran the IntersectionObserver reveal. At a reader's pace
+   (400px every 650 ms) the count is **0 at both `prefers-reduced-motion`
+   settings**. "Measure a control after it settles" now has a scroll-speed
+   corollary.
+3. **Eight links "with no accessible name" on `/`.** They wrap an `<img>` and
+   take their name from its `alt`. A name probe that ignores `img alt` invents
+   this finding every time. Re-measured counting alt: **zero**.
+4. **"Read More" as ambiguous link text on the blog cards.** It is a
+   decorative `<div>` inside a card whose stretched link carries the title —
+   not a link at all. The previous run's "zero ambiguous link text" stands.
+5. **`textarea[message]` missing `autocomplete`.** There is no valid
+   autocomplete token for a free-text message field; 1.3.5 covers fields about
+   the *user*. The contact form is settled and was not otherwise touched.
+6. **The amber "Not for:" callout narrower than its siblings at 1440** (509px
+   against 720px). That is the `max-w-measure` prose cap from the 2026-12-01
+   run doing its job. A prose block being narrower than a card is the design.
+7. **"The H1 is missing from `/services/prototype-to-ship`."** It is present,
+   48px, opacity 1, at y=208 clear of a 97px fixed header. A `fullPage`
+   screenshot composites `position: fixed` elements at the scroll offset, so
+   the header painted over the hero. **Do not read layout off a full-page
+   screenshot of a page with a fixed header.**

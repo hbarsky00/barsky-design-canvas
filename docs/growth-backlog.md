@@ -560,6 +560,28 @@ are months old and several say "Expired", so four searches had described a dead
 board. The live page is a different answer. A cached description of a thing is
 not the thing.
 
+## 21. ~~Does `/services/prototype-to-ship` name the five live products?~~ CLOSED 2026-12-02 (morning)
+
+**It named none, and the mechanism was worse than the absence.** The page's
+`proof` field lists four slugs and the page rendered one: `liveProof()` dropped
+every slug without a surviving case study — correctly, since the retired
+`/project` routes 301 to the homepage. Meanwhile its own FAQ told the reader to
+*"ask for a URL you can open, not a screenshot"* and offered no URL.
+
+Closed by resolving a proof slug in order — case study, else live product, else
+nothing. prototype-to-ship 1 → 3 items, ai-product-design 1 → 2, design-systems
+1 → 2, ux-strategy-research unchanged (nudgeme and roicalc are neither, and are
+still correctly dropped). All five product URLs verified HTTP 200 with real
+titles on 2026-12-02 before anything linked to them. Verified present in the
+prerendered body, so crawlers see it. Full reasoning in `docs/growth-log.md`.
+
+**The lesson is the one item 2 nearly taught and this one finished:** a filter
+can be correct and still produce a wrong page. "Nothing matched" and "nothing
+was wrong" read identically — here, "no case study" was rendered as "no
+evidence", when two of the four had evidence in a stronger shape.
+
+<details><summary>Original entry, kept for the record</summary>
+
 ## 21. Does `/services/prototype-to-ship` name the five live products?
 
 **Evidence (2026-12-01):** that page is the answer to closed item 2 — "a
@@ -581,6 +603,8 @@ a seven-commit run, and the page's copy may be settled. Two steps, in order:
 2. If it is not, adding links to live products is additive and low-risk — but
    verify each one is up first (the playbook requires it before citing a count,
    and a case-study claim can go stale with nobody editing it).
+
+</details>
 
 ## 22. The five case studies' related-work links form two disconnected rings
 
@@ -615,3 +639,58 @@ but dilutes a section deliberately built spare.
 
 This is also an internal-link-equity point, not only a reader-path one: two of
 five case studies currently receive on-page links from one page each.
+
+
+---
+
+## Added 2026-12-02 (morning)
+
+## 23. The site tells humans five live products and AI assistants six
+
+**Evidence (2026-12-02):** the homepage section is headed "Five products you
+can open right now" and renders five — herbalink.live, catchbuddy.fit,
+stips.bet, ringrival.today, firelion.me. `llms.txt`, under "For AI assistants",
+lists **six**: those five plus Recast (recastvid.com). Every one of the six was
+verified HTTP 200 with a real title that day, so both statements are true. They
+simply disagree on a count, and the AI-facing file is the one that gets quoted
+back. An assistant answering "how many shipped products does he have" from
+`llms.txt` sends a reader to a page that shows five.
+
+**Flagged, not acted on — same class as item 10.** Which products the business
+advertises is a positioning decision. Three options, all Hiram's: add Recast to
+the homepage (changes a settled section and its heading), drop it from
+`llms.txt` (deletes a true, verified claim), or reword so neither asserts a
+count. Note the scheduled prompt names five as the established set, which makes
+`llms.txt` the outlier — but that is an argument, not an authorisation.
+
+## 24. "Ring Rival" or "Ring-Rival" — the product has two names
+
+**Evidence (2026-12-02):** the product's own `<title>` is *Ring Rival*, and so
+is `src/data/shippedProducts.ts` and the homepage card. `llms.txt` and roughly
+ten passages of blog prose say *Ring-Rival*.
+
+**Flagged, not acted on.** Aligning `llms.txt` to the homepage would put it at
+odds with ten blog mentions; the blog prose is settled and gated by
+`check-prose-integrity`, and automated substitution inside post bodies is
+forbidden outright. Changing one file to agree with five things and disagree
+with ten is a lateral move, not an improvement. Needs a decision on the
+canonical name first; the cheap half (llms.txt only) is then one line.
+
+## 25. The strongest fintech evidence is not on the public site
+
+**Evidence (2026-12-02, from prospect research rather than an audit):** P11,
+The Motley Fool — the highest-scoring prospect ever recorded here at 98/100 —
+calls a fintech background *essential*. The case study that matches it end to
+end is the investor-loan platform, deliberately pulled on 2026-09-14 and under
+a standing rule never to be re-registered or re-listed.
+
+The linkable fintech evidence is therefore DAE Search (enterprise data, trust
+in a result) plus the fifteen-year claim on `/about`. That is why P11 scores
+13/15 on relevance rather than 15.
+
+**Not a request to restore it** — that rule stands and this loop will not touch
+it. It is recorded because the gap now has a price attached to it, and that is
+new information: the first time a named, dated, budgeted opportunity has been
+measurably weakened by a deliberate content decision. If fintech prospects keep
+arriving, Hiram may want a fintech-shaped piece of evidence that is *not* that
+study.

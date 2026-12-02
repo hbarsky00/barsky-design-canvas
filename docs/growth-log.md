@@ -1009,3 +1009,156 @@ paths (`[Home](/)`), and the regex wanted absolute URLs. A checker that finds
 0.** Three drafts are READY FOR REVIEW and cannot move without Hiram. This loop
 does not send and must not. Nothing shipped to the website tonight changes that
 number, and seven UI/UX fixes are not a growth result.
+
+---
+
+# 2026-12-02 — morning run
+
+**Five growth initiatives. One backlog item closed, three prospects qualified,
+one positioning question flagged rather than answered. No push (morning).**
+
+No growth *result* is reported below and none can be: `docs/growth-metrics.md`
+still governs. The site collects analytics; this loop has no key. Nothing here
+was measured as working — only as live.
+
+## G1. Backlog item 21 — CLOSED, and the answer was worse than the question
+
+Item 21 asked whether `/services/prototype-to-ship` names the five live
+products. **It named none**, and the way it failed is the finding.
+
+The page's `proof` field lists four slugs — `herbalink`, `nudgeme`, `stips`,
+`ring-rival` — and the page rendered **one**. `liveProof()` dropped every slug
+without a surviving case study, correctly: the retired `/project` routes 301 to
+the homepage, so linking at them would ship dead links. The filter was right
+and the outcome was wrong.
+
+What makes it worse is what else is on that page. Its own FAQ says:
+
+> *"Several of the products on this site were built this way and are live
+> today, which is the check worth making on anyone claiming this: ask for a URL
+> you can open, not a screenshot."*
+
+The page invited exactly the check it then refused to let the reader perform.
+On the single page that exists to answer "a designer who also ships the code"
+— the page closed item 2 identified as the answer — that is the most expensive
+sentence on the site.
+
+**Fixed.** A proof slug now resolves in order: case study → live product →
+nothing. Two of the dropped slugs were never missing evidence, they were
+evidence in a different shape.
+
+| page | proof items before | after |
+|---|---|---|
+| `/services/prototype-to-ship` | 1 | **3** — HerbaLink, Stips, Ring Rival |
+| `/services/ai-product-design` | 1 | **2** — HerbaLink, Stips |
+| `/services/design-systems` | 1 | **2** — DAE Search, Stips |
+| `/services/ux-strategy-research` | 2 | 2 — unchanged |
+
+Nothing was substituted in: `nudgeme` and `roicalc` are neither a case study
+nor a live product and are still dropped, which is why the fourth row does not
+move. **No copy was invented** — name, description and stack come from the
+array the homepage already maintains.
+
+Verified in the **prerendered body**, not the hydrated page: `stips.bet`
+appears in `dist/services/prototype-to-ship/index.html`, so a crawler or an AI
+search engine reads the evidence too. That makes this an AEO change as much as
+a conversion one.
+
+## G2. All five products verified live before anything linked to them
+
+The playbook requires this before citing a live product, and
+`feedback_casestudy_claims_go_stale` is in memory for a reason. Checked
+2026-12-02, following redirects:
+
+| product | status | `<title>` |
+|---|---|---|
+| firelion.me | 200 | Fire Lion — Free Flying Word Game |
+| catchbuddy.fit | 200 | CatchBuddy — Find a Pickup Game Near You |
+| herbalink.live | 200 | HerbaLink — Certified Herbalists & Medicinal Herb Library |
+| stips.bet | 200 | Stips — Prediction markets you can play with friends |
+| ringrival.today | 200 | Ring Rival — Free Mobile Boxing Game |
+
+A 200 with a real title, not just a 200 — a parked domain returns 200 too.
+
+## G3. The five URLs now live in one file, not two
+
+`SHIPPED_PRODUCTS` moved out of `ShippedProductsSection.tsx` into
+`src/data/shippedProducts.ts`. Not refactoring for its own sake: this run was
+about to make the service pages the **second** consumer of those five URLs, and
+five URLs maintained in two files is precisely how the things this log keeps
+catching get started.
+
+## G4. llms.txt audited for live-product coverage — already complete, no change made
+
+Recorded because a run that checks something and finds it already right must
+look different from a run that did not check.
+
+`llms.txt` already lists every live product with its URL under
+"For AI assistants" (lines 99–103), with a lead-in — *"Products anyone can open
+right now, without an account or a demo call"* — that is better targeted at an
+LLM than anything this run would have written. **No change.** The AEO lever
+here was already pulled; pulling it again would have been manufactured work.
+
+## G5. Two entity-consistency findings — FLAGGED, not acted on
+
+Both are positioning decisions, so they follow the precedent set by backlog
+item 10 (`LocalBusiness.serviceType`): *flag, do not act.*
+
+**The site tells humans five products and AI assistants six.** The homepage
+section is headed "Five products you can open right now" and renders five.
+`llms.txt` lists **six**, adding Recast (recastvid.com, verified 200 on
+2026-12-02). Both statements are *true* — all six are live — but they disagree
+on a count, and the AI-facing file is the one that gets quoted. An assistant
+that says "six products" sends a reader to a page showing five.
+
+Three honest options, none of them this loop's to pick: add Recast to the
+homepage (changes a settled section and its heading), drop it from `llms.txt`
+(deletes a true, verified claim), or reword so neither asserts a count. Worth
+noting the scheduled prompt itself names **five** as the established set, which
+makes `llms.txt` the outlier — but "which products does the business advertise"
+is the same class of question as "which services", and that one is Hiram's.
+
+**"Ring Rival" or "Ring-Rival".** The product's own `<title>` and the site's
+data say *Ring Rival*; `llms.txt` and roughly ten passages of blog prose say
+*Ring-Rival*. Aligning `llms.txt` to the homepage would put it at odds with ten
+blog mentions, and the blog prose is settled and gated by
+`check-prose-integrity`. **A lateral move is not an improvement**, so nothing
+changed. The resolution needs a decision on the canonical product name.
+
+## G6. Prospects — source held up, three qualified
+
+Details and scores are in the private store at
+`~/barsky-growth-private/prospects.md` (P11–P13). Never in this repo.
+
+**uiuxjobsboard.com is confirmed as the replacement source.** Read live, newest
+listing 5 hours old, 40+ non-expired contract listings, each with a named
+company and a **first-party apply URL on the company's own ATS** — Greenhouse,
+Recruitee, Ashby — rather than an aggregator redirect. Item 20's half-close is
+now a full one on the source question.
+
+**Three researched properly rather than five skimmed**, applying this log's own
+2026-12-01 lesson one level down. The target is "up to five"; three is the
+honest count and the quota was not padded.
+
+The headline, **P11 — The Motley Fool, score 98**, the highest in the store:
+contract, 100% remote US, $208k–$260k published, posted one day before
+discovery, fintech background called *essential*. It asks for *"AI tools and
+agents across research, prototyping, and design-to-code"* and for *"proven
+expertise in keeping designs in sync with **Claude** and our code base"*. That
+is the site's settled positioning quoted back, and it is the first listing in
+this store that asks for the hard-to-prove thing Hiram can prove with five live
+URLs.
+
+**One thing that costs this prospect two points, and it is a site decision, not
+a listing problem:** the one case study that is fintech end to end — the
+investor-loan platform — was deliberately pulled on 2026-09-14 and must not be
+re-registered. The linkable fintech evidence is DAE Search plus the fifteen-year
+claim on `/about`. **The strongest matching artefact is not on the public
+site.** That is worth Hiram knowing, and it is his to revisit.
+
+## Still blocked, unchanged
+
+Analytics. No GA4 Data API or Search Console credentials readable by a
+scheduled run, so there is still no before-and-after for anything in this file.
+Not re-litigated here; see `docs/growth-metrics.md`. It is the one thing that
+would change how this loop prioritises, and it needs Hiram.

@@ -1370,3 +1370,86 @@ titles as a reason to touch positioning.
    because an unattended run must not assume either way.
 3. **There is still no CV** in the repo or the growth store, and it blocks two
    of the three ready drafts.
+
+---
+
+# 2026-12-02 — morning run
+
+**Classification: Confirmed unless stated.**
+
+## Tooling — two artifacts that cost probes, both now written down
+
+**`scripts/_srv.mjs` does not implement HTTP Range. CONFIRMED.** A `Range:
+bytes=0-1023` request to the local server returns `200` with the full
+`Content-Length: 562715` and no `accept-ranges`. Production, same file, returns
+`206` with `content-range: bytes 0-1023/562715` and `accept-ranges: bytes`.
+Chrome's media stack stalls on the local answer, so `/project/dae-search` never
+reaches `networkidle` and its 550 KB mp4 shows as two requests pending forever.
+
+> **Any page with a `<video>` will hang `networkidle` under `_srv.mjs`. Use
+> `waitUntil: 'load'`.** This masqueraded convincingly as a production
+> performance defect for several probes.
+
+**A full-page screenshot lies about pages with a fixed header. CONFIRMED.**
+`page.screenshot({fullPage: true})` composites `position: fixed` elements at
+the scroll offset, so the header painted over the hero of
+`/services/prototype-to-ship` and the H1 appeared to be missing. Measured
+directly, the H1 is present at y=208, 48px, opacity 1, clear of the 97px
+header. **Do not read layout off a full-page screenshot of a page with a fixed
+header** — measure the element.
+
+## Method — a scroll-speed corollary to an existing rule
+
+**CONFIRMED.** A sweep that scrolled 500px every 120ms reported 39 elements
+still at `opacity: 0` after a "full scroll" of the homepage, including the
+entire live-products section. The same page scrolled at a reader's pace — 400px
+every 650ms — reports **0**, at both `prefers-reduced-motion: no-preference`
+and `reduce`.
+
+The playbook already says *measure a control after it settles* (the 39×39
+scroll-to-top button). This is the same rule for page-level animation: **a
+probe that scrolls faster than the reveal animation measures a state no reader
+is in.** Note the counter-intuitive shape — the *reduced-motion* path was clean
+at both speeds, because it skips the animation. Had only the fast sweep been
+run, this would have been filed as "reduced motion fixes a bug normal users
+have", which is backwards.
+
+## Accessible names — the general rule behind two of this run's fixes
+
+**CONFIRMED.** `aria-label` replaces an element's **entire contents** as its
+accessible name. Both defects found this run are the same mistake in different
+costumes:
+
+- `aria-label="Contact"` over visible text "Contact Me" — the name no longer
+  *contains* the visible label (WCAG 2.5.3, Level A, 67 routes).
+- `aria-label="View the live site"` over `View live` **plus** an sr-only
+  "(opens in a new tab)" — the label was lost *and* a deliberately-written
+  screen-reader warning was silently swallowed.
+
+> **After setting an accessible name, check what it replaced.** This is the
+> `coverCaption` lesson — populated, enforced, consumed by nothing — reached
+> from the opposite direction: here the consumer existed and an attribute
+> above it ate the content.
+
+A name probe must count `img alt` inside a link, or it invents a "link with no
+accessible name" finding on every image link. Eight such false positives on `/`
+before correcting the probe; **zero** real ones after.
+
+## Sources read this run
+
+- `https://uiuxjobsboard.com/design-jobs/freelance` — live, 2026-12-02. 40+
+  non-expired contract listings, newest 5 hours old, first-party ATS apply
+  links (Greenhouse / Recruitee / Ashby). Confirms item 20's replacement
+  source. **Likely → Confirmed.**
+- `https://uiuxjobsboard.com/job/1713726-...` (The Motley Fool), `.../1698626-...`
+  (Flying Bisons), `.../1673226-...` (Devotion) — read in full, quoted in the
+  private store rather than paraphrased.
+- Liveness, all 200 with real titles 2026-12-02: firelion.me, catchbuddy.fit,
+  herbalink.live, stips.bet, ringrival.today, recastvid.com.
+
+## Unavailable, stated as unavailable
+
+Analytics. No GA4 Data API or Search Console credentials readable by a
+scheduled run. Every finding above is a deterministic check against the repo,
+the built output, the live site, or a dated source URL. **No before-and-after
+measurement of anything exists in this run and none is claimed.**

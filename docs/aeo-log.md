@@ -1573,3 +1573,53 @@ markdown links with relative paths — `[Home](/)` — and the regex wanted
 absolute URLs. A checker that finds 1 of 67 is describing itself, which is the
 same shape as the canvas `measureText` run that condemned 125 of 132 route
 pairs. **Print the row count, then believe the rows.**
+
+---
+
+# 2026-12-02 — morning run
+
+**One AEO change shipped, one lever checked and found already pulled, two
+entity-consistency findings flagged.**
+
+## Shipped: live product URLs are now in the prerendered body of three service pages
+
+The live-product proof cards added to `/services/prototype-to-ship`,
+`/services/ai-product-design` and `/services/design-systems` are an AEO change
+as much as a conversion one, and the check that matters is where they appear.
+Verified in `dist/services/prototype-to-ship/index.html`, not in the hydrated
+page: `stips.bet` is in the **prerendered body**, so an AI crawler reading the
+static HTML sees an openable product URL attached to the claim "designs and
+ships the code". Previously that page carried the claim with one case-study
+link and no product URL at all.
+
+Full reasoning in `docs/growth-log.md` G1.
+
+## Checked and already done: `llms.txt` product coverage — NO CHANGE
+
+`llms.txt` already lists every live product with its URL under "For AI
+assistants" (lines 99–103), introduced by *"Products anyone can open right now,
+without an account or a demo call"*. That lead-in is better aimed at an LLM
+than anything this run would have written. **No change made.**
+
+Recorded deliberately: a run that checks a lever and finds it already pulled
+must look different in this log from a run that never checked. Re-pulling it
+would have been manufactured work against the target count.
+
+## Flagged — entity consistency, both Hiram's call
+
+1. **Five products or six.** The homepage says "Five products you can open
+   right now" and renders five; `llms.txt` lists six, adding Recast. All six
+   verified 200 on 2026-12-02 — both claims are true and they disagree on a
+   count, in the file an assistant quotes. Backlog item 23.
+2. **"Ring Rival" vs "Ring-Rival."** The product's own `<title>` and the site's
+   data say *Ring Rival*; `llms.txt` and ~10 blog passages say *Ring-Rival*.
+   Backlog item 24. Not changed — the blog prose is settled and gated, and
+   changing one file to agree with five things and disagree with ten is lateral.
+
+## Representative discovery queries
+
+**Not run this run.** No AI-search sightings were recorded, so none are
+reported. The sightings table in this log is unchanged, and the absence of new
+rows means exactly that — not that visibility was checked and found flat.
+`docs/growth-metrics.md` governs: AI search results are dated observations,
+never positions.
