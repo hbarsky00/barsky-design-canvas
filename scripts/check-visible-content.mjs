@@ -126,6 +126,20 @@ if (offenders.length) {
   process.exit(1);
 }
 
+/* The line used to read "N pages, nothing shipped at opacity 0", which claims
+   the site and measures the snapshot. Measured on the live hydrated DOM at
+   375px (2026-11-30): two `<section>`s on /services, 1675px and 3562px tall —
+   5,237px of that page — sit at `opacity: 0, translateY(20px)` until scrolled
+   into view. Nothing is broken; the reveal fires on a real scroll, honours
+   `prefers-reduced-motion`, and the PRERENDERED body is exactly what this gate
+   should be reading, because a crawler gets the text either way.
+
+   The sentence was the defect. A gate that claims more than its evidence
+   supports is how a later run concludes the site has no reveal-dependent
+   content and stops looking. Backlog item 18; the wording was always the whole
+   fix. It now names its own scope, so the hydrated DOM stays an open question
+   rather than an answered one. */
 console.log(
-  `👁  visible content: ${htmlFiles.length} pages, nothing shipped at opacity 0 (${checks} self-checks passed).`
+  `👁  visible content: ${htmlFiles.length} prerendered bodies, nothing shipped at opacity 0 ` +
+  `(${checks} self-checks passed). Does not measure the hydrated DOM, where scroll reveals start at opacity 0.`
 );
