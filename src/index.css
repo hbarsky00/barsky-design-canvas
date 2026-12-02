@@ -1725,3 +1725,26 @@ button, a, .interactive, [role="button"], input[type="submit"], input[type="butt
   }
 }
 
+
+/* ============================================================
+   Footer links on a touch device — input type, not screen width
+   ============================================================
+   Every footer link is `min-h-11 lg:min-h-6`: 44px up to 1024px, then 24px.
+   `lg:` is a WIDTH query being used as a proxy for "has a mouse", and the two
+   stopped agreeing years ago — a 1024px touch tablet in landscape, or any
+   touchscreen laptop, got 24px rows. Carried as a known-open item since
+   2026-11-27 and deferred twice as "real but narrow"; it is one rule.
+
+   `pointer: coarse` asks the actual question. Mouse users keep the compact
+   footer they have now; anyone tapping gets the house 44px back at every
+   width. Scoped to the footer because that is where the override lives.
+
+   Worth separating the two sentences, as this repo's playbook insists:
+   24px rows with `space-y-3` PASS WCAG 2.5.8 through the spacing exception
+   (36px between target centres against a 24px requirement). This is the
+   site's own 44px preference, not a compliance failure. */
+@media (pointer: coarse) {
+  footer[role="contentinfo"] a {
+    min-height: 2.75rem;
+  }
+}
