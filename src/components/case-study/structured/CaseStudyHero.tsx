@@ -139,10 +139,40 @@ const HeroImage: React.FC<HeroImageProps> = ({
   /* Horizontal scroll is the honest answer for a 3:1 board on a 390px screen:
      ManuscriptRx and DAE have no portrait product art, and shrinking the board
      to fit makes its screens unreadable. Swiping across it keeps them legible.
-     The negative margin lets it start and end at the page edge. */
+     The negative margin lets it start and end at the page edge.
+
+     Two things were missing from it, found 2026-12-01 (evening) measuring
+     /project/email-creation-ai at 375px, where this board renders 720px wide
+     inside a 375px window — 345px of it off-screen:
+
+     1. It was not reachable by keyboard. A scroll container is only
+        keyboard-scrollable if it can take focus, so arrow keys did nothing and
+        half the hero was unreachable without a pointer (WCAG 2.1.1).
+        `tabIndex={0}` plus `role="group"` and a name makes it a real stop and
+        tells a screen-reader user what they have landed on.
+     2. Nothing said it scrolled. On a touch device the scrollbar is hidden
+        until the gesture starts, so the board read as a clipped image — a
+        rendering fault rather than an invitation. The right-edge fade is the
+        cue, and it is `hidden` from `md` up where the container stops
+        scrolling at all, so it can never veil a board that fits.
+
+     The fade is `pointer-events-none` so it cannot eat the swipe, and it is
+     painted with the page background rather than a hardcoded colour. */
   return (
-    <div className="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0">
-      {img}
+    <div className="relative md:static">
+      <div
+        tabIndex={0}
+        role="group"
+        aria-label={`${small.alt || "Product screens"} — scroll sideways to see the full board`}
+        className="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0
+                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        {img}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent md:hidden"
+      />
     </div>
   );
 };
