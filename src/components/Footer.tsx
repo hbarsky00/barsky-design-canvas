@@ -28,8 +28,16 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                {/* Was "Projects". The header calls this exact href "Case
+                    Studies" on all 67 pages, the anchor it scrolls to is
+                    #case-studies, and the section it lands on is the case
+                    studies. Two names in the site's own fixed chrome for one
+                    destination — measured 2026-12-02, 67 pages each. The
+                    varied in-prose CTAs ("Get in touch", "Start a
+                    conversation") are deliberate voice and were left alone;
+                    this is the permanent furniture disagreeing with itself. */}
                 <Link to="/#case-studies" className="inline-flex min-h-11 items-center lg:min-h-6 text-neutral-50 hover:text-blue-vibrant focus:text-blue-vibrant transition-colors duration-300 underline-offset-4 hover:underline focus:underline focus:outline-none rounded">
-                  Projects
+                  Case Studies
                 </Link>
               </li>
               <li>
