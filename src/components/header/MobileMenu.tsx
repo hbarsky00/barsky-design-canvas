@@ -171,7 +171,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                     } : () => {
                       toggleMobileMenu();
                     }}
-                    aria-label={link.name.toLowerCase().includes('contact') ? 'Contact' : link.name}
+                    /* aria-label removed here for the same reason as in
+                       Navigation.tsx: it shortened the visible "Contact Me" to
+                       "Contact" and failed WCAG 2.5.3. Both menus read their
+                       name from the link text now. */
                     aria-current={isLinkActive(link.href) ? 'page' : undefined}
                     className={cn(
                       "nav-link w-full text-base flex items-center justify-start px-3 py-2 rounded-md transition-colors",

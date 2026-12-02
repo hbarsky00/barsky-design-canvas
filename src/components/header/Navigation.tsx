@@ -41,7 +41,15 @@ const Navigation: React.FC<NavigationProps> = ({
   };
 
   return (
-    <nav className="hidden lg:flex items-center space-x-6">
+    /* Four of the site's five nav landmarks name themselves — "Footer
+       navigation", "Site navigation" (the mobile twin of this one),
+       "Breadcrumb navigation", "Case study sections". This one, the primary
+       desktop menu, was the only unnamed one, so a screen-reader user
+       listing landmarks heard a bare "navigation" among two or three. Same
+       name as the mobile menu because it is the same menu; only one of the
+       two is ever in the accessibility tree (this one is display:none below
+       lg, where the mobile panel takes over). */
+    <nav aria-label="Site navigation" className="hidden lg:flex items-center space-x-6">
       {links.map((link) => {
         // For external links, use a regular anchor tag
         if (link.href.startsWith('http')) {
@@ -71,7 +79,13 @@ const Navigation: React.FC<NavigationProps> = ({
                 handleLinkClick(link.href);
               }
             } : undefined}
-            aria-label={link.name.toLowerCase().includes('contact') ? 'Contact' : link.name}
+            /* Was aria-label={... ? 'Contact' : link.name}. For every link but
+               one it restated the visible text; for "Contact Me" it shortened it
+               to "Contact", which fails WCAG 2.5.3 Label in Name (Level A) on
+               all 67 routes: a voice-control user saying the words on screen —
+               "click Contact Me" — did not match the accessible name. The link
+               text is already the name, so the attribute is deleted rather than
+               corrected. Lucide icons render aria-hidden, so they add nothing. */
             /* The active page was marked by colour alone. isLinkActive already
                knows which one it is; aria-current says so to a screen reader. */
             aria-current={isLinkActive(link.href) ? 'page' : undefined}
