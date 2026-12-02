@@ -322,13 +322,16 @@ on the task itself and reused by every future run.
      call reserved to Hiram. `check:captions` will keep warning until decided.
   2. **Eight posts show the same body photo twice.** Found while correcting
      their alt text. Removing one is deleting content, so it was not done.
-  3. **`MinimalHero.tsx` is dead code** — 401 lines, never imported, absent
-     from `dist`, and it holds two stale hardcoded Calendly URLs that bypass
-     `calendlyUrl()`/`trackBookCall()`. Harmless today, a trap for the next run
-     that greps for Calendly. Recommend deleting.
-  4. **Footer nav links are `min-h-11 md:min-h-6`**, so a 768px touch tablet
-     gets 24px rows. `md:` uses width as a proxy for input type. Real but
-     narrow; deliberately not churned.
+  3. ~~**`MinimalHero.tsx` is dead code**~~ **DELETED 2026-12-01 (evening)**,
+     `323526fd`. 402 lines, no importer, absent from `dist`, two hardcoded
+     Calendly URLs that bypassed `calendlyUrl()`/`trackBookCall()`.
+  4. ~~**Footer nav links are `min-h-11 md:min-h-6`**~~ **FIXED 2026-12-01
+     (evening)**, `3ca59560` — and the entry had drifted: it was `lg:min-h-6`
+     by then, so the 24px rows started at 1024px, not 768px. One
+     `@media (pointer: coarse)` rule now asks about input type instead of
+     width. Note for anyone re-reading it: 24px rows with `space-y-3` **pass**
+     WCAG 2.5.8 through the spacing exception; this was the house 44px
+     preference, not a compliance failure.
 
 - **GA4 is live and collecting — the loop just cannot read it.** Property
   `G-VYKW0Y9K0T`, confirmed on the wire from production 2026-11-27. The private
@@ -580,3 +583,89 @@ on the task itself and reused by every future run.
   partial response that never comes. Netlify serves ranges correctly. A
   "defect" that only appears under the local static server is a defect in the
   local static server.
+
+
+## Set in stone 2026-12-01 (evening)
+
+- **A sentinel string is a filter, and a deleted component kills it silently.**
+  `check-image-captions`'s case-study half selected files containing
+  `SimpleCaseStudyPage`. That component was deleted by `9723d03d`. Zero files
+  matched, `caseImages` was 0, and every build printed "✓ 0 case-study images …
+  all captioned". Third defect of this exact class in this repo after
+  `tsc --noEmit` against a solution file and the gate missing from
+  `package.json`. **Any filter that selects by a string from the codebase needs
+  a non-zero-rows assertion**, because "nothing matched" and "nothing was
+  wrong" are the same output.
+
+- **A regex over source is a filter too.** The same file's cover check required
+  `coverImage:` followed by a **quote**. Thirteen posts assign an imported
+  module, so they were never counted and never checked: "36 covers" about a
+  49-post library. The thirteen looked like posts *without a cover* rather than
+  posts nobody had looked at. Shapes of a value — quoted string vs identifier
+  vs template literal — are where source regexes lose rows.
+
+- **Fix a gate by moving it to the rendered output when you can.** Pointing the
+  caption gate at `structuredCaseStudies.ts` flags ten images, of which four
+  are not rendered as figures and one is a hero. Demanding a figcaption on a
+  hero is "enforced field, no consumer" running backwards. Reading `dist/` for
+  "every `<figure>` with an `<img>` has a non-empty `<figcaption>`" cannot be
+  fooled by data shape — and answers the house rule, which is about what a
+  reader sees.
+
+- **`getBoundingClientRect()` cannot see a stretched link.** A `/blog` card's
+  title link measured 245×25 and read as a sub-44px target. The card already
+  carries an `::after` covering the whole card, so the real hit area is the
+  card — and a pseudo-element is not in the rect. Any target-size sweep will
+  keep re-reporting this fix as un-done. Check for `after:absolute after:inset-0`
+  before believing it.
+
+- **Measure a control after it settles, not while it animates.** "Scroll to
+  top" measured 39×39 at 1440 and is 44×44. The sweep caught it mid
+  `transition-all` as it scaled in. One wait is cheaper than one probe.
+
+- **`alt` with no `=` is `alt=""`.** A sweep testing `'alt=' not in tag`
+  reported 17 images on `/blog` with no alt attribute at all. The HTML
+  serializer writes empty attributes bare, and `alt=""` is the correct value
+  for a decorative card image. Parse attributes; do not substring-match them.
+
+- **CSS cannot reach a JS animation.** `index.css` has three
+  `@media (prefers-reduced-motion: reduce)` blocks, and they were irrelevant to
+  the 86 Framer Motion animations that ignored the setting, because Motion
+  writes transforms as **inline style** — there is no transition whose duration
+  a stylesheet can shorten. `MotionConfig reducedMotion="user"` at the app root
+  is the one-line floor. It keeps opacity on purpose: a transform-only skip
+  would leave content stuck at the `opacity: 0` it was authored to start from.
+
+- **A `<main>` cannot take focus, so a skip link does not skip.** Enter set
+  `location.hash` and left `activeElement` on `<body>`; the next Tab went back
+  into the header. Fixed in the one link rather than on thirteen landmarks.
+  **Test a skip link by pressing Tab after it**, not by checking that it exists.
+
+- **A scroll container that cannot take focus has no keyboard route.** The
+  wide case-study board scrolled 720px inside 375px and arrow keys did nothing.
+  `tabIndex={0}` plus a `role="group"` name. And on touch the scrollbar is
+  hidden until the gesture starts, so a cropped board reads as a rendering
+  fault — the edge fade is the cue, `md:hidden` so it can never veil a board
+  that fits.
+
+- **The research that unblocks a page is not evidence the page is missing.**
+  Growth-backlog item 2 waited three runs for a second signal; two arrived, and
+  the page it wanted — `/services/prototype-to-ship` — had been live the whole
+  time saying "I build and ship the real thing with React, TypeScript". Check
+  production for the answer before building it. Item 2 closed as
+  already-shipped.
+
+- **A cached description of a thing is not the thing.** Four searches concluded
+  the prospect pipeline had no working source. uiuxjobsboard.com's live
+  freelance feed carries 42 non-expired listings, newest 18 hours old. Search
+  snapshots of it are months old and several say "Expired", so a search *about*
+  the board described a dead board. Open the page.
+
+- **`git rm` stages immediately, so the next unrelated `git commit` swallows
+  it.** A `git rm` of `MinimalHero.tsx` early in this run was swept into the
+  skip-link commit — exactly the catch-all-staging failure this repo has a hard
+  rule about, arrived at without ever typing `git add -A`. Caught by reading
+  `git show --stat` on every commit afterwards, and split with `reset --soft`
+  before anything was pushed. **Either `git rm --cached` + commit immediately,
+  or verify `git status` is clean of unrelated staged paths before each
+  commit.**

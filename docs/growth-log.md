@@ -854,3 +854,158 @@ send and must not. Nothing shipped to the website changes that number.
 - **Item 19** (register the typography plugin) — would restyle 49 posts.
 - **Item 10**, positioning half — Hiram's.
 - **Item 2** — still one independent signal short.
+
+## 2026-12-01 (evening) — five growth initiatives; item 2 closes by already existing
+
+No growth *result* is claimed anywhere below. GA4 `G-VYKW0Y9K0T` was confirmed
+on the wire from production again tonight; this loop still cannot read it. See
+`docs/growth-metrics.md`.
+
+### G1. The caption gate had two dead filters and printed a tick for both
+
+Filed here and not only in the design log, because what it was failing to
+enforce is the house rule on the site's strongest commercial evidence.
+
+**Half one — the case studies — had been looking at nothing.** The filter
+selected `src/pages/*CaseStudy.tsx` files whose text contains
+`SimpleCaseStudyPage`. That component was deleted by `9723d03d` ("Restore the
+site to May 18 2026"). **Zero files matched**, so `caseImages` was 0 and every
+build printed *"✓ 0 case-study images … all captioned"*. Third dead-filter
+defect of this class in this repo: `tsc --noEmit` against a solution file,
+`check-image-captions` missing from `package.json`, and now a filter whose
+sentinel string no longer exists.
+
+**Why the obvious fix was wrong.** Pointing it at
+`src/data/structuredCaseStudies.ts` flags **ten** objects under
+`images`/`researchImages` as uncaptioned. Four of those (email-creation-ai) are
+not rendered as `<figure>`s at all and one — `hifi-screens-row.webp` — is that
+study's **hero**. A gate that demands a figcaption on a hero is the
+"enforced field, no consumer" trap running backwards: the field exists, the
+render does not. The rule is about what a reader sees, so it now reads `dist/`:
+every `<figure>` containing an `<img>` on a `/project/*` page must contain a
+non-empty `<figcaption>`. **29 figures across 5 case studies, all captioned** —
+so the rule was being kept by discipline while the gate watched nothing.
+
+**Half two — the covers — silently skipped 13 of 49 posts.** The pattern
+required `coverImage:` followed by a quote. Thirteen posts assign an imported
+module (`coverImage: blogCaseStudyWriting`), never matched, never counted,
+never checked. The gate said "36 covers" about a 49-post library and the
+missing thirteen read as posts without a cover rather than posts nobody had
+looked at. The `coverCaption` lookahead also widened from 2 lines to 6, since
+field order is not fixed.
+
+Those 13 are **reported, not failed**: whether a typographic title card or a
+stock photo should carry a caption is the open decision reserved to Hiram
+(known-open item 1). Failing the build would block every deploy on a question
+an unattended run must not answer. The summary line names what it enforced and
+what it did not — *"29 case-study figure images … all captioned. 36 of 49
+covers captioned (13 open, listed above)"* — because "all captioned" printed
+above a warning that thirteen are not is the same defect as any other
+overclaiming gate.
+
+**Proved it can fail**, as the playbook requires: remove one `<figcaption>`
+from `dist` → exit **1** naming the file and route; restore → exit **0**.
+Registered in `postbuild`, where `dist` exists, and it prints **SKIPPED**
+rather than a tick when run without one.
+
+### G2. Backlog item 2 is closed — the page it asks for has been live all along
+
+Item 2 wanted "a page that answers *a designer who also ships the code*",
+held as *candidate, not approved* since 2026-11-28 pending a second
+independent signal.
+
+**The signal arrived — two of them.** Findem (P8, private store) is a 6-month
+$150–174k UX contract that lists *"Committing UX code polish PRs"* as a duty,
+and a 2026 Upwork listing for a "Lead Product Designer & Front-End Engineer"
+requires shipped production React/Next/TypeScript and asks how the applicant
+uses Claude Code. Different companies, different boards, read off the pages.
+That clears a bar item 15 was right to refuse Contrast UX at.
+
+**And the correct response is not to build the page.** Fetched from production
+tonight, `/services/prototype-to-ship` opens: *"I don't hand off a static file.
+I build and ship the real thing with React, TypeScript, and modern AI
+tooling"*, with chips reading React / TypeScript / Rapid prototyping /
+**Production frontend**, and a meta description of *"From nothing to a live v1
+in six to twelve weeks, designed and built by the same hands … it ends in
+deployed software, not a handoff file."*
+
+That **is** item 2's page. Building a second one would have produced exactly
+the thin duplicate the item's own warning named — *"this must not become a
+second /services hub"* — and split the keyword target between two URLs. Item 2
+closes as already-shipped; the open work is sharpening the page that exists,
+which is a different and much smaller job.
+
+Worth stating plainly because it nearly went the other way: **the research that
+unblocks a page is not evidence that the page is missing.** Check whether the
+answer already ships before building it.
+
+### G3. The prospect pipeline has a working source again
+
+Backlog item 20's first candidate, read live: **uiuxjobsboard.com/design-jobs/
+freelance** carries **42 non-expired contract listings, newest 18 hours old**,
+each with a named company, role, contract and remote status, location and
+often a salary band.
+
+The instructive part is why four searches had missed this. Web-search snapshots
+of that board are months old and several are marked "Expired", so a *search
+about* the board describes a dead board. The live page is a different answer.
+Same family as "a gate on disk is not a gate in the build": a cached
+description of a thing is not the thing.
+
+Three prospects recorded (details in the private store, never here): one
+QUALIFIED at 86, two Not a fit **with the reason written down** — one is a
+brand-identity and illustration brief, which is not what Hiram sells, and one
+requires a Secret Clearance, which is **FLAGGED for Hiram** rather than
+assumed either way. twine.net and woodyjobs.com remain unassessed; one source
+read properly beat three read badly.
+
+### G4. Competitive intelligence — the positioning is right and under-evidenced
+
+Desk research on how independent designers who also ship code position
+themselves in 2026. All `Likely` rather than `Confirmed` — these are listings
+and profiles, which show positioning patterns, not market demand.
+
+- Clients are asking for **proof of shipped production code**, not prototypes.
+  The Upwork listing above requires examples the applicant *both designed and
+  shipped to production*.
+- **Claude Code fluency is turning up as a stated requirement**, which is new.
+- Competing profiles lead with a **live product plus a named stack**. One
+  Contra profile describes designing, building and shipping AI-native products.
+- The job title is unsettled; "Builder" and "Design Engineer" are both in use.
+  No reason to chase either — Hiram's positioning sentence is settled and says
+  the thing without the label.
+
+**The gap this exposes is evidence placement, not positioning.** Five live
+products back the claim — firelion.me, catchbuddy.fit, herbalink.live,
+stips.bet, ringrival.today — and `/services/prototype-to-ship` is where a buyer
+arrives to test it. Whether that page names them is the next thing to check.
+Logged to `docs/growth-backlog.md` as item 21, not done tonight: it is a copy
+decision on a commercial page at the end of a long run.
+
+### G5. Deterministic checks after a 7-commit batch
+
+- `seo_audit_all_routes.py`: 67 routes, **0 problems**, 0 missing OG fields, 0
+  shared OG cards.
+- **llms.txt ↔ sitemap: 67 ↔ 67, 1:1 in both directions**, and every one of
+  the 67 llms.txt links resolves to a built page. The reverse direction is the
+  one worth keeping, given that this file once advertised 2 of 5 case studies
+  and then a download that did not exist.
+- `check-content-dates`: 51 routes, **0** where git is newer than declared.
+- `check-internal-links`: 67 pages, no dead links, no dead anchors.
+- `check-prose-integrity`: 49 post bodies match their source text.
+- `capture-bodies`: **67/67** routes captured after the markup change, then
+  rebuilt. The hero scroller's new `role="group"` and label are confirmed
+  present in the prerendered body for `/project/email-creation-ai`.
+
+**One checker artefact worth recording**, because it is the fourth of its kind
+in two days: the first llms.txt check reported **1 link against 67 sitemap
+locs** and a 66-route discrepancy. llms.txt uses markdown links with relative
+paths (`[Home](/)`), and the regex wanted absolute URLs. A checker that finds
+1 of 67 is describing itself. Count the rows, then believe the rows.
+
+### Status of the pipeline, unchanged and worth repeating
+
+**Messages sent: 0. Responses: 0. Discovery calls: 0. Proposals: 0. Clients:
+0.** Three drafts are READY FOR REVIEW and cannot move without Hiram. This loop
+does not send and must not. Nothing shipped to the website tonight changes that
+number, and seven UI/UX fixes are not a growth result.

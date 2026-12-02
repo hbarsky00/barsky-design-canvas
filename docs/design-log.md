@@ -3706,3 +3706,165 @@ posts in one unreviewed change. Backlog item 19, Hiram's call.
   which answers with the whole body and ignores `Range`, so the video element
   waits. **A test-harness artefact, not a site defect** — Netlify serves ranges.
   Worth knowing before someone "fixes" the page.
+
+## 2026-12-01 (evening) — CRAFT + FLOW — four reader-facing fixes and three dead gates
+
+Seven improvements, one commit each. Morning's six commits are in the same push.
+
+**The run's shape, and why it is seven rather than ten.** A 15-route sweep at
+375/768/1440 (overflow, target size, upscaled images, clipped text, heading
+order, h1 count) produced **45 measured rows and zero real visual defects** —
+every hit triaged to a checker artefact, listed below. Contrast at 375 and
+1440 across 13 routes: clean. Ambiguous link text across all 67 pages: clean.
+Images missing width/height across all 67 pages: zero. After ~40 runs of this
+loop the cheap visual defects are gone, so the honest count is seven, and
+padding it would have meant churning stable components. Per the playbook: ship
+what is real, say why the rest was not worth it.
+
+### 1. The skip link skipped nothing (`e282947c`)
+
+The first Tab stop on every page of this site did not work. Pressing Enter set
+`location.hash` to `#main-content` and left `document.activeElement` on
+`<body>`, because a fragment jump only moves focus to an element that **can
+take focus** and a `<main>` cannot. The next Tab therefore went straight back
+into the header nav — four of the ~7 links the skip link exists to bypass were
+still in the way. WCAG 2.4.1 in letter, not in practice.
+
+| route | before Enter | after Enter (before) | after Enter (now) |
+|---|---|---|---|
+| `/` | A "Skip to main content" | `BODY` | `MAIN#main-content` |
+| `/project/herbalink` | same | `BODY` | `MAIN#main-content` |
+| `/blog/taste-is-the-whole-job` | same | `BODY` | `MAIN#main-content` |
+
+Tab 2 now lands inside the content on all three ("See My Work", "View the live
+site", "Home" breadcrumb). Fixed in the link, not by adding `tabIndex={-1}` to
+all **thirteen** `#main-content` landmarks — one handler covers every page and
+every page added later.
+
+### 2. 86 animations never asked whether the reader wanted motion (`bd1d6449`)
+
+`prefers-reduced-motion` was honoured in **eleven** components through
+`useReducedMotion()` and ignored by the other **86** `initial={{ … }}`
+animations, because Framer Motion does not consult the setting unless asked.
+
+Measured with Chrome emulating `reduce`: whole `<section>`s on `/` and
+`/services` mounted at `opacity: 0, translateY(20px)` and animated in; the
+header arrived from `translateY(-97px)`.
+
+**The CSS blocks could never have caught this.** `index.css` has three
+`@media (prefers-reduced-motion: reduce)` rules and they are irrelevant here —
+Motion writes transforms as *inline style*, so there is no transition whose
+duration a stylesheet can shorten. This is the "declared is not rendered"
+family again, from the other side: the site declared it respected the setting
+in CSS and did not.
+
+`MotionConfig reducedMotion="user"` is the one-line form of the per-component
+check. Transforms dropped for readers who asked; **opacity kept**, which is the
+point — content still fades in rather than sticking at the `opacity: 0` it was
+authored to start from.
+
+| route, `reduce` on | in-flight animations before | after |
+|---|---|---|
+| `/services` | 4 | 1 |
+| `/blog` | 2 | 1 |
+| `/` | 3 | 3 |
+
+The single remainder on `/services` and `/blog` is a statically muted
+paragraph at `opacity: 0.70` with `transform: none` — not an animation.
+**`/` is unchanged and that is correct**: its two residual entries are the
+header in its by-design hidden state over the hero, and a `whileInView`
+section that has not been scrolled to yet. Neither is a transform animation
+Motion can skip, and the second is the same reveal behaviour
+`check-visible-content` now documents.
+
+### 3. Half the ManuscriptRx hero was unreachable without a pointer (`da4a3578`)
+
+The 3:1 product board renders **720px wide inside a 375px window** and scrolls
+sideways. Keeping it legible rather than shrinking it is the right call and is
+not what changed. Two things were missing from it.
+
+- **No keyboard route.** A scroll container is only keyboard-scrollable if it
+  can take focus. It could not, so arrow keys did nothing and 345px of the hero
+  had no keyboard access at all (WCAG 2.1.1). `tabIndex={0}` with
+  `role="group"` and a name from the image's own alt: measured `scrollLeft`
+  **0 → 240** on six ArrowRight presses.
+- **Nothing said it scrolled.** A touch device hides the scrollbar until the
+  gesture starts, so a cropped board reads as a rendering fault rather than an
+  invitation. A right-edge fade is the cue — `pointer-events-none` so it cannot
+  eat the swipe, `md:hidden` so it can never veil a board that fits. Verified
+  `display: none` at 1440, where `scrollWidth === clientWidth` (1216 = 1216).
+
+Known cost, recorded rather than hidden: a tab stop on desktop that does not
+scroll. Cheaper than 345px of unreachable hero.
+
+### 4. Footer links asked the screen's width whether the reader had a mouse (`3ca59560`)
+
+`min-h-11 lg:min-h-6` — 44px up to 1024px, 24px above. `lg:` is a **width**
+query standing in for "has a pointer", and a 1024px touch tablet in landscape
+or any touchscreen laptop got 24px rows. One `@media (pointer: coarse)` rule
+asks the actual question; mouse users keep the compact footer.
+
+Carried as a known-open item since 2026-11-27 and deferred twice as "real but
+narrow". It was one rule.
+
+**Stated separately, because the playbook insists on it:** 24px rows with
+`space-y-3` **pass** WCAG 2.5.8 via the spacing exception — 36px between target
+centres against a 24px requirement. This is the site's own 44px preference, not
+a compliance failure. Those are different sentences.
+
+### 5–7. Three gates, and what they were actually measuring
+
+- **`check-image-captions` had two dead filters and printed a tick for both**
+  (`95f64145`). Its case-study half selected `src/pages/*CaseStudy.tsx`
+  containing the string `SimpleCaseStudyPage` — **deleted by `9723d03d`**
+  ("Restore the site to May 18 2026"). Zero files matched, so it reported
+  "0 case-study images … all captioned" on every build. Its cover half matched
+  `coverImage:` followed by a **quote**, and thirteen posts assign an imported
+  module, so it counted 36 covers on a library of 49 and the missing thirteen
+  looked like posts without a cover.
+- **`check-visible-content` claimed the site and measured the snapshot**
+  (`01c0fa6b`). Wording only; backlog item 18.
+
+Full reasoning for both is in `docs/growth-log.md` under this date, since the
+caption rewrite is where the interesting measurement lives.
+
+### Triaged to artefact — six findings that were not findings
+
+Each cost a probe, and each is a trap worth not re-walking:
+
+1. **"Skip to main content" measured 1×1 and flagged as a sub-44px target on
+   every route.** It is `sr-only` until focused. Measuring it unfocused
+   measures a state no user is in — the `.focus()`-versus-`Tab` lesson in a new
+   costume.
+2. **"Scroll to top" measured 39×39 at 1440.** It is **44×44**; the sweep
+   caught it mid-`transition-all` as it scaled in. Measure a control after it
+   settles.
+3. **A `/blog` card's only link measured 245×25.** The card already carries a
+   stretched `::after` covering the whole card, so the real hit area is the
+   card. **`getBoundingClientRect()` does not include a pseudo-element** — a
+   bounding rect cannot see a stretched link, so this class of fix always looks
+   un-done to a sweep.
+4. **`<h2>`s at 1×1 with their text clipped on the case studies.** They are
+   `sr-only` landmark headings ("Overview Section", "Research Section"). The
+   probe truncated the class list at 70 characters and cut `sr-only` off the
+   end. Print the whole class attribute.
+5. **17 images "with no `alt` attribute at all" on `/blog`.** They carry bare
+   `alt`, with no `=` — which HTML parses as `alt=""`, the correct value for a
+   decorative card image. `'alt=' not in tag` is the wrong test; the serializer
+   writes empty attributes without the equals sign.
+6. **`line-clamp` paragraphs and `sr-only` spans reported as "clipped text".**
+   Deliberate truncation and a 1px live region. `overflow: hidden` with
+   `scrollHeight > clientHeight` describes both a bug and two normal patterns.
+
+### Measured clean, and recorded as a result
+
+- 15 routes × 3 viewports: no horizontal overflow, no upscaled images, one
+  `h1` per page, no heading-order breaks. The one overflow hit
+  (`hifi-screens-row.webp` at 740px on a 375px viewport) is improvement 3's
+  deliberate scroller, not a layout bug.
+- Contrast: clean at 375 and 1440 across 13 routes, before and after the fade
+  was added.
+- Ambiguous or duplicated link text across all 67 built pages: **zero**. No
+  "learn more", no "click here", and no case of one link text pointing at two
+  destinations.
+- Images missing `width`/`height` across all 67 pages: **zero**.

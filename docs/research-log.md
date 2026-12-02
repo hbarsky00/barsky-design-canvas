@@ -1275,3 +1275,98 @@ sentence, which this loop does not have.
    this log is desk research or a deterministic check — but "no analytics" and
    "no key" are different problems with different fixes, and only one of them
    is Hiram's to unblock. Full detail in `docs/growth-metrics.md`.
+
+## 2026-12-01 (evening) — RESEARCH — what buyers of "designer who ships code" ask for
+
+Desk research only. Every claim below is labelled and carries a URL and a read
+date. No participants, no interviews, nothing recruited.
+
+### Confirmed — a live, dated prospect source exists again
+
+**uiuxjobsboard.com/design-jobs/freelance**, read 2026-12-01: 42 non-expired
+contract listings, newest **18 hours old**, each with a named company, role,
+contract and remote status, location and often a salary band.
+- https://uiuxjobsboard.com/design-jobs/freelance (read 2026-12-01)
+
+This matters as a *method* finding more than a source finding. Four general
+searches across 2026-11-29 and 2026-12-01 concluded no such source existed.
+Search snapshots of this board are months old and several are marked
+"Expired", so the searches were describing a dead board. The live page
+disagreed. **When a search says a source is dead, open the source.**
+
+### Confirmed — clients are asking for shipped code, not prototypes
+
+Read off the postings, not off search summaries. The distinction matters here
+because the 2026-11-30 run correctly caught itself inferring "production code"
+from a summary of the Contrast UX listing, which does not say it.
+
+- **Findem**, Senior UX Designer, 6-month contract, $150,000–$174,000, remote
+  US: duties include *"Committing UX code polish PRs (front-end polish only —
+  no back-end code or API contracts)"* and *"design and ship new agentic
+  patterns, defining how users direct, review, and collaborate with AI agents
+  inside their daily workflows."*
+  https://uiuxjobsboard.com/job/1659726-remote-united-states-senior-ux-designer
+  (read 2026-12-01; posted 29d ago, may be filled)
+- **Upwork**, "Lead Product Designer & Front-End Engineer", 2026: requires
+  shipped production React/Next/TypeScript — examples the applicant *both
+  designed and shipped* — and asks the applicant to explain how they use
+  **Claude Code**.
+  https://www.upwork.com/freelance-jobs/apply/Lead-Product-Designer-Front-End-Engineer_~022064509130799082103/
+  (read 2026-12-01)
+
+Two independent sources, two companies, both naming code as part of a design
+engagement. This is the second and third signal growth-backlog item 2 was
+waiting for, and it is a stronger kind of signal than the earlier ones: a
+budget and a named duty rather than a forum comment.
+
+### Likely — proof is expected to be a live product with a named stack
+
+Competing independent designers and design engineers lead with a shipped
+product and the stack behind it rather than with process. One Contra profile
+describes designing, building and shipping AI-native products; several Twine
+and Toptal profiles frame the offer as brief-to-launch.
+- https://contra.com/community/CalvKWqC-about-the-product-designer-and-engineer (read 2026-12-01)
+- https://www.twine.net/find/product-designers (read 2026-12-01)
+
+`Likely`, not `Confirmed`: these are self-authored profiles, which show what
+designers *think* buyers want. One self-reported "40% reduction in iteration
+time" was seen on such a profile and is **not** repeated as evidence of
+anything — it is exactly the kind of unsourced number this site spent two
+honesty passes removing.
+
+### Hypothesis — the job title is unsettled and not worth chasing
+
+"Design Engineer", "Builder" and "Product Designer who codes" are all in use,
+with at least one practitioner publicly splitting the difference. Hiram's
+settled positioning sentence says the thing without needing the label, so
+there is no action here. Recorded so a later run does not treat a trend in
+titles as a reason to touch positioning.
+
+### Checked our own claims against reality, not against the repo
+
+- `/services/prototype-to-ship` fetched from **production**: it already makes
+  the exact claim backlog item 2 wanted a new page for — *"I don't hand off a
+  static file. I build and ship the real thing with React, TypeScript, and
+  modern AI tooling"*, chips including **Production frontend**, meta
+  description ending *"it ends in deployed software, not a handoff file."* Item
+  2 closed as already-shipped. The research that unblocks a page is not
+  evidence the page is missing.
+- GA4 `G-VYKW0Y9K0T` confirmed on the wire from production again. Still
+  unreadable by this loop; the gap is credentials, not instrumentation. This
+  note has now been re-tested rather than carried, as the playbook requires.
+- Homepage HTTP 200. No dates, counts or "now"/"currently" copy changed
+  tonight, so no date drift was introduced; `check-content-dates` reports 51
+  routes and **0** where git is newer than declared.
+
+### Open, handed to Hiram
+
+1. **Does `/services/prototype-to-ship` name the five live products?** Backlog
+   item 21. The research above says a live product with a named stack is the
+   proof buyers look for, and that page is where they arrive to test the claim.
+   Not touched tonight — it is a copy decision on a commercial page.
+2. **Does Hiram hold a Secret Clearance?** A 1099 Product Designer contract at
+   Red Cell Partners matches the DAE Search and Business Management work
+   closely and is gated on one. Recorded as blocked rather than rejected,
+   because an unattended run must not assume either way.
+3. **There is still no CV** in the repo or the growth store, and it blocks two
+   of the three ready drafts.

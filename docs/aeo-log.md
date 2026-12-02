@@ -1539,3 +1539,37 @@ from the build. Match on `<script[^>]*application/ld\+json[^>]*>`.
 - No AI-search observation queries were run. This session has no connector to
   ChatGPT, Perplexity or Copilot; a "we appeared / we did not" line would be
   invented. **Recorded as not-run, not as a null result.**
+
+## 2026-12-01 (evening) — FINDABILITY — deterministic sweep after a 7-commit batch
+
+No lever taken; no AEO change shipped. Recorded because a quiet run and a dead
+run have to look different, and because three of these had never been measured
+in the same pass.
+
+- `seo_audit_all_routes.py`: **67 routes, 0 problems.** 0 missing `og:title`,
+  0 missing `og:description`, 0 missing `twitter:image`, **0 shared OG cards**.
+- **llms.txt ↔ sitemap: 67 ↔ 67, 1:1 in both directions**, and all 67 llms.txt
+  links resolve to a built page. Worth keeping the reverse direction: this file
+  once advertised 2 of 5 case studies, then a download that did not exist.
+- `check-content-dates`: 51 routes, **0** where git is newer than declared.
+- `check-internal-links`: 67 pages, no dead links, no dead anchors.
+- `capture-bodies`: **67/67** after the hero-scroller markup change, then
+  rebuilt. The new `role="group"` and its label are confirmed in the
+  prerendered body for `/project/email-creation-ai` — checked in `dist/`, not
+  assumed, because a markup-only change that skips capture is the one defect no
+  gate on this site catches.
+
+**One AEO-relevant side effect of tonight's UI work**, recorded so it is not
+rediscovered as a change of unknown origin: the case-study wide-board hero now
+renders an extra wrapper `<div>`, a `role="group"` with an `aria-label` derived
+from the image's own alt text, and a decorative `aria-hidden` gradient. The
+label adds crawlable text to one route (`/project/email-creation-ai`); the
+gradient adds none. No heading, no landmark and no schema changed — 0 schema
+problems before and after.
+
+**Checker artefact worth recording, the fourth in two days.** The first
+llms.txt check reported **1 link against 67 sitemap locs**. llms.txt uses
+markdown links with relative paths — `[Home](/)` — and the regex wanted
+absolute URLs. A checker that finds 1 of 67 is describing itself, which is the
+same shape as the canvas `measureText` run that condemned 125 of 132 route
+pairs. **Print the row count, then believe the rows.**

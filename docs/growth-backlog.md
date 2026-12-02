@@ -24,6 +24,37 @@ written to people who design and build for a living — is deliberately excluded
 the commercial surface and the commercial surface is where a buyer converts.
 The fix is not more posts.
 
+## 2. ~~A page that answers "a designer who also ships the code"~~ CLOSED 2026-12-01 (evening)
+
+**Closed because the page already exists, and the evidence bar was cleared on
+the same evening — in that order of importance.**
+
+`/services/prototype-to-ship`, fetched from production 2026-12-01, opens *"I
+don't hand off a static file. I build and ship the real thing with React,
+TypeScript, and modern AI tooling"*, chips React / TypeScript / Rapid
+prototyping / **Production frontend**, meta description *"From nothing to a
+live v1 in six to twelve weeks, designed and built by the same hands … it ends
+in deployed software, not a handoff file."* That is this item's brief. Building
+a second page would have produced the thin duplicate the item's own warning
+named and split the keyword target across two URLs.
+
+The evidence bar also cleared, which is why this is a close and not a
+deferral. Two independent signals, both read off the page rather than a search
+summary: **Findem** (P8, private store) — a 6-month $150–174k UX contract
+listing *"Committing UX code polish PRs"* as a duty — and a 2026 **Upwork**
+listing for a "Lead Product Designer & Front-End Engineer" requiring shipped
+production React/Next/TypeScript and asking how the applicant uses Claude
+Code. Item 15 was right to refuse Contrast UX; these are a different kind of
+signal.
+
+**Lesson worth more than the item:** the research that unblocks a page is not
+evidence that the page is missing. Check whether the answer already ships.
+
+Remaining work moved to **item 21** (does that page name the five live
+products?).
+
+<details><summary>Original entry, kept for the record</summary>
+
 ## 2. A page that answers "a designer who also ships the code"
 
 **Evidence:** the settled positioning is exactly this, and five live products
@@ -37,6 +68,8 @@ contracts because it could not find one person.
 not demand data. Needs either a second independent signal or Search Console
 access before a page is built. Check `docs/keyword-map.md` first — this must
 not become a second `/services` hub.
+
+</details>
 
 ## 3. ~~Four service titles are leaving SERP width unused~~ CLOSED 2026-11-29
 
@@ -410,6 +443,16 @@ currently reach 44px by hand (`min-h-[44px] -my-3` in the breadcrumbs,
 `h-11 w-11` on the menu button), or delete it. Leaving a named utility that
 nothing uses is how the next reader mistakes it for the convention.
 
+## 18. ~~`check-visible-content.mjs` says more than it measures~~ CLOSED 2026-12-01 (evening)
+
+Wording narrowed to its evidence in `01c0fa6b`. It now reads *"68 prerendered
+bodies, nothing shipped at opacity 0 (13 self-checks passed). Does not measure
+the hydrated DOM, where scroll reveals start at opacity 0."* The hydrated DOM
+is left an open question rather than an answered one. As predicted, the wording
+was the whole fix.
+
+<details><summary>Original entry, kept for the record</summary>
+
 ## 18. `check-visible-content.mjs` says more than it measures
 
 Its line reads *"68 pages, nothing shipped at opacity 0"*. Measured tonight on
@@ -427,6 +470,8 @@ supports is how a later run concludes the site has no reveal-dependent content
 and stops checking. Either narrow the wording to what it measures
 ("prerendered bodies: nothing at opacity 0") or extend it to the hydrated DOM.
 Cheap either way; wording alone is five minutes.
+
+</details>
 
 ## Added 2026-12-01 (morning)
 
@@ -489,3 +534,84 @@ directory pages:** uiuxjobsboard.com (freelance and remote feeds), twine.net
 (dated daily, per-project rates), woodyjobs.com. None evaluated for quality
 yet; that is the next prospect run's first job, not a conclusion.
 
+
+
+---
+
+## Added 2026-12-01 (evening)
+
+## 16 and 20 — status corrections
+
+**Item 16** (`/services` and `/about` at 103–107 cpl) was **closed by the
+2026-12-01 morning run**, which capped every page type to the `max-w-measure`
+53ch token. `/services` went 116 → 74, `/about` 118 → 67. Measured again that
+morning: all 60 measurable routes at or under 80 characters a line at both 1440
+and 768, worst on the site 78. The entry above predates the fix; it is closed.
+
+**Item 20** (the prospect pipeline's main source no longer exists) is
+**half-closed**. uiuxjobsboard.com/design-jobs/freelance was read live
+2026-12-01 and carries 42 non-expired contract listings, newest 18 hours old,
+each with a named company, role, type, location and often a salary band. It is
+adopted as the replacement source. twine.net and woodyjobs.com remain
+unassessed; one source read properly beat three read badly.
+
+Worth recording about *how* it was found: web-search snapshots of that board
+are months old and several say "Expired", so four searches had described a dead
+board. The live page is a different answer. A cached description of a thing is
+not the thing.
+
+## 21. Does `/services/prototype-to-ship` name the five live products?
+
+**Evidence (2026-12-01):** that page is the answer to closed item 2 — "a
+designer who also ships the code" — and it is where a buyer arrives to test the
+claim. Desk research the same evening found that competing independent
+designers lead with **a live product plus a named stack**, and that clients are
+asking for proof the applicant *both designed and shipped* the thing (a 2026
+Upwork listing requires exactly that, and asks about Claude Code fluency).
+
+Hiram has five live products — firelion.me, catchbuddy.fit, herbalink.live,
+stips.bet, ringrival.today — which is the strongest available proof of that
+specific claim, and the question is whether the page carrying the claim cites
+them.
+
+**Not done tonight.** It is a copy decision on a commercial page at the end of
+a seven-commit run, and the page's copy may be settled. Two steps, in order:
+1. Read what the page already says and cites. The claim may be evidenced
+   already, in which case this closes like item 2 did.
+2. If it is not, adding links to live products is additive and low-risk — but
+   verify each one is up first (the playbook requires it before citing a count,
+   and a case-study claim can go stale with nobody editing it).
+
+## 22. The five case studies' related-work links form two disconnected rings
+
+**Evidence (measured on `dist/`, inside `<main>`, 2026-12-01 evening):** every
+case study offers exactly **one** sibling, and the adjacency is two closed
+cycles rather than one ring:
+
+```
+herbalink → catchbuddy → herbalink                            (closed 2-cycle)
+dae-search → business-management → email-creation-ai → dae-search  (closed 3-cycle)
+```
+
+A reader who lands cold on `/project/herbalink` from search — which is how most
+visitors arrive, per the relationship-design playbook — can reach catchbuddy
+and then only herbalink again. Three of the five case studies are unreachable
+from either of those two pages by the on-page next step.
+
+**Deliberately not changed, and this is a hold with a reason.** The adjacency
+in `SingleCaseStudyPreview.tsx` is hand-authored with its rationale written
+beside it: pairings are *by the problem, not the industry* ("trust between
+strangers is the product", "enterprise internal tooling", "workflow and
+approval gates"). Overwriting an editorial judgement to satisfy a graph
+property is the wrong trade for a scheduled run, and the header's
+`/#case-studies` link means this is a weak loop, not a dead end.
+
+**The honest option, for Hiram:** a single Hamiltonian cycle over all five
+keeps three of the five existing pairings and changes two —
+`catchbuddy → dae-search` and `email-creation-ai → herbalink` — so every study
+is reachable from every other. It costs two of the five stated problem-pairings.
+Alternatively show two siblings instead of one, which costs nothing editorially
+but dilutes a section deliberately built spare.
+
+This is also an internal-link-equity point, not only a reader-path one: two of
+five case studies currently receive on-page links from one page each.
