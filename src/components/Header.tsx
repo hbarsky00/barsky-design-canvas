@@ -52,9 +52,34 @@ const Header: React.FC = () => {
     <>
       {/* Skip link — WCAG 2.4.1 Bypass Blocks (Level A). Every page opened with
           ~7 nav links before any content, with no way past them by keyboard.
-          Visually hidden until it takes focus, which is the first Tab stop. */}
+          Visually hidden until it takes focus, which is the first Tab stop.
+
+          The link existed and still skipped nothing. Measured on three routes
+          (2026-12-01 evening): Tab lands here, Enter sets `location.hash` to
+          `#main-content` — and `document.activeElement` is still `<body>`,
+          because a `<main>` is not focusable and a fragment jump only moves
+          focus to an element that *can* take it. The very next Tab therefore
+          went back into the header nav. Four of the ~7 links it exists to
+          bypass were still in the way.
+
+          Fixed here rather than by adding `tabIndex={-1}` to all thirteen
+          `#main-content` landmarks: one handler covers every page and any page
+          added later. `href` stays for the no-JS case and for the visible
+          URL. `tabIndex = -1` makes the landmark programmatically focusable
+          without putting it in the tab order; the outline is suppressed
+          because `<main>` is not a control and a ring around the whole page
+          reads as a rendering fault rather than a cue. */}
       <a
         href="#main-content"
+        onClick={(event) => {
+          const main = document.getElementById('main-content');
+          if (!main) return;
+          event.preventDefault();
+          main.tabIndex = -1;
+          main.style.outline = 'none';
+          main.focus();
+          main.scrollIntoView({ block: 'start', behavior: 'auto' });
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100]
                    focus:rounded focus:bg-background focus:px-4 focus:py-2
                    focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg"
