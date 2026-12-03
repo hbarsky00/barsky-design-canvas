@@ -83,8 +83,29 @@ const BlogPreview: React.FC<BlogPreviewProps> = ({
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {recentPosts.map(post => <article key={post.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <Link to={`/blog/${post.slug}`} className="block aspect-video w-full overflow-hidden bg-gray-100">
-                <img {...imgDims(post.coverImage)} src={post.coverImage} alt={post.title} className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" loading="lazy" />
+              {/* Each card already links to the post twice: here, and in the
+                  "Read More" link below whose accessible name is
+                  "Read More: <title>". With `alt={post.title}` this thumbnail
+                  link's name was the bare title, so a screen-reader user met
+                  the same destination as two adjacent links with two different
+                  names, and heard the title three times per card (image link,
+                  heading, Read More) — three cards on the homepage and three on
+                  /contact.
+
+                  BlogLanding's identical card had already decided this:
+                  `alt=""`, thumbnail decorative, the title carrying the one
+                  link. Two components rendering the same card disagreed on the
+                  same question; measured 2026-12-02 (evening).
+
+                  Resolved the W3C way for a redundant link beside a text link
+                  to the same resource: taken out of the accessibility tree and
+                  out of the tab order, so it stays a mouse affordance and stops
+                  being a second announcement. `aria-hidden` and `tabIndex={-1}`
+                  go together — aria-hidden alone on something focusable is its
+                  own defect, and this run fixed the mirror image of that in
+                  the case studies. */}
+              <Link to={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1} className="block aspect-video w-full overflow-hidden bg-gray-100">
+                <img {...imgDims(post.coverImage)} src={post.coverImage} alt="" className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" loading="lazy" />
               </Link>
               
               <div className="p-4 md:p-6">
