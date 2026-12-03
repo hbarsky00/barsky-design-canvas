@@ -6,7 +6,6 @@ import Navigation from "./header/Navigation";
 
 import ProfileAvatar from "./header/ProfileAvatar";
 import { useLocation, Link } from "react-router-dom";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -21,11 +20,23 @@ const Header: React.FC = () => {
     toggleMobileMenu,
     isLinkActive,
   } = useHeaderNavigation();
-  const isMobile = useIsMobile();
 
+  /* Two dead things removed 2026-12-02 (evening).
 
-  // Show logo when: not on homepage (immediate) OR on homepage after scrolling past hero
-  const shouldShowLogo = true;
+     `const isMobile = useIsMobile()` was read by nothing in this file — grep
+     for `isMobile` found only `isMobileMenuOpen` and the prop passed to
+     MobileMenu. `useIsMobile` subscribes to a width media query and sets state
+     on every crossing of the breakpoint, so this was a resize listener and a
+     re-render per crossing, feeding a variable no JSX consulted. It is also
+     the exact shape of the footer defect found on 2026-12-01: asking the
+     screen's width a question the layout answers in CSS.
+
+     `const shouldShowLogo = true` with a comment describing a condition —
+     "not on homepage (immediate) OR on homepage after scrolling past hero" —
+     that the value had stopped expressing. The logo is unconditional; the
+     header it sits in is what hides. A constant that is always true, guarding
+     JSX, under a comment that says otherwise, is how the next reader comes to
+     believe a behaviour the site does not have. */
 
   // Hide header on homepage until scrolled past hero
   const shouldShowHeader = !isHomePage || isScrolledPastHero;
@@ -104,11 +115,9 @@ const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("flex justify-between items-center", "h-16 sm:h-18")}>
           <div className="flex items-center justify-start min-w-0 flex-1">
-            {shouldShowLogo && (
-              <div className="transition-opacity duration-300">
-                <ProfileAvatar />
-              </div>
-            )}
+            <div className="transition-opacity duration-300">
+              <ProfileAvatar />
+            </div>
           </div>
 
           <Navigation 
