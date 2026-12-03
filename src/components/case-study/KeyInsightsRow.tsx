@@ -114,8 +114,17 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
-              className="group h-full bg-white border border-border rounded-[20px] p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-200 focus-within:ring-2 focus-within:ring-primary/20 focus-within:outline-none"
-              tabIndex={0}
+              /* `tabIndex={0}` removed 2026-12-03. Walking Tab down
+                 /project/herbalink put focus on these three cards (stops
+                 16-18) and on Multiple iterations' four (21-22 and past the
+                 probe's end) — seven stops a study on text that does nothing
+                 when activated. Two of them were still at opacity 0, before
+                 the scroll reveal. A card of prose is content, not a control:
+                 a screen reader reads it in document order either way, and
+                 role="article" with a name still lets one jump between them.
+                 The `focus-within:` ring went with it — nothing inside these
+                 cards can take focus, so it could never match. */
+              className="group h-full bg-white border border-border rounded-[20px] p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-200"
               role="article"
               aria-labelledby={`insight-${insight.number}-title`}
             >
