@@ -1,15 +1,107 @@
 # Google Business Profile — Barsky Design
 
-Everything below is drafted and ready to paste. Google cross-references a
-profile against the website it points at, so every field here is taken from
-copy already published on barskydesign.pro rather than written fresh for the
-listing. Nothing is invented.
+> ## THE PROFILE ALREADY EXISTS. DO NOT CREATE A SECOND ONE.
+>
+> Read 2026-12-03 straight off the Google Business Profile API through the
+> Supermetrics MCP. One location, live since **2021**:
+>
+> | | |
+> |---|---|
+> | Location ID | `105505217455756174539_3688600392669799219` |
+> | Account group | Hiram Barsky |
+> | Maps listing | https://maps.google.com/maps?cid=2899520852231886467 |
+> | Status | Open |
+>
+> This document was written as a setup script on 2026-11-19, on the strength of
+> a memory note that listed the profile as never created. That note was wrong,
+> and so was what I told Hiram. **It is now a correction checklist.** Creating a
+> duplicate listing for a service-area business is a suspension risk, so the
+> create flow below is struck out, not followed.
+>
+> ~~Create it at: https://business.google.com/create~~
 
-**Create it at:** https://business.google.com/create
+## The only field that is actually wrong
 
-**What only you can do:** the account creation, the street address used for
-verification, and the verification itself (video walkthrough or postcard).
-Everything else is below.
+The profile's Website field reads:
+
+```
+http://barsky.design/
+```
+
+It should read:
+
+```
+https://barskydesign.pro/
+```
+
+Two faults in one field, and they compound. `barsky.design` is the **retired**
+domain — it does nothing now but 301 to `barskydesign.pro`. And the scheme is
+`http`, which adds an HTTPS upgrade hop in front of that. So every person who
+clicks through from the Maps listing walks an `http://barsky.design/` →
+`https://barsky.design/` → `https://barskydesign.pro/` chain to reach a site
+that has been the live one since 2026-11-12.
+
+This was asked for on 2026-11-11 and never done. It is the single highest-value
+click available on this project, and only Hiram can make it: Google will not
+accept a Website change through any API available here.
+
+## What the profile already gets right
+
+Verified against the API on 2026-12-03 — do not "fix" these, they match:
+
+| Field | Live value | Verdict |
+|---|---|---|
+| Name | `Barsky Design` | correct, no keyword stuffing |
+| Primary category | `Website designer` | correct |
+| Additional category | `Graphic designer` | correct |
+| Business type | Service only in the surrounding area | correct for an SAB |
+| Primary phone | `(201) 668-4754` | matches site schema + footer |
+| Address locality | *(hidden)* | correct for an SAB |
+| Opening year | 2021 | — |
+| Description | 740 chars, already written | correct |
+| Hours | Mon–Fri 09:00–17:00, Sat 12:00–17:00 | **real, not a placeholder** |
+| Attributes | LGBTQ-friendly, LinkedIn URL, appointments not required | set |
+
+The hours finding retired an open question. Section 6 of this document used to
+label its hours a PLACEHOLDER and memory carried a to-do to mirror them into
+schema "once real hours are set". They were already set. They are now mirrored
+into the `LocalBusiness` block in `index.html` as `openingHours`, verbatim —
+**if they change in GBP, change them there too.**
+
+That same commit added `hasMap` pointing at the Maps CID above. The website and
+the Maps listing had been two unrelated entities in Google's eyes; that is the
+edge between them.
+
+## What is missing, in order of value
+
+1. **Zero photos.** `media_total_count` is null. A listing with no imagery gets
+   passed over, and two files are already in the repo and sized for it:
+   `public/logo.png` and `public/images/hiram-barsky-headshot.webp`. See §9.
+2. **Zero reviews.** `total_review_count` is null. Reviews are the strongest
+   ranking factor in the map pack that is still unused here.
+
+## What the numbers say about the profile today
+
+Last 90 days, from the GBP Performance API:
+
+| Metric | Value |
+|---|---|
+| Total views | 154 (83 Maps, 71 Search) |
+| **Total actions** | **1** |
+| Website clicks | 1 |
+| Phone calls | 0 |
+| Bookings | 0 |
+
+154 people saw the listing in a quarter and one of them did anything. With no
+photos, no reviews, and a Website field pointing at a dead domain, that is the
+expected result rather than a surprise — which is why the three items above are
+worth more than any further on-site work.
+
+---
+
+**What only you can do:** the Website field correction, the photo uploads, and
+asking past clients for reviews. Everything else below is reference for fields
+that are already correct.
 
 ---
 
@@ -119,27 +211,35 @@ structured data. All four now agree.
 
 ---
 
-## 6. Hours
+## 6. Hours — ALREADY SET, NOTHING TO DO
 
-Set **Open with main hours** rather than leaving it blank; a profile with no
-hours is ranked and displayed worse.
+Read off the profile 2026-12-03. These are the live values:
 
 ```
-Monday    9:00 AM – 6:00 PM
-Tuesday   9:00 AM – 6:00 PM
-Wednesday 9:00 AM – 6:00 PM
-Thursday  9:00 AM – 6:00 PM
-Friday    9:00 AM – 6:00 PM
-Saturday  Closed
+Monday    9:00 AM – 5:00 PM
+Tuesday   9:00 AM – 5:00 PM
+Wednesday 9:00 AM – 5:00 PM
+Thursday  9:00 AM – 5:00 PM
+Friday    9:00 AM – 5:00 PM
+Saturday  12:00 PM – 5:00 PM
 Sunday    Closed
 ```
 
-**These are a placeholder, not a fact.** The site deliberately publishes no
-opening hours — there is a comment in `index.html` saying inventing hours for a
-remote practice is worse than omitting the field, and that was the right call
-for schema. A Business Profile is different: the field is effectively required.
-Change these to whatever you will actually answer the phone during. Once you
-set them, I can add matching `openingHours` to the schema so the two agree.
+This section previously held a **guessed** placeholder of 9–6 Mon–Fri with
+Saturday closed, under a note saying "once you set them, I can add matching
+`openingHours` to the schema." They were already set, and the guess was wrong on
+both the weekday close and Saturday. Worth remembering as a pattern: the
+document asked Hiram for something the API could have answered.
+
+They are now mirrored verbatim into the `LocalBusiness` block in `index.html`:
+
+```json
+"openingHours": ["Mo-Fr 09:00-17:00", "Sa 12:00-17:00"]
+```
+
+**These two must move together.** If you change your hours in GBP, say so and I
+will update the schema, otherwise Google reads two different answers for the
+same business.
 
 ---
 
@@ -238,5 +338,11 @@ Every field above is confirmed. The booking URL is
 `https://calendly.com/barskyuxdesignservices/30min` — read from
 `CALENDLY_BASE` in `src/lib/analytics.ts` and checked live (200).
 
-The only two things still yours: the street address for verification, and
-whether the placeholder hours in section 6 are the hours you actually keep.
+No address or verification step is outstanding either — the profile has been
+verified and Open since 2021.
+
+Three things are still yours, in value order:
+
+1. **Website field → `https://barskydesign.pro/`** (see the box at the top)
+2. **Upload photos** — zero today; two files are ready in `public/`
+3. **Ask past clients for reviews** — zero today

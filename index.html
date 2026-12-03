@@ -74,8 +74,21 @@
          @id matches ORG_ID in src/utils/seo/structuredDataUtils.ts so this node and
          the runtime Organization merge into one entity instead of floating apart.
          name was "Barsky Design" here and "Hiram Barsky Design" in the runtime
-         schema — two names for one business. openingHours is deliberately absent:
-         inventing hours for a remote practice is worse than omitting the field. -->
+         schema — two names for one business.
+
+         openingHours and hasMap added 2026-12-03, read off the Google Business
+         Profile itself rather than guessed. The profile had been sitting there
+         since 2021 (location 105505217455756174539_3688600392669799219) while
+         this file carried a note saying hours were omitted because inventing
+         them was worse than leaving the field out. That was the right call when
+         nobody knew the hours; it stopped being the right call once the profile
+         could be read. GBP's own regularHours are Mon-Fri 09:00-17:00 and
+         Sat 12:00-17:00, mirrored verbatim below — if they change in GBP they
+         must change here too, or the two sources disagree about the same
+         business.
+
+         hasMap points at the profile's Maps CID. The site and the Maps listing
+         were two unconnected entities; this is the edge between them. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,6 +101,11 @@
       "telephone": "+1-201-668-4754",
       "email": "hbarsky01@gmail.com",
       "priceRange": "$$",
+      "openingHours": [
+        "Mo-Fr 09:00-17:00",
+        "Sa 12:00-17:00"
+      ],
+      "hasMap": "https://maps.google.com/maps?cid=2899520852231886467",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Clifton",
