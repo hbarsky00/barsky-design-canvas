@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import ProductGrid from '@/components/store/ProductGrid';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink, Filter } from 'lucide-react';
+import { ArrowRight, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { products, categories } from '@/data/productsData';
 import { trackPageView } from '@/lib/analytics';
@@ -166,14 +166,37 @@ const Store: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="mt-16 text-center bg-gradient-primary text-primary-foreground rounded-2xl p-8"
             >
-              <h2 className="text-2xl font-bold mb-4">Need Something Custom?</h2>
+              {/* Three things, one cause: this block was written to a different
+                  standard than the page around it. Found 2026-12-02 (evening).
+
+                  1. The icon was `ExternalLink` on a `<Link to="/contact">` —
+                     an internal route, same tab. The one thing that icon
+                     communicates is "this leaves the site", and it was saying
+                     it falsely. `ArrowRight` is what every other
+                     internal "go here next" control on this site uses, including
+                     "Request this" on the cards above. The site's two correct
+                     ExternalLink uses are both on `target="_blank"` links with
+                     an sr-only new-tab warning.
+                  2. "Need Something Custom?" and "Request Custom Work" were
+                     Title Case. The page's other four h2s are sentence case —
+                     "Case study templates", "Why these exist", "Who they
+                     suit", "Read this first — it's free" — and the card button
+                     is "Request this". One heading in five broke the page's own
+                     convention.
+                  3. "Can't find what you're looking for? Let's create a custom
+                     solution for your specific needs" is agency boilerplate in
+                     a page that otherwise says things like "Most portfolio case
+                     studies fail the same way". Replaced with what this
+                     actually is: the templates are fixed, the work is not. */}
+              <h2 className="text-2xl font-bold mb-4">Need something custom?</h2>
               <p className="text-lg mb-6 opacity-90">
-                Can't find what you're looking for? Let's create a custom solution for your specific needs.
+                These are fixed structures. If the work you need written up — or
+                built — doesn't fit one, tell me what it is.
               </p>
               <Button asChild variant="on-dark">
                 <Link to="/contact">
-                  <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
-                  Request Custom Work
+                  <ArrowRight className="w-4 h-4 mr-2" aria-hidden="true" />
+                  Request custom work
                 </Link>
               </Button>
             </motion.div>
