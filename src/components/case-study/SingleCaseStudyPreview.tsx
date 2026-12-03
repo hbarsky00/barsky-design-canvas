@@ -64,10 +64,23 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
 
   if (!relatedStudy) return null;
 
+  /* The media is decorative here, and `aria-hidden` + `tabIndex={-1}` say so.
+     Found 2026-12-03 walking Tab down /project/herbalink: stop 19 was
+     `A "" 528x352` — a half-screen link announced as "link" with no name at
+     all, because the video branch wraps a <video> and a <video> has no alt.
+     Stop 20 was "View Case Study : CatchBuddy…", the named link to the same
+     URL directly beneath it.
+     So this is the blog card from 10071256 again: two links to one
+     destination, one of them nameless. Same resolution — the named link is
+     the control, the media is the picture beside it. The image branch had a
+     name via its alt and still made a second, differently-named link to the
+     same place, so both branches get the same treatment. Mouse users lose
+     nothing: the whole card is still clickable through the named link, and
+     the hover-play handlers stay on the <video>. */
   const renderMedia = () => {
     if (relatedStudy.video) {
       return (
-        <Link to={relatedStudy.url} className="block h-full group">
+        <Link to={relatedStudy.url} aria-hidden="true" tabIndex={-1} className="block h-full group">
           <div className="flex justify-center h-full cursor-pointer">
             <video 
               src={relatedStudy.video}
@@ -89,7 +102,7 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
     }
     
     return (
-      <Link to={relatedStudy.url} className="block h-full group">
+      <Link to={relatedStudy.url} aria-hidden="true" tabIndex={-1} className="block h-full group">
         <div className="flex justify-center h-full cursor-pointer">
           <img {...imgDims(relatedStudy.images.primary)} 
             src={relatedStudy.images.primary} 
