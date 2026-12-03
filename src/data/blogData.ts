@@ -256,7 +256,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Why it’s suddenly its own job</h2>
 
-      <p>For years "AI" in a product was a feature bolted onto a stable core — a smart filter, a suggestion, whatever. Now the model is the core, and the interface is the thin, high-stakes layer between a probability engine and a human who has to trust it. That’s why the designers who are actually good at this sit close to the build. Once you see how the model really behaves — how slow it is, how it fails, what it costs — it changes your design in ways you can’t fake from a pretty static file. And if you can prototype it in real code, you close the gap between what you drew and what actually ships.</p>
+      <p>For years "AI" in a product was a feature bolted onto a stable core — a smart filter, a suggestion, whatever. Now the model is the core, and the interface is the thin, high-stakes layer between a probability engine and a human who has to trust it. That’s why the designers who are actually good at this sit close to the build. Once you see how the model really behaves (how slow it is, how it fails, what it costs) it changes your design in ways you can’t fake from a pretty static file. And if you can prototype it in real code, you close the gap between what you drew and what actually ships.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">How to tell a real AI-first job from a fake one</h2>
 
@@ -316,13 +316,13 @@ const postsInFileOrder: BlogPost[] = [
 
       <p>You don’t have to rebuild everything. You have to change what your portfolio is made of. Three moves.</p>
 
-      <p>One: turn at least one case study into a link, not a picture. Take something you’ve made — even something tiny — and get it live at a URL a stranger can open. A working link beats ten polished mockups, because it can’t be faked. The smallest thing I’ve shipped is <a href="https://firelion.me" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2 hover:text-primary/80">a browser game</a>, and it still opens more doors than any pretty screenshot I’ve ever posted.</p>
+      <p>One: turn at least one case study into a link, not a picture. Take something you’ve made, even something tiny, and get it live at a URL a stranger can open. A working link beats ten polished mockups, because it can’t be faked. The smallest thing I’ve shipped is <a href="https://firelion.me" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2 hover:text-primary/80">a browser game</a>, and it still opens more doors than any pretty screenshot I’ve ever posted.</p>
 
       <p>Two: label the work for the machine. Say it plainly, in real text and not buried inside an image: what the problem was, what you did, what shipped. The parser can’t read your captions if they live inside a JPG. Write the sentence a screener needs, and a human will respect it too.</p>
 
       <p>Three: show the AI in your process, honestly. Not 'AI-powered' slapped on as a badge — the actual workflow. Which tools made you faster, where you started owning the frontend, where your judgment overruled the model. That fluency is what teams are hiring for right now, and it’s the one thing a generic template portfolio can’t manufacture for you.</p>
 
-      <p>The whole field is making the same turn at once: from describing work to proving it. Generation got cheap. Proof got valuable. The designers and developers who feel that early — and rebuild their portfolio around things you can open and use — are the ones who stop getting filtered out before a human ever weighs in.</p>
+      <p>The whole field is making the same turn at once: from describing work to proving it. Generation got cheap. Proof got valuable. The designers and developers who feel that early, and rebuild their portfolio around things you can open and use, are the ones who stop getting filtered out before a human ever weighs in.</p>
 
       <p>Your next portfolio review has two readers: a parser looking for evidence, and a person looking for judgment. Give them the same answer. Show them something that runs.</p>
     `
@@ -339,7 +339,7 @@ const postsInFileOrder: BlogPost[] = [
     tags: ["Training"],
     slug: "designers-shipping-ai-code",
     content: `
-      <p>The State of AI in Design 2026 report dropped, and two numbers should stop you cold: 91% of designers now use AI for design work at least weekly — up from 54% a year ago — and half have shipped AI-generated code to production. Not prototypes. Production.</p>
+      <p>The State of AI in Design 2026 report dropped, and two numbers should stop you cold: 91% of designers now use AI for design work at least weekly (up from 54% a year ago) and half have shipped AI-generated code to production. Not prototypes. Production.</p>
 
       <p>For years, "should designers code?" was a debate you could safely ignore. It’s over. Not because designers won the argument — because the cost of shipping fell so far the question stopped mattering. I’ve shipped many products this way, from a reminder app to <a href="https://ringrival.today" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2 hover:text-primary/80">a boxing game</a>. The gap between designing a thing and shipping the thing isn’t a career change anymore. It’s a Tuesday.</p>
 
@@ -414,7 +414,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <p>The best AI-first products don’t feel like AI products. Nobody using a great natural-language feature is thinking about parsing models — they type 'call mom tomorrow at 5pm' and it’s done. Nobody using great matching is thinking about embeddings — they describe what they want and get it. The second your interface makes someone think about the model, you’ve lost. Sparkle emojis, 'AI-powered' badges, confidence scores bolted onto the UI — that’s the design equivalent of showing users your database schema. The model is plumbing. The promise is the product.</p>
 
-      <p>That’s the whole discipline: design for failure, ship in layers, hide the machinery. None of it needs a research lab. It needs you to treat AI as a material with specific properties — powerful, probabilistic, occasionally dead wrong — and design honestly for all three.</p>
+      <p>That’s the whole discipline: design for failure, ship in layers, hide the machinery. None of it needs a research lab. It needs you to treat AI as a material with specific properties (powerful, probabilistic, occasionally dead wrong) and design honestly for all three.</p>
     `
   },
   {
@@ -456,7 +456,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Why this hits your bottom line</h2>
 
-      <p>Trust is where products quietly bleed value — and where careers quietly stall. The analyst who can’t vouch for the data re-runs the analysis. The customer who can’t verify the provider closes the tab. None of it shows up in an error log, so nobody gets assigned to fix it. Which means whoever learns to treat trust as a material — audited, designed, and tested like any other part of the UI — is delivering value most teams don’t even have a name for. And in a world where AI can spit out a competent interface in minutes, that’s exactly the kind of judgment that doesn’t commoditize.</p>
+      <p>Trust is where products quietly bleed value — and where careers quietly stall. The analyst who can’t vouch for the data re-runs the analysis. The customer who can’t verify the provider closes the tab. None of it shows up in an error log, so nobody gets assigned to fix it. Which means whoever learns to treat trust as a material (audited, designed, and tested like any other part of the UI) is delivering value most teams don’t even have a name for. And in a world where AI can spit out a competent interface in minutes, that’s exactly the kind of judgment that doesn’t commoditize.</p>
     `
   },
   {
@@ -517,7 +517,7 @@ const postsInFileOrder: BlogPost[] = [
     tags: ["Strategy"],
     slug: "the-business-case-for-design",
     content: `
-      <p>Fifteen years inside PNC, Bank of America, Deloitte, and KPMG taught me something uncomfortable about design: being right isn’t enough, and being loved isn’t either. Budget goes to what gets measured. And design teams — mine included, early on — keep walking into budget meetings armed with adjectives.</p>
+      <p>Fifteen years inside PNC, Bank of America, Deloitte, and KPMG taught me something uncomfortable about design: being right isn’t enough, and being loved isn’t either. Budget goes to what gets measured. And design teams, mine included early on, keep walking into budget meetings armed with adjectives.</p>
 
       <figure class="my-8">
         <img width="1200" height="800" src="/blog/the-business-case-for-design-body.jpg" alt="A hand holding a printed chart over a desk with a calculator and a laptop" loading="lazy" class="w-full h-auto rounded-xl shadow-md" />
@@ -532,7 +532,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Model the levers, not the pixels</h2>
 
-      <p>Design’s business case lives in a handful of levers — conversion, retention, support load — and you can model them honestly with an editable projection instead of a promise. Two rules, straight from watching real budget meetings. One: a credible first estimate has to take 30 seconds, because anything that needs an afternoon never gets opened. Two: the output has to be board-ready, because a number only matters if it can travel without you in the room. This annoyed me enough that I eventually built a little calculator for it — but honestly, a napkin works. The discipline is the point, not the tool.</p>
+      <p>Design’s business case lives in a handful of levers (conversion, retention, support load) and you can model them honestly with an editable projection instead of a promise. Two rules, straight from watching real budget meetings. One: a credible first estimate has to take 30 seconds, because anything that needs an afternoon never gets opened. Two: the output has to be board-ready, because a number only matters if it can travel without you in the room. This annoyed me enough that I eventually built a little calculator for it — but honestly, a napkin works. The discipline is the point, not the tool.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Build the number from what the problem already costs</h2>
 
@@ -566,14 +566,14 @@ const postsInFileOrder: BlogPost[] = [
       `
       <h2 class="text-2xl font-bold mt-8 mb-4">The starter path, in order</h2>
       <ol class="list-decimal pl-6 mb-4">
-        <li><strong>Pick one narrow, boring task</strong> — a competitive teardown, an IA audit, empty-state copy — not "help me design."</li>
+        <li><strong>Pick one narrow, boring task</strong>: a competitive teardown, an IA audit, empty-state copy, not "help me design."</li>
         <li><strong>Write a three-line prompt</strong>: role, goal, constraint. No vague asks.</li>
         <li><strong>Move it into a Claude Project</strong> once you're running it weekly, so your design system and past decisions persist instead of being re-explained every chat.</li>
         <li><strong>Add the next task</strong> only once the first one feels boring-easy. Compound, don't sprint.</li>
       </ol>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Start with one workflow, not the whole toolkit</h2>
-      <p>Pick the most boring part of your week — competitive teardown, IA audits, writing empty states — and move only that into Claude. You learn the model's edges faster on a narrow loop than by experimenting everywhere at once.</p>
+      <p>Pick the most boring part of your week (competitive teardown, IA audits, writing empty states) and move only that into Claude. You learn the model's edges faster on a narrow loop than by experimenting everywhere at once.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Give it a role, a goal, and a constraint</h2>
       <p>The three-line opener that changed my output quality: <em>"You are a senior product designer reviewing my flow. Goal: find the two weakest screens. Constraint: explain in one paragraph each, no bullet lists."</em></p>
@@ -592,7 +592,7 @@ const postsInFileOrder: BlogPost[] = [
     excerpt: "Prompts are the new design brief. Here is the structure that consistently turns a vague ask into usable output.",
     author: "Hiram Barsky",
     date: "June 5, 2026",
-    readTime: "6 min read",
+    readTime: "5 min read",
     coverImage: promptEngCover,
     tags: ["Prompt Engineering", "AI Design", "Workflow"],
     slug: "prompt-engineering-for-designers",
@@ -602,6 +602,10 @@ const postsInFileOrder: BlogPost[] = [
       "Notebook with prompt templates next to a tablet showing AI-generated UI",
       "Designers already know how to write a brief. A prompt is the same muscle, pointed somewhere new.",
       `
+      <h2 class="text-2xl font-bold mt-8 mb-4">Why the brief muscle transfers</h2>
+      <p>A brief and a prompt fail the same way. You write what you want, the other side builds something adjacent to it, and the gap between the two is everything you assumed was obvious. The difference is that a person will ask you a clarifying question when the brief is thin. A model will not. It fills the gap with the most statistically ordinary answer available and hands it back with total confidence.</p>
+      <p>So the skill is not phrasing. It is noticing what you left out. Every designer who has written a brief for a developer already has this reflex, and most of us stop using it the moment we open a chat window, because the box is small and the reply is fast and it feels like conversation rather than work.</p>
+
       <h2 class="text-2xl font-bold mt-8 mb-4">The four-part prompt</h2>
       <ol class="list-decimal pl-6 mb-4">
         <li><strong>Role</strong> — who the model is pretending to be</li>
@@ -610,11 +614,34 @@ const postsInFileOrder: BlogPost[] = [
         <li><strong>Format</strong> — the shape of the answer (paragraph, table, JSON, Figma description)</li>
       </ol>
 
+      <h2 class="text-2xl font-bold mt-8 mb-4">The context line is where most prompts fail</h2>
+      <p>Role and task are easy. People get those right by instinct. Context is the one that gets skipped, and it is the one carrying almost all of the information.</p>
+      <p>"Write microcopy for an empty state" produces something generic because the request contains nothing to be specific about. "Write microcopy for the empty state of a practitioner's booking list, before they have been verified, where the blocker is on our side and not theirs" produces something usable, because the constraint that matters is in the sentence. The second version is not a better prompt because it is longer. It is better because it names who is looking at the screen and what is actually true at that moment.</p>
+      <p>When I get a bad answer now, I assume the context line is empty before I assume the model is weak.</p>
+
       <h2 class="text-2xl font-bold mt-8 mb-4">Treat the first reply as a draft</h2>
       <p>If you accept the first answer, you are using the model at 30% of its capability. Follow up with <em>"now make it shorter,"</em> <em>"now argue the opposite,"</em> <em>"now write it for a skeptical CFO."</em></p>
 
+      <h2 class="text-2xl font-bold mt-8 mb-4">Make it argue against itself</h2>
+      <p>The most useful follow-up is not "make it better." It is "now tell me why this is wrong."</p>
+      <p>Models are agreeable by default, which means a first draft is optimized to sound acceptable rather than to be correct. Asking for the counter-argument breaks that. You get the objection a stakeholder would have raised in review, two weeks earlier and for free. Half the time the objection is weak and you move on with more confidence than you had. The other half it names the thing you were avoiding.</p>
+      <p>This is also the cheapest way to catch a confident error before it reaches a build. I have had <a href="/blog/two-bugs-ai-wrote-that-i-had-to-find" class="text-primary underline underline-offset-2 hover:text-primary/80">bugs survive a review</a> that an argue-the-opposite pass would have surfaced in one line.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Constrain the format or you will get an essay</h2>
+      <p>Format is the part designers underuse most, and it is the cheapest lever in the whole prompt. A model with no format instruction defaults to prose, because prose is what most of its training looked like.</p>
+      <p>Ask for a table and you can scan it. Ask for exactly five options and you get five, instead of three strong ones padded to feel generous. Ask for the answer as a list of states and you find the states you had not designed yet, which is usually the real reason you opened the window.</p>
+      <p>The format you request also changes the thinking. "Explain this flow" and "list every state this flow can be in" are the same question pointed at the same feature, and they come back with different content, not just different shapes.</p>
+
       <h2 class="text-2xl font-bold mt-8 mb-4">Save the winners</h2>
       <p>The prompts that work become reusable templates — your personal design system for thinking. Keep them in a Notion page or a Claude Project, not in your scroll history.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Write it somewhere you can see it</h2>
+      <p>A prompt typed into a chat box is a sentence. A prompt written in a document is a brief you can edit before anyone acts on it.</p>
+      <p>This sounds like a productivity tip and it is actually a quality one. When the prompt is visible in full, the missing context line is obvious, the four parts are visibly four parts, and you catch yourself asking for two unrelated things in one request. When it is in the box, you send it, because the box is designed to be sent.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">The tradeoff</h2>
+      <p>Good prompting makes you faster at producing plausible work, which is not the same as being faster at producing correct work. The failure mode is new and specific: you write a sharp brief, get a confident answer, and ship it without the review step you would never have skipped if a person had handed you the same thing.</p>
+      <p>The brief muscle transfers. So does the editing muscle, and that one is the part worth protecting. More on where that line sits in <a href="/blog/learning-ai-design-with-claude" class="text-primary underline underline-offset-2 hover:text-primary/80">learning to design with Claude</a> and <a href="/blog/the-work-is-deleting-not-generating" class="text-primary underline underline-offset-2 hover:text-primary/80">why the work is deleting, not generating</a>.</p>
       `
     )
   },
@@ -624,7 +651,7 @@ const postsInFileOrder: BlogPost[] = [
     excerpt: "The chat bubble is the iframe of the AI era — useful, lazy, and rarely the right answer.",
     author: "Hiram Barsky",
     date: "May 28, 2026",
-    readTime: "8 min read",
+    readTime: "6 min read",
     coverImage: aiNativeCover,
     tags: ["AI UX", "Interface Design", "Patterns"],
     slug: "designing-ai-native-interfaces",
@@ -634,14 +661,46 @@ const postsInFileOrder: BlogPost[] = [
       "Inline AI suggestions inside a document editor interface",
       "The model working inside the document, rather than in a panel waiting to be talked to.",
       `
+      <h2 class="text-2xl font-bold mt-8 mb-4">What AI-native actually means</h2>
+      <p>The test I use is simple. Take the model out. If the product still makes sense and only does less, the AI was a feature. If the product no longer has a shape, it was AI-native.</p>
+      <p>Most things shipped as AI products fail that test, and that is not an insult. A summarise button on a document editor is a good feature. It is just not a new interface, and designing it does not require rethinking anything. The work gets harder when the model owns a step a person used to own, because then the interface has to carry a handoff: what the model did, what it was unsure about, and where the human picks it back up.</p>
+      <p>That handoff is the design problem. Every pattern below is one part of it.</p>
+
       <h2 class="text-2xl font-bold mt-8 mb-4">Inline over modal</h2>
       <p>Suggestions that appear next to the cursor outperform suggestions hidden behind a button — every time we have tested it. Reduce the distance between intent and answer.</p>
+      <p>The reason is not that side panels are ugly. It is that a panel makes the user carry the context across the screen themselves. They read the suggestion on the right, hold it in their head, find their place on the left, and apply it. Each of those steps is a chance to decide it was not worth the effort.</p>
+      <p>Inline has its own cost, and the cost is interruption. A suggestion that arrives mid-sentence is not help, it is a competitor for the cursor. The version that works waits for a pause, takes one key to accept and one to dismiss, and never shifts the text under the caret. If you cannot make dismissal as cheap as acceptance, build the panel instead.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Generative surfaces</h2>
       <p>Instead of a fixed UI, let the model assemble the surface — cards, forms, tables — based on what the user just asked. This is harder to design but is where the real differentiation lives.</p>
+      <p>What you are designing here is not a layout. It is a vocabulary: a small set of components the model may choose from, each with rules about what data it can hold. The model picks and fills. It does not invent.</p>
+      <p>Keep that set small deliberately. A model offered twelve component types will use all twelve, and the product stops having a recognisable shape — every answer looks like a different application. Four or five that compose well cover more ground and still read as one product. The <a href="/project/dae-search" class="text-primary underline underline-offset-2 hover:text-primary/80">enterprise search platform I designed</a> worked this way: results assembled themselves around the question instead of pouring every question into the same list.</p>
+      <p>The failure mode to design against is not an ugly surface. It is an unpredictable one. If the same question returns a table on Monday and a paragraph on Tuesday, people stop trusting the product's judgment well before they stop trusting its answers. Decide what rules choose each component, write them down, and keep them boring.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">When the chatbox is the right answer</h2>
+      <p>The argument above is against chat as a default, not against chat. A text box is sometimes the best interface available, and refusing to use one is its own kind of fashion.</p>
+      <p>Chat earns its place when the input space is too large to enumerate. If a user could reasonably want a thousand different things and you cannot guess which, a text field is honest about that and a row of buttons is a lie. The same holds when the task is genuinely conversational — several turns, each depending on the last, where someone is thinking out loud rather than issuing an instruction.</p>
+      <p>Chat is the wrong answer when the user knows exactly what they want and the product makes them describe it. Typing "sort this by date, descending" is worse than clicking a column header, and no amount of model quality repairs that. If a control does the job in one click, the control wins.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Confidence as a first-class element</h2>
       <p>Every AI output should ship with a visible signal of how much to trust it. A subtle bar, a citation, a "regenerate" affordance — pick one and use it consistently.</p>
+      <p>Consistently is the word that gets skipped. A signal that appears only on the answers you already expected to be weak teaches users nothing, because its absence becomes a claim of its own. Either every output carries the signal or none of them do.</p>
+      <p>Mark the specific claim rather than the whole response. Nobody wants to know that a message is eighty percent reliable. They want to know which sentence to re-read before acting on it. <a href="/blog/designing-trust-into-ai" class="text-primary underline underline-offset-2 hover:text-primary/80">How a product behaves when it is uncertain</a> is a large enough problem to have its own post, and it is the one I would get right before anything else here.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Design the wrong answer before the right one</h2>
+      <p>Every AI interface has a demo state and a real state. The demo state is the model answering well, quickly, first try. The real state also includes answering slowly, answering partially, answering wrongly with complete composure, and not answering at all. The second list is where the design work lives, and it is the list that gets skipped, because none of it screenshots well.</p>
+      <p>Three states are worth building before the happy path. The empty state, which has to teach someone what to ask for without running a tour. The pending state, which needs to show that work is happening and roughly how much is left, because a spinner with no horizon reads as broken after about four seconds. And the recovery state, where a user can see the answer is wrong and has some move available other than giving up.</p>
+      <p>I would rather ship a product with an excellent recovery state and an average model than the reverse. <a href="/blog/demo-works-shipping-is-different" class="text-primary underline underline-offset-2 hover:text-primary/80">The distance between a demo that works and a product that ships</a> is mostly made of these three screens.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Put the gate where the cost is</h2>
+      <p>None of this is one standard applied evenly. What a wrong answer costs decides how much interface it deserves, and that cost is not constant across a product or across an industry.</p>
+      <p>A clumsy sentence in a draft is worth a hedge. Output that a regulator will read is worth a gate, with a named person on it. I designed <a href="/project/email-creation-ai" class="text-primary underline underline-offset-2 hover:text-primary/80">a concept workflow for pharma email production</a> around four real roles and the approval steps the work is legally required to clear, and the interesting constraint was that the AI had to fit inside gates that already existed rather than route around them. <a href="/blog/design-for-the-approval-gates" class="text-primary underline underline-offset-2 hover:text-primary/80">Designing for the approval gates</a> is unglamorous and it is what makes an AI feature shippable somewhere serious.</p>
+      <p>Work out what one wrong answer actually costs in your product. If it is cheap, hedge. If it is expensive, gate.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">The tradeoff</h2>
+      <p>AI-native interfaces are harder to specify and harder to review. A fixed screen can be judged in a Figma file. A surface the model assembles can only really be judged by using it, with real inputs, including the inputs that break it. That makes the work less presentable at exactly the stage where presentability buys budget.</p>
+      <p>It also means the prototype has to become real earlier than usual, because what needs evaluating is behaviour across inputs nobody anticipated. That is a large part of why I build what I design instead of handing over a file.</p>
+      <p>And none of it makes a product feel more magical. A model that visibly hands work back to a person looks weaker in a demo than one that appears to simply know. That is a real cost, worth taking with your eyes open, because the alternative is a product that is impressive right up until someone depends on it.</p>
       `
     )
   },
@@ -651,7 +710,7 @@ const postsInFileOrder: BlogPost[] = [
     excerpt: "I ran the same week of design work through all three. Here is where each one actually pulled its weight.",
     author: "Hiram Barsky",
     date: "May 20, 2026",
-    readTime: "7 min read",
+    readTime: "5 min read",
     coverImage: modelCompareCover,
     tags: ["AI Tools", "Comparison", "Workflow"],
     slug: "chatgpt-vs-claude-vs-gemini-for-ux",
@@ -661,6 +720,10 @@ const postsInFileOrder: BlogPost[] = [
       "Three laptops side by side running ChatGPT, Claude, and Gemini",
       "Three of them open at once, which is the honest setup. The question is never which wins, only which you reach for.",
       `
+      <h2 class="text-2xl font-bold mt-8 mb-4">How I ran this</h2>
+      <p>This is not a benchmark. I ran the same four tasks through all three over a week of real work: synthesizing a round of messy interview notes into an information architecture, writing microcopy in a fixed brand voice, generating variants for a layout I was stuck on, and auditing a Figma screenshot for hierarchy problems. Same inputs, same day, no retries to make a favorite look good.</p>
+      <p>The interesting result was not a winner. It was how consistently each one failed in its own direction.</p>
+
       <table class="w-full my-8 border-collapse text-left">
         <thead>
           <tr class="border-b-2 border-gray-300">
@@ -699,6 +762,23 @@ const postsInFileOrder: BlogPost[] = [
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Use them like a team</h2>
       <p>I draft in Claude, brainstorm in ChatGPT, and audit visuals in Gemini. The skill is knowing which tool the task wants.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Where they actually diverge</h2>
+      <p>The marketing differences are not the useful ones. All three write competently, all three will give you twenty layout ideas, and all three can describe a design system back to you. The divergence shows up on the tasks where being wrong is expensive.</p>
+      <p>On synthesis, the question is whether the output invents a theme that was not in the notes. On brand voice, the question is whether it holds the voice past the third paragraph or drifts back to its own register. On visual QA, the question is whether it describes what is in the screenshot or what it expects a screenshot like that to contain. Those three failure modes are not interchangeable, and which one you can tolerate depends entirely on what you are doing with the answer.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Confidence is not accuracy</h2>
+      <p>The thing I pay most attention to now is what each one does at the edge of its knowledge.</p>
+      <p>A model that hedges when it is unsure is doing design work for you, because it is marking the places that need a human. A model that answers smoothly regardless gives you a document with no seams in it, and you cannot tell by reading which sentences to verify. The second is more pleasant to use and considerably more dangerous downstream, which is the opposite of how it feels in the moment.</p>
+      <p>This is why I stopped asking which model is best and started asking which one I can audit. That question has a longer answer in <a href="/blog/designing-trust-into-ai" class="text-primary underline underline-offset-2 hover:text-primary/80">designing trust into AI products</a>.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">What none of them are good at</h2>
+      <p>None of the three know what your users do. They know what users in general are described as doing in text, which reads the same and is not the same thing.</p>
+      <p>They also do not know your constraints unless you supply them, and they will not ask. Every one of them will happily design a flow your backend cannot support, your legal team will reject, or your existing design system already solved a different way. That is not a model limitation to wait out. It is the part of the job that stayed yours, and it is most of the reason <a href="/blog/taste-is-the-whole-job" class="text-primary underline underline-offset-2 hover:text-primary/80">taste is still the whole job</a>.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">The tradeoff</h2>
+      <p>Running three tools costs you context switching and three subscriptions, and the honest version is that one tool used well beats three used carelessly. The reason I still keep all three open is narrower than it sounds: I want a second opinion available on the tasks where I cannot easily check the first one myself.</p>
+      <p>If you are picking one, pick the one whose failure mode you can live with. That is a more useful question than which benchmarks better, and it is the only one whose answer changes depending on who is asking.</p>
       `
     )
   },
@@ -796,7 +876,7 @@ const postsInFileOrder: BlogPost[] = [
     tags: ["Workflow", "Figma", "React", "AI Tools"],
     slug: "figma-to-production-with-ai",
     content: wrap(
-      "The classic handoff — designer ships a Figma file, dev rebuilds it from scratch — is the most expensive ritual in software. AI tools finally let designers close that loop themselves.",
+      "The classic handoff, where a designer ships a Figma file and a dev rebuilds it from scratch, is the most expensive ritual in software. AI tools finally let designers close that loop themselves.",
       figmaProdInline,
       "Figma design on one screen and rendered React app on the other",
       "The design and the running build on one desk. The trip between them is the ritual this is trying to end.",
@@ -808,7 +888,7 @@ const postsInFileOrder: BlogPost[] = [
       <p>Drop the screenshot in, describe the behavior, and you get a React component you can edit in plain English. Treat the first pass as scaffolding, not the final product.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Iterate with Claude or Cursor</h2>
-      <p>Refinements — accessibility, responsive states, animations — happen in conversation now. "Make the empty state friendlier" is a real instruction.</p>
+      <p>Refinements (accessibility, responsive states, animations) happen in conversation now. "Make the empty state friendlier" is a real instruction.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">What you give up</h2>
       <p>You lose some of the engineering rigor a senior dev would catch. You gain the ability to ship a working version while the spec is still warm. For most products at most stages, that trade is worth it.</p>
@@ -2326,7 +2406,7 @@ const postsInFileOrder: BlogPost[] = [
     content: `
       <p>A design system used to fail in one well-understood way: nobody opened it. The components were fine, the docs were fine, and people shipped one-off buttons anyway because finding the right one took longer than writing a new one. Adoption was a human problem, and the fixes were human — evangelise, pair, make the right thing the easy thing.</p>
 
-      <p>That failure mode still exists. But there is a second one now, and it is quieter. A model reads your system — the token names, the prop signatures, the examples — and generates code against what it inferred. It does this constantly, in every editor on the team, and it never asks a clarifying question.</p>
+      <p>That failure mode still exists. But there is a second one now, and it is quieter. A model reads your system (the token names, the prop signatures, the examples) and generates code against what it inferred. It does this constantly, in every editor on the team, and it never asks a clarifying question.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4">Ambiguity used to be survivable</h2>
 
@@ -2340,7 +2420,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <p>Reference docs assume a reader who arrives with a question and leaves with an answer. Context docs assume a reader who ingests everything and has to infer the rules. Those want different things.</p>
 
-      <p>The highest-value thing you can add is not another prop table. It is the sentence that says when <em>not</em> to use the component, and what to reach for instead. A model will happily use your modal for a confirmation that should have been inline, because nothing told it otherwise and the modal's example looked relevant. One line — "for destructive confirmations use <code>ConfirmInline</code>; this modal is for flows longer than one decision" — removes a whole category of generated mistake.</p>
+      <p>The highest-value thing you can add is not another prop table. It is the sentence that says when <em>not</em> to use the component, and what to reach for instead. A model will happily use your modal for a confirmation that should have been inline, because nothing told it otherwise and the modal's example looked relevant. One line, "for destructive confirmations use <code>ConfirmInline</code>; this modal is for flows longer than one decision", removes a whole category of generated mistake.</p>
 
       <p>The second highest-value thing is deleting the deprecated stuff rather than labelling it. A deprecation notice is a social signal; it works on humans who read the surrounding paragraph. In a context window it is one sentence next to a complete working example, and the example wins.</p>
 
@@ -2361,7 +2441,7 @@ const postsInFileOrder: BlogPost[] = [
   {
     id: "6",
     title: "A case study is a record of decisions, not a record of work",
-    excerpt: "Most portfolio case studies describe a process — discover, define, design, deliver — and never say what was actually at stake. Here is the structure that forces the other thing out.",
+    excerpt: "Most portfolio case studies describe a process (discover, define, design, deliver) and never say what was actually at stake. Here is the structure that forces the other thing out.",
     author: "Hiram Barsky",
     date: "October 27, 2026",
     readTime: "6 min read",
@@ -2518,7 +2598,7 @@ const postsInFileOrder: BlogPost[] = [
 
       <h2 class="text-2xl font-bold mt-8 mb-4">The edit that fixes most of it</h2>
 
-      <p>Take the generated page and pick one element — exactly one — that a visitor must see. Then systematically weaken everything else. Not strengthen the one; weaken the rest. Drop the secondary button to a text link. Take the third heading down two steps. Remove the icon that was decorating rather than clarifying.</p>
+      <p>Take the generated page and pick one element, exactly one, that a visitor must see. Then systematically weaken everything else. Not strengthen the one; weaken the rest. Drop the secondary button to a text link. Take the third heading down two steps. Remove the icon that was decorating rather than clarifying.</p>
 
       <p>This is almost always subtraction, which is why it rarely survives a generated draft: the draft is additive by construction, and every element in it looks deliberate because it is rendered as carefully as every other element.</p>
 
@@ -2539,7 +2619,7 @@ const postsInFileOrder: BlogPost[] = [
   {
     id: "10",
     title: "Shipping an AI feature before you have the data",
-    excerpt: "Every model-backed feature has a cold start, and the honest ones admit it. Designing the first week — when the system knows nothing about anyone — decides whether there is a second week.",
+    excerpt: "Every model-backed feature has a cold start, and the honest ones admit it. Designing the first week, when the system knows nothing about anyone, decides whether there is a second week.",
     author: "Hiram Barsky",
     date: "September 29, 2026",
     readTime: "7 min read",

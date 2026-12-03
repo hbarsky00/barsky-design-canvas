@@ -425,7 +425,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         number: 2,
         title: "Jargon is a weapon: designed to keep beginners dependent",
         description:
-          "By using plain English instead of manipulative terminology, users gained confidence and completion rates increased dramatically.",
+          "By using plain English instead of manipulative terminology, users gained confidence and completion rates increased.",
       },
       {
         number: 3,
@@ -557,7 +557,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     id: "dae-search",
     title: "DAE Search Platform: Making Enterprise Data Actually Findable",
     description:
-      "Redesigned an enterprise search platform that transformed how teams discover and access critical business data, reducing information retrieval time by 65% and delivering 20% ROI through improved productivity.",
+      "Redesigned an enterprise search platform so teams could find business data and vouch for where it came from, reducing information retrieval time by 65% and delivering 20% ROI through improved productivity.",
     tags: ["Enterprise", "Search", "Data Discovery", "B2B", "Productivity"],
     techStack: {
       aiTools: ["GPT-4", "Semantic Search AI"],
@@ -705,7 +705,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       title: "Outcome & Impact",
       eyebrow: "Results",
       description:
-        "The platform transformed enterprise data discovery from a daily frustration into a competitive advantage, delivering measurable ROI through improved productivity and decision-making speed.",
+        "Data discovery stopped being the slow step in an analyst's day, and the return showed up as productivity and decision-making speed.",
       metrics: [
         { value: "20%", label: "ROI from better discovery" },
         { value: "↓65%", label: "Information retrieval time" },
@@ -886,7 +886,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     outcomeSection: {
       title: "Outcome",
       description:
-        'Leah\'s feedback: "I finally found an herbalist who actually helped my fatigue. The platform made me feel safe choosing someone, and the booking was so easy."\n\nWhere it stands: the platform runs end to end — search, verified profile, booking, messaging, reviews — and HerbaLink is still recruiting its founding practitioner cohort, so there is no booking volume, match-accuracy rate or response time to report yet. The outcome is a working product with the credential gate built in, not a measured one.',
+        'Leah\'s feedback: "I finally found an herbalist who actually helped my fatigue. The platform made me feel safe choosing someone, and the booking was so easy."\n\nWhere it stands: the platform runs end to end (search, verified profile, booking, messaging, reviews) and HerbaLink is still recruiting its founding practitioner cohort, so there is no booking volume, match-accuracy rate or response time to report yet. The outcome is a working product with the credential gate built in, not a measured one.',
       eyebrow: "Outcomes & Impact",
       metrics: [
         // Corrected 2026-11-19. These were "3× booking increase", "85% match
@@ -957,7 +957,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     },
     researchSection: {
       subhead:
-        "SplitTime is a co-parenting app designed to simplify shared custody, expenses, and communication. Parents were relying on texts and spreadsheets, leading to miscommunication and stress. The vision is to create a neutral and trustworthy tool that reduces conflict and fosters trust between co-parents.",
+        "SplitTime is a co-parenting app designed to simplify shared custody, expenses, and communication. Parents were relying on texts and spreadsheets, leading to miscommunication and stress. The goal was a neutral tool that lowers the temperature of a handoff instead of raising it, so two parents who disagree can still rely on the same record.",
       blurb: "Tools create conflict.",
       emergingThemes: [
         {
@@ -1056,9 +1056,9 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
           label: "Iteration 3",
           imageSrc: "/images/splittime/dashboard-primary.webp",
           alt: "Third iteration adding expense tracking",
-          blurb: "Integrated expense tracking streamlines workflow\nReceipt upload system improves transparency",
+          blurb: "Expense tracking sits with the schedule, not in a separate app\nReceipt uploads give a claim something attached to it",
           annotations: [
-            { text: "Integrated expense tracking streamlines workflow", x: 30, y: 60, type: "feature" },
+            { text: "Expense tracking sits with the schedule, not in a separate app", x: 30, y: 60, type: "feature" },
             { text: "Receipt upload system improves transparency", x: 80, y: 40, type: "feature" },
           ],
         },
@@ -1125,7 +1125,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
               x: 80,
               y: 80,
               type: "improvement",
-              text: "Quick action buttons enable immediate task completion without deep navigation",
+              text: "Quick action buttons finish a task where you are, instead of three screens in",
             },
           ],
         },
@@ -1157,7 +1157,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/splittime/app-screens.webp",
           alt: "Calendar View",
-          caption: "Shared calendar ensuring both parents stay coordinated on schedules",
+          caption: "One shared calendar, so a schedule change does not need a text message to land",
           annotations: [
             {
               x: 30,
@@ -1213,7 +1213,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
               x: 40,
               y: 25,
               type: "improvement",
-              text: "Centralized storage ensures both parents access the same current documents and information",
+              text: "One place for documents, so neither parent is working from an older copy",
             },
             {
               x: 60,
@@ -1263,7 +1263,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
               x: 35,
               y: 25,
               type: "feature",
-              text: "Comprehensive child information ensures both parents stay informed about development and needs",
+              text: "One child record both parents read, so neither depends on the other to pass things along",
             },
             {
               x: 70,
@@ -1813,7 +1813,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
           alt:
             "Low-fidelity wireframes of the end-to-end flow, from signing in and creating a job to sending the invoice",
           caption:
-            "The whole loop in wireframe — sign in to invoice sent — before any of it was styled.",
+            "The whole loop in wireframe, sign in to invoice sent, before any of it was styled.",
         },
         {
           src: "/images/business-management/v2/exploration-board.webp",
@@ -1847,7 +1847,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     userTestingSection: {
       title: "User Testing & Validation",
       description:
-        "Testing with enterprise teams revealed that consolidating multiple tools into one unified platform dramatically reduced training time and operational errors.",
+        "Testing with enterprise teams revealed that consolidating multiple tools into one platform reduced training time and operational errors.",
       eyebrow: "Validation & Testing",
       images: [
         {
@@ -1978,7 +1978,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       eyebrow: "Process",
       title: "From concept to a clear experience",
       content:
-        "We defined the user flow, core features, and interaction model to create a simple, powerful experience that works for a wide range of users.",
+        "We defined the user flow, core features, and interaction model so the flow holds up for someone who writes one email a month and someone who writes thirty.",
       images: [
         {
           src: "/images/email-creation-ai/process-wide.webp",
@@ -1987,10 +1987,10 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       ],
     },
     userTestingSection: {
-      title: "A clean, modern and intuitive interface",
+      title: "What the finished screens look like",
       eyebrow: "High-Fidelity Mockups",
       description:
-        "The final design delivers a seamless, end-to-end experience for creating, refining, and sending high-quality emails with AI. The interface is clean, focused, and easy to use, with helpful templates, tone options, and real-time preview.",
+        "The mockups cover the whole path: prompt, AI draft, edit, review, send. Templates, tone options and a live preview are in the frame because each one changes what the reviewer ends up looking at.",
       images: [
         {
           src: "/images/email-creation-ai/hifi-screens-row.webp",
@@ -2002,7 +2002,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       eyebrow: "Final Mockups",
       title: "A complete, polished experience",
       description:
-        "The final design delivers a seamless, end-to-end experience for creating, refining, and sending high-quality emails with AI.",
+        "Six steps, one screen each. Step six, the MLR review itself, is the one I did not solve.",
       images: [
         {
           src: "/images/email-creation-ai/responsive-flows.webp",
