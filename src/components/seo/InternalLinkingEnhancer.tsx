@@ -16,22 +16,42 @@ const InternalLinkingEnhancer: React.FC<InternalLinkingEnhancerProps> = ({
   showRelatedLinks = false,
   className = ""
 }) => {
+  /* The three descriptions here were "Comprehensive design solutions for
+     modern businesses", "Insights on design, technology, and business growth"
+     and "Real projects with measurable results" — agency boilerplate, on the
+     homepage, for the three destinations the site already describes in its own
+     words elsewhere. `src/pages/NotFound.tsx` sends a reader to the same three
+     and says: "How the work actually went, decisions included", "Design
+     through React front end, database and launch", "Notes on shipping software
+     that holds up". The 404 page was speaking better about this work than the
+     homepage was.
+
+     Taken from there rather than written fresh (2026-12-02, evening), so this
+     is settled copy reused, not new claims: the same destination now reads the
+     same way wherever the site points at it. "Real projects with measurable
+     results" went for a second reason — the measurable-results claim is the
+     shape of thing this site's flagged-facts list exists to keep off the page
+     unless it is sourced.
+
+     Titles aligned to the header and footer, which a previous run harmonised
+     to one name per destination. "Latest Blog Posts" and "UX Design Services"
+     were two more names for /blog and /services. */
   const relatedLinks = [
     {
-      title: "UX Design Services",
-      description: "Comprehensive design solutions for modern businesses",
+      title: "Services",
+      description: "Design through React front end, database and launch.",
       href: "/services",
       internal: true
     },
     {
-      title: "Latest Blog Posts",
-      description: "Insights on design, technology, and business growth",
+      title: "Blog",
+      description: "Notes on shipping software that holds up.",
       href: "/blog",
       internal: true
     },
     {
       title: "Case Studies",
-      description: "Real projects with measurable results",
+      description: "How the work actually went, decisions included.",
       href: "#case-studies",
       internal: true
     },
@@ -63,9 +83,14 @@ const InternalLinkingEnhancer: React.FC<InternalLinkingEnhancerProps> = ({
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto"
         >
+          {/* "Explore More Resources" used the word "Resources", which appears
+              nowhere else in this site's interface — grepped across src/ on
+              2026-12-02; the only other occurrence is a <title> for /store.
+              A section heading naming a content type the site does not have
+              reads as a template that was never finished. */}
           <SectionHeader
             as="h2"
-            title="Explore More Resources"
+            title="Where to go next"
             className="mb-6"
           />
           
