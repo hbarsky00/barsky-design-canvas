@@ -4543,6 +4543,9 @@ diff on `prerendered-bodies/`, which reads as "nothing changed" and is in fact
 "nothing was captured". Caught by grepping the captured herbalink body for
 `problem-label` and finding it still there.
 
-**Order is build → capture → build.** The playbook's wording assumes the gate's
-own build has already run; worth stating outright, because the failure is
-invisible.
+**Order is build → capture → build** — which the playbook has said since
+2026-11-27, in its "Checking a check" section. This run walked into it anyway
+because step 6 of the gate, the step you actually follow, said only
+"`capture-bodies`, then `npm run build` again". Step 6 now carries the order
+and the diagnostic: **a markup change that produces a zero-line diff on
+`prerendered-bodies/` means the capture missed, not that nothing moved.**

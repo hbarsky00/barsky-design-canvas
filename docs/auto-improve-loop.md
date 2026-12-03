@@ -85,9 +85,20 @@ Deploy: `git push origin main` → Netlify `incredible-griffin-66e664` auto-buil
    compiles nothing and exits 0 no matter what is broken. That was the gate
    for months. Proved 2026-11-12 by appending a deliberate type error and
    watching `tsc --noEmit` pass.
-6. **Re-capture if visible copy changed.** `npm run capture-bodies`, then
-   `npm run build` again. Skipping this means crawlers keep seeing the old
-   snapshot. Check the route count in the output; investigate any new failures.
+6. **Re-capture if visible copy changed.** Order is **build -> capture ->
+   build**, never capture -> build. `capture-bodies` drives a browser against
+   the *hydrated* app served out of `dist/`, so if the build in step 5 did not
+   already contain the new source it recaptures the previous build. The failure
+   is silent and reads backwards: `git status` shows **no diff** on
+   `prerendered-bodies/`, which looks like "the change did not affect the
+   snapshot" and is in fact "the snapshot was taken of the old code". A
+   markup-only change always produces a diff on the routes it touches, so a
+   zero-line diff after a markup change means the capture missed, not that
+   nothing moved. Grep one captured body for a string the change removed before
+   believing it. Then check the route count and investigate any new failures.
+   (Written down at "Order is build -> capture -> build" below since
+   2026-11-27, and still walked into on 2026-12-03 because this step did not
+   repeat it.)
 7. **Commit, push, verify live.** Poll the live URL until the change appears,
    then confirm it with a real request. Never report "done" off a local build.
 8. **Append to the log** — what changed, what was measured, what is still open.
