@@ -4,29 +4,34 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Reload must land at the top of the page.
-         history.scrollRestoration defaults to "auto", so the browser restores
-         the previous scroll offset on refresh: refreshing 7,400px down the
-         12,200px homepage put you straight back at 7,400px. Nothing in the app
-         opposed it — ScrollToTop skips its scrollTo(0, 0) on the first render
-         (see its isFirstRender guard), on the fair assumption that a cold load
-         is already at 0. True, unless the browser has just put you elsewhere.
+    <!-- Reload must land at the top of the page. history.scrollRestoration
+         defaults to "auto", so the browser restores the previous offset on
+         refresh: refreshing 7,400px down the homepage put you back at 7,400px.
+         ScrollToTop skips its scrollTo(0, 0) on first render (its isFirstRender
+         guard), on the fair assumption that a cold load is already at 0 -- true
+         unless the browser has just put you elsewhere.
 
-         This line alone does NOT hold, and the reason is worth knowing before
-         anyone "simplifies" the duplicate away: scrollRestoration belongs to
-         the current session history entry, and react-router replaces that
-         entry on startup (replaceState with its own idx, because
-         history.state.idx is null on a cold load). The replacement entry
-         defaults back to "auto". Verified in a browser — this was the first
-         script in the document and the live value still read "auto".
+         This is handled entirely in src/components/ScrollToTop.tsx, which sets
+         scrollRestoration = "manual" on every history entry.
 
-         So the value that actually governs a refresh is re-asserted after the
-         router initialises, in ScrollToTop, on every entry. This stays because
-         it covers the window before React mounts; it is the cheaper half of
-         the pair, not the one doing the work. -->
-    <script>
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    </script>
+         An inline script element doing the same thing used to sit here. Removed
+         2026-12-03 because it could never have run: netlify.toml sets
+         script-src 'self' with no 'unsafe-inline' and no nonce, so Chrome
+         blocked it and logged a CSP violation on every single page load. The
+         comment it carried was wrong about why, and the wrongness is the
+         instructive part -- it said the live value "still read auto" because
+         react-router replaces the history entry on startup. The observation was
+         real; the explanation was invented. The script simply never executed,
+         so nothing about react-router's behaviour was ever demonstrated. Read
+         off the deployed page with a browser: the blocked-script console error
+         was the only inline-script error on the document, and the only
+         non-JSON-LD inline script was this one.
+
+         public/js/gtag-init.js exists for exactly this reason -- the GA
+         snippet was inline, was silently blocked, and Analytics collected
+         nothing until it was moved to a same-origin file. Second time. If
+         anything here ever needs inline JavaScript, it goes in a file under
+         public/js/ instead. -->
     <meta name="google-site-verification" content="qtRvrh4E-LoAlYx6yBRup7DFikg4HyeElgRyi-ESsPE" />
     
     <!-- Per-page title, description, canonical, og:*, twitter:* are rendered dynamically

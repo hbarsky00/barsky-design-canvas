@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { products, categories } from '@/data/productsData';
-import { trackPageView } from '@/lib/analytics';
 
 const Store: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -24,10 +23,6 @@ const Store: React.FC = () => {
    * comes back on its own the day a product lands in a second category.
    */
   const canFilter = new Set(products.map((product) => product.category)).size > 1;
-
-  React.useEffect(() => {
-    trackPageView('/store', 'Digital Products Store | Barsky Design');
-  }, []);
 
   const filteredProducts = selectedCategory === 'all' 
     ? products 

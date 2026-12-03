@@ -17,18 +17,34 @@ declare global {
 }
 
 /**
- * Tracks a page view in Google Analytics
- * @param path - The path to track (e.g., '/home')
- * @param title - The page title
+ * Removed 2026-12-03: `trackPageView`.
+ *
+ * It called `gtag('config', 'G-VYKW0Y9K0T', { page_path, page_title })` -- the
+ * Universal Analytics pattern, where re-running `config` was how you logged a
+ * virtual pageview. GA4 does not work that way, and it had exactly two callers:
+ * ScrollHandler (hardcoded '/') and Store (hardcoded '/store'). Two routes out
+ * of 67.
+ *
+ * Measured on the deployed site before deleting it, rather than assumed, because
+ * the risk ran both ways -- removing live tracking, or adding a duplicate hit.
+ * Reading performance.getEntriesByType('resource') for /g/collect across a cold
+ * load plus one in-app navigation:
+ *
+ *   en=page_view  dl=https://barskydesign.pro/          t=753ms
+ *   en=page_view  dl=https://barskydesign.pro/contact   t=48623ms
+ *
+ * GA4 enhanced measurement already sends page_view on the initial load AND on
+ * SPA history changes, so all 67 routes were always covered. And the homepage
+ * sent ONE hit even though `config` appeared twice in dataLayer -- gtag
+ * coalesced the second call, so this was never double-counting either. It was
+ * contributing nothing except a hardcoded page_title ("Homepage - Hiram Barsky
+ * Product Designer & Frontend Developer") that disagrees with the page's real
+ * <title> ("Hiram Barsky - Product Designer & Front-End Developer"), giving GA4
+ * two names for one page.
+ *
+ * If a genuine virtual pageview is ever needed, it is
+ * `gtag('event', 'page_view', { page_location, page_title })`, never `config`.
  */
-export const trackPageView = (path: string, title: string) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('config', 'G-VYKW0Y9K0T', {
-      page_path: path,
-      page_title: title,
-    });
-  }
-};
 
 /**
  * Tracks a custom event in Google Analytics
