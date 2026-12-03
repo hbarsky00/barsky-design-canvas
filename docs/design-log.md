@@ -4297,3 +4297,26 @@ Each cost a probe. Each is a trap worth not re-walking.
    line-tracking defect; a 3-line body paragraph at 95 is, which is why
    improvement 6 is two paragraphs and not twelve. **cpl without a line count
    overstates the problem.**
+
+## Production verification — 2026-12-02 evening batch
+
+Pushed `28117911..3aa4d988` (21 commits: this run's 14 plus the morning's 7).
+Polled `https://barskydesign.pro/llms.txt` on a 30s interval until the new
+build answered, then checked the live site rather than the local one.
+
+| change | checked on | result |
+|---|---|---|
+| header home link | `/services`, `/about`, `/project/herbalink` | `aria-label="Go to homepage"` present once per route, on an `<a href="/">` |
+| case-study region labels | `/project/herbalink` | 10 `<span id="*-heading" class="sr-only">` labels; the 3 remaining `<h2>…Section</h2>` are the load-bearing ones that page renders |
+| footer Dribbble link | `/`, `/store`, `/blog` | present on all three |
+| store copy | `/store` | "Need something custom?" 1, "Need Something Custom?" **0**, "Request custom work" 1, fine print now `text-sm` |
+| homepage section | `/` | `<h2>Where to go next</h2>`, "Explore More Resources" 0, "Comprehensive design solutions" **0**, "Notes on shipping software that holds up" present |
+| entity consistency | 5 routes, every live `ld+json` block | org `url`: **one** value, `https://barskydesign.pro/`; `address`: **one** distinct PostalAddress incl. Clifton; `sameAs`: LinkedIn, GitHub and Dribbble on every node |
+| `llms.txt` | live | line 99 "Ring Rival"; line 59 still "Ring-Rival" (generated blog excerpt — correct) |
+
+**One measurement artefact worth recording.** A plain-string grep for "Where to
+go next" on the live homepage returned **0** while the heading was in fact
+present. `SectionHeader` renders each word in its own element, so the rendered
+text is `Where | to | go | next` in the markup. The `<h2>` extracted with a tag
+regex reads "Where to go next" correctly. **Do not verify `SectionHeader` copy
+with a substring grep** — strip the tags first, as the second check did.
