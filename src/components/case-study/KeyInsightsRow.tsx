@@ -30,14 +30,15 @@ interface KeyInsightsRowProps {
 
 const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
   return (
-    <section 
-      /* id removed 2026-11-17: StructuredCaseStudyLayout already wraps this in
-         <section id="key-insights">, so both elements carried the same id. Duplicate
-         ids are invalid HTML, and getElementById silently resolved to the
-         outer one anyway. The outer section is the anchor target. */
-      aria-labelledby="key-insights-label"
-      className="w-full bg-background py-16 md:py-20"
-    >
+    /* Was a <section aria-labelledby="key-insights-label">. 2026-11-17 removed
+       the duplicate id here; the duplicate *region name* survived it.
+       StructuredCaseStudyLayout wraps this in
+       <section id="key-insights" aria-labelledby="key-insights-heading">, whose
+       heading is an sr-only span reading "Key insights" — the same words as the
+       visible <h2> below. So a case study shipped a region named "Key insights"
+       inside a region named "Key insights". The outer one is the anchor target
+       and the region; this is its content, so it is a <div>. */
+    <div className="w-full bg-background py-16 md:py-20">
       {/* Alias anchors for backward compatibility */}
       <div id="key-gaps" aria-hidden="true" className="absolute"></div>
       <div id="key-features" aria-hidden="true" className="absolute"></div>
@@ -54,10 +55,7 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 
-            id="key-insights-label"
-            className="text-section-title text-foreground font-display content-rail-center"
-          >
+          <h2 className="text-section-title text-foreground font-display content-rail-center">
             Key insights
           </h2>
         </motion.div>
@@ -146,7 +144,7 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
