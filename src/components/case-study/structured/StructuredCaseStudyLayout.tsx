@@ -1,3 +1,33 @@
+/* The sr-only "<X> Section" labels below name their <section> through
+   aria-labelledby. Ten of them were <h2> elements, and each sat immediately
+   before a VISIBLE h2 saying the same thing. Measured 2026-12-02 (evening) with
+   Chrome's accessibility tree on /project/herbalink:
+
+     h2 "Overview Section"            h2 "Overview"
+     h2 "Research Section"            h2 "Gathering insights"
+     h2 "Problem Section"             h2 "Problem to Solve"
+     h2 "Key Insights Section"        h2 "Key insights"
+     h2 "My Thought Process Section"  h2 "My Thought Process"
+     h2 "Ideation Section"            h2 "Multiple iterations"
+     h2 "What Didn't Work Section"    h2 "Lessons Learned"
+     h2 "Outcome Section"             h2 "Outcome"
+     h2 "More Work Section"           h2 "More Work"
+     h2 "Contact Section"             h2 "Get in Touch"
+
+   A screen-reader user walking the page by heading heard every section twice —
+   once as an invisible label, once as the real heading — ten extra stops per
+   case study, on five case studies.
+
+   aria-labelledby references any element, so a <span> names the region exactly
+   as well while staying out of the heading outline. The four labels NOT
+   converted (user-testing, final-product, post-launch, technical) are
+   load-bearing: their sections have no visible h2, only an h3 or nothing, so
+   removing the h2 there would skip a heading level. Verified after the change
+   by re-walking the outline of all five case studies.
+
+   " Section" was dropped from the converted labels at the same time. The
+   <section> already announces as "region", so "Overview Section, region" said
+   it twice; the visible heading these now duplicate says just "Overview". */
 import React, { useState, useEffect } from "react";
 import { imgDims } from "@/utils/imageDims";
 import { motion } from "framer-motion";
@@ -116,7 +146,8 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
           {hasOverview(caseStudyData.id) && (
             <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-slate-50">
               <section id="overview" data-section="overview" aria-labelledby="overview-heading" className="section-snap py-12 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-                <HeadingHierarchy level="h2" id="overview-heading" className="sr-only">Overview Section</HeadingHierarchy>
+                {/* see note at top of file */}
+                <span id="overview-heading" className="sr-only">Overview</span>
                 <StructuredCaseStudyOverview projectId={caseStudyData.id} />
               </section>
             </div>
@@ -127,7 +158,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
           {/* Research Section */}
           {caseStudyData.researchSection && (
             <section id="research" data-section="research" aria-labelledby="research-heading" className="section-snap mb-12 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-              <HeadingHierarchy level="h2" id="research-heading" className="sr-only">Research Section</HeadingHierarchy>
+              <span id="research-heading" className="sr-only">Research</span>
               <ResearchSectionTwoCol researchSection={caseStudyData.researchSection} />
             </section>
           )}
@@ -136,7 +167,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
           {caseStudyData.problemCallout && (
             <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-muted/50">
               <section id="problem" data-section="problem" aria-labelledby="problem-heading" className="section-snap py-12 md:py-16 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-                <HeadingHierarchy level="h2" id="problem-heading" className="sr-only">Problem Section</HeadingHierarchy>
+                <span id="problem-heading" className="sr-only">Problem</span>
                 <ProblemCallout
                   eyebrow={caseStudyData.problemCallout.eyebrow}
                   statement={caseStudyData.problemCallout.statement}
@@ -160,7 +191,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
           {/* Key Insights Section */}
           {caseStudyData.keyInsights && (
             <section id="key-insights" data-section="key-insights" aria-labelledby="key-insights-heading" className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-              <HeadingHierarchy level="h2" id="key-insights-heading" className="sr-only">Key Insights Section</HeadingHierarchy>
+              <span id="key-insights-heading" className="sr-only">Key insights</span>
               <KeyInsightsRow insights={caseStudyData.keyInsights} video={caseStudyData.keyInsightsVideo} />
             </section>
           )}
@@ -173,7 +204,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               aria-labelledby="my-thought-process-heading" 
               className="section-snap scroll-mt-[calc(var(--header-height,64px)+1rem)]"
             >
-              <HeadingHierarchy level="h2" id="my-thought-process-heading" className="sr-only">My Thought Process Section</HeadingHierarchy>
+              <span id="my-thought-process-heading" className="sr-only">My thought process</span>
               <MyThoughtProcessSection 
                 content={caseStudyData.myThoughtProcessSection.content}
                 eyebrow={caseStudyData.myThoughtProcessSection.eyebrow}
@@ -188,7 +219,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
           {caseStudyData.ideationSection && (
             <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-muted/50">
               <section id="ideation" data-section="ideation" aria-labelledby="ideation-heading" className="section-snap py-12 md:py-16 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-                <HeadingHierarchy level="h2" id="ideation-heading" className="sr-only">Ideation Section</HeadingHierarchy>
+                <span id="ideation-heading" className="sr-only">Ideation</span>
                 <IdeationSection ideationData={caseStudyData.ideationSection} />
               </section>
             </div>
@@ -207,7 +238,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               aria-labelledby="what-didnt-work-heading" 
               className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]"
             >
-              <HeadingHierarchy level="h2" id="what-didnt-work-heading" className="sr-only">What Didn't Work Section</HeadingHierarchy>
+              <span id="what-didnt-work-heading" className="sr-only">What didn't work</span>
               <WhatDidntWorkSection whatDidntWorkData={caseStudyData.whatDidntWorkSection} />
             </section>
           )}
@@ -419,7 +450,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               aria-labelledby="outcome-heading" 
               className="section-snap mb-12 py-6 scroll-mt-[calc(var(--header-height,64px)+1rem)]"
             >
-              <h2 id="outcome-heading" className="sr-only">{caseStudyData.outcomeSection.title} Section</h2>
+              <span id="outcome-heading" className="sr-only">{caseStudyData.outcomeSection.title}</span>
               
               {/* Full-width content since no images */}
               <div className="mb-12">
@@ -520,13 +551,13 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
 
           {/* Related Case Study Section */}
           <section id="more-work" data-section="more-work" aria-labelledby="more-work-heading" className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-            <h2 id="more-work-heading" className="sr-only">More Work Section</h2>
+            <span id="more-work-heading" className="sr-only">More work</span>
             <SingleCaseStudyPreview currentProjectId={caseStudyData.id} />
           </section>
           
           {/* Contact Section */}
           <section id="contact-section" data-section="contact-section" aria-labelledby="contact-heading" className="section-snap py-12 md:py-16 scroll-mt-[calc(var(--header-height,64px)+1rem)]">
-            <h2 id="contact-heading" className="sr-only">Contact Section</h2>
+            <span id="contact-heading" className="sr-only">Contact</span>
             <CaseStudyContactSection />
           </section>
           </div>
