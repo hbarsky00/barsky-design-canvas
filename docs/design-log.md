@@ -4320,3 +4320,229 @@ present. `SectionHeader` renders each word in its own element, so the rendered
 text is `Where | to | go | next` in the markup. The `<h2>` extracted with a tag
 regex reads "Where to go next" correctly. **Do not verify `SectionHeader` copy
 with a substring grep** — strip the tags first, as the second check did.
+
+---
+
+# 2026-12-03 — morning run
+
+Eleven UI/UX improvements, twelve commits, **held locally — not pushed**, per
+the morning half of the twice-daily contract. Production verification of this
+batch therefore belongs to the evening run.
+
+Every gate green before and after: typecheck 0, build EXIT 0, internal links
+67 pages / no dead links or anchors, prose integrity 49/49, visible content
+68 bodies, captions 29 + 58 (13 covers still the open decision),
+`check-content-dates` 51 routes / 0 stale, contrast "no text box fails AA",
+`seo_audit_all_routes.py` 67 routes / 0 problems.
+
+## What the run went looking for, and with what
+
+A fresh sweep rather than the backlog: a Playwright walk of seven routes at
+375 and 1440 checking duplicate ids, heading order, nameless controls,
+`target="_blank"` without `rel`, ambiguous link text, unlabelled landmarks,
+duplicate region names, images without dimensions, sub-24px targets,
+horizontal overflow and unlabelled fields; then a second pass for
+focusable-but-invisible controls, duplicate accessible names, nested regions
+and missing `aria-current`; then a literal Tab walk; then a byte-weight
+measurement at 375px against **production**, not the local build.
+
+The byte measurement is what found the largest thing in this log for weeks.
+
+## 1. The header's hover greeting was 9MB of a phone's page load (`af7132c2`)
+
+**Measured on live barskydesign.pro at 375px:**
+
+| route | page total | of which hiram-barsky-wave.mp4 |
+|---|---|---|
+| `/` | 4.48MB | **1,810KB** |
+| `/project/catchbuddy` | 15.75MB | **9,183KB** |
+
+A 1.84MB file transferring 9.2MB is Chrome hunting the `moov` atom in a clip
+that is not faststart. Seven requests, logged: `bytes=0-`, then the tail at
+`bytes=1835008-`, then `32768-`, `196608-`, `294912-`, `819200-`,
+`1048576-` — each an open-ended range Netlify answers to EOF.
+
+`ProfileAvatar` passes `autoPlay={false}`; the clip is a hover greeting, and
+its own comment says so. `IdentityBadge` still asked for `preload="metadata"`.
+The header renders on all 67 routes, so every page paid it, and **on a touch
+device there is no hover at all** — every one of those bytes bought an effect
+that can never fire there.
+
+`preload="none"`. The still avatar is what shows until `handleMouseEnter`
+calls `play()` either way.
+
+Local re-measure after the fix: `/` 5.48MB → **3.72MB**, `/project/catchbuddy`
+14.65MB → **12.89MB**. (Local figures are inflated because `scripts/_srv.mjs`
+ignores Range; the production figures above are the honest ones, and
+production cannot be re-measured until the evening push.)
+
+## 2. The avatar clip kept its index at the end of the file (`4e12d3e7`)
+
+`mdat` before `moov`. Remuxed `-c copy -movflags +faststart`: same
+1,844,232 bytes, same h264 1080x1080 / 5.08s / 122 frames, video stream MD5
+`b762e26eedce3b97ee31e984fa40e58c` **identical before and after**. Nothing
+re-encoded. Matters even under `preload="none"`: a hover now starts on the
+first request instead of after a walk.
+
+## 3. Every case-study image had a second tab stop you could not see (`21deaaaa`)
+
+Tab walk, `/project/herbalink`, before:
+
+```
+12. IMG    "Click to view User research board: 1"   op=1
+13. BUTTON "View full size"                        op=0
+14. IMG    "Click to view Affinity map of interv"   op=1
+15. BUTTON "View full size"                        op=0
+```
+
+`MaximizableImage` already makes the `<img>` the control — `role="button"`,
+`tabIndex={0}`, `onClick`, `onKeyDown`, a name carrying the alt. The stretched
+`ImageOverlay` button was a second control over the same pixels, at
+`opacity-0` until hover: focus landed on something invisible (WCAG 2.4.7) and
+a screen-reader user heard "View full size" four times on herbalink, seven on
+the longer studies, with nothing to tell them apart.
+
+Now `aria-hidden` + `pointer-events-none`, so the click falls through to the
+image. `onMaximize` removed from the props rather than left unused.
+
+## 4. The name on every case-study image told the reader which device to use (`6a9f3534`)
+
+`aria-label={`Click to view ${alt} in full screen`}`, on all 29 case-study
+figure images. "Click" is the one input this control does not need, and it is
+the literal string a voice-control user has to say. "In full screen" was also
+untrue — `maximizeImage` opens `ImageMaximizer`, an in-page lightbox.
+Now `View {alt} full size`.
+
+## 5–6. A region called "Problem" inside a region called "Problem" (`c3661f63`, `6a7282d1`)
+
+Resolving every `main section[aria-labelledby]` on a case study:
+
+```
+Problem        inside  Problem
+Key insights   inside  Key insights
+```
+
+`StructuredCaseStudyLayout` wraps both components in a `<section>` labelled by
+an sr-only span, and both components declared a second region of the same
+name — `ProblemCallout` by its eyebrow, `KeyInsightsRow` by its visible `<h2>`.
+2026-11-17 removed the duplicate **ids** here and left the duplicate **names**.
+Both are `<div>` now; the visible `<h2>` stays, the orphaned label ids do not.
+
+## 7–8. Seven cards of prose per study were keyboard stops that did nothing (`3978be28`, `2f1c3155`)
+
+```
+16. DIV "1 Trust signals first credentials an" op=0 352x198
+17. DIV "2 Personalization wins condition-spe" op=0 352x198
+18. DIV "3 Continuity matters booking + notes" op=0 352x198
+```
+
+`tabIndex={0}` on cards holding a number, a heading and a paragraph — nothing
+to activate, and at stop 16 still at `opacity 0` waiting for its scroll
+reveal. Three in Key insights, four in Multiple iterations, on each of the
+five studies. The Multiple iterations cards were worse: no role and no name,
+so focus landed on an anonymous block of text.
+
+The `focus-within:` rings went with them — every child of those cards is a
+`span`, an `h3`, a `p` or a Badge (which renders a `<div>`), so nothing inside
+could take focus and the ring could never match.
+
+## 9. A Loom embed eight screens below the fold loaded for every visitor (`44da0979`)
+
+Live `/project/dae-search` at 375px: **107 requests, 68 of them third-party.**
+
+```
+630KB  33 req  cdn.loom.com
+  1KB  10 req  www.loom.com
+  0KB   7 req  luna.loom.com
+ 71KB   2 req  ds-cdn.prod-east.frontend.public.atl-paas.net
+     + api.atlassian.com, xp.atlassian.com, as.atlassian.com,
+       api-private.atlassian.com, bad-builds.loom.com, o398470.ingest.sentry.io
+```
+
+The iframe sits at **top=6866px** on an 812px-tall viewport — about eight and
+a half screens down — with no `loading` attribute. A reader who opened the
+study and left after the hero still downloaded 700KB of embed and still
+appeared in Loom's and Atlassian's telemetry for a video they never reached.
+`loading="lazy"` on all three embed sites.
+
+## 10. The one header link that never said "you are already here" (`093113de`)
+
+`Navigation.tsx` and `MobileMenu.tsx` both set `aria-current="page"`. The
+profile badge became a real `<Link to="/">` on 2026-12-02 and was left out, and
+it is the header's only route to the homepage — `navLinks` has no "Home" item.
+`ariaCurrent` is a typed prop, so the only value it accepts is the one Link
+expects. After: the homepage's `navNoCurrent` is `/#case-studies` alone, which
+is a fragment and wants none.
+
+## 11. The related-work card was a 528x352 link announced as "link" (`bdca4e19`)
+
+Found **verifying this run's own work.** With the image stops cleaned up, the
+Tab walk read:
+
+```
+19. A ""                                    op=1 528x352
+20. A "View Case Study : CatchBuddy: Trust " op=1 160x44
+```
+
+`SingleCaseStudyPreview.renderMedia`'s video branch wraps a `<video>` in a
+`<Link>`, and a `<video>` has no alt — so a half-screen target had no
+accessible name by any route. This is `10071256`'s blog card again: two links
+to one destination, one nameless. `aria-hidden` + `tabIndex={-1}` on both
+branches; the named "View Case Study" link beneath is the control.
+
+**Tab walk after all eleven:** 20 stops on a case study, every one visible and
+distinctly named. Before: 22+ including seven invisible or nameless.
+
+## Measured and recorded as a result, not a change
+
+- **All six live products answer 200 with a real title** (2026-12-03):
+  firelion.me, catchbuddy.fit, herbalink.live, stips.bet, ringrival.today,
+  recastvid.com. The playbook requires this before citing a count; backlog
+  items 23 and 24 stay Hiram's call.
+- **28MB of unreferenced video ships in every deploy.** The five
+  `public/uploads/lovable-uploads/*-hero.mp4` files (fire-lion 10.8MB,
+  dae-search 5.1MB, catchbuddy 5.2MB, ring-rival 4.0MB, email-creation-ai
+  2.9MB) are referenced by nothing in `src/` or anywhere else in the repo — the
+  only hits are old Lighthouse reports under `barskydesign.pro-audit/`, which
+  is evidence they *were* once rendered. All five also have `mdat` before
+  `moov`. **Not deleted:** removing case-study media without asking is the one
+  rule this loop will not bend. Filed as backlog item 29.
+- **`ProjectVideo` renders `<video>` with no `poster` and no `preload`.**
+  Recorded, not changed: Chrome's own default is the conservative one, and
+  picking a poster frame for each clip is a visual decision.
+- **`MaximizableImage` puts `title={alt}` on the image** as well as the
+  aria-label. A tooltip repeating the alt over an image that already carries a
+  visible caption. Real but minor; some screen readers append it as a
+  description, producing a stutter after the name. Left alone this run.
+
+## Triaged — findings that were not findings
+
+1. **"Three homepage links to blog posts have no accessible name."** They carry
+   `aria-hidden="true" tabindex="-1"` — the cover-image half of the blog card
+   that `10071256` fixed yesterday. **A nameless-control sweep must exclude
+   `aria-hidden` and `tabindex="-1"` or it re-reports yesterday's fix as a
+   bug.** The second sweep did; the first did not.
+2. **"An unnamed INPUT is focusable while invisible on every route."** It is
+   `<input type="hidden" name="form-name">` at `display:none`, which is not
+   focusable, plus the Netlify honeypot which already has `tabindex="-1"`. The
+   contact form's real fields each have a `<label>`. The form is settled and
+   was not touched.
+3. **"The skip link is a 1x1 target."** The `sr-only` pattern. Measured as the
+   first tab stop on every route, as in previous runs.
+4. **`catchbuddy-walkthrough.mp4` appeared twice in the local byte count** —
+   9.8MB for a 4.8MB file. Production fetches it **once**, 4,902KB. The double
+   is `scripts/_srv.mjs` having no Range support. **Do not report a local
+   double-fetch as a production defect.**
+
+## A gate order that silently captures nothing
+
+`npm run capture-bodies` reads the **hydrated** app served out of `dist/`, so
+it has to run after a build that already contains the new source. Running
+capture first and build second recaptured the *previous* build: a zero-line
+diff on `prerendered-bodies/`, which reads as "nothing changed" and is in fact
+"nothing was captured". Caught by grepping the captured herbalink body for
+`problem-label` and finding it still there.
+
+**Order is build → capture → build.** The playbook's wording assumes the gate's
+own build has already run; worth stating outright, because the failure is
+invisible.
