@@ -3,6 +3,31 @@
 # Legacy URLs still in Google's index
 /get-started           /contact                            301
 /blog/portfolio-red-flags-no-interviews  /blog/everyones-portfolio-looks-good-now  301
+
+# Restored 2026-12-03. This rule was authored deliberately in e629c2de
+# (2026-01-21), the same commit that deleted the old post, and then dropped by
+# 9723d03d (2026-09-21, "Restore the site to May 18 2026") -- that restore
+# removed 37 redirect rules and added back 13, and this was one of the
+# casualties. Search Console found it: the URL is still indexed at **position 5
+# with 21 impressions** over the last year while serving a 404, which is the
+# worst combination available -- Google ranking a dead page on the first page of
+# results.
+#
+# The two posts are not the same article. The old one was "The Design System
+# That Actually Gets Used" (April 2025); the live one is "Your design system now
+# has two readers, and one of them is a model" (November 2026). Same subject,
+# different piece, which is why this points at the post rather than at /blog --
+# the bulk "retired posts -> /blog" sweep in 242f3c36 had flattened it to the
+# index, but e629c2de's specific target preserves the topical match that earned
+# position 5 in the first place.
+#
+# NOT restored, deliberately: /project/quickqr and /project/roi-calculator were
+# also dropped by 9723d03d and also 404 now. Their old target was
+# /#case-studies, but neither product is among the five case studies on the
+# homepage any more, so sending them there would be a soft 404 -- a 200 that
+# answers a different question. Both have zero Search Console impressions. A 404
+# is the correct answer for content that genuinely no longer exists.
+/blog/design-system-that-gets-used  /blog/design-systems-that-get-used  301
 /web-development       /services/web-development           301
 /ux-ui-design          /services/ux-ui-design              301
 /mobile-app-design     /services/mobile-app-design         301
