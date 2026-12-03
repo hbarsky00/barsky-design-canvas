@@ -122,7 +122,18 @@ export const generateStructuredData = (seoData: SEOData) => {
     // Was "Hiram Barsky Design" here and "Barsky Design" in index.html — two
     // names for one entity.
     name: "Barsky Design",
-    url: SITE,
+    // `${SITE}/`, not `SITE`. This node shares @id #organization with the
+    // LocalBusiness block in index.html, so a consumer merges them — and the
+    // merged entity's `url` came out as TWO values that differ by a trailing
+    // slash: "https://barskydesign.pro/" from LocalBusiness and
+    // "https://barskydesign.pro" from here, on all 67 routes / 134 blocks.
+    // Measured 2026-12-02 (evening) by parsing every ld+json block in dist/.
+    // The canonical form is settled by three things that already agree:
+    // <link rel="canonical">, og:url and the sitemap's first <loc> all say
+    // "https://barskydesign.pro/". The url of a business entity is the
+    // property an assistant resolves it by, so two strings for it is the one
+    // ambiguity worth least.
+    url: `${SITE}/`,
     logo: `${SITE}/logo.png`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -137,8 +148,15 @@ export const generateStructuredData = (seoData: SEOData) => {
       telephone: "+1-201-668-4754"
     },
     founder: { "@id": PERSON_ID },
+    // addressLocality added for the same reason it was added to the Person
+    // above, which this node missed. Two PostalAddress objects on one merged
+    // entity, one naming Clifton and one not — a GBP match is made on exactly
+    // this, and a partial address beside a complete one is noise rather than a
+    // second data point. The two are now identical strings, so a consumer
+    // de-duplicating by value sees one address instead of two.
     address: {
       "@type": "PostalAddress",
+      addressLocality: "Clifton",
       addressRegion: "NJ",
       addressCountry: "US"
     },
