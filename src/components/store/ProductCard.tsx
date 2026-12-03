@@ -46,8 +46,21 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
-        {/* slate-500 on the card surface measured 4.44:1, needs 4.5. slate-600 clears it. */}
-        <p className="text-center text-xs leading-relaxed text-slate-600">
+        {/* slate-500 on the card surface measured 4.44:1, needs 4.5. slate-600 clears it.
+
+            Was `text-center text-xs`. Measured on /store 2026-12-02 (evening):
+            this was the smallest body text on the page (12px against the
+            description's 14px and the long-form sections' 16px) and the only
+            centred multi-line run on it — two lines at 375px, where every
+            other paragraph is left-aligned.
+
+            It is also the one sentence that answers what pressing "Request
+            this" actually does: no cart, no checkout, a payment link by reply.
+            A buyer's single uncertainty was set as fine print. Matched to the
+            description directly above it — 14px, left-aligned — so the card
+            reads as two sentences about the same product rather than a product
+            and a disclaimer. */}
+        <p className="text-sm leading-relaxed text-slate-600">
           Sold by request — tell me which one and I will send a payment link and the files.
         </p>
       </CardFooter>
