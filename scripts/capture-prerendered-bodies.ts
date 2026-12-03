@@ -337,10 +337,37 @@ async function main() {
   const routes = argRoutes.length ? argRoutes : getRoutes();
   mkdirSync(OUT_DIR, { recursive: true });
 
+  // A leftover `vite preview` on this port serves a STALE dist/. Every route
+  // then captures cleanly from the wrong build and every gate passes, so the
+  // only safe move is to refuse rather than to reuse it.
+  const squatter = spawnSync("curl", ["-s", "-o", "/dev/null", "-w", "%{http_code}", ORIGIN]);
+  if (squatter.stdout?.toString().trim() === "200") {
+    console.error(
+      `Something is already serving ${ORIGIN}. It would serve a stale dist/ and ` +
+        `every route would capture from the wrong build.\n` +
+        `Kill it first:  lsof -ti:${PORT} | xargs kill -9`,
+    );
+    process.exit(1);
+  }
+
+  // detached:true puts npx and the vite process it forks in their own process
+  // group. Killing `preview` alone only reaps the npx wrapper and leaves vite
+  // reparented to PID 1, still holding the port — the stale-capture trap above.
   const preview = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
     stdio: "ignore",
-    detached: false,
+    detached: true,
   });
+
+  const killPreview = () => {
+    try {
+      if (preview.pid) process.kill(-preview.pid, "SIGKILL");
+    } catch {
+      // Group already gone — nothing to reap.
+    }
+  };
+  // Ctrl-C and a harness timeout never reach the finally block below.
+  process.on("SIGINT", () => { killPreview(); process.exit(130); });
+  process.on("SIGTERM", () => { killPreview(); process.exit(143); });
 
   // Wait for the server rather than guessing at a sleep duration.
   let up = false;
@@ -353,7 +380,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 500));
   }
   if (!up) {
-    preview.kill("SIGKILL");
+    killPreview();
     console.error(`vite preview never came up on ${ORIGIN}`);
     process.exit(1);
   }
@@ -391,7 +418,7 @@ async function main() {
       console.log(`✓ ${route} (${(body.length / 1024).toFixed(1)} kB)`);
     }
   } finally {
-    preview.kill("SIGKILL");
+    killPreview();
     // Always put the videos back, including on a crash — leaving dist/ short of
     // its media would ship a build with every video 404ing.
     restoreMedia(stashed);
