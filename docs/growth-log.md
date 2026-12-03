@@ -1162,3 +1162,192 @@ Analytics. No GA4 Data API or Search Console credentials readable by a
 scheduled run, so there is still no before-and-after for anything in this file.
 Not re-litigated here; see `docs/growth-metrics.md`. It is the one thing that
 would change how this loop prioritises, and it needs Hiram.
+
+---
+
+# 2026-12-02 — evening run
+
+Five growth initiatives, four of them shipped as code and one as research. Two
+of the four closed items that had been sitting in the backlog as "flagged, needs
+a decision"; both were unblocked by finding the evidence that was missing, not
+by overriding the hold.
+
+## 1. Ring Rival — one entity, one name (`llms.txt`)
+
+**Backlog item 24, closed.** The morning run flagged the hyphen split and held
+it, correctly, for wanting a canonical name first: the product's own `<title>`,
+`shippedProducts.ts` and the homepage card say *Ring Rival*; `llms.txt` and
+roughly ten passages of blog prose say *Ring-Rival*. Changing one file to agree
+with five things and disagree with ten looked lateral.
+
+Two pieces of evidence settle it, and neither was in the morning's note:
+
+1. **The product is the authority on its own name.** `https://ringrival.today`
+   returned HTTP 200 with `<title>` *"Ring Rival — Free Mobile Boxing Game |
+   Punch, Dodge, KO"*, verified 2026-12-02.
+2. **The blog's own linked mentions already say "Ring Rival".**
+   `blogData.ts:921` and `:1817` — the anchor text pointing at
+   ringrival.today — both read *Ring Rival*. The hyphen survives only where the
+   prose uses it as a subject noun. So the prose is not uniformly against the
+   change; its *entity references* were already on the right side of it.
+
+Fixed in `scripts/generate-llms-txt.ts`: the product listing line and the
+`CASE_STUDY_NAMES` display name. **Blog prose untouched** — it is settled, it is
+gated by `check-prose-integrity`, and automated substitution inside post bodies
+is forbidden outright. Verified in `dist/llms.txt`: line 99 now reads "Ring
+Rival"; line 59 still reads "Ring-Rival" because it is a generated blog excerpt,
+which is correct.
+
+`llms.txt` is the file an assistant quotes back, so it is the one that has to
+match the entity.
+
+## 2. The business entity disagreed with itself about its own URL
+
+**New, measured by parsing every `ld+json` block in `dist/` — 67 routes.**
+
+`index.html`'s `LocalBusiness` node and `structuredDataUtils.ts`'s
+`Organization` node share `@id` `https://barskydesign.pro/#organization`, so a
+consumer merges them into one entity. A previous run already found and fixed a
+phone-number conflict across exactly this merge. Two conflicts were left:
+
+| property | LocalBusiness | Organization |
+|---|---|---|
+| `url` | `https://barskydesign.pro/` | `https://barskydesign.pro` |
+| `address.addressLocality` | `Clifton` | *absent* |
+
+So the merged business entity carried **two values for `url`**, differing by a
+trailing slash, on all 67 routes and 134 blocks — and **two PostalAddress
+objects**, one naming the city and one not. `url` is the property an assistant
+resolves a business by.
+
+The canonical form was not a judgement call: `<link rel="canonical">`, `og:url`
+and the sitemap's first `<loc>` all already say `https://barskydesign.pro/`.
+
+**After, verified by re-parsing all 67 routes:** one `url` value
+(`https://barskydesign.pro/`) across both node types, and one identical
+`PostalAddress` including `addressLocality: "Clifton"`.
+
+Note the shape of this: the `addressLocality` lesson had already been written
+into this same file, eight lines above, for the `Person` node. The
+`Organization` node one scope below never got it.
+
+## 3. The site did not claim the profile that outranks it for its own name
+
+**This is the measurement of the run.** Two web searches, 2026-12-02:
+
+| query | barskydesign.pro | what did rank |
+|---|---|---|
+| "Hiram Barsky product designer" | **absent** | `dribbble.com/barskydesign` — the only result tying the name to design work |
+| "product designer who also builds the React front end freelance hire" | **absent** | Contra, Toptal, Twine, Fiverr, Dribbble, Jobicy profiles |
+
+A **branded search for the site owner's own name did not return the site**, and
+the thing it did return was a Dribbble profile — HTTP 200, `<title>` *"Hiram
+Barsky | Dribbble"*, carrying an "Available for new projects" banner. Verified
+directly, not inferred from the result snippet.
+
+The site neither linked that profile nor claimed it in `sameAs`. `sameAs` is
+precisely how a site says "that profile and I are one entity", and the one
+profile search engines already associate with the name was the one missing from
+it.
+
+Shipped as **both halves**, because `SAME_AS`'s own rule in
+`structuredDataUtils.ts` is *"only profiles that are linked from the site
+itself"* — a rule that exists because an earlier list pointed at profiles the
+site never linked:
+
+- `src/components/Footer.tsx` — a Dribbble link in the Connect group, same
+  44px-target and "(opens in new tab)" pattern as LinkedIn and GitHub.
+- `SAME_AS` and `index.html`'s `LocalBusiness.sameAs` — both, so the merged
+  entity's three nodes agree rather than needing a union. That third edit is
+  initiative 2's lesson applied the moment it would have been broken again: the
+  first pass left Dribbble on `Person` and `Organization` but not
+  `LocalBusiness`, which would have been a fourth disagreement across the same
+  `@id`.
+
+**After, verified across all 67 routes:** `Person`, `Organization` and
+`LocalBusiness` each carry the same three `sameAs` values.
+
+**What this is not:** a ranking result. It is a claim the site had not made.
+Whether it changes what a search returns is measurable only in Search Console,
+which this loop cannot read.
+
+## 4. The SERP for this positioning is owned by aggregators, not by peers
+
+**Competitive intelligence, four discovery queries, 2026-12-02.** Every one of
+the four returned marketplace and directory pages — Upwork, Toptal, Contra,
+Twine, Clutch, Dribbble, Fiverr, Jobicy — and **not one independent designer's
+own website**. barskydesign.pro appeared in none of the four.
+
+That reframes backlog item 1's ceiling. The competitor set for these queries is
+not other independent sites; it is aggregators with thousands of profile pages
+and domain authority an individual cannot reach. Out-ranking them on "hire a
+SaaS product designer" is not a reachable goal. Two things are:
+
+- **Being inside them.** The Dribbble profile already ranks for his name. That
+  is evidence for the direction of initiative 3, not just a tidy-up.
+- **Being citable rather than rankable** — the AEO track, which is the one place
+  an aggregator's page-count advantage does not automatically win.
+
+**Demand signals found, and what they are honestly worth.** Two 2026 postings
+and one opinion piece describe exactly this site's positioning:
+
+- An IxDF listing, *"Design Engineer (Product Designer) / SaaS, AI-Driven"*,
+  asking for *"prototype in code using agentic tooling (e.g., Claude Code,
+  Cursor) rather than solely relying on static mockups"*.
+- A posting for a designer who *designs in Figma, ships production
+  TypeScript/React, and uses AI agents*.
+- A Hackernoon piece arguing a designer who ships code is the better hire than a
+  classic designer.
+
+**These are employment signals, not buying signals.** Backlog item 2's bar is a
+second *independent* signal of demand for the service, and a job posting is a
+different purchase. **Item 2 therefore remains candidate, not approved** — this
+strengthens the category case without clearing the bar, and recording it as if
+it cleared the bar is the mistake this log exists to avoid.
+
+Sources, read 2026-12-02: ixdf.org/jobs, hackernoon.com/dont-hire-a-designer-in-2026-heres-who-you-actually-need, uiuxjobsboard.com, contra.com/hire, toptal.com/designers/saas.
+
+## 5. Prospect research — the replacement source, evaluated
+
+**Backlog item 20's open question, closed.** The morning run named
+uiuxjobsboard.com, twine.net and woodyjobs.com as candidate replacements for
+the retired HN freelancer thread, and said evaluating them was the next prospect
+run's first job. Done:
+
+- **uiuxjobsboard.com — USABLE, and it is the replacement.**
+  `/design-jobs/freelance` returns **50 dated postings** with identifiable
+  companies and an explicit `Type: Contract | Full Time` field, readable without
+  JavaScript. It also carries a `/design-jobs/design-engineer` category — the
+  positioning, as a job-board taxonomy entry.
+- **twine.net — not usable by a scheduled run.** Listings require JavaScript;
+  the raw HTML serves "Looks like you have JavaScript disabled."
+- woodyjobs.com not reached this run.
+
+**Yield: zero new qualified prospects, and that is the honest number.**
+
+- **The Motley Fool — re-sighting, deduplicated, not re-added.** Already P11.
+  Two new facts: the posting is still live and dated *1d ago*, and its type
+  field reads **Contract** explicitly, which the morning's record inferred.
+- **Rapptr Labs — new, scored, NOT A FIT.** NYC digital product agency, 15
+  years, 50+ products, two Google Play Apps of the Year; contract, remote,
+  part-time; posted 2d ago. On paper an agency-partnership prospect, which is a
+  named ICP. In fact it asks for *"first and foremost a strong graphic designer
+  and artist… brand identities, logos, and custom graphics from a blank
+  page"*, with AI handling the product UI. That is the inverse of this site's
+  offer. Service fit 6/30. **Recorded as Not a fit with the reason, so a future
+  run does not re-find and re-score it.**
+- **Chiri — not a prospect.** `Type: Full Time`. Worth one line anyway: the
+  posting itself says *"Increasingly, buyers are asking ChatGPT, Perplexity,
+  Gemini, Claude… Chiri must be one of their top answers."* A funded company
+  writing the AEO thesis into a job ad is the clearest outside confirmation this
+  log has that the AEO track is not a hobby.
+
+Three researched properly rather than five skimmed, again.
+
+## Still blocked, unchanged
+
+Analytics. GA4 is installed (`G-VYKW0Y9K0T`) and Search Console is verified
+(`qtRvrh4E-…`) — confirmed in the build this run — and **this loop can read
+neither**. No GA4 Data API credentials, no Search Console API access. So every
+item above is a change shipped, not a result measured. Nothing in this file is
+reported as a growth outcome. See `docs/growth-metrics.md`.

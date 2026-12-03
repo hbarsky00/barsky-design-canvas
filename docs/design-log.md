@@ -4026,3 +4026,274 @@ Each cost a probe. Each is a trap worth not re-walking.
    screenshot composites `position: fixed` elements at the scroll offset, so
    the header painted over the hero. **Do not read layout off a full-page
    screenshot of a page with a fixed header.**
+
+---
+
+# 2026-12-02 — evening run
+
+**No dead runs.** `list_task_runs` for `barskydesign-auto-improve`: 44 total,
+the morning run at 2026-12-02T14:11Z `succeeded` with 7 commits held locally
+exactly as the morning schedule requires, and the two before it succeeded and
+pushed. Working tree clean at start, 7 unpushed commits reconciled and
+confirmed as the morning's, `main`, no other agent in this repo
+(`pgrep -f 'vite preview'` empty at start).
+
+Nine UI/UX improvements against a target of ten. The tenth is not padded in:
+the deterministic surface was already clean before this run touched anything —
+metadata 0 problems across 67 routes, 0 shared OG cards, 0 dead links or
+anchors, contrast AA clean, 0 stale declared dates, prose integrity clean — so
+every finding below came out of inspection, and nine is what inspection
+justified.
+
+## 1. The only route home from the header was mouse-only (`7aa30110`)
+
+**The run's most serious finding.** `ProfileAvatar` rendered
+`<div className="relative" onClick={scrollToHomeTop}>` wrapping an
+`IdentityBadge` given `ariaLabel="Go to homepage"`. Three things followed, all
+measured with Chrome's own accessibility tree on `/services` and
+`/blog/design-systems-that-get-used` at 1440 and 375:
+
+- **`aria-label` on a plain `<div>` is ignored.** A bare `div` computes to
+  `role="generic"`, where `aria-label` is unsupported. The string appeared in
+  **no node of the tree**. The only nodes naming the badge were
+  `image: "Hiram Barsky profile photo"` and `text: "Hiram Barsky"`.
+- **Not a tab stop at either width.** Tab went skip link → nav links at 1440,
+  skip link → "Open navigation menu" at 375. At 375 the header's *only* tab
+  stop was the menu button.
+- **`navLinks` has no "Home" item** — Case Studies, Services, Store, Blog,
+  About, Contact Me. So the avatar was the header's only way back to the
+  homepage, on all 67 pages, available to a mouse and to nothing else. **WCAG
+  2.1.1 Keyboard, Level A.**
+
+`IdentityBadge` has always done `const Wrapper = to ? Link : "div"` and
+ProfileAvatar simply never passed `to`. The capability was built, typed, and
+used by nothing — the `coverCaption` family, a third time. The fix is `to="/"`.
+
+The wrapper keeps its `onClick` so the "already on `/`, scroll to top" behaviour
+survives: a click on the Link, including the synthetic click Enter fires,
+bubbles to it. The global `:focus-visible` rule (added 2026-12-01) covers the
+new link, so no indicator had to be written.
+
+**After:** second tab stop on every route at both widths, and the tree reports
+`link: "Go to homepage"`.
+
+**The general lesson, worth more than the fix:** an `aria-label` is only as good
+as the role underneath it. Setting one on a `div` is indistinguishable, in the
+source, from setting one that works.
+
+## 2. A whole auto-hide-on-scroll feature that no component rendered (`bbdc0958`)
+
+`headerHidden` in `useHeaderNavigation`: state, a scroll-direction check against
+`lastYRef`, a menu-open reset effect, and an entry in the hook's return value.
+Grepped across all of `src/`: the only occurrences were its own declaration, its
+two setters and the return key. `Header.tsx` destructures eight fields from this
+hook and that is not one of them.
+
+Two costs, not one. A reader of that file believes this site hides its header on
+scroll — it does not, on any route. And `setHeaderHidden` ran on every scroll
+event past 120px and flipped on every change of direction, so each flip
+re-rendered `Header`, `Navigation` and `MobileMenu` to produce no change on
+screen. `lastYRef` and `isMenuOpenRef` went with it; nothing else read either.
+
+## 3. A media query feeding nothing, and a constant contradicting its comment (`e4dd5b49`)
+
+`const isMobile = useIsMobile()` in `Header.tsx`, read by no JSX in the file.
+`useIsMobile` subscribes to a width media query and sets state on each crossing
+— a resize listener and a re-render per crossing for a value nobody consulted.
+Same shape as the footer defect of 2026-12-01: asking the screen's width a
+question the layout answers in CSS.
+
+`const shouldShowLogo = true` sat under a comment describing a condition — "not
+on homepage (immediate) OR on homepage after scrolling past hero" — that the
+value had stopped expressing. A permanently-true constant guarding JSX, under a
+comment saying otherwise, is how the next reader comes to believe a behaviour
+the site has not got.
+
+## 4. Every case-study section announced itself twice (`6105dbff`)
+
+Ten sr-only `"<X> Section"` labels per case study were `<h2>` elements, each
+sitting immediately before a **visible** `h2` saying the same thing. From the
+accessibility tree on `/project/herbalink`:
+
+```
+h2 "Overview Section"            h2 "Overview"
+h2 "Research Section"            h2 "Gathering insights"
+h2 "Problem Section"             h2 "Problem to Solve"
+h2 "Key Insights Section"        h2 "Key insights"
+h2 "My Thought Process Section"  h2 "My Thought Process"
+h2 "Ideation Section"            h2 "Multiple iterations"
+h2 "What Didn't Work Section"    h2 "Lessons Learned"
+h2 "Outcome Section"             h2 "Outcome"
+h2 "More Work Section"           h2 "More Work"
+h2 "Contact Section"             h2 "Get in Touch"
+```
+
+A user walking the page by heading heard every section twice — ten extra stops
+per case study, on five case studies. **herbalink's outline went 41 headings to
+31.**
+
+`aria-labelledby` references *any* element, so a `<span class="sr-only">` names
+the region exactly as well while staying out of the outline. `" Section"` was
+dropped at the same time: the `<section>` already announces as "region", so
+"Overview Section, region" said it twice.
+
+**Four labels deliberately not converted** — `user-testing`, `final-product`,
+`post-launch`, `technical`. Their sections have no visible `h2`, only an `h3` or
+nothing, so the sr-only `h2` is what keeps the outline from skipping a level.
+That is a measurement, not a guess: **verified after the change on all five case
+studies — skipped heading levels 0, and every one of the 11–16
+`aria-labelledby` regions per page still resolves to a named element.**
+
+## 5. Each blog card was two links to one post, with two names (`10071256`)
+
+`BlogPreview`'s thumbnail `<Link>` took `alt={post.title}`, so its accessible
+name was the bare title — while the "Read More" link in the same card is named
+"Read More: `<title>`". The same destination appeared as two adjacent links with
+two different names, and the title was announced three times per card (image
+link, heading, Read More). Three cards on the homepage, three on `/contact`.
+
+`BlogLanding`'s identical card had already decided this the other way: `alt=""`,
+thumbnail decorative, one link on the title. **Two components rendering the same
+card disagreed on the same question** — the same class as the header/footer
+calling one destination two names, found this morning.
+
+Resolved the W3C way for a redundant link beside a text link to the same
+resource: out of the accessibility tree and out of the tab order, so it stays a
+mouse affordance and stops being a second announcement. `aria-hidden` and
+`tabIndex={-1}` go together — `aria-hidden` alone on something focusable is its
+own defect, and improvement 4 is the mirror image of that mistake in the same
+run.
+
+**After, both pages: zero `/blog/*` hrefs with more than one exposed link.**
+
+## 6. The homepage's two widest paragraphs had no measure at all (`d1bc2179`)
+
+Measured at 1440 against each element's own rendered character width:
+
+| paragraph | before | lines |
+|---|---|---|
+| `BioSection` lead | 101 cpl / 800px | 2 |
+| `BioSection` "Where AI fits" | 95 cpl / 752px | 3 |
+
+They were the two widest body paragraphs on the site. The cause is growth
+backlog item 19: the wrapper's `max-w-none` overrides a 65ch cap that `prose`
+never applies, because `@tailwindcss/typography` is installed and not
+registered. So these two runs had **no cap** — their width was whatever the card
+gave them.
+
+`max-w-measure` (53ch) is this site's one body measure, already on 20+
+components. **After: 101 → 80 cpl and 95 → 64 cpl.** 80 is the top of the 45–80
+band rather than the middle of it, which is the honest number: the lead is 20px
+type, and 53ch at 20px is wider than 53ch at 16px.
+
+The two-column grid between them is untouched — its paragraphs already sit near
+48 cpl, and capping the grid would be a layout change rather than a measure fix.
+The wrapper keeps `max-w-none`; deleting the dead `prose` classes is item 19's
+option 2 and Hiram's call.
+
+## 7. The one sentence explaining how to buy was set as fine print (`016530a4`)
+
+"Sold by request — tell me which one and I will send a payment link and the
+files." On `/store`: **12px** against the product description's 14px and the
+long-form sections' 16px — the smallest body text on the page — and the only
+centred multi-line run on it, two lines at 375px where every other paragraph is
+left-aligned.
+
+It is also the sentence that answers what pressing "Request this" does: no
+cart, no checkout, a payment link by reply. A buyer's single uncertainty was
+styled as a disclaimer. Matched to the description directly above it — 14px,
+left-aligned.
+
+## 8. An external-link icon on an internal link (`dba63120`)
+
+Three findings, one cause: `/store`'s custom-work block was written to a
+different standard than the page around it.
+
+- **The icon was `ExternalLink` on a `<Link to="/contact">`** — internal route,
+  same tab. The one thing that icon communicates is "this leaves the site", and
+  it was saying it falsely. `ArrowRight` is what every other internal next-step
+  control here uses. Swept the rest: the site's two other `ExternalLink` uses
+  are both on `target="_blank"` links carrying an sr-only new-tab warning, so
+  this was the only one.
+- **Title Case against the page's own sentence case.** "Need Something Custom?"
+  and "Request Custom Work" against "Case study templates", "Why these exist",
+  "Who they suit", "Read this first — it's free" and the cards' "Request this".
+  One heading in five broke the page's convention. **After: all six h2s
+  sentence case.**
+- **Agency boilerplate** — "Can't find what you're looking for? Let's create a
+  custom solution for your specific needs" — on a page that otherwise says
+  "Most portfolio case studies fail the same way".
+
+## 9. The 404 page described this work better than the homepage did (`8690d14f`)
+
+The homepage's related-links section carried "Comprehensive design solutions for
+modern businesses", "Insights on design, technology, and business growth" and
+"Real projects with measurable results" — for the three destinations
+`src/pages/NotFound.tsx` already describes as "Design through React front end,
+database and launch", "Notes on shipping software that holds up", "How the work
+actually went, decisions included".
+
+**Taken from there rather than written fresh**, so this is settled copy reused,
+not new claims. "Real projects with measurable results" went for a second
+reason: an unsourced measurable-results claim is the shape of thing the
+flagged-facts list exists to keep off the page.
+
+Titles aligned to the header and footer, which a previous run harmonised to one
+name per destination; "Latest Blog Posts" and "UX Design Services" were two more
+names for `/blog` and `/services`. The heading "Explore More Resources" used
+the word "Resources", which appears nowhere else in this site's interface —
+grepped across `src/`, the only other occurrence is a `<title>` for `/store`.
+Now "Where to go next".
+
+## Measured and recorded as a result, not a change
+
+- **Reflow and overflow at 375 and 768 across 12 routes: zero horizontal
+  overflow, zero elements clipped outside the viewport.**
+- **No image on any inspected route is missing intrinsic dimensions** — the
+  `width`/`height` or `aspect-ratio` sweep returned nothing at either width, so
+  there is no CLS source of that kind to fix.
+- **Navigation handoff at the `lg` breakpoint is clean.** Probed 1000, 1024,
+  1100, 1200, 1279, 1280, 1300: the mobile menu button at 1000, six nav links
+  from 1024 up, never both and never neither. The suspected 1024–1279 dead band
+  does not exist.
+- **Sub-12px type is 10 elements on 6 routes**, all 10.88px (`text-[0.68rem]`)
+  eyebrows and "Live" badges. Small, but confined to labels — not a body-copy
+  problem.
+
+## Triaged — findings that were not findings
+
+Each cost a probe. Each is a trap worth not re-walking.
+
+1. **"The header is hidden at every viewport width on the homepage, at every
+   scroll position."** It is not. `shouldShowHeader = !isHomePage ||
+   isScrolledPastHero`, and the homepage threshold is
+   `min(introBottom - 10, innerHeight)`. The probe used a viewport height of
+   812 and scrolled to **800** — eight pixels short — then scrolled back up and
+   concluded the header never returns. **Scroll past `innerHeight`, not past a
+   round number.** This nearly became the headline finding of the run.
+2. **"17 content images on `/blog` have `alt=""`."** They are card thumbnails
+   whose stretched link carries the title. `alt=""` is the correct choice and
+   `BlogLanding`'s comment says so. (The *inconsistency* with `BlogPreview` is
+   improvement 5; the empty alt itself is right.)
+3. **"Inline prose links are 15–20px tall touch targets at 375px."** WCAG 2.5.8
+   Target Size (Minimum) explicitly exempts targets "in a sentence or whose
+   size is constrained by the line-height of non-target text". Every one of
+   these is an inline link in running prose. Not a violation.
+4. **"The skip link is a 1×1px target."** That is the `sr-only` pattern; it
+   becomes a full target on focus. Measured as the first tab stop on every
+   route.
+5. **"Case-study `<h2>`s carry visible typography classes while clipped to
+   1px."** True — `HeadingHierarchy` merges `getHeadingStyles()` with the
+   caller's `className`, so `sr-only` wins the layout and the type classes are
+   dead. Harmless styling noise on the four headings that remain sr-only;
+   recorded, not committed, because no visitor sees a difference.
+6. **"`/services` runs prose at 107 cpl"** — backlog item 16's headline. It is
+   **85** now, fixed by an earlier run. Item 16's table is stale; see the
+   correction filed against it in the backlog.
+7. **Line length needs a line count beside it.** Item 16 listed `/` at 97,
+   `/about` at 103 and `/services` at 107 and read as a site-wide measure
+   problem. Measuring **lines** as well as characters: every one of those wide
+   paragraphs is a 1–3 line lede. A 2-line lede at 97 cpl is not a
+   line-tracking defect; a 3-line body paragraph at 95 is, which is why
+   improvement 6 is two paragraphs and not twelve. **cpl without a line count
+   overstates the problem.**

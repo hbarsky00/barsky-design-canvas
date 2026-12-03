@@ -694,3 +694,106 @@ new information: the first time a named, dated, budgeted opportunity has been
 measurably weakened by a deliberate content decision. If fintech prospects keep
 arriving, Hiram may want a fintech-shaped piece of evidence that is *not* that
 study.
+
+---
+
+## Added / changed 2026-12-02 (evening)
+
+## 24 — CLOSED
+
+~~"Ring Rival" or "Ring-Rival"~~ **CLOSED 2026-12-02 (evening).** The canonical
+name is **Ring Rival**, settled by two pieces of evidence the morning's hold did
+not have: the product's own live `<title>` ("Ring Rival — Free Mobile Boxing
+Game", HTTP 200, verified that day), and the fact that the blog's own *linked*
+mentions — `blogData.ts:921` and `:1817`, the anchor text pointing at
+ringrival.today — already read "Ring Rival". The hyphen survives only in prose
+using it as a subject noun, which is settled and gated. `llms.txt` aligned; blog
+prose untouched. Full detail in `docs/growth-log.md`.
+
+## 20 — CLOSED
+
+~~The prospect pipeline's main source no longer exists~~ **CLOSED 2026-12-02
+(evening).** Replacement evaluated and adopted:
+**`uiuxjobsboard.com/design-jobs/freelance`** returns 50 dated postings with
+identifiable companies and an explicit `Type: Contract | Full Time` field,
+readable without JavaScript, plus a `/design-jobs/design-engineer` category.
+**twine.net is not usable by a scheduled run** — listings require JavaScript,
+the raw HTML serves "Looks like you have JavaScript disabled". woodyjobs.com
+not reached.
+
+## 16 — correction, and the measurement that changes it
+
+The table in item 16 is **stale and overstated**, both found 2026-12-02
+(evening).
+
+**Stale:** `/services` is **85 cpl**, not 107 — fixed by a run between then and
+now. `/about` is 97, not 103.
+
+**Overstated, and this is the useful half:** item 16 measured characters per
+line and not **lines**. Re-measured at 1440 with a line count beside each:
+
+| route | worst paragraph | lines |
+|---|---|---|
+| `/services/ai-product-design` | 107 cpl / 848px | **2** |
+| `/` (BioSection lead) | 101 cpl / 800px | **2** |
+| `/` ("Where AI fits") | 95 cpl / 752px | **3** |
+| `/about` | 97 cpl / 768px | **3** |
+| `/blog` | 97 cpl / 768px | **2** |
+| `/services/ux-ui-design` | 97 cpl / 768px | **2** |
+| `/services/prototype-to-ship` | 107 cpl / 848px | **1** |
+
+Every wide paragraph on the site is a **1–3 line lede**. The 45–80 measure is
+about an eye tracking back to the right line across many lines; a two-line lede
+at 97 cpl does not have that problem. **The two genuine cases — the only
+multi-line body runs with no cap at all — were fixed this run (`d1bc2179`).**
+
+**Item 16 is therefore downgraded, not closed.** What remains is the three
+centred `max-w-3xl` ledes at 97 cpl on `/`, `/about` and `/blog`. They are at
+the band's edge, they are 2–3 lines, and narrowing a centred hero subtitle is a
+composition decision rather than a readability fix. **Not worth a run's
+attention until something else argues for it.** Record cpl *and* lines in any
+future measurement here.
+
+## 26. `HeadingHierarchy` hands dead typography classes to sr-only headings
+
+**Evidence (2026-12-02, evening):** `HeadingHierarchy` does
+`clsx(getHeadingStyles(), className)`, so an `h2` called with
+`className="sr-only"` ships
+`text-section-title text-foreground font-display font-semibold leading-tight
+sr-only`. `sr-only` wins the layout; the five type classes are inert.
+
+After `6105dbff` this affects the **four remaining sr-only `h2`s** per case
+study (`user-testing`, `final-product`, `post-launch`, `technical`). Harmless —
+no visitor sees a difference — but it is the same shape as every other dead-data
+finding in this log, and a reader of those lines cannot tell the styling does
+nothing. One line in `HeadingHierarchy` could skip the style string when
+`className` includes `sr-only`. **Not committed: no visible change, and it is
+cosmetic in the source rather than on the page.**
+
+## 27. `InternalLinkingEnhancer`'s external-link branch is unreachable
+
+**Evidence (2026-12-02, evening):** all four entries in `relatedLinks` carry
+`internal: true`, so the `<a target="_blank">` branch with its `ExternalLink`
+icon never renders. Found while sweeping `ExternalLink` usage for improvement 8.
+
+Not a live defect — nothing a visitor sees — but it is ~18 lines of JSX that
+look like a supported case and are not. Deleting it is a code-quality change,
+not a UI/UX one, which is why it is filed rather than committed. If the section
+ever needs an outbound link the branch is already written, which is the argument
+for keeping it; that it is also the argument every dead branch makes is the
+argument against.
+
+## 28. Two case-study sections share one `aria-labelledby` target
+
+**Evidence (2026-12-02, evening), from verifying `6105dbff`:** listing each
+`main section[aria-labelledby]` and resolving its target shows repeats within a
+page — herbalink returns `["Overview", "Research", "Problem", "Problem",
+"Problem to Solve", "Key insights", "Key insights", …]`. So on each case study
+two sections resolve to the name "Problem" and two to "Key insights".
+
+**Pre-existing, not introduced by that commit** — the duplication is in the
+region/`labelledby` wiring, which was not touched. It means a screen-reader user
+listing regions hears two identically named ones and cannot tell them apart.
+Needs a read of which sections those are and whether the inner one should be a
+region at all; a nested `<section>` that is part of its parent's content
+probably should not be. **Measured, not acted on.**

@@ -1623,3 +1623,46 @@ reported. The sightings table in this log is unchanged, and the absence of new
 rows means exactly that — not that visibility was checked and found flat.
 `docs/growth-metrics.md` governs: AI search results are dated observations,
 never positions.
+
+---
+
+# 2026-12-02 (evening) — discovery query observations
+
+Four queries, one platform (web search), 2026-12-02. Recorded as variable
+observations, not rankings.
+
+| query | barskydesign.pro appeared | cited | competing sources that did |
+|---|---|---|---|
+| Hiram Barsky product designer | **no** | no | `dribbble.com/barskydesign` (the only result tying the name to design work), then unrelated Barskys and Toptal resumes |
+| product designer who also builds the React front end freelance hire | **no** | no | Contra, Toptal, Twine, Fiverr, Dribbble, Jobicy profiles |
+| hire SaaS product designer who ships working code 2026 | **no** | no | eleken.co guides, Toptal, Contra, Twine, ixdf.org and designproject.io postings, hackernoon |
+| freelance product designer New Jersey SaaS web app design and development | **no** | no | Upwork NJ hire pages, Clutch NJ agency list, Toptal resumes, Contra |
+
+**The finding of the set is query 1.** A branded search on the site owner's own
+name did not return the site. What it returned was his Dribbble profile — HTTP
+200, `<title>` "Hiram Barsky | Dribbble", with an "Available for new projects"
+banner — which the site neither linked nor claimed in `sameAs`. Both halves of
+that were shipped this run: a footer link and `sameAs` on all three entity
+nodes. See `docs/growth-log.md` initiative 3.
+
+**The finding of the other three is structural.** Not one of them returned an
+independent designer's own website. The SERP for this positioning belongs to
+aggregators — Upwork, Toptal, Contra, Twine, Clutch, Dribbble, Fiverr — and to
+hiring guides published by agencies with a commercial interest in the answer.
+An individual site is not competing with peers on these queries; it is competing
+with directories carrying thousands of profile pages. **That is an argument for
+the AEO track rather than the ranking track**, and an argument for being *inside*
+the aggregators that already rank — which the Dribbble claim above is.
+
+**Not measured, and not claimed:** whether any of this changes an answer. There
+is no Search Console or GA4 read access from a scheduled run, and an AI
+assistant's answer to these queries was not sampled this run — only web search
+was. Four platforms named in the scheduled prompt (Google AI, ChatGPT Search,
+Perplexity, Copilot) remain unsampled here.
+
+## Crawler access, re-confirmed in this build
+
+`dist/robots.txt` allows `*`, `Googlebot`, `Bingbot`, `GPTBot`, `ChatGPT-User`,
+`anthropic-ai`, plus `ClaudeBot` and `Claude-User`. GA4 `G-VYKW0Y9K0T` and the
+Search Console verification token are both present in the built HTML. Nothing
+changed; recorded so a future run does not re-derive it.
