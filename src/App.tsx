@@ -13,7 +13,6 @@ import MaterialDesignLoader from "@/components/loading/MaterialDesignLoader";
 
 // Global SEO component
 import UnifiedSEO from "@/components/seo/UnifiedSEO";
-import SitemapGenerator from "@/components/seo/SitemapGenerator";
 
 // Critical page - load immediately
 import Index from "@/pages/Index";
@@ -50,8 +49,6 @@ function AppContent() {
       <ScrollToTop />
       {/* Global Unified SEO System */}
       <UnifiedSEO />
-      {/* Sitemap generator */}
-      <SitemapGenerator />
       
       <SpatialNavigationWrapper isNavigating={false}>
         <Suspense fallback={

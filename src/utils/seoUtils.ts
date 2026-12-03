@@ -7,8 +7,20 @@
  * never been routes on this site — including the deliberately retired Investor
  * Loan study — and the local `generateSitemapEntries` would have emitted
  * sitemap entries for all of them. The real sitemap is built by
- * `src/utils/sitemapGeneration.ts` and `scripts/generate-sitemap`, which read
- * actual routes. `submitUrlForIndexing` only console.logged and returned true.
+ * `scripts/generate-sitemap`, which reads actual routes.
+ * `submitUrlForIndexing` only console.logged and returned true.
+ *
+ * Removed 2026-12-03: `src/utils/sitemapGeneration.ts` and the
+ * `SitemapGenerator` component that was the last thing importing it.
+ *
+ * That component was mounted globally in App.tsx and ran on every route
+ * change: it rebuilt a sitemap XML string, threw it away, called
+ * `submitSitemapToSearchEngines()` (a no-op that only console.logged, since
+ * Google retired sitemap ping in 2023), and fired a `sitemap_submitted` GA4
+ * event. GA4 recorded 6,408 of those events over 365 days -- MORE than
+ * `page_view` (5,976), making dead code the most-fired event on the site and
+ * the top line of every event report. The served /sitemap.xml was never
+ * affected; it comes from the build script.
  */
 
 /**
