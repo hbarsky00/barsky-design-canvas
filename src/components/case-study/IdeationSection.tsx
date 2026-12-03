@@ -35,8 +35,15 @@ const IdeationSection: React.FC<IdeationSectionProps> = ({ ideationData }) => {
           {ideationData.bubbles.map((bubble, index) => (
             <div
               key={index}
-              className="group bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm h-full transition-all duration-200 hover:translate-y-[-2px] hover:shadow-md hover:border-neutral-300 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
-              tabIndex={0}
+              /* `tabIndex={0}` removed 2026-12-03, for the reason given in
+                 KeyInsightsRow — with one difference that made it worse here:
+                 that card at least carried role="article" and a name, so a
+                 screen-reader user landing on it was told what it was. This
+                 one had neither, so Tab put focus on a bare group of text and
+                 announced the raw contents with no context and nothing to
+                 activate. The dead `focus-within:` ring went with it; a Badge
+                 renders a <div>, so nothing in this card can take focus. */
+              className="group bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm h-full transition-all duration-200 hover:translate-y-[-2px] hover:shadow-md hover:border-neutral-300"
             >
               <div className="flex items-start justify-between mb-4">
                 <Badge variant="outlined" className="text-xs font-medium">
