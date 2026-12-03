@@ -1351,3 +1351,143 @@ Analytics. GA4 is installed (`G-VYKW0Y9K0T`) and Search Console is verified
 neither**. No GA4 Data API credentials, no Search Console API access. So every
 item above is a change shipped, not a result measured. Nothing in this file is
 reported as a growth outcome. See `docs/growth-metrics.md`.
+
+---
+
+# 2026-12-03 — morning run
+
+Five growth initiatives. **Four are research or verification; one is a change
+that happens to be the largest technical-SEO item this log has carried.** No
+result is claimed. Analytics access is still the blocker (see the end).
+
+## 1. Mobile page weight — a Core Web Vitals problem, measured on production
+
+Counted once, under design, as improvements 1, 2 and 9 in
+`docs/design-log.md`. Its growth framing is separate and worth stating:
+`barskydesign.pro` was serving, at 375px, on real production:
+
+| route | total | the avoidable part |
+|---|---|---|
+| `/` | 4.48MB | 1,810KB of hover-greeting video |
+| `/project/catchbuddy` | 15.75MB | 9,183KB of the same clip |
+| `/project/dae-search` | 107 req | 700KB / 68 third-party requests for an embed 8.5 screens down |
+
+Most visitors land cold on a `/project/*` route from search — the
+relationship-design playbook's finding — so the 15.75MB page is the **entry**
+page for the traffic this site is trying to earn, on the device most of it
+arrives on. LCP and INP are ranking inputs on mobile; this is the first time
+this log has had a page-weight number big enough to matter.
+
+**Status: shipped locally, not pushed, not measured.** The honest claim is
+"1.8MB and 9.2MB of video and 700KB of third-party embed no longer load",
+verified in a local re-measure (`/` 5.48 → 3.72MB) and awaiting the evening
+push before production can be re-read. **Not** "the site got faster for
+anyone" — nobody has served it yet. CrUX field data for this domain has never
+been accessible to this loop, so even after the push the before/after is lab,
+not field.
+
+## 2. Backlog item 14 re-measured, and the pairing question answered honestly
+
+Measured on `dist/`, inside `<main>`, 2026-12-03 — all 49 built post pages:
+
+- **39 of 49 link to no `/project/*` case study.**
+- 32 of 49 link to no `/contact`; 31 of 49 to no `/services`. (Consistent with
+  `WorkWithMe` rendering on the 17 buyer-facing posts.)
+- Of the **17 buyer-facing** posts, **10 link to no case study.**
+
+The obvious move was a third link in `WorkWithMe` to a relevant study. **It
+was not made, and the reason is the finding.** Reading the seven buyer posts
+that already link to one gives Hiram's own pairing logic, by problem:
+
+| post | links to |
+|---|---|
+| why-enterprise-tools-lose-to-excel | dae-search |
+| finding-the-data-is-half-the-job | dae-search |
+| trust-is-a-design-material | dae-search |
+| demo-works-shipping-is-different | herbalink |
+| designing-for-trust-when-the-product-is-the-risk | herbalink |
+| verification-is-a-door-not-a-sticker | herbalink |
+| when-trust-is-the-product | catchbuddy |
+
+Against the 10 unlinked, only **two** pair confidently on the same logic:
+`design-for-the-approval-gates` (pharma email, five teams, five tools →
+**email-creation-ai**) and `designing-ai-first-products-that-ship` (AI
+features that stall in demo → **email-creation-ai**). One is explicitly
+unpairable: `you-dont-replace-excel-by-being-better` is about the bank running
+loan deals in spreadsheets, and that study is pulled and never to be relinked.
+`if-you-make-people-do-math` is about Stips, which has no case study. The
+remaining six would be guesses.
+
+Two confident pairings out of ten is not a mapping, it is a map with holes an
+unattended run would fill by inventing. `WorkWithMe`'s own doc says "two links
+and the settled positioning sentence"; a third CTA that is right 20% of the
+time is worse than none. **Item 14 stays open with the two pairings proposed
+and the rest marked as needing Hiram** — the same call item 22 made about
+rewriting the related-work adjacency.
+
+## 3. The five-products claim, verified rather than repeated
+
+Every product the site cites as evidence, fetched 2026-12-03:
+
+```
+200  firelion.me        Fire Lion — Free Flying Word Game | No Download, Any Browser
+200  catchbuddy.fit     CatchBuddy — Find a Pickup Game Near You
+200  herbalink.live     HerbaLink — Certified Herbalists & Medicinal Herb Library
+200  stips.bet          Stips — Prediction markets you can play with friends
+200  ringrival.today    Ring Rival — Free Mobile Boxing Game | Punch, Dodge, KO
+200  recastvid.com      Recast — Record it once. Send a link.
+```
+
+All six up, each with a real title. The playbook requires this before any claim
+that cites them. It also leaves backlog items 23 (the site says five, `llms.txt`
+says six) and 24 (Ring Rival / Ring-Rival) exactly where they were: both
+statements are true, and which count the business advertises is Hiram's.
+
+## 4. Metadata and route audit — held, not improved
+
+`python3 scripts/seo_audit_all_routes.py`: **67 routes, 0 problems**, 0 missing
+`og:title` / `og:description` / `twitter:image`, 0 shared OG cards. Same as
+2026-12-02. Recorded because a clean audit is only evidence if someone runs it;
+nothing to fix is a result.
+
+## 5. Prospect research — two new qualified, one dead listing deduplicated
+
+Source: **uiuxjobsboard.com/design-jobs/freelance**, read live 2026-12-03, 50
+listings parsed from the raw HTML (no JavaScript needed). Already in the
+private store and skipped: The Motley Fool (P11), Devotion (P12), Flying
+Bisons (P13), Findem (P8), Rapptr Labs (P9/P14 — not a fit), Red Cell Partners
+(P10 — not a fit).
+
+Three read in full rather than five skimmed, which is this log's standing
+standard:
+
+- **Atomic Theory / Rocket Science Group — score 85, QUALIFIED.** Operator-
+  facing UX for data-dense real-time tools, every state, an existing component
+  library to extend, and the listing asks in its own words for "comfort using
+  AI design tools like Claude Design alongside Figma" and notes "the
+  engineering team works heavily with AI coding agents". A named rate band and
+  a named start. Docked on relevance: it strongly prefers defense / wargame /
+  geospatial experience, which nothing on this site shows.
+- **IFS — score 88, QUALIFIED with a hard blocker.** Enterprise AI experiences
+  for field service and asset management, 12-month contract, WCAG 2.1+ named
+  as a design constraint, design tokens and contribution models, data-dense
+  dashboards under audit constraints. Almost a restatement of this site's
+  offer. The blocker is geography and clearance, not fit.
+- **The New York Times — not a prospect.** The board still lists a $166–229k
+  remote-US contract Product Designer role; the listing page itself says
+  **"Successfully filled"**. Recorded so it is not rediscovered. Worth one
+  line of method: the board's index card does not carry that status, only the
+  listing does — **a card is not a listing.**
+
+Details, scores and contact channels are in the private store, not here.
+
+**Pipeline, unchanged: messages sent 0 · responses 0 · discovery calls 0 ·
+proposals 0 · clients 0.** Two drafts still READY FOR REVIEW. This loop does
+not send.
+
+## Still blocked, unchanged
+
+GA4 (`G-VYKW0Y9K0T`) is installed and Search Console is verified, and this loop
+can read neither — no Data API credentials, no Search Console API access. Every
+item above is a change shipped or a fact verified, never a result measured.
+See `docs/growth-metrics.md`.
