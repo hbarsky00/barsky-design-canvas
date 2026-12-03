@@ -797,3 +797,85 @@ listing regions hears two identically named ones and cannot tell them apart.
 Needs a read of which sections those are and whether the inner one should be a
 region at all; a nested `<section>` that is part of its parent's content
 probably should not be. **Measured, not acted on.**
+
+---
+
+## Added / changed 2026-12-03 (morning)
+
+## 26, 27, 28 — status
+
+**Item 28 (two case-study sections share one `aria-labelledby` target) is
+CLOSED.** The duplication was two *region names*, not two targets:
+`ProblemCallout` and `KeyInsightsRow` each declared a `<section>` labelled by
+their own heading while `StructuredCaseStudyLayout` had already wrapped them in
+a section labelled by an sr-only span of the same words. Both are `<div>`s now
+(`c3661f63`, `6a7282d1`); re-resolving every `main section[aria-labelledby]` on
+a case study returns no name its parent already uses. The item's own guess —
+"a nested `<section>` that is part of its parent's content probably should not
+be a region" — was right.
+
+**Items 26 and 27 remain open and are still not worth a commit.** 26
+(`HeadingHierarchy` hands dead typography classes to sr-only headings) and 27
+(`InternalLinkingEnhancer`'s external-link branch is unreachable) are both
+source-legibility issues with no visible change, and this run had eleven
+findings a visitor can feel. They are not forgotten; they are correctly ranked.
+
+## 14 — re-measured, and the pairing question is Hiram's
+
+39 of 49 posts still link to no case study from inside `<main>`; 10 of the 17
+buyer-facing posts do not. Full reasoning in `docs/growth-log.md` 2026-12-03.
+Short version: reading the seven buyer posts that *do* link gives Hiram's own
+pairing logic (enterprise data → dae-search, trust in a marketplace →
+herbalink, trust between strangers → catchbuddy), and against the 10 unlinked
+only **two** pair confidently — `design-for-the-approval-gates` and
+`designing-ai-first-products-that-ship`, both to **email-creation-ai**. One is
+unpairable by rule (`you-dont-replace-excel-by-being-better` is the pulled
+investor-loan study) and one has no study (`if-you-make-people-do-math` is
+Stips). The other six would be guesses.
+
+**Proposed, needs a yes:** add those two pairings as a third link in
+`WorkWithMe`, driven by an explicit per-slug map, and render nothing where the
+map is empty. A third CTA that is right two times in ten is worse than two
+links that are always right.
+
+## 29. 28MB of unreferenced video ships in every deploy
+
+**Evidence (2026-12-03):** five files under `public/uploads/lovable-uploads/`
+total 28MB and are referenced by nothing in `src/`, and nothing anywhere else
+in the repo except old Lighthouse reports in `barskydesign.pro-audit/` — which
+is evidence they *were* rendered on case-study pages once.
+
+```
+10.8MB  fire-lion-hero.mp4
+ 5.2MB  catchbuddy-hero.mp4
+ 5.1MB  dae-search-hero.mp4
+ 4.0MB  ring-rival-hero.mp4
+ 2.9MB  email-creation-ai-hero.mp4
+```
+
+All five also have `mdat` before `moov`, so any of them that ever did load
+cost several times its size (see `docs/design-log.md` improvement 1 for the
+measured version of that on a 1.84MB file).
+
+**Not touched, deliberately.** They are case-study media, and deleting
+case-study media without being asked is the one rule this loop will not bend —
+`feedback_never_remove_casestudy_content`. They do not slow any page down,
+because no page requests them; they only sit in the deploy. **Hiram's call,
+and it is cheap either way:** delete them, or faststart them in place against
+the day something references one again.
+
+## 30. A nameless-control sweep must exclude `aria-hidden` and `tabindex="-1"`
+
+Not a site defect — a **measurement** defect, filed because it nearly became a
+headline finding for the second time in two runs.
+
+A first-pass sweep reported "three homepage links to blog posts have no
+accessible name". They carry `aria-hidden="true" tabindex="-1"`: they are the
+cover-image half of the blog card that `10071256` fixed the previous evening.
+The sweep was re-reporting yesterday's fix as today's bug.
+
+Same shape as 2026-12-02's "the header is hidden at every viewport" and
+"17 `/blog` images have `alt=\"\"`". **Any sweep over controls must filter
+`closest('[aria-hidden="true"]')` and `tabindex="-1"` before it counts
+anything.** The second pass did and found the real one — an `<a>` wrapping a
+`<video>`, nameless by every route, fixed in `bdca4e19`.
