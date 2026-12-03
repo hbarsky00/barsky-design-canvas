@@ -248,7 +248,13 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
           data-project-id={projectId} 
           tabIndex={0} 
           role="button" 
-          aria-label={`Click to view ${alt} in full screen`}
+          /* Was "Click to view ${alt} in full screen". Two things wrong with
+             that as an accessible name: it names a mouse, which is the one
+             input this control does not require (it has onKeyDown, and a
+             touch user taps), and it promises full screen when what opens is
+             an in-page lightbox. A name should say what the thing is, not
+             which device to use on it. */
+          aria-label={`View ${alt} full size`}
           style={{
             transition: 'opacity 0.3s ease',
             display: 'block',
