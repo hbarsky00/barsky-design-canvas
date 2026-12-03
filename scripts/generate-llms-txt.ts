@@ -90,7 +90,20 @@ const CASE_STUDY_NAMES: Record<string, string> = {
   "dae-search": "DAE Search",
   catchbuddy: "CatchBuddy",
   recast: "Recast",
-  "ring-rival": "Ring-Rival",
+  // "Ring Rival", not "Ring-Rival". The product's own live <title> is
+  // "Ring Rival — Free Mobile Boxing Game" (HTTP 200, verified 2026-12-02),
+  // shippedProducts.ts says "Ring Rival", and the homepage card says "Ring
+  // Rival". Growth backlog item 24 held this on 2026-12-02 (morning) for
+  // wanting a canonical name first, on the reading that ten blog mentions say
+  // "Ring-Rival" against five things saying "Ring Rival". Two pieces of
+  // evidence settle it: the product itself is the authority on its own name,
+  // and the blog's own LINKED mentions — blogData.ts:921 and :1817, the
+  // anchor text pointing at ringrival.today — already say "Ring Rival". The
+  // hyphen survives only in prose using it as a subject noun, which is
+  // settled copy and gated by check-prose-integrity; it is not touched here.
+  // This file is the one an assistant quotes back, so it is the one that has
+  // to match the entity.
+  "ring-rival": "Ring Rival",
   "fire-lion": "Fire Lion",
   "email-creation-ai": "ManuscriptRx",
   crypto: "Crypto Trading Platform",
@@ -247,7 +260,7 @@ study on this site names which parts were his.
 **Products anyone can open right now**, without an account or a demo call:
 
 - Recast — https://recastvid.com — screen recorder, native Mac and Android apps with a web library
-- Ring-Rival — https://ringrival.today — browser boxing game with per-opponent AI behaviour
+- Ring Rival — https://ringrival.today — browser boxing game with per-opponent AI behaviour
 - CatchBuddy — https://catchbuddy.fit — pickup sports with a safety layer built in v1
 - Fire Lion — https://firelion.me — arcade game, three modes
 - HerbaLink — https://herbalink.live — herbalist booking gated on credential verification
