@@ -142,7 +142,21 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
               loop
               muted
               playsInline
-              preload="metadata"
+              /* `preload="none"`, not "metadata". Measured on production
+                 2026-12-03 at 375px: this file was 1,810KB of a 4.48MB
+                 homepage, and 9,183KB of a 15.75MB /project/catchbuddy —
+                 because the clip is not faststart, so Chrome range-walks it
+                 hunting for the moov atom (7 requests: bytes=0-, then the
+                 tail, then 32768-, 196608-, 294912-, 819200-, 1048576-, each
+                 answered to EOF). It is the single heaviest asset on the site
+                 and it sits in the header of all 67 routes.
+
+                 Nothing needs those bytes before a hover. The avatar still
+                 shows the still image; the video is opacity-0 until
+                 `handleMouseEnter` calls play(), which loads it then. And on a
+                 touch device there is no hover at all, so every one of those
+                 bytes was spent on an effect that can never fire. */
+              preload="none"
             >
               <source src={videoSrc} type="video/mp4" />
             </video>
