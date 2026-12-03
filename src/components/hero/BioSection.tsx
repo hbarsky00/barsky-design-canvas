@@ -63,8 +63,27 @@ const BioSection: React.FC = () => {
                   the same centred-header-over-left-body pattern the "Explore
                   More" section on this page already uses. Do not re-centre
                   these paragraphs. */}
+              {/* `max-w-measure` (53ch) on the two SINGLE-COLUMN paragraphs in
+                  this block, 2026-12-02 (evening). Measured at 1440 against
+                  each element's own rendered character width:
+
+                    lead paragraph      101 cpl / 800px / 2 lines  -> 53ch
+                    "Where AI fits"      95 cpl / 752px / 3 lines  -> 53ch
+
+                  The wrapper's `max-w-none` is the one documented in growth
+                  backlog item 19: it overrides a 65ch cap that `prose` never
+                  applied, because @tailwindcss/typography is installed and not
+                  registered. So these two runs had no measure at all — their
+                  width was whatever the card gave them. They were the two
+                  widest body paragraphs on the site.
+
+                  The two-column grid between them is untouched: its paragraphs
+                  already sit near 48 cpl, and capping the grid would be a
+                  layout change rather than a measure fix. The wrapper keeps
+                  `max-w-none` — deleting the dead `prose` classes is item 19's
+                  option 2 and Hiram's call, not this run's. */}
               <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
-                <p className="text-xl font-medium text-gray-800">
+                <p className="text-xl font-medium text-gray-800 max-w-measure">
                   One person does all of it. The research, the interface, the React
                   front end, the database and the launch — so there is no handoff
                   for the idea to get lost in.
@@ -92,7 +111,7 @@ const BioSection: React.FC = () => {
 
                 <div className="bg-blue-50/50 rounded-lg p-6 mt-8">
                   <h3 className="font-semibold text-lg text-gray-900 mb-3">Where AI fits</h3>
-                  <p>
+                  <p className="max-w-measure">
                     It is how I build fast enough for one person to ship a whole
                     product. When the AI <em>is</em> the product, how it behaves
                     when it is guessing — and when it is confidently wrong — is a
