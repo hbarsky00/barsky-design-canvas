@@ -26,8 +26,28 @@ const ProfileAvatar: React.FC = () => {
   });
   
   return (
+    /* The home affordance was a <div onClick>. Measured 2026-12-02 (evening)
+       with Chrome's own accessibility tree on /services at 1440 and 375:
+       `aria-label="Go to homepage"` sat on a plain <div>, which computes to
+       role=generic, and aria-label is not supported there — the string appeared
+       in NO node of the tree. The only nodes naming the badge were the image's
+       alt and the visible text. The badge was also not a tab stop at either
+       width: Tab went skip link -> nav links (desktop) / menu button (mobile),
+       straight past it. And `navLinks` has no "Home" item, so this was the
+       header's only route to the homepage on all 67 pages — mouse-only.
+       WCAG 2.1.1 Keyboard (Level A).
+
+       `IdentityBadge` has always taken a `to` prop and rendered a react-router
+       <Link> when given one; ProfileAvatar simply never passed it. Same family
+       as `coverCaption`: the capability was built, enforced by the type, and
+       used by nothing.
+
+       The wrapper keeps its onClick so the "already on / , scroll to top"
+       behaviour survives: a click on the Link — including the synthetic click
+       Enter fires on it — bubbles to this div. */
     <div className="relative" onClick={scrollToHomeTop}>
       <IdentityBadge
+        to="/"
         ariaLabel="Go to homepage"
         imageSrc={imageUrl}
         videoSrc={videoUrl}
