@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import IdentityBadge from "@/components/shared/IdentityBadge";
 import { useScrollToHomeTop } from "@/hooks/useScrollToHomeTop";
@@ -14,6 +15,14 @@ const ProfileAvatar: React.FC = () => {
   // and then dropped from the repo entirely. Recovered from 926ed1a3.
   const prefersReducedMotion = useReducedMotion();
   const videoUrl: string | undefined = prefersReducedMotion ? undefined : '/hiram-barsky-wave.mp4';
+
+  /* Navigation.tsx and MobileMenu.tsx both mark the link you are on with
+     aria-current="page". The badge became a real <Link to="/"> on 2026-12-02
+     and was left out of that, so on the homepage it was the one header link
+     that did not say so — and it is the only link to / in the header, since
+     `navLinks` has no "Home" item. A screen-reader user on / tabbed to "Go to
+     homepage" and was told nothing; activating it scrolls to the top. */
+  const isHome = useLocation().pathname === "/";
 
   const { setIsIntentionalScrolling } = useHeaderNavigation();
   
@@ -49,6 +58,7 @@ const ProfileAvatar: React.FC = () => {
       <IdentityBadge
         to="/"
         ariaLabel="Go to homepage"
+        ariaCurrent={isHome ? "page" : undefined}
         imageSrc={imageUrl}
         videoSrc={videoUrl}
         name="Hiram Barsky"

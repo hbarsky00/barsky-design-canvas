@@ -15,6 +15,9 @@ interface IdentityBadgeProps {
   ariaLabel?: string;
   videoSrc?: string;
   autoPlay?: boolean;
+  /** Passed through to the <Link>, so the header can say "you are already
+      here" the way Navigation and MobileMenu already do for the nav links. */
+  ariaCurrent?: "page";
 }
 
 const sizeMap = {
@@ -58,6 +61,7 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
   ariaLabel,
   videoSrc,
   autoPlay = false,
+  ariaCurrent,
 }) => {
   const s = sizeMap[size];
   const Wrapper: any = to ? Link : "div";
@@ -95,6 +99,7 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
     <Wrapper
       {...(to ? { to } : {})}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
