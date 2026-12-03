@@ -267,7 +267,6 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
       <ImageOverlay
         isHovered={isHovered}
         imageError={imageError}
-        onMaximize={handleMaximize}
       />
 
       <EditableCaption 
