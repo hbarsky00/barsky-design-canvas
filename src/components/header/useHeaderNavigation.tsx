@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 // Move navLinks outside the hook to prevent new array reference on every render
@@ -39,18 +39,25 @@ export const useHeaderNavigation = () => {
   const navigate = useNavigate();
 
   const navLinks = NAV_LINKS;
-  // Track scroll direction and header visibility
-  const lastYRef = useRef(0);
-  const [headerHidden, setHeaderHidden] = useState(false);
-  const isMenuOpenRef = useRef(isMobileMenuOpen);
+  /* `headerHidden` lived here: a complete auto-hide-on-scroll-down feature —
+     state, a direction check against `lastYRef`, a menu-open reset, and an
+     entry in this hook's return value — consumed by NOTHING. Grepped across
+     all of src/ on 2026-12-02 (evening): the only occurrences were its own
+     declaration, its two setters and the return key. `Header.tsx` destructures
+     eight fields from this hook and `headerHidden` is not one of them; the
+     header's visibility is decided solely by `shouldShowHeader`.
 
-  useEffect(() => {
-    isMenuOpenRef.current = isMobileMenuOpen;
-  }, [isMobileMenuOpen]);
+     Two costs, not one. A reader of this file believes the site hides its
+     header on scroll — it does not, on any route. And `setHeaderHidden` ran on
+     every scroll event past 120px, flipping on every change of scroll
+     direction, so each flip re-rendered Header, Navigation and MobileMenu to
+     produce no change on screen.
 
-  useEffect(() => {
-    if (isMobileMenuOpen) setHeaderHidden(false);
-  }, [isMobileMenuOpen]);
+     Same family as `coverCaption` and `.min-touch`: built, plumbed, enforced,
+     and rendered by no component. `lastYRef` and `isMenuOpenRef` went with it:
+     the first existed only to feed the direction check, the second only to
+     keep the removed setter from hiding an open menu. Nothing else read
+     either. */
 
   // Check if we're on the homepage
   const isHomepage = location.pathname === '/';
@@ -228,12 +235,7 @@ export const useHeaderNavigation = () => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const heroHeight = window.innerHeight;
-      
-      // Auto-hide header when scrolling down past threshold
-      const goingDown = scrollPosition > lastYRef.current;
-      setHeaderHidden(scrollPosition > 120 && goingDown && !isMenuOpenRef.current);
-      lastYRef.current = scrollPosition;
-      
+
       // Set basic scroll state for background change
       setIsScrolled(scrollPosition > 50);
       
@@ -357,7 +359,6 @@ export const useHeaderNavigation = () => {
     handleLinkClick,
     toggleMobileMenu,
     isLinkActive,
-    headerHidden,
     setIsIntentionalScrolling,
     scrollToSection,
   };
