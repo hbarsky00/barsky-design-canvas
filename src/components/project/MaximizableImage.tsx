@@ -220,6 +220,7 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
         <iframe 
           src={getEmbedUrl(currentSrc)} 
           title={imageTitle} 
+          loading="lazy"
           className="w-full h-full transition-transform duration-300 group-hover:scale-105" 
           frameBorder="0" 
           allowFullScreen 
