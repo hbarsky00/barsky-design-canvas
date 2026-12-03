@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import { Linkedin, Github } from "lucide-react";
+import { Linkedin, Github, Dribbble } from "lucide-react";
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   return <footer className="bg-neutral-900 text-neutral-50 py-12" role="contentinfo" aria-label="Site footer">
@@ -97,6 +97,25 @@ const Footer: React.FC = () => {
                 </a>
                 <a href="https://github.com/hbarsky00" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center text-neutral-50 hover:text-blue-vibrant focus:text-blue-vibrant transition-colors duration-300 p-2 rounded focus:outline-none" aria-label="View GitHub profile (opens in new tab)">
                   <Github size={24} strokeWidth={2.5} />
+                </a>
+                {/* Dribbble added 2026-12-02 (evening) off a measurement, not a
+                    preference. A web search for "Hiram Barsky product designer"
+                    that day returned barskydesign.pro NOWHERE; the only result
+                    linking the name to design work was
+                    https://dribbble.com/barskydesign — HTTP 200, <title>
+                    "Hiram Barsky | Dribbble", carrying an "Available for new
+                    projects" banner. A profile outranks the site for the site
+                    owner's own name, and the site neither linked it nor
+                    claimed it in sameAs.
+
+                    This link is half of the fix; the other half is the sameAs
+                    entry in structuredDataUtils.ts, whose rule is that only
+                    profiles the site itself links may appear there. So the
+                    footer link comes first and the claim becomes
+                    bidirectional, which is the part that helps an engine
+                    resolve one entity instead of two. */}
+                <a href="https://dribbble.com/barskydesign" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center text-neutral-50 hover:text-blue-vibrant focus:text-blue-vibrant transition-colors duration-300 p-2 rounded focus:outline-none" aria-label="View Dribbble profile (opens in new tab)">
+                  <Dribbble size={24} strokeWidth={2.5} />
                 </a>
               </div>
             </div>

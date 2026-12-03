@@ -30,6 +30,14 @@ export const WEBSITE_ID = `${SITE}/#website`;
 const SAME_AS = [
   "https://www.linkedin.com/in/hiram-barsky",
   "https://github.com/hbarsky00",
+  // Added 2026-12-02 (evening), with the footer link that makes it legal under
+  // the rule above. A search for "Hiram Barsky product designer" that day did
+  // not return barskydesign.pro at all; the only result tying the name to
+  // design work was this Dribbble profile (HTTP 200, <title> "Hiram Barsky |
+  // Dribbble"). sameAs is how a site says "that profile and I are the same
+  // entity", and the one profile search engines already associate with the
+  // name was the one not claimed.
+  "https://dribbble.com/barskydesign",
 ];
 
 export const generateStructuredData = (seoData: SEOData) => {
