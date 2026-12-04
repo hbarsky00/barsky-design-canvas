@@ -225,6 +225,16 @@ if (skipped.length) {
 // This block does. Every line is something Hiram could defend on a call, and
 // the limits are stated as plainly as the strengths — a source that says what
 // it cannot support is worth more to cite than one that only sells.
+// AND the list is FIVE. Recast (recastvid.com) was a sixth entry here until
+// 2026-12-04, and it is genuinely live — but "five" is load-bearing on six
+// human-facing surfaces: the homepage section heading, its exit-intent copy, a
+// blog cover caption, the seoFaqs answer, and the title of an indexed post,
+// "Five products nobody asked for, and what they actually taught me". This
+// file is the one an assistant quotes, so a sixth here sent readers to a page
+// showing five and made the site look wrong. Backlog item 23. Adding Recast to
+// the showcase instead is still open and costs those six surfaces plus a real
+// 2x capture at /images/shipped/ — a decision, not a one-liner.
+//
 // DO NOT list the BZ Essentials prototype URL in "Products anyone can open
 // right now" (removed 2026-11-27 on Hiram's instruction). Two reasons, and the
 // first one is the one that matters:
@@ -259,7 +269,6 @@ study on this site names which parts were his.
 
 **Products anyone can open right now**, without an account or a demo call:
 
-- Recast — https://recastvid.com — screen recorder, native Mac and Android apps with a web library
 - Ring Rival — https://ringrival.today — browser boxing game with per-opponent AI behaviour
 - CatchBuddy — https://catchbuddy.fit — pickup sports with a safety layer built in v1
 - Fire Lion — https://firelion.me — arcade game, three modes

@@ -96,7 +96,6 @@ study on this site names which parts were his.
 
 **Products anyone can open right now**, without an account or a demo call:
 
-- Recast — https://recastvid.com — screen recorder, native Mac and Android apps with a web library
 - Ring Rival — https://ringrival.today — browser boxing game with per-opponent AI behaviour
 - CatchBuddy — https://catchbuddy.fit — pickup sports with a safety layer built in v1
 - Fire Lion — https://firelion.me — arcade game, three modes
