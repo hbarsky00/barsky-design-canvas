@@ -29,10 +29,40 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
   });
   const Tag = tag as any;
 
+  /**
+   * Every variant in CharacterAnimationVariants uses `custom` purely as a
+   * delay multiplier (`delay: i * 0.03`, `i * 0.09` for typewriter, and so
+   * on), so scaling what we pass as `custom` compresses a run's stagger
+   * without changing its order or its feel.
+   *
+   * Why it needs compressing. Measured cold on the homepage, 2026-12-04,
+   * ms from scrollIntoView to the run's last word reaching opacity > 0.95
+   * minus its first word — i.e. how long the sentence takes to assemble:
+   *
+   *     2 words  109ms      7 words   548ms
+   *     3 words  173ms     13 words  1092ms
+   *     4 words  263ms     14 words  1176ms
+   *     6 words  461ms     16 words  1362ms
+   *
+   * It tracks word count at ~90ms a word with no ceiling. On a 3-word
+   * heading that reads as a deliberate typed effect. On the three long runs
+   * it is a *sentence* still arriving 1.1–1.4s after its section scrolls in,
+   * and in each one the last word is the one carrying the meaning — "…is in
+   * the archive.", "…leading tech companies", "Short messages are fine."
+   * A reader scrolling at any normal speed reads a half-built sentence.
+   *
+   * 6.5 steps is the budget: at typewriter's 0.09s that is a ~0.59s spread.
+   * Runs of 7 words or fewer are below it and are left exactly as they were;
+   * only the long ones compress.
+   */
+  const STAGGER_STEP_BUDGET = 6.5;
+
   // Render characters or words based on type
   const renderElements = () => {
     if (type === "character") {
-      return text.split("").map((char, index) => <motion.span key={`char-${index}`} custom={index} variants={characterAnimation[animation]} className={animation === "typewriter" ? "inline-block" : ""} style={{
+      const chars = text.split("");
+      const charScale = Math.min(1, STAGGER_STEP_BUDGET / Math.max(1, chars.length - 1));
+      return chars.map((char, index) => <motion.span key={`char-${index}`} custom={index * charScale} variants={characterAnimation[animation]} className={animation === "typewriter" ? "inline-block" : ""} style={{
         display: "inline-block",
         whiteSpace: "pre"
       }}>
@@ -51,9 +81,11 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
       // Whitespace between inline-block elements still renders as a word space,
       // so this also drops the trailing margin the last word used to carry,
       // which was pushing centred headings a quarter-em off centre.
-      return text.split(" ").map((word, index) => <React.Fragment key={`word-${index}`}>
+      const words = text.split(" ");
+      const wordScale = Math.min(1, STAGGER_STEP_BUDGET / Math.max(1, words.length - 1));
+      return words.map((word, index) => <React.Fragment key={`word-${index}`}>
           {index > 0 ? " " : null}
-          <motion.span custom={index} variants={characterAnimation[animation]} className="inline-block">
+          <motion.span custom={index * wordScale} variants={characterAnimation[animation]} className="inline-block">
             {word}
           </motion.span>
         </React.Fragment>);
