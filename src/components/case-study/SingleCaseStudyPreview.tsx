@@ -31,20 +31,48 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
      marketplace about trust between strangers -- with DAE Search, enterprise
      data discovery.
 
-     Pairings are by the problem, not the industry:
-       herbalink <-> catchbuddy       trust between strangers is the product
+     Pairings are by the problem, not the industry.
+
+     This used to be two closed cycles -- herbalink <-> catchbuddy, and
+     dae-search -> business-management -> email-creation-ai -> dae-search --
+     which measured (2026-12-01) as a reader landing cold on /project/herbalink
+     from search being able to reach catchbuddy and then only herbalink again.
+     Three of the five were unreachable by the on-page next step, and two of
+     the five received an on-page link from exactly one page.
+
+     It is now one ring over all five, so every study is reachable from every
+     other. Backlog item 22, done 2026-12-04 on Hiram's "fix them all". The
+     choice was this or showing two siblings per page; one ring keeps the
+     section as spare as it was built to be.
+
+     Three edges are the originals, unchanged. The two new ones replace the
+     reciprocal of a 2-cycle and one duplicate enterprise hop, and each has a
+     problem-level reason of its own rather than a graph-shaped one:
+
+       herbalink -> catchbuddy             trust between strangers is the product
+       catchbuddy -> dae-search            NEW. still trust as the product, one
+                                           step over: trusting a stranger, then
+                                           trusting a result
        dae-search -> business-management   enterprise internal tooling
-       business-management -> email-creation-ai   workflow and approval gates
-       email-creation-ai -> dae-search     large regulated org, complex data
+       business-management -> email-creation-ai  workflow and approval gates
+       email-creation-ai -> herbalink      NEW. both gate on verification before
+                                           output counts -- regulated content
+                                           approval, and credential checks that
+                                           decide who may practise
+
+     What it costs, stated plainly: catchbuddy no longer reaches herbalink in
+     one hop (four, round the ring), and email-creation-ai -> dae-search
+     ("large regulated org, complex data") is gone -- dae-search is still one
+     hop from catchbuddy, which is where that reader now arrives from.
 
      Anything not listed falls back to the old sequential walk, so adding a
      case study never leaves a page with no next step. */
   const ADJACENT: Record<string, string> = {
     herbalink: "catchbuddy",
-    catchbuddy: "herbalink",
+    catchbuddy: "dae-search",
     "dae-search": "business-management",
     "business-management": "email-creation-ai",
-    "email-creation-ai": "dae-search",
+    "email-creation-ai": "herbalink",
   };
 
   const getRelatedCaseStudy = (currentId: string): CaseStudy | null => {
