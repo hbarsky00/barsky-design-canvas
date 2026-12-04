@@ -33,8 +33,14 @@ import { getShippedProduct } from "@/data/shippedProducts";
  * products, and a running product a buyer can open is a better answer to "do
  * you actually ship" than a write-up about one. A proof slug now resolves in
  * order: the case study if it survives here, else the live product, else
- * nothing. Still nothing substituted in — nudgeme and roicalc are neither and
- * are still dropped.
+ * nothing. Nothing is substituted in.
+ *
+ * `nudgeme` and `roicalc` used to sit in two of those arrays resolving to
+ * neither, so prototype-to-ship listed four pieces of proof and rendered
+ * three. They were removed from the data on 2026-12-04 (backlog item 43)
+ * rather than left for the resolver to swallow: a slug that reads as live
+ * and is not is how the next person adding a service page inherits a bug.
+ * The fallthrough stays, because it is what makes a retired study safe.
  *
  * All five product URLs were verified HTTP 200 on 2026-12-02. Re-check before
  * trusting this to keep pointing somewhere real.

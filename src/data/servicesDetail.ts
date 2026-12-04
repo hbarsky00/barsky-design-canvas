@@ -76,7 +76,7 @@ export const services: Service[] = [
       { step: "Ship", body: "Built in React and TypeScript, so the engagement can end in working software instead of a file someone still has to interpret." },
       { step: "Measure", body: "Watch where people hesitate, correct, or abandon. Those three moments tell you more than any satisfaction score." },
     ],
-    proof: ["nudgeme", "herbalink", "stips"],
+    proof: ["herbalink", "stips"],
     shape:
       "Most AI product design engagements run four to ten weeks, depending on whether I am shaping something new or repairing a product that demos well and stalls with real users. Project-based or retainer. The first thirty-minute call is free and is where scope gets defined \u2014 you leave it with a clear picture of the work whether or not you hire me.",
     notFor:
@@ -198,7 +198,7 @@ export const services: Service[] = [
       { step: "Synthesise", body: "Flows, findings and a roadmap — with the trade-offs stated rather than smoothed over." },
       { step: "Measure", body: "Define the numbers up front, including the one that would prove me wrong." },
     ],
-    proof: ["dae-search", "herbalink", "roicalc"],
+    proof: ["dae-search", "herbalink"],
     shape:
       "Strategy and research engagements are usually two to six weeks \u2014 long enough to talk to real users and read the evidence you already have, short enough that the answer still matters when it arrives. Delivered as flows, findings and a sequenced roadmap, plus the business case if a budget conversation is coming.",
     notFor:
@@ -259,7 +259,7 @@ export const services: Service[] = [
       { step: "Ship", body: "Built and deployed. AI accelerates the mechanical work; the judgment about what is actually right stays human." },
       { step: "Measure", body: "See how it behaves with real people, then iterate on what the data actually says." },
     ],
-    proof: ["herbalink", "nudgeme", "stips", "ring-rival"],
+    proof: ["herbalink", "stips", "ring-rival"],
     shape:
       "Prototype-to-ship engagements typically run six to twelve weeks to a live v1, scoped hard around what has to be true for launch. Project-based, or a retainer if you want continued iteration once real users arrive. Agencies use the same arrangement for overflow, under their brand.",
     notFor:
