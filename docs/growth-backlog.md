@@ -1573,7 +1573,7 @@ three confident descriptions of pictures that are not there.
 
 ---
 
-## Added / changed 2026-12-04 (evening, interactive) — measured, so several items are reweighted
+## Added / changed 2026-12-04 (early afternoon, interactive) — measured, so several items are reweighted
 
 Both analytics sources are readable for the first time. Full numbers in
 `docs/growth-log.md` G6–G11. The effect on this list:
@@ -1827,7 +1827,7 @@ it catches the mistake at build time, not at edit time. That is the right place
 for it — nothing reaches the site without passing — but it does mean the author
 of a new phrase rule finds out from a failed build rather than from the editor.
 
-Related: `docs/design-log.md` 2026-12-04 evening, §3.
+Related: `docs/design-log.md` 2026-12-04 early afternoon, §3.
 
 ## 56. Eleven SEO descriptions are the post's excerpt verbatim — including the page that is 46% of the search footprint
 

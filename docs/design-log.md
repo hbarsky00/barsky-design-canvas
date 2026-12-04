@@ -5031,7 +5031,7 @@ worth writing down, because the instruction would justify more than was right.
 
 ---
 
-## 2026-12-04 (evening, interactive) — two fixes the analytics pointed at
+## 2026-12-04 (early afternoon, interactive) — two fixes the analytics pointed at
 
 Both of these were invisible to every instrument this loop has used, because
 both needed a number from outside the repo to even become visible.
@@ -5244,7 +5244,7 @@ with a file named after it. The question "what actually produces this effect
 today" is measurable in about ten lines, and worth asking before editing the
 thing whose name matches the problem.
 
-## 2026-12-04, evening — the CSP fix verified live, and three readings that were wrong before they were right
+## 2026-12-04, early afternoon — the CSP fix verified live, and three readings that were wrong before they were right
 
 ### 1. The GA4 image-fallback block is fixed, and the check can fail
 

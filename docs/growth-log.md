@@ -1676,7 +1676,13 @@ evidence to item 24: Ring Rival's own `<title>` is *Ring Rival*, spaced.
 
 ---
 
-## 2026-12-04 (evening, interactive) — the first full read of both analytics sources
+## 2026-12-04 (early afternoon, interactive) — the first full read of both analytics sources
+
+*Label corrected 2026-12-04 12:29 EST: this block and G15 below were first
+written as "evening". They are not. `date` says Friday 2026-12-04 12:29 EST, so
+everything in this session so far happened between the morning and early
+afternoon. The earlier dated "evening run" headings in this file are the
+scheduled loop's real evening runs and are untouched.*
 
 Every earlier entry in this file that mentions measurement says some version
 of *"no GA4 Data API or Search Console credentials a scheduled run can read"*.
@@ -1866,7 +1872,7 @@ establishing it. It also lines up with backlog item 35, which found the owned
 domain not surfacing on its own brand query. If it needs settling, the
 instrument is a logged-out brand search read by hand, not another API call.
 
-## G15 — 2026-12-04, evening. The analytics fix is verified live, and the hiring query now has somewhere to go
+## G15 — 2026-12-04, early afternoon. The analytics fix is verified live, and the hiring query now has somewhere to go
 
 **Deployed and verified, not inferred.** The `img-src` fix reached the CDN ~90s
 after the push. Against the live page that provoked the defect, the probe to
@@ -1876,7 +1882,7 @@ the zero is the policy and not a dead listener. A clean load plus one in-app
 navigation: 0 violations, GA4 hits landing.
 
 One refinement to what G-series earlier recorded: `googletagmanager.com/a` is
-one of *two* collectors GA4 uses, not the collector. On tonight's loads the same
+one of *two* collectors GA4 uses, not the collector. On this session's loads the same
 property posted to `www.google-analytics.com/g/collect`, a host `img-src` has
 always allowed. Which one gtag picks varies per load — which is why this was a
 silent partial loss rather than an outage, and why months of correct-looking
