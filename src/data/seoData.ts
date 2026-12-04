@@ -423,7 +423,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   },
   "taste-is-the-whole-job": {
     title: "When Generating Is Free, Taste Is the Whole Job",
-    description: "AI can produce fifty screens in a minute. It won't tell you to delete four of them. What taste actually is, and how Ring-Rival got twenty seconds faster.",
+    description: "AI can produce fifty screens in a minute. It won't tell you to delete four of them. What taste actually is, and how Ring Rival got twenty seconds faster.",
     published: "2026-07-22T09:00:00Z",
     modified: "2026-11-25"
   },

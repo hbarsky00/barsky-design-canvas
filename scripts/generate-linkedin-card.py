@@ -36,7 +36,7 @@ f = lambda p, s: ImageFont.truetype(str(p), s)
 # Every one of these returns 200 — checked before building the image, because
 # a showcase pointing at a dead domain is worse than no showcase.
 PRODUCTS = [
-    ("Ring-Rival", "ringrival.today", "Mobile boxing, no install", "/images/ringrival-now/card-poster.jpg"),
+    ("Ring Rival", "ringrival.today", "Mobile boxing, no install", "/images/ringrival-now/card-poster.jpg"),
     ("Stips", "stips.bet", "Prediction markets you can read", "/images/stips/markets-board.webp"),
     ("HerbaLink", "herbalink.live", "Verified herbalists, trust-first", "/images/herbalink/card-poster-home.jpg"),
     ("CatchBuddy", "catchbuddy.fit", "Pickup sports, safety by design", "/images/catchbuddy-hero-landing.webp"),

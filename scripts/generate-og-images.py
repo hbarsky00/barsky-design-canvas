@@ -194,7 +194,14 @@ CASE_STUDIES = [
     ("bz-essentials", "BZ Essentials",
      "An enterprise knowledge portal built from a client PRD. Region is a lens over the whole app.",
      "Enterprise", "/images/bz-essentials/card-hero.webp"),
-    ("ring-rival", "Ring-Rival",
+    # "Ring Rival", spaced — the product's own <title> is "Ring Rival — Free
+    # Mobile Boxing Game" (200, re-verified 2026-12-04), and shippedProducts.ts,
+    # the homepage card and llms.txt all agree. Backlog item 24.
+    # NOTE: this card is an orphan. /project/ring-rival 301s to the homepage —
+    # the study was retired — so public/images/og/ring-rival.png is referenced
+    # by no live route. Fixed here so a regeneration is correct, not because
+    # anything serves it. See backlog item 46.
+    ("ring-rival", "Ring Rival",
      "Console boxing feel on the mobile web. Built solo with AI as a co-builder.",
      "AI-Assisted Product", "/images/ringrival-now/card-poster.jpg"),
     ("catchbuddy", "CatchBuddy",

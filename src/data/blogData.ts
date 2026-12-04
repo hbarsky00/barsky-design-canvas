@@ -1055,7 +1055,7 @@ const postsInFileOrder: BlogPost[] = [
 <p>I deleted all four screens. Time to first punch went to <strong>six seconds</strong>. Nothing was added. The game got better by having less of itself in the way.</p>
 
 <figure class="my-8">
-  <img src="/images/ringrival-sprite-sheet-1.webp" alt="Ring-Rival sprite sheet — one sheet per fighter, every frame in a fixed grid" class="w-full rounded-xs" width="1100" height="1100" loading="lazy" />
+  <img src="/images/ringrival-sprite-sheet-1.webp" alt="Ring Rival sprite sheet — one sheet per fighter, every frame in a fixed grid" class="w-full rounded-xs" width="1100" height="1100" loading="lazy" />
   <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">One sheet per fighter, every frame in a fixed grid. Generating these was the cheap part. Deciding which frames survived took weeks.</figcaption>
 </figure>
 
