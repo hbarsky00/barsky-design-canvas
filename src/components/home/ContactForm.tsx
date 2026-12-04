@@ -1,5 +1,5 @@
 import React from "react";
-import SectionHeader from "@/components/shared/SectionHeader";
+import ContactInformation from "@/components/contact/ContactInformation";
 import ContactForm from "@/components/contact/ContactForm";
 
 /**
@@ -16,6 +16,18 @@ import ContactForm from "@/components/contact/ContactForm";
  * There is now one contact form, not two that can drift apart: the /contact
  * one, which posts url-encoded to "/" with a form-name field and is the path
  * verified working end to end.
+ *
+ * 2026-12-04: the layout is now the same one too. The homepage used to render
+ * that shared form bare — a serif SectionHeader over a 2xl column on a flat
+ * background — while /contact rendered it inside a white card beside the
+ * ContactInformation panel. Hiram asked for the /contact treatment here, so
+ * this file composes exactly the block pages/Contact.tsx composes rather than a
+ * second arrangement of the same parts.
+ *
+ * The side effect is worth more than the styling: the homepage now carries the
+ * "Schedule a free consultation" button, the phone number, the email and the
+ * profile links, none of which were reachable from this page without a click
+ * through to /contact.
  */
 /* No id on the <section> below. HomepageLayout already wraps this component in
    <section id="contact" tabIndex={-1} class="scroll-offset">, and that wrapper
@@ -25,18 +37,32 @@ import ContactForm from "@/components/contact/ContactForm";
    Scroll position is unchanged: the wrapper has no padding of its own and this
    section is its only child, so both elements start at the same Y.
 
-   This component has no other call site — /contact renders
-   components/contact/ContactForm directly and never had an id="contact". */
+   Heading levels: the three h2s below (section title, "Contact information",
+   "Get in Touch") are siblings, not a skipped level. ContactInformation and
+   ContactForm hardcode their own h2, and threading a level prop through both
+   shared components to demote two headings on one page is more churn than the
+   semantics buy. */
 const HomeContactForm: React.FC = () => (
   <section className="min-h-screen flex flex-col justify-center py-8 md:py-12 bg-muted/30 relative">
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-      <SectionHeader
-        as="h2"
-        title="Get in Touch"
-        subtitle="Tell me what you're working on and where it's stuck. Short messages are fine."
-      />
-      <div className="max-w-2xl mx-auto">
-        <ContactForm showHeading={false} />
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+          Let's build something together
+        </h2>
+        <p className="mt-2 text-muted-foreground text-sm md:text-base">
+          Project, collaboration, or just want to say hi — pick the channel that works for you.
+        </p>
+      </div>
+
+      <div className="rounded-2xl bg-white border border-border/60 shadow-sm overflow-hidden">
+        <div className="grid md:grid-cols-[1fr_1.2fr]">
+          <div className="p-6 md:p-8 bg-gradient-to-br from-primary/5 via-white to-purple-50 border-b md:border-b-0 md:border-r border-border/60">
+            <ContactInformation />
+          </div>
+          <div className="p-6 md:p-8">
+            <ContactForm />
+          </div>
+        </div>
       </div>
     </div>
   </section>
