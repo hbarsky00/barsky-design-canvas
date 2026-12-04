@@ -494,13 +494,13 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "Shipping an AI Feature Before You Have the Data | Cold Start — Barsky Design",
     description: "Every model-backed feature has a cold start. Designing the first week — when the system knows nothing about anyone — decides whether there is a second week.",
     published: "2026-09-29",
-    modified: "2026-11-12"
+    modified: "2026-11-28"
   },
   "building-products-nobody-asked-for": {
     title: "Five Products Nobody Asked For | What Side Projects Teach — Barsky Design",
     description: "Five live products no client commissioned, and the honest accounting: what building them taught about shipping and finishing, and about demand (nothing).",
     published: "2026-09-22",
-    modified: "2026-11-12"
+    modified: "2026-11-28"
   },
   "wireframes-to-wow-visual-hierarchy": {
     title: "Generated Layouts Have the Same Problem | Visual Hierarchy — Barsky Design",
@@ -512,7 +512,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "A Case Study Is a Record of Decisions | How to Write One — Barsky Design",
     description: "Most portfolio case studies describe a process and never say what was at stake. The structure that forces out the decisions, the constraint and the trade.",
     published: "2026-10-27",
-    modified: "2026-11-12"
+    modified: "2026-12-03"
   },
   "ai-in-design": {
     title: "Future of AI in Design | Designer's Perspective 2025 — Barsky Design",
@@ -522,13 +522,13 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "The Interface Is Rarely Why They Didn't Convert — Barsky Design",
     description: "When everything looks professional, a redesign stops being the lever. The reasons people leave have mostly moved to the copy, the pricing and the next step.",
     published: "2026-09-15",
-    modified: "2026-11-12"
+    modified: "2026-11-28"
   },
   "research-without-users": {
     title: "Synthetic Users Will Agree With You | AI and Research — Barsky Design",
     description: "You can generate a persona and interview it. The one thing it will not do is tell you that you are wrong. Where synthetic research helps, and where it traps.",
     published: "2026-09-08",
-    modified: "2026-11-12"
+    modified: "2026-11-28"
   },
 
   // These seven had no BLOG_SEO_MAP entry at all, so they fell through to the
@@ -544,17 +544,17 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   "prompt-engineering-for-designers": {
     title: "Prompt Engineering for Designers: From Brief to Pixel",
     description: "Prompts are the new design brief. Here is the structure that consistently turns a vague ask into usable output.",
-    modified: "2026-11-28"
+    modified: "2026-12-03"
   },
   "designing-ai-native-interfaces": {
     title: "Designing AI-Native Interfaces: Patterns Beyond the Chatbox",
     description: "The chat bubble is the iframe of the AI era — useful, lazy, and rarely the right answer.",
-    modified: "2026-11-28"
+    modified: "2026-12-03"
   },
   "chatgpt-vs-claude-vs-gemini-for-ux": {
     title: "ChatGPT vs Claude vs Gemini for UX Workflows — Barsky Design",
     description: "I ran the same week of design work through all three. Here is where each one actually pulled its weight.",
-    modified: "2026-11-28"
+    modified: "2026-12-03"
   },
   "ai-powered-prototype-weekend": {
     title: "Building Your First AI-Powered Prototype in a Weekend",
