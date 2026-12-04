@@ -74,6 +74,7 @@ const matchesRedirect = (href) => {
  * that file never did anything.
  */
 const slashRules = new Set();
+const shadowRules = new Set();
 if (existsSync(rdPath)) {
   for (const line of readFileSync(rdPath, "utf8").split("\n")) {
     const t = line.trim();
@@ -81,6 +82,18 @@ if (existsSync(rdPath)) {
     const [from, to, code] = t.split(/\s+/);
     if (code === "301!" && from?.endsWith("/") && from !== "/" && to === from.slice(0, -1)) {
       slashRules.add(to);
+    }
+    // A slashless 200 rewrite to a page's own index.html. Harmless-looking and
+    // entirely redundant — Netlify serves that file for that path anyway — but
+    // it MATCHES THE TRAILING-SLASH REQUEST TOO, because Netlify normalises the
+    // trailing slash when matching a rule source. Sitting above the 301! it
+    // swallows /<page>/ and answers 200, so the redirect below it never runs.
+    //
+    // Measured on the deploy of 51ee623c: of the 67 forced 301s, the 22 whose
+    // page had no such line redirected correctly and the 45 that sat under one
+    // all still answered 200. Same rule, same file, opposite outcome.
+    if (code === "200" && from && from !== "/" && to === `${from}/index.html`) {
+      shadowRules.add(from);
     }
   }
 }
@@ -227,6 +240,21 @@ if (ctaIntruders.size) {
   );
 }
 
+if (shadowRules.size) {
+  console.error(
+    `\n❌ redirect rules shadowed by a redundant 200 rewrite (${shadowRules.size}):`
+  );
+  for (const r of [...shadowRules].sort()) {
+    console.error(`  ✗ ${r.padEnd(50)} ${r}/index.html  200   <- delete this line`);
+  }
+  console.error(
+    "\nNetlify ignores the trailing slash when matching a rule source, so this\n" +
+    "line also matches <page>/ and answers 200 before the 301! below it can\n" +
+    "run. It is redundant either way: Netlify serves <page>/index.html for\n" +
+    "<page> with no rule at all."
+  );
+}
+
 const unconsolidated = [...pages].filter((p) => p !== "/" && !slashRules.has(p)).sort();
 if (unconsolidated.length) {
   console.error(
@@ -250,7 +278,7 @@ if (missing.size) {
   process.exit(1);
 }
 
-if (badFragment.size || ctaIntruders.size || unconsolidated.length) process.exit(1);
+if (badFragment.size || ctaIntruders.size || unconsolidated.length || shadowRules.size) process.exit(1);
 
 console.log(
   `\u{1f517} internal links: ${pages.size} pages, no dead links, no dead anchors; ` +
