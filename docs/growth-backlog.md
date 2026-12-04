@@ -1232,3 +1232,64 @@ theoretical, it was holding four wrong `dateModified` values live.
 bare hash would have to misdescribe one group. Verified selective, not a
 blanket mute: the three expanded posts still read `git 2026-12-03` from that
 very commit.
+
+---
+
+## Added / changed 2026-12-03 (late, interactive)
+
+## 41. The first post since the audience decision, and the gate it fell through
+
+**The writing half.** `project_barskydesign_audience_mismatch` was resolved on
+2026-11-17 and said in plain terms that the remaining work is writing, not
+plumbing: all the plumbing shipped that day makes 17 existing buyer-facing posts
+findable, and adds none. Nothing had been published in the sixteen days since,
+and the last post published was the buyer-facing one from the decision itself.
+
+`a-passing-check-is-a-claim` is the next one. Buyer-facing, in `BUILDER_SLUGS`,
+built entirely from incidents in this repo's own history: the typecheck pointed
+at a solution file, `check-visible-content` going blind when the code it guarded
+changed shape, the July honesty pass that fixed the page and not `seoFaqs.ts`,
+the case-sensitive sweep that missed six including a badge on all 66 pages, and
+`932dff18`'s cover that was replaced in `src/assets` and left live in `public/`.
+Zero invented numbers, clients or testimonials. Measured before commit: 1126
+words, **0 em dashes in body prose, 0 banned-vocabulary hits** — the 0.0 cluster
+register from `project_barskydesign_blog_voice`.
+
+**The gate half, which the post itself argued for.** The new post shipped with
+no `BLOG_IMAGE_MAP` entry in `src/data/seoData.ts`. That is not a missing-image
+failure, which is exactly why nothing caught it: `seoInputFor` falls back to
+`meta?.cover`, so the page still gets an `og:image` and looks wired. What it
+gets is the 1400x788 cover underneath the `og:image:width 1200` /
+`og:image:height 630` that `inject-seo-html.ts` hardcodes. Wrong aspect,
+declared as the right one, no title or branding on the card.
+
+**This exact miss already happened at scale.** The comment above
+`BLOG_IMAGE_MAP` records seven `wrap()` posts that shipped for months sharing
+one identical card. It was closed post by post in 2026-11-28, which left the
+next post added free to repeat it. The next post added did.
+
+`inject-seo-html.ts` now exits 1 when a `/blog/` route's image is not under
+`/images/og/`. **Proved it can fail**, per item 31's rule and the post's own
+argument: entry removed gives exit 1 naming the route, entry restored gives
+exit 0. Coverage checked across the whole corpus at the same time — 49 of 50
+were already mapped, so the class really had been closed and only the new one
+reopened it.
+
+**Procedure note worth keeping.** Running `npx tsx scripts/inject-seo-html.ts`
+standalone against an already-built `dist/` corrupts it: the script treats
+`dist/index.html` as its template, and that file already carries the homepage's
+injected body, so every route is rewritten head-only. The next `prebuild`
+then fails `check-image-captions` on ten case-study hero figures that are
+missing only because their bodies were stripped. `rm -rf dist && npm run build`
+is the recovery; the proper canary run is to build, then edit, then build again.
+
+## 42. `scripts/generate-blog-cover.py` — the one-off is now a table
+
+`932dff18` added a single-purpose cover generator. It is now keyed by slug, so
+a typographic cover is three strings: eyebrow, the line to strike out, the
+point. The `case-study-writing` cover regenerates **byte-identical**
+(`md5 dca637af9331dd0fa6deb64a9f7b8a18`) after the refactor, which is how the
+generalisation was verified rather than assumed.
+
+Both covers compose inside `SAFE`, which is the OG card's 938px crop window
+less a margin. See item 34 for why.
