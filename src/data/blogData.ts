@@ -634,6 +634,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "June 10, 2026",
     readTime: "7 min read",
     coverImage: claudeStarterCover,
+    coverCaption: "A flat illustration of the setup the post describes: one screen, one conversation, and the work happening between them rather than inside either one.",
     tags: ["AI Design", "Claude", "Learning", "Workflow"],
     slug: "learning-ai-design-with-claude",
     content: wrap(
@@ -672,6 +673,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "June 5, 2026",
     readTime: "5 min read",
     coverImage: promptEngCover,
+    coverCaption: "Both lines are the same request. The struck one leaves every decision to the model, which is why it comes back confident and wrong; the one underneath is the brief, and a brief is what makes the output checkable.",
     tags: ["Prompt Engineering", "AI Design", "Workflow"],
     slug: "prompt-engineering-for-designers",
     content: wrap(
@@ -731,6 +733,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "May 28, 2026",
     readTime: "6 min read",
     coverImage: aiNativeCover,
+    coverCaption: "The chat box is where an AI feature goes when nobody decided where it should go. Useful, quick to ship, and almost never the shape of the problem.",
     tags: ["AI UX", "Interface Design", "Patterns"],
     slug: "designing-ai-native-interfaces",
     content: wrap(
@@ -790,6 +793,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "May 20, 2026",
     readTime: "5 min read",
     coverImage: modelCompareCover,
+    coverCaption: "Asking which model is best assumes the answer holds all week. It does not — the useful question is narrower and gets re-asked every time the task changes.",
     tags: ["AI Tools", "Comparison", "Workflow"],
     slug: "chatgpt-vs-claude-vs-gemini-for-ux",
     content: wrap(
@@ -868,6 +872,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "May 12, 2026",
     readTime: "9 min read",
     coverImage: weekendCover,
+    coverCaption: "The struck line is why most prototypes stay ideas. Two days is not enough to build the product, which is the point — it is enough to build the thing people can click.",
     tags: ["Prototyping", "AI", "Hands-on"],
     slug: "ai-powered-prototype-weekend",
     content: wrap(
@@ -898,6 +903,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "May 4, 2026",
     readTime: "5 min read",
     coverImage: trustCover,
+    coverCaption: "Being wrong is survivable and expected. The struck line is the failure everyone designs for; the line underneath is the one that actually costs you the user.",
     tags: ["AI Trust", "UX Patterns", "Hallucinations"],
     slug: "designing-trust-into-ai",
     content: wrap(
@@ -951,6 +957,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "April 25, 2026",
     readTime: "8 min read",
     coverImage: figmaProdCover,
+    coverCaption: "The struck line is the step where a design stops matching what ships and nobody can say exactly where it diverged. Removing the step is cheaper than policing it.",
     tags: ["Workflow", "Figma", "React", "AI Tools"],
     slug: "figma-to-production-with-ai",
     content: wrap(
@@ -2434,6 +2441,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "November 10, 2026",
     readTime: "6 min read",
     coverImage: blogFindingUxJob,
+    coverCaption: "The artefact in his hands is the part of a hiring process that stopped carrying information once every candidate could produce one. The post is about what replaces it.",
     tags: ["Career", "Job Search", "Hiring", "AI"],
     slug: "finding-first-ux-job-guide",
     content: `
@@ -2479,6 +2487,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "November 3, 2026",
     readTime: "7 min read",
     coverImage: blogDesignSystems,
+    coverCaption: "Docs used to be read by someone who could ask a follow-up question. The second reader cannot — it reads what is written, at volume, and generates code against whatever it finds.",
     tags: ["Design Systems", "AI", "Documentation", "Front End"],
     slug: "design-systems-that-get-used",
     content: `
@@ -2572,6 +2581,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "October 20, 2026",
     readTime: "7 min read",
     coverImage: blogAiInDesign,
+    coverCaption: "The struck line is a prediction, and predictions cost nothing to make. The line underneath is an inventory, which can be wrong in ways you can check.",
     tags: ["AI", "Tooling", "Workflow", "Craft"],
     slug: "ai-enhanced-ux-designer-future",
     content: `
@@ -2619,6 +2629,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "October 13, 2026",
     readTime: "6 min read",
     coverImage: blogUserResearchBudget,
+    coverCaption: "Two people and a laptop each — the whole apparatus the post argues you can afford. What you cannot afford is the convincing substitute that skips this part.",
     tags: ["User Research", "Methods", "AI", "Process"],
     slug: "user-research-shoestring-budget",
     content: `
@@ -2662,6 +2673,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "October 6, 2026",
     readTime: "6 min read",
     coverImage: blogVisualHierarchy,
+    coverCaption: "Clean, balanced and consistent are what you get when every element is weighted the same. Hierarchy is the judgement about which one matters most, and it is the part that does not arrive in the generated output.",
     tags: ["Visual Design", "AI", "Interface Design", "Craft"],
     slug: "wireframes-to-wow-visual-hierarchy",
     content: `
