@@ -2040,3 +2040,57 @@ conclusions survive it (search is ~9% of sessions either way), but any per-page
 count drawn from the full 90 days is inflated, and a window that straddles a
 site change cannot be read as one period. **Prefer `last_30_days` for anything
 compared against future measurements**, and say which window was used.
+
+## 60. Trailing-slash duplicate URLs — real, and NOT fixable in `_redirects`
+
+**Status: open. Three attempts on 2026-12-04 ended in a revert; do not retry the
+same way.**
+
+GSC indexes both forms of several blog URLs as separate pages, with separate
+impressions and separate positions:
+
+| URL | impressions | position |
+|---|---|---|
+| `/blog/wireframes-to-wow-visual-hierarchy/` | 6 | 8.83 |
+| `/blog/why-enterprise-tools-lose-to-excel/` | 2 | 4.0 |
+| `/blog/why-enterprise-tools-lose-to-excel` | 1 | 9.0 |
+| `/blog/research-without-users/` | 2 | — |
+| `/blog/user-research-shoestring-budget/` | 1 | — |
+
+One post holding two positions at once is the split signal made visible.
+
+**What was tried and why it failed.** `_redirects` got a forced
+`/<page>/  /<page>  301!` for all 67 non-root pages (51ee623c). 22 fired, 45 did
+not, because the latter sat under a `/<page>  /<page>/index.html  200` rewrite
+and **Netlify normalises the trailing slash when matching a rule source**.
+Deleting those 45 guards (87d094eb) made all 67 fire — and put every canonical
+URL on the site into a 50-hop redirect loop, because that same normalisation
+means the source `/<page>/` matches `/<page>` too and sends it to itself. The
+22 that "worked" had always been looping. Reverted in f9916ccb; all 68 sitemap
+URLs verified back to a clean 200 with zero hops.
+
+**Conclusion: the rule is not expressible in `_redirects`.** The source cannot
+distinguish the two forms. Any future attempt needs a Netlify edge function that
+reads the actual request path, and must be verified with `curl -IL` on the
+**slashless** form — the one in every canonical tag and sitemap entry — before
+being called done.
+
+**Is it worth another attempt?** Probably not soon. Every page already serves a
+correct `<link rel="canonical">` and `og:url` pointing at the slashless form, so
+consolidation is already being argued for; a 301 would only make it binding.
+The measured cost is a handful of impressions split across four posts on a site
+drawing ~2 organic clicks a month. The risk, demonstrated twice today, is the
+entire site. Leave it to the canonical tag until organic traffic is large enough
+that the split is worth an edge function.
+
+## 61. The homepage now carries the full contact block
+
+Changed 2026-12-04 at Hiram's request (fdde375f): the homepage contact section
+renders the same card `/contact` renders — `ContactInformation` beside the
+shared form — instead of the bare form under a serif `SectionHeader`.
+
+Worth noting for conversion tracking, not just styling: the phone number, email,
+profile links and the "Schedule a free consultation" button are now on the page
+most visitors land on. Before this they were one click away at `/contact`. If
+`trackBookCall("contact")` fires more often from here on, this is why — do not
+read it as a traffic change.
