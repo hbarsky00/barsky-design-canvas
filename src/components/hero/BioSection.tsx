@@ -82,7 +82,7 @@ const BioSection: React.FC = () => {
                   layout change rather than a measure fix. The wrapper keeps
                   `max-w-none` — deleting the dead `prose` classes is item 19's
                   option 2 and Hiram's call, not this run's. */}
-              <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
+              <div className="prose max-w-none text-gray-700 leading-relaxed space-y-6">
                 <p className="text-xl font-medium text-gray-800 max-w-measure">
                   One person does all of it. The research, the interface, the React
                   front end, the database and the launch — so there is no handoff

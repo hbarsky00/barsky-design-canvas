@@ -68,9 +68,13 @@ export const srcSetFor = (
 /**
  * The measured width of a blog post's prose column, as a `sizes` value.
  *
- * Measured on the live site at 375 / 768 / 1440: 279, 509, 509. The column is
- * `prose-lg`, whose max-width is 65ch — about 509px at that font size — so a
- * body image never gets wider than 509 no matter how wide the window is. Above
+ * Measured on the live site at 375 / 768 / 1440: 279, 509, 509. The cap is
+ * `max-w-measure` (`max-width: 53ch` in the built CSS), NOT `prose-lg` as this
+ * comment used to say — @tailwindcss/typography was never registered, so
+ * `prose-lg` and its 65ch cap generate nothing and never bound anything
+ * (corrected 2026-12-04, item 19). The measured numbers are the authority
+ * here and are unchanged; only the explanation was wrong. So a body image
+ * never gets wider than 509 no matter how wide the window is. Above
  * a ~670px viewport the cap binds; below it the box is about 74vw. 76vw and
  * 520px each sit just above the measured box, because a `sizes` that
  * understates picks a candidate too small and ships a blurry image.

@@ -788,6 +788,14 @@
      deliberately NOT a fix for the plugin: registering it would restyle
      headings, links, lists, quotes and rhythm across all 49 posts at once,
      which needs Hiram's say-so. Logged in docs/growth-backlog.md.
+     UPDATE 2026-12-04 (item 19, on Hiram's "fix them all"): the classes that
+     generated nothing are now deleted from the JSX rather than left to
+     mislead — five `prose-lg` and the three `prose-headings:` /
+     `prose-p:` / `prose-a:` variants, each verified at 0 occurrences in the
+     built CSS before removal. `prose` itself STAYS: it is live, via the nine
+     selectors below. `max-w-none` stays too — it is Tailwind core, present in
+     the built CSS, and is what would matter if the plugin were ever
+     registered. Registering the plugin is still open and still his call.
      Scoped to unclassed paragraphs — the ones the markdown body produces.
      Captions, CTAs and anything a component styled carry their own classes
      and are left alone. (The body paragraphs are grandchildren, not children:

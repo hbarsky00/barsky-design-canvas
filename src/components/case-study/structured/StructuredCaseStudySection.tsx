@@ -167,7 +167,7 @@ const StructuredCaseStudySection: React.FC<StructuredCaseStudySectionProps> = ({
           )}
 
           {/* Main content - moved after media */}
-          <div className="prose prose-lg max-w-none text-gray-600">
+          <div className="prose max-w-none text-gray-600">
             {content.split('\n\n').map((paragraph, index) => (
               <p key={index} className="mb-4 last:mb-0">
                 {paragraph.split('\n').map((line, lineIndex) => (

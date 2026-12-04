@@ -177,7 +177,7 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
   
   return (
     <div 
-      className="prose prose-lg max-w-none"
+      className="prose max-w-none"
       dangerouslySetInnerHTML={{ __html: sanitizedContent }}
     />
   );
