@@ -634,7 +634,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "June 10, 2026",
     readTime: "7 min read",
     coverImage: claudeStarterCover,
-    coverCaption: "A flat illustration of the setup the post describes: one screen, one conversation, and the work happening between them rather than inside either one.",
+    coverCaption: "The struck line is how most people use a model, and why it stays marginal — opened at the point of difficulty, closed again once the difficulty passes. The line underneath is a different habit, and the habit is what changes the output.",
     tags: ["AI Design", "Claude", "Learning", "Workflow"],
     slug: "learning-ai-design-with-claude",
     content: wrap(
@@ -2441,7 +2441,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "November 10, 2026",
     readTime: "6 min read",
     coverImage: blogFindingUxJob,
-    coverCaption: "The artefact in his hands is the part of a hiring process that stopped carrying information once every candidate could produce one. The post is about what replaces it.",
+    coverCaption: "The struck line still appears in most hiring processes. It stopped carrying information the moment every candidate could produce a polished version of it in an afternoon.",
     tags: ["Career", "Job Search", "Hiring", "AI"],
     slug: "finding-first-ux-job-guide",
     content: `
@@ -2629,7 +2629,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "October 13, 2026",
     readTime: "6 min read",
     coverImage: blogUserResearchBudget,
-    coverCaption: "Two people and a laptop each — the whole apparatus the post argues you can afford. What you cannot afford is the convincing substitute that skips this part.",
+    coverCaption: "The struck line is the reason usually given, and it is true about money and false about cost. The substitute is cheap to produce and expensive to be wrong about, which is the arithmetic the sentence underneath is doing.",
     tags: ["User Research", "Methods", "AI", "Process"],
     slug: "user-research-shoestring-budget",
     content: `
