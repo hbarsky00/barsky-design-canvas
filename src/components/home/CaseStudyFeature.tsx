@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { shouldShowPromoImpact } from "@/utils/promoCopy";
 
 /**
@@ -215,9 +216,21 @@ const Screen: React.FC<{
   <img
     {...imgDims(src)}
     src={src}
+    /* The `sizes` below has always been here; until 2026-12-03 there was no
+       srcSet for it to choose from, so it did nothing and every screen got the
+       1213-1882px original. Measured on the live homepage that was 1,125 KB
+       delivered to paint at most 1011 device px. */
+    srcSet={srcSetFor(src)}
     alt={alt}
     loading={priority ? "eager" : "lazy"}
-    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 60vw, 720px"
+    /* Measured on the built page, widest rendered box per viewport:
+         375 -> 327   820 -> 740   1100 -> 550   1440 -> 748
+       The old value claimed a flat 720px above 1280 and 60vw below it, which
+       was wrong in both directions: at 820 the layout is single-column and the
+       image is 90vw, and at 1440 it is 52vw, not 720px. A `sizes` that
+       UNDER-states the box ships a blurry image, so every stop here is set
+       slightly above the measurement, never below. */
+    sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1023px) 92vw, 54vw"
     style={imgDims(src).width ? { maxWidth: imgDims(src).width, marginInline: "auto" } : undefined}
     className={`w-full h-auto ${cover ? "object-cover object-top" : "object-contain"} ${className}`}
   />

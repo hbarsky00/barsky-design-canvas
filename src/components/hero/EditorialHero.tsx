@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Layers, Monitor, Sparkles, Users } from "lucide-react";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 
 /**
  * The homepage opening spread.
@@ -222,6 +223,7 @@ const EditorialHero: React.FC = () => {
                 <img
                   {...imgDims(HERBALINK)}
                   src={HERBALINK}
+                  srcSet={srcSetFor(HERBALINK)}
                   alt="HerbaLink web app: the home screen for finding a certified herbalist, with the herb field guide alongside"
                   fetchPriority="high"
                   decoding="async"
@@ -257,6 +259,7 @@ const EditorialHero: React.FC = () => {
                 <img
                   {...imgDims(CATCHBUDDY)}
                   src={CATCHBUDDY}
+                  srcSet={srcSetFor(CATCHBUDDY)}
                   alt="CatchBuddy phone app: nearby pickup games at Riverside Park, Maplewood Courts and Lincoln Park, each showing how many players are going"
                   decoding="async"
                   sizes="(max-width: 767px) 46vw, (max-width: 1023px) 38vw, 20vw"

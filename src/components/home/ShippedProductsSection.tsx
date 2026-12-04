@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { SHIPPED_PRODUCTS } from "@/data/shippedProducts";
 
@@ -57,6 +58,12 @@ const ShippedProductsSection: React.FC = () => {
                   <img
                     {...imgDims(`/images/shipped/${product.slug}.webp`)}
                     src={`/images/shipped/${product.slug}.webp`}
+                    /* 1440px captures painted into a 292px card on desktop and
+                       341px on a phone — 234 KB across the five of them to show
+                       at most 682 device px. */
+                    srcSet={srcSetFor(`/images/shipped/${product.slug}.webp`)}
+                    /* Measured: 375 -> 341, 820 -> 365, 1100 -> 317, 1440 -> 339. */
+                    sizes="(max-width: 768px) calc(100vw - 34px), (max-width: 1023px) 46vw, 350px"
                     alt={`The ${product.name} home screen as it looks today`}
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     loading="lazy"
