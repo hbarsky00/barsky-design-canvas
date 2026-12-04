@@ -2094,3 +2094,82 @@ profile links and the "Schedule a free consultation" button are now on the page
 most visitors land on. Before this they were one click away at `/contact`. If
 `trackBookCall("contact")` fires more often from here on, this is why — do not
 read it as a traffic change.
+
+## 62. No hiring-intent query reaches this site. Item 54's criterion returns zero candidates.
+
+Item 54 left one measurable question open: which practice-track posts draw
+*hiring-shaped* queries, so they could be moved to the buyer track on evidence
+rather than taste. Measured 2026-12-04 against `sc-domain:barskydesign.pro`,
+last 90 days, query × landing page.
+
+**Answer: none. Not one post, because nothing on the site draws such a query.**
+
+Across every query GSC will name, in 90 days, there is exactly one that could be
+read as hiring intent — "prompt design services", **1 impression**, on
+`/blog/prompt-engineering-for-designers`. That is noise. There is no "hire a
+product designer", no "freelance ux designer", no "design consultant", no
+"product design agency", and no query containing his name.
+
+So **no practice-track post should move**, and the reason is not that the
+candidates are weak. The demand the criterion was written to detect does not
+exist on this property.
+
+### What the 90 days actually look like
+
+1,016 impressions, 10 clicks, 0.98% CTR.
+
+| group | pages | impressions | clicks | CTR |
+|---|---|---|---|---|
+| blog posts | 23 | 684 (67%) | 3 | 0.44% |
+| person pages (`/`, `/about`, `/contact`, `/services`) | 5 | 150 | 5 | 3.33% |
+| case studies / `/project/*` | 14 | 112 | 2 | 1.79% |
+| `/blog` index | 1 | 52 | 0 | 0% |
+| `/store` | 1 | 18 | 0 | 0% |
+
+### Three readings that change what to work on
+
+**1. The blog is two thirds of the impressions and three of the ten clicks.**
+`designing-ai-native-interfaces` alone is 462 impressions — 45% of the entire
+property — at position 51.7, for 2 clicks. That is 0.43% CTR. Meanwhile `/`,
+`/about` and `/contact` together draw 129 impressions and 5 clicks: **3.9% CTR,
+nine times better than the single biggest page on the site.** Attention that
+lands on a person page does something. Attention that lands on a post does not.
+
+**2. The person pages are not failing to rank. They are failing to be searched
+for.** `/about` sits at position **4.76**, `/services` at **5.0**, `/` at
+**7.15**. Those are page-one positions. They draw 37, 20 and 40 impressions in
+ninety days because almost nobody issues the query. This is a demand problem,
+and no amount of on-page SEO moves it — the pages already win the queries that
+exist.
+
+**3. The only named non-topic queries are for products he built.** herbalink
+(position 7.6), catchbox, jetli, "qr code builder", "bz software", "prd portal".
+People are searching for the things, and arriving at the case studies about
+them. That is the one organic path on this site that carries any buying context
+at all, and it is currently 112 impressions.
+
+### What this closes
+
+- Item 54's measurement question: **answered, negative.** Do not re-run it, and
+  do not move practice posts to the buyer track on query evidence, because there
+  is no query evidence to be had. Moving one remains a judgement call that is
+  Hiram's, on the grounds the component header already states.
+- Any plan that treats blog SEO as a client-acquisition channel. At 3 blog
+  clicks per quarter it is not one. The blog may well earn its keep as something
+  to send people to — that is a different job, measured differently, and
+  nothing here argues for writing less.
+
+### What it does not tell us
+
+All 10 clicks that GSC attributes by page come with `(unknown)` queries in the
+query dimension (521 impressions sit in that anonymised bucket). GSC hides
+low-volume queries, which is exactly where a personal-name search would be. So
+"nobody searches his name" is **not** established — only that no named query
+shows it. Do not write that down as a finding.
+
+Paired with item 51 (three form submissions in 90 days) and the 77% direct share
+in the analytics baseline, the honest summary is that this site converts the
+people who already know to look for it, and organic search is not currently
+bringing it new ones. The levers that remain are off-site, and the on-site work
+that pays is conversion on direct traffic — which is what the homepage contact
+block (item 61) was.
