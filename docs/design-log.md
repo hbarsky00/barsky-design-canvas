@@ -4743,3 +4743,212 @@ with a checker that reported zero because it was measuring two-thirds of the
 record. Same shape both times: **the thing reporting success was never pointed
 at the whole object.** Verified the fixed checker can still fail — rolled one
 date back to `2026-01-01`, got `1 stale`, restored.
+
+---
+
+# 2026-12-04 — morning run
+
+## What the run went looking for, and with what
+
+Backlog item 36, filed the previous evening, said rule-based sweeps had
+stopped paying: 67 routes at two widths returned zero findings across heading
+hierarchy, h1 count, nameless controls, missing `alt`, duplicate ids, positive
+`tabindex`, unlabelled fields, `target="_blank"` without `rel` and horizontal
+overflow. It named three candidate instruments instead — per-page geometry,
+hydrated-DOM states the prerender never sees, and real mobile behaviour.
+
+This run used the second. Four improvements came out of it, and every one was
+found by measuring a hydrated page under a condition the build's own checkers
+say they do not measure. `check-visible-content.mjs` prints the invitation
+itself: *"Does not measure the hydrated DOM, where scroll reveals start at
+opacity 0."*
+
+Three measurement artifacts came out of it too, and they are recorded below at
+the same length as the findings, because two of them would have been headline
+findings had they not been probed.
+
+## 1. A 29-second demo video with no keyboard route to play it (`c19213cb`)
+
+Measured on the built `/project/dae-search`, desktop and touch contexts:
+
+    controls: false   focusable: false   tabIndex: 0   duration: 29
+    muted: true   loop: true   playsInline: false   poster: null
+
+`hoverToPlay` with `showControls={false}` makes mouseenter the only way in,
+and the element cannot take focus, so there was no keyboard route at all —
+under a figcaption reading *"Demonstration of the advanced search
+functionality"*. This is the only native-mp4 user-testing video on the site;
+the other three studies use Loom, which renders an iframe with `controls=1`
+and was never affected.
+
+`showControls` restored, and `playsInline` added to `ProjectVideo`'s native
+branch — every other `<video>` in the codebase already carried it
+(`IdentityBadge`, `SingleCaseStudyPreview`, both branches of `EditableVideo`),
+so this was the one without. That half reached two studies, CatchBuddy
+included.
+
+**Two things checked and not claimed.** The file is `preload="metadata"`, so
+it was never pulling 562KB on page load. And a synthetic click in a touch
+context still dispatches mouse events, so the probe proves nothing about real
+touch either way — the keyboard failure is what was measured.
+
+## 2. Section subtitles took 1.4s to finish assembling (`2a9fd199`)
+
+`typewriter` is `SectionHeader`'s default for title and subtitle, and its
+per-word delay is `i * 0.09` with no ceiling. Cold on the homepage, ms from
+`scrollIntoView` to last word at opacity > 0.95 minus the same for the first
+word — how long the sentence takes to assemble:
+
+| words | before | after | | words | before | after |
+|---|---|---|---|---|---|---|
+| 2 | 109ms | 88ms | | 7 | 548ms | 547ms |
+| 3 | 173ms | 195ms | | 13 | 1092ms | 565ms |
+| 4 | 263ms | 277ms | | 14 | 1176ms | 587ms |
+| 6 | 461ms | 449ms | | 16 | **1362ms** | **573ms** |
+
+At ~90ms a word, unbounded. On a 3-word heading that is a deliberate typed
+effect; on the three long runs it is a sentence still arriving 1.1–1.4s after
+its section scrolls in, and in each one the last word to land carries the
+meaning — *"…is in the archive."*, *"…leading tech companies"*, *"Short
+messages are fine."*
+
+Every variant in `CharacterAnimationVariants` uses `custom` purely as a delay
+multiplier, so scaling what the component passes as `custom` compresses a run
+without touching its order. Budget 6.5 index-steps, ~0.59s at 0.09s. Runs of
+seven words or fewer sit under it and are unchanged, which the after column
+confirms.
+
+## 3. Seven invisible Tab stops before the homepage's first visible link (`f5da6d09`)
+
+The homepage header hides until you scroll past the hero. The comment on that
+class list, from 2026-11-26, says moving it off-screen removed both the
+hit-testability and the *"tab stops before any content"*. It removed the first
+and not the second: a transform moves an element visually, it does not take it
+out of the tab order. Tab pressed from scrollY 0 on the built homepage:
+
+| | stop | element | effective opacity | on screen |
+|---|---|---|---|---|
+| 1440 | 1 | Skip to main content | 1 | yes |
+| | **2–8** | **Go to homepage, Case Studies, Services, Store, Blog, About, Contact Me** | **0** | **no** |
+| | 9 | See My Work | 1 | yes |
+| 390 | 2–3 | Go to homepage, Open navigation menu | 0 | no |
+
+`position: fixed`, so the browser cannot scroll those stops into view either —
+seven presses with the focus ring nowhere on screen. WCAG 2.4.7. Reproduced
+identically on production before fixing.
+
+Homepage-only, which is why no route-wide sweep caught it: `/services`,
+`/blog` and the case studies all show the header from scrollY 0. It needed a
+tab walk at one scroll position on one route.
+
+Fixed with `inert` — one native attribute, tab order and hit-testing together
+— set imperatively on the ref that was already there, because React 18 does
+not type it as a JSX attribute. Verified in both directions after rebuild:
+
+    /          at top     inert=true   op=0   no header stop in 12 Tabs
+    /          scrolled   inert=false  op=1   Tab stop 2, on screen, clickable
+    /services  at top     inert=false  op=1   never inert
+
+## 4. prefers-reduced-motion did not reach the word stagger (`0e783bc7`)
+
+`MotionConfig reducedMotion="user"` neutralises transforms and transition
+durations. A `delay` is neither. The 16-word subtitle, ms from
+`scrollIntoView`, first word / last word:
+
+    no-preference   1295 / 1864   spread 569ms
+    reduce           254 /  822   spread 568ms   <- transition skipped, stagger intact
+
+The transition is skipped, which is why the first word arrives a second
+sooner, and the sentence still assembles word by word over the same half
+second. A reader who asked the platform for less motion is the reader least
+served by text that arrives in pieces. `useReducedMotion()` was already the
+pattern here (`FloatingConsultationBubble`, `VideoCaseStudiesSection`), so
+scale 0 under `reduce`. After: `258 / 258`, spread **0ms**; default unchanged
+at 573ms.
+
+## Measured and recorded as a result, not a change
+
+- **The homepage header's hidden state is deliberate, and now pinned down.**
+  `atTop op=0 top=-89` on `/` only; `op=1 top=0` on `/services`, `/blog` and
+  `/project/herbalink`; reveals past ~900px and hides again on the way back.
+  Identical local and on production, four routes × two widths. The loop doc
+  lists *"the header is hidden at every viewport"* as a known measurement
+  artifact — this is what it actually is, recorded so the next run stops
+  rediscovering it.
+
+- **Overlay dismissal is clean.** Mobile menu on `/services` at 390: opener
+  focusable, `aria-expanded` false → true on open, Escape closes it,
+  `aria-expanded` back to false, focus returns to the opener, `overflow`
+  restored. Nothing to fix.
+
+- **Reduced motion elsewhere is slow but not broken.** Under `reduce`, across
+  six routes, every `opacity: 0` block scrolled in and polled: median 0ms,
+  worst case 499ms on a `/blog` card, nothing that never appears. 55 `delay:`
+  call sites exist and this is the magnitude of what they cost — whole-block
+  fades under half a second, where the transform suppression already handles
+  the vestibular concern. **Not worth a 55-site diff**; the one case where it
+  read as broken rather than late was a sentence arriving word by word, and
+  that is improvement 4.
+
+- **All six shipped products are live**, checked because `ServiceLongform`'s
+  own comment asks for it before trusting `liveProof` to point somewhere real:
+  firelion.me, catchbuddy.fit, herbalink.live, stips.bet, ringrival.today and
+  recastvid.com, all 200 with a real title. Ring Rival's own `<title>` is
+  *Ring Rival*, spaced — more evidence for backlog item 24.
+
+- **Focus indicators: zero failures.** Ten routes × two widths × 18 Tabs with
+  a settle: no stop without an outline or box-shadow, and no zero-size stop.
+  The only `no-focus-indicator` hits were 13 consecutive `IFRAME` stops on
+  `/project/dae-search`, which is Tab moving through Loom's own player
+  controls inside the embed — their focus styling is Loom's, not ours.
+
+## Triaged — findings that were not findings
+
+Three, all the same shape, and the shape is worth naming once: **a probe that
+does not settle reports an animation in flight as a defect.**
+
+- **"Whole sections invisible on mobile."** The first hydrated sweep at 390
+  reported entire `<section>`s and case-study cards at opacity 0 on `/`,
+  `/services`, `/blog` and four case studies after a full scroll — eight
+  routes. Each candidate was then scrolled deliberately into view and waited
+  on for three seconds: **every one revealed, six of seven within 150ms**, the
+  slowest at 650ms. The sweep's 70ms-per-step scroll was outrunning the
+  IntersectionObserver.
+
+- **"134 invisible tab stops."** The first tab walk across ten routes at two
+  widths flagged 134 stops as invisible-and-off-screen. Re-walked with a 900ms
+  settle after each Tab: **all 134 gone.** They were scroll-reveal cards the
+  browser had just scrolled to, measured mid-fade.
+
+- **"Three homepage words stuck at opacity 0."** What started this run. They
+  were the tails of the three longest typewriter runs, caught mid-stagger:
+  77 word spans hidden when scrolling stopped, 19 at 1000ms, 4 at 1500ms,
+  **0 by 2500ms**. Nothing was stuck. The improvement that came out of it is
+  about the measured *spread*, which stands independently.
+
+This is the third and fourth time this class has been filed here — see item 30
+and the 2026-12-02 entries. The rule now has a number attached: **a sweep over
+animated content must settle at least 900ms after the action that could have
+triggered a reveal**, and a candidate must be re-probed individually before it
+is called a defect.
+
+## Technical quality
+
+    typecheck (app + node)   pass
+    build                    EXIT 0
+    capture-bodies           68/68 routes
+    internal links           68 pages, no dead links, no dead anchors
+    prose integrity          50 post bodies match source
+    visible content          69 bodies, nothing at opacity 0
+    case-study prose         116 sentences match
+    blog SEO overrides       50 slugs, no undefined
+    responsive images        258 <img>, 164 using a smaller copy, none ignoring one
+    contrast                 no text box fails AA against its painted background
+    content dates            52 routes, 2 same-day git-newer, none stale
+    console                  clean on /, /services, /blog; one pre-existing
+                             Loom `allow`/`allowfullscreen` notice on dae-search
+
+Six commits, all local. Morning run — not pushed.
+
+**Still open: 12 of 50 blog covers have no `coverCaption`.** Unchanged, still
+Hiram's decision.
