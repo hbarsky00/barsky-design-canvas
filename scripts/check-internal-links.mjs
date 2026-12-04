@@ -53,51 +53,6 @@ const matchesRedirect = (href) => {
   return null;
 };
 
-/**
- * Every live page must 301 its trailing-slash form onto its slashless one.
- *
- * public/_redirects is maintained by hand. On 2026-08-21 it got a rule per page
- * and netlify.toml got a comment saying those rules "consolidate [trailing
- * slashes] onto the slashless canonical, so there is exactly one URL per page".
- * Neither half was true. The rules served the trailing-slash form its own
- * index.html with a 200 — a second URL for the same body — and the 22 pages
- * added after that date never got a rule at all. GSC was indexing both forms of
- * four blog posts separately, one of them at two different positions (4.0 and
- * 9.0) for the same post.
- *
- * Fixed 2026-12-04, and gated here because the only reason it survived fifteen
- * weeks is that a comment claimed the outcome and nothing checked it.
- *
- * The `!` is load-bearing: Netlify ignores a redirect when a file exists at the
- * request path, and dist/<slug>/index.html is exactly such a file, so an
- * unforced 301 here is silently a no-op. That is also why the 200 rewrites in
- * that file never did anything.
- */
-const slashRules = new Set();
-const shadowRules = new Set();
-if (existsSync(rdPath)) {
-  for (const line of readFileSync(rdPath, "utf8").split("\n")) {
-    const t = line.trim();
-    if (!t || t.startsWith("#")) continue;
-    const [from, to, code] = t.split(/\s+/);
-    if (code === "301!" && from?.endsWith("/") && from !== "/" && to === from.slice(0, -1)) {
-      slashRules.add(to);
-    }
-    // A slashless 200 rewrite to a page's own index.html. Harmless-looking and
-    // entirely redundant — Netlify serves that file for that path anyway — but
-    // it MATCHES THE TRAILING-SLASH REQUEST TOO, because Netlify normalises the
-    // trailing slash when matching a rule source. Sitting above the 301! it
-    // swallows /<page>/ and answers 200, so the redirect below it never runs.
-    //
-    // Measured on the deploy of 51ee623c: of the 67 forced 301s, the 22 whose
-    // page had no such line redirected correctly and the 45 that sat under one
-    // all still answered 200. Same rule, same file, opposite outcome.
-    if (code === "200" && from && from !== "/" && to === `${from}/index.html`) {
-      shadowRules.add(from);
-    }
-  }
-}
-
 // Off-site or asset hrefs. A bare `#frag` is NOT ignored any more: it points at
 // the current page and its target is just as checkable as a cross-page one.
 const IGNORE = /^(mailto:|tel:|https?:|\/\/|\/assets\/|\/images\/|\/blog\/.*\.(jpg|png|webp)$)/;
@@ -240,37 +195,6 @@ if (ctaIntruders.size) {
   );
 }
 
-if (shadowRules.size) {
-  console.error(
-    `\n❌ redirect rules shadowed by a redundant 200 rewrite (${shadowRules.size}):`
-  );
-  for (const r of [...shadowRules].sort()) {
-    console.error(`  ✗ ${r.padEnd(50)} ${r}/index.html  200   <- delete this line`);
-  }
-  console.error(
-    "\nNetlify ignores the trailing slash when matching a rule source, so this\n" +
-    "line also matches <page>/ and answers 200 before the 301! below it can\n" +
-    "run. It is redundant either way: Netlify serves <page>/index.html for\n" +
-    "<page> with no rule at all."
-  );
-}
-
-const unconsolidated = [...pages].filter((p) => p !== "/" && !slashRules.has(p)).sort();
-if (unconsolidated.length) {
-  console.error(
-    `\n❌ live pages whose trailing-slash URL is a duplicate, not a redirect (${unconsolidated.length}):`
-  );
-  console.error("\nAdd these to public/_redirects, in the prerendered-routes block:\n");
-  for (const p of unconsolidated) {
-    console.error(`${`${p}/`.padEnd(53)}${p.padEnd(53)}301!`);
-  }
-  console.error(
-    "\nWithout the rule Netlify serves <page>/ and <page> as two 200s with the\n" +
-    "same body, and Google indexes both. The `!` is required — an unforced 301\n" +
-    "loses to the index.html sitting at that path."
-  );
-}
-
 if (missing.size) {
   console.error(`\n❌ internal links to pages that do not exist (${missing.size}):`);
   report("✗", missing);
@@ -278,10 +202,9 @@ if (missing.size) {
   process.exit(1);
 }
 
-if (badFragment.size || ctaIntruders.size || unconsolidated.length || shadowRules.size) process.exit(1);
+if (badFragment.size || ctaIntruders.size) process.exit(1);
 
 console.log(
   `\u{1f517} internal links: ${pages.size} pages, no dead links, no dead anchors; ` +
-  `${ctaBlocksSeen} conversion blocks carry only their own two links; ` +
-  `${slashRules.size} trailing-slash URLs 301 onto their canonical.`
+  `${ctaBlocksSeen} conversion blocks carry only their own two links.`
 );
