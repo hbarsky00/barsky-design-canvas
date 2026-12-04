@@ -606,21 +606,33 @@ export function getBlogSEO(slug: string): Partial<SEOInput> | null {
   const image = BLOG_IMAGE_MAP[slug];
   const seoData = BLOG_SEO_MAP[slug];
   if (!image && !seoData) return null;
-  
-  return {
-    kind: 'post',
-    title: seoData?.title,
-    description: seoData?.description,
-    image,
-    // These two were missing, which made every hand-maintained date in
-    // BLOG_SEO_MAP dead weight: seoBuilder maps `published`/`modified` onto
-    // publishedTime/modifiedTime, structuredDataUtils reads modifiedTime for
-    // JSON-LD dateModified, and generate-sitemap reads `.modified` for
-    // <lastmod> — all three got undefined and silently fell back to the
-    // publish date. check-content-dates.mjs has been auditing a field that
-    // nothing consumed, which is why the dates drifted in the first place:
-    // nobody could see the effect of maintaining them. Found 2026-11-12.
-    published: seoData?.published,
-    modified: seoData?.modified
-  };
+
+  /* Every field here is omitted when it has no value, instead of being
+     returned as undefined. The caller spreads this object LAST:
+
+       seoInput = { title: `${post.title} — ${BRAND}`, ..., ...blogSeoOverride }
+
+     and a spread of `{ title: undefined }` overwrites — `{a:1, ...{a:undefined}}`
+     is `{a: undefined}`, not `{a:1}`. So a slug present in BLOG_IMAGE_MAP but
+     absent from BLOG_SEO_MAP used to wipe out the title and description the
+     caller had just built from blogData, and the page fell back to the site
+     default: /blog/a-passing-check-is-a-claim served the right <title> and then
+     hydration replaced it with "Hiram Barsky — Product Designer & Front-End
+     Developer". Measured live 2026-12-03, two hours after that post shipped.
+     Adding the og-card mapping is what triggered it: before, this function
+     returned null for the slug and the spread never happened. */
+  const out: Partial<SEOInput> = { kind: 'post' };
+  if (image) out.image = image;
+  if (seoData?.title) out.title = seoData.title;
+  if (seoData?.description) out.description = seoData.description;
+  /* The two dates were missing entirely until 2026-11-12, which made every
+     hand-maintained date in BLOG_SEO_MAP dead weight: seoBuilder maps
+     `published`/`modified` onto publishedTime/modifiedTime, structuredDataUtils
+     reads modifiedTime for JSON-LD dateModified, and generate-sitemap reads
+     `.modified` for <lastmod> — all three got undefined and silently fell back
+     to the publish date. check-content-dates.mjs had been auditing a field that
+     nothing consumed, which is why the dates drifted in the first place. */
+  if (seoData?.published) out.published = seoData.published;
+  if (seoData?.modified) out.modified = seoData.modified;
+  return out;
 }
