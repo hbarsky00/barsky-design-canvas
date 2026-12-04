@@ -8,7 +8,12 @@ import { useHeaderNavigation } from "./useHeaderNavigation";
 
 const ProfileAvatar: React.FC = () => {
   // Using your working external image URL
-  const imageUrl = '/images/hiram-barsky-profile.webp';
+  /* Was '/images/hiram-barsky-profile.webp' — 101,658 bytes of 720x960 served
+     into the md badge's 48px slot, in the header of every page. The 96x128
+     variant is the same 3:4 crop at 5,248 bytes, so the rendering is
+     unchanged (AvatarImage is `aspect-square` with no object-fit either way).
+     Found by measuring the homepage image payload, not by reading the code. */
+  const imageUrl = '/images/hiram-barsky-profile-96.webp';
   // The wave clip used to point at barskyux.com, which stopped resolving, so it
   // was set to undefined. The file itself was fine all along — 1080x1080,
   // already masked to a circle — it had just been left in public/uploads/archive
