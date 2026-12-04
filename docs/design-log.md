@@ -5302,7 +5302,9 @@ timing claim before it is a defect claim.** Wait longer, read twice.
 ### 3. The third confounded-container error today, and the container I thought was safe
 
 Looking for a phrase to anchor a link to `/project/business-management` — the
-#2 engagement page at 491s, with **zero** inbound links from the 50 posts — I
+#2 case study by landing-session duration at 490.8s on n=7 — on the page itself
+it is the lowest of the five at 11.4s average engagement across 42 sessions,
+corrected in growth-log G17 — with **zero** inbound links from the 50 posts, I
 counted candidate phrases inside `div.prose`, the container the linker actually
 transforms. "internal tools" came back in **18 posts**, which looks like a
 strong anchor.

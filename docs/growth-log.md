@@ -1909,7 +1909,9 @@ any single-digit change over the next month is noise and the next run should say
 so out loud rather than claim a lift.
 
 **Not done, with the reason.** No link added to `/project/business-management`,
-the #2 engagement page (491s) with zero inbound links from the 50 posts. The
+the #2 case study by landing-session duration (490.8s on n=7 — on the page
+itself it is the lowest of the five, 42 sessions at 11.4s; see G17) with zero
+inbound links from the 50 posts. The
 phrase that looked like a strong anchor — "internal tools", 18 posts — is the
 `WorkWithMe` CTA sentence repeated, with zero real editorial occurrences;
 linking it would have put a case-study link inside the conversion CTA on 18
@@ -1951,7 +1953,8 @@ retired domain from the live one. That change is correct only after the two
 fields are fixed and the listing re-checked.
 
 **Also closed, so nobody re-opens them.** The case studies — the deepest
-engagement on the site at 592s / 491s / 385s / 296s — already end with an
+engagement on the site by landing-session duration (592s / 491s / 385s / 296s,
+on n of 10, 7, 13 and 10 — see the correction in G17) — already end with an
 inline `data-netlify` contact form ("Tell me what you're working on and where
 it's stuck. Short messages are fine."), not just a link. And
 `what-is-an-ai-first-product-designer` has a purpose-written 151-character
@@ -1959,3 +1962,103 @@ description, not an excerpt copy, so there is nothing to improve there; its
 0 clicks on 21 impressions at position 9.4 is **expected** at a ~1.5% CTR
 (0.3 clicks), not a signal, and changing its title on that basis would be
 acting on noise.
+
+## G17 — 2026-12-04, early afternoon. Re-measuring the baseline, and three corrections to it
+
+Went back to GA4 to check whether `/services` — the second CTA on every
+buyer-facing post, linked 19 times from post prose — gets any traffic. It does
+(30 sessions, 96.7% engagement rate, the highest on the site). But the query
+returned page numbers that did not match G10's, which turned out to be the more
+useful finding.
+
+### `landingPage` and `pagePath` both answer "engagement" and differ by 10x
+
+G10's figures are **`landingPage` x `averageSessionDuration`** — sessions that
+*started* on a page, measured across their whole visit to the site. They
+reproduce exactly:
+
+```
+/                              375 sessions  220.7s  58.9% bounce
+/project/email-creation-ai      10 sessions  592.0s
+/project/business-management     7 sessions  490.8s
+/project/herbalink              13 sessions  385.1s
+/project/catchbuddy             10 sessions  296.2s
+/blog                           11 sessions  272.9s   9.1% bounce
+/project/dae-search             19 sessions  134.3s
+```
+
+G10 labelled that correctly. **The memory file did not**, and I then used it
+three times this afternoon as if it were time spent *on* the page — calling
+business-management "the #2 engagement page at 491s". Measured on the page, with
+`pagePath`:
+
+| page | sessions | avg engagement | engagement rate |
+|---|---|---|---|
+| `/` | 418 | 13.9s | 47.6% |
+| `/project/dae-search` | 63 | 13.6s | 88.9% |
+| `/project/business-management` | 42 | **11.4s** | 88.1% |
+| `/project/herbalink` | 33 | 12.4s | 84.9% |
+| `/services` | 30 | 17.5s | **96.7%** |
+| `/contact` | 30 | 16.6s | 80.0% |
+| `/project/catchbuddy` | 29 | 27.5s | 86.2% |
+| `/project/email-creation-ai` | 26 | 41.2s | 80.8% |
+| `/blog` | 21 | 15.3s | 95.2% |
+| `/about` | 18 | 28.8s | 100% |
+
+business-management is the **lowest** of the five case studies by on-page
+engagement, not the second highest by anything. Corrected in G15, in
+`design-log.md` and in backlog item 55.
+
+**And the n's.** 7 to 13 sessions behind the 592/491/385/296 figures. One long
+visit moves a 10-session average by a minute. Quote them with the n or not at
+all. What actually survives both measurements is the **engagement rate**: every
+case study is 80-89% engaged against the homepage's 47.6%. "Case studies hold
+readers for ten minutes" does not hold. "Case studies almost never get bounced"
+does, and it is the claim worth carrying.
+
+### `sessions` is not stable across field sets
+
+Same `ds_id`, account, date range, dimension and filter; only the metric list
+differs:
+
+```
+fields = pagePath,sessions                            ->  /  = 418
+fields = pagePath,sessions,averageSessionDuration     ->  /  = 259
+```
+
+A session-scoped metric changes what a row counts. So **no number from this
+connector is comparable to another unless the exact field list matches.** Record
+dimension + field list beside every figure, and re-run the identical query when
+comparing later. The canonical per-page set from now on is
+`pagePath, sessions, screenPageViews, userEngagementDuration,
+avgUserEngagementDuration, engagementRate`.
+
+### Backlog item 50's conclusion holds; its proof did not
+
+Item 50 says the ~40 blog posts showing 1-2 sessions and no engagement are
+crawler dilution rather than broken tracking, and proved it by citing
+`one-person-or-a-team` at "344.9s engaged". On `pagePath` that page is **6
+sessions and 1 second**. The 344.9s was another landing-page number.
+
+The conclusion is still right, and the correct proof is simpler: on the same
+measurement path, six blog posts *do* record engagement —
+`designing-ai-native-interfaces` 118s (15 sessions),
+`chatgpt-vs-claude-vs-gemini-for-ux` 68s, `why-enterprise-tools-lose-to-excel`
+65s, `finding-first-ux-job-guide` 23s, `prompt-engineering-for-designers` 20s,
+`beginner-or-pro-is-a-false-choice` 19s. A path that records those is not
+failing to record the zeros. **The zeros are absence of engagement, not absence
+of measurement.**
+
+### This loop's own verification traffic is in the numbers
+
+Across the blog and project listings, **32 sessions sit on URLs like
+`?v=14`, `?v=20`, `?h=1`, `?a=3`, `?live=2`** — sequential, machine-shaped
+cache-busters, concentrated on exactly the pages a verification pass reloads
+after a rebuild (catchbuddy carries eight of them, email-creation-ai four).
+Against ~600 session starts in the window that is 5-6% of all traffic, and it
+is not spread evenly: it lands on the case studies, the pages whose numbers the
+same loop then reads.
+
+Filed as backlog item 59 with the fix — use a `#fragment` rather than a query
+string for cache-busting, because GA4 records `pagePath` without the fragment,
+so the reload stops creating a new row and stops being counted as a visit.

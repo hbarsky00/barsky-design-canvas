@@ -1670,11 +1670,20 @@ as progress has to walk past this paragraph.
 ## 14 — now has evidence on one half, and the open half is unchanged
 
 GA4 average session duration by landing page gives the case studies the deepest
-engagement on the site: `/project/email-creation-ai` **592s**,
-`/project/business-management` **491s**, `/project/herbalink` **385s**,
-`/project/catchbuddy` **296s**, against `/` at 220s. That is the first
-*evidence* for item 14's premise — the strongest asset is the one four fifths
-of the library never points at.
+engagement on the site: `/project/email-creation-ai` **592s (n=10)**,
+`/project/business-management` **491s (n=7)**, `/project/herbalink`
+**385s (n=13)**, `/project/catchbuddy` **296s (n=10)**, against `/` at 220s
+(n=375). That is the first *evidence* for item 14's premise — the strongest
+asset is the one four fifths of the library never points at.
+
+**n's added 2026-12-04 and they change how hard this can be leaned on.** Seven
+to thirteen sessions. A 592-second average over ten sessions is one long visit
+from meaningless, and this is a landing-page metric — *whole-site* time for
+sessions that happen to start there, not time on the case study. Measured on
+the page itself the ranking inverts: business-management is 42 sessions at
+11.4s average engagement, the lowest of the five. What survives is the
+**engagement rate** — every case study is 80-89% engaged against the homepage's
+47.6%. See growth-log G17.
 
 It does not answer item 14. Item 14's open question is **which** study pairs
 with **which** post, engagement data cannot say, and the standing answer stands:
@@ -1966,3 +1975,40 @@ designer" whose website field points away from this site would propagate the
 wrong name into the entity graph and link the dead domain from the live one.
 Add the footer link and the `sameAs` entry *after* the two dashboard fields are
 corrected, and verify the listing again first.
+
+## 59. This loop's verification reloads are in its own analytics — use a fragment, not a query string
+
+Pulling per-page GA4 for 90 days, **32 sessions sit on URLs of the form
+`?v=14`, `?v=15`, `?v=20`, `?v=21`, `?h=1`, `?h=2`, `?h=3`, `?a=1`, `?a=2`,
+`?a=3`, `?live=1`…`?live=4`** — sequential, machine-shaped cache-busters on
+exactly the pages a verification pass reloads after a rebuild:
+
+```
+/project/catchbuddy/?h=1 ?h=2 ?h=3 ?v=14 ?v=15 ?v=20 ?v=21 ?live=2 ?live=3
+/project/email-creation-ai/?h=1 ?h=2 ?v=14 ?v=15
+/project/business-management/?h=1 ?h=3 ?v=20
+/project/dae-search/?h=1 ?h=2 · /project/herbalink/?h=1 ?h=2 · /services?v=2
+/blog/finding-the-data-is-half-the-job/?a=1 ?a=2 ?a=3 ?live=1 · /blog/?v=3 ?v=4
+```
+
+Against roughly 600 session starts in the window that is 5-6% of all traffic,
+and it is not spread evenly — it concentrates on the case studies, whose numbers
+the same loop then reads and reasons about. Every one of those is also a
+separate `pagePath` row, which is why the per-page tables have a long tail of
+one-session paths that look like real pages and are not.
+
+**Fix, and it is one character.** GA4 records `pagePath` *without* the fragment,
+so a cache-buster written as `#v=20` instead of `?v=20` neither creates a new
+row nor registers as a distinct page. It still defeats the browser cache for a
+reload. Anywhere a verification step appends a counter to a URL, use `#`.
+
+**Second-order:** this is self-contamination of a measurement, which is worse
+than noise, because the contamination is correlated with the thing being
+measured — the loop visits the pages it just changed, so a page that got
+attention this week also gains sessions this week. Any "did the change help?"
+read on a case study is reading some of its own footprints.
+
+**Cannot be cleaned retroactively** without a GA4 filter, which is a property
+setting, not a repo change. The 90-day baseline in
+`project_barskydesign_analytics_baseline` carries this contamination; subtract
+roughly 5% site-wide and more on the case studies when using it.
