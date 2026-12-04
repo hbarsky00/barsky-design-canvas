@@ -1,6 +1,7 @@
 
 import React from "react";
 import { imgDims } from "@/utils/imageDims";
+import { cardImage } from "@/utils/cardImage";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -105,7 +106,7 @@ const BlogPreview: React.FC<BlogPreviewProps> = ({
                   own defect, and this run fixed the mirror image of that in
                   the case studies. */}
               <Link to={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1} className="block aspect-video w-full overflow-hidden bg-gray-100">
-                <img {...imgDims(post.coverImage)} src={post.coverImage} alt="" className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" loading="lazy" />
+                <img {...imgDims(cardImage(post.coverImage))} src={cardImage(post.coverImage)} alt="" className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" loading="lazy" />
               </Link>
               
               <div className="p-4 md:p-6">

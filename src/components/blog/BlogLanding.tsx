@@ -1,5 +1,6 @@
 import React from 'react';
 import { imgDims } from "@/utils/imageDims";
+import { cardImage } from "@/utils/cardImage";
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { builderPosts, practicePosts, type BlogPost } from '@/data/blogData';
@@ -50,8 +51,8 @@ const PostCard: React.FC<{ post: BlogPost; index: number; priority: boolean }> =
   >
     {post.coverImage && (
       <div className="w-full h-48 overflow-hidden">
-        <img {...imgDims(post.coverImage)}
-          src={post.coverImage}
+        <img {...imgDims(cardImage(post.coverImage))}
+          src={cardImage(post.coverImage)}
           alt=""
           className="w-full h-full object-cover motion-safe:hover:scale-105 transition-transform duration-300"
           loading={priority ? "eager" : "lazy"}
