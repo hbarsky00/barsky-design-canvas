@@ -4,10 +4,23 @@
 # canonical URL, receiving a 301, and filing the page under "Page with
 # redirect" — which is what put ~15 live pages in that report.
 #
-# Off means /project/stips serves its index.html directly with a 200. The
-# trailing-slash rules further down still catch anyone who arrives with one and
-# consolidate them onto the slashless canonical, so there is exactly one URL
-# per page and no hop on the one we advertise.
+# Off means /project/stips serves its index.html directly with a 200, so there
+# is no hop on the URL we advertise.
+#
+# CORRECTION 2026-12-04. This block used to claim the trailing-slash rules in
+# public/_redirects "consolidate them onto the slashless canonical, so there is
+# exactly one URL per page". That was false for fifteen weeks — it was written
+# in cfba8f5f on 2026-08-21. Those rules served the trailing-slash form its
+# own index.html with a 200 — same bytes, same
+# canonical, a real second URL — and GSC was indexing both forms of four blog
+# posts separately, in one case at two different positions (4.0 and 9.0 for the
+# same post). Nothing consolidated anything; the canonical tag was arguing the
+# case alone, and a canonical is a hint.
+#
+# They are 301s as of that date, so the claim is true now. It was written as a
+# description of intent and then read for months as a description of behaviour,
+# which is the whole failure: a comment asserting an outcome has to be checked
+# against the server, exactly like code.
 #
 # pretty_urls lives under [build.processing.html], not the parent table.
 # Put in the parent Netlify silently ignores it — the deploy went green and

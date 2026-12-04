@@ -96,97 +96,149 @@
 /project/smarterhealth      /                                   301
 
 # Prerendered routes
+#
+# Two rules per page: the slashless form (the canonical, the sitemap entry, the
+# og:url) serves its index.html with a 200, and the trailing-slash form 301s
+# onto it.
+#
+# Until 2026-12-04 the trailing-slash form ALSO served the index.html with a
+# 200, which made it a genuine second URL for the same body — identical bytes,
+# identical canonical, separate entry in Google's index. GSC was recording the
+# split: /blog/wireframes-to-wow-visual-hierarchy/ drew 6 impressions at
+# position 8.83, and /blog/why-enterprise-tools-lose-to-excel/ drew 2 at
+# position 4.0 while the slashless form of the same post drew 1 at position
+# 9.0. One post, two positions, because the signal was divided between two
+# URLs. The canonical tag is a hint; a 301 is not.
+#
+# This is the opposite direction from the bug that set pretty_urls = false in
+# netlify.toml. That one 301'd slashless -> slashed, i.e. it redirected the URL
+# we advertise, which is what filed ~15 live pages under "Page with redirect".
+# This sends the form nothing links to onto the form everything links to, so
+# the hop lands on the non-canonical URL where that report belongs. No loop is
+# possible: pretty_urls = false means Netlify will not add the slash back.
 /                                                    /index.html                                          200
 /services                                            /services/index.html                                 200
-/services/                                           /services/index.html                                 200
+/services/                                           /services                                            301!
 /services/ux-ui-design                               /services/ux-ui-design/index.html                    200
-/services/ux-ui-design/                              /services/ux-ui-design/index.html                    200
+/services/ux-ui-design/                              /services/ux-ui-design                               301!
 /services/mobile-app-design                          /services/mobile-app-design/index.html               200
-/services/mobile-app-design/                         /services/mobile-app-design/index.html               200
+/services/mobile-app-design/                         /services/mobile-app-design                          301!
 /services/web-development                            /services/web-development/index.html                 200
-/services/web-development/                           /services/web-development/index.html                 200
+/services/web-development/                           /services/web-development                            301!
 /about                                               /about/index.html                                    200
-/about/                                              /about/index.html                                    200
+/about/                                              /about                                               301!
 /contact                                             /contact/index.html                                  200
-/contact/                                            /contact/index.html                                  200
+/contact/                                            /contact                                             301!
 /store                                               /store/index.html                                    200
-/store/                                              /store/index.html                                    200
+/store/                                              /store                                               301!
 /blog                                                /blog/index.html                                     200
-/blog/                                               /blog/index.html                                     200
+/blog/                                               /blog                                                301!
 /project/herbalink                                   /project/herbalink/index.html                        200
-/project/herbalink/                                  /project/herbalink/index.html                        200
+/project/herbalink/                                  /project/herbalink                                   301!
 /project/business-management                         /project/business-management/index.html              200
-/project/business-management/                        /project/business-management/index.html              200
+/project/business-management/                        /project/business-management                         301!
 /project/dae-search                                  /project/dae-search/index.html                       200
 /project/catchbuddy                                  /project/catchbuddy/index.html                       200
-/project/catchbuddy/                                 /project/catchbuddy/index.html                       200
-/project/dae-search/                                 /project/dae-search/index.html                       200
+/project/catchbuddy/                                 /project/catchbuddy                                  301!
+/project/dae-search/                                 /project/dae-search                                  301!
 /blog/a-filter-nobody-opens                          /blog/a-filter-nobody-opens/index.html               200
-/blog/a-filter-nobody-opens/                         /blog/a-filter-nobody-opens/index.html               200
+/blog/a-filter-nobody-opens/                         /blog/a-filter-nobody-opens                          301!
 /blog/a-to-do-app-doesnt-prove-anything              /blog/a-to-do-app-doesnt-prove-anything/index.html   200
-/blog/a-to-do-app-doesnt-prove-anything/             /blog/a-to-do-app-doesnt-prove-anything/index.html   200
+/blog/a-to-do-app-doesnt-prove-anything/             /blog/a-to-do-app-doesnt-prove-anything              301!
 /blog/ai-enhanced-ux-designer-future                 /blog/ai-enhanced-ux-designer-future/index.html      200
-/blog/ai-enhanced-ux-designer-future/                /blog/ai-enhanced-ux-designer-future/index.html      200
+/blog/ai-enhanced-ux-designer-future/                /blog/ai-enhanced-ux-designer-future                 301!
 /blog/beautiful-interface-doesnt-convert             /blog/beautiful-interface-doesnt-convert/index.html  200
-/blog/beautiful-interface-doesnt-convert/            /blog/beautiful-interface-doesnt-convert/index.html  200
+/blog/beautiful-interface-doesnt-convert/            /blog/beautiful-interface-doesnt-convert             301!
 /blog/beginner-or-pro-is-a-false-choice              /blog/beginner-or-pro-is-a-false-choice/index.html   200
-/blog/beginner-or-pro-is-a-false-choice/             /blog/beginner-or-pro-is-a-false-choice/index.html   200
+/blog/beginner-or-pro-is-a-false-choice/             /blog/beginner-or-pro-is-a-false-choice              301!
 /blog/building-products-nobody-asked-for             /blog/building-products-nobody-asked-for/index.html  200
-/blog/building-products-nobody-asked-for/            /blog/building-products-nobody-asked-for/index.html  200
+/blog/building-products-nobody-asked-for/            /blog/building-products-nobody-asked-for             301!
 /blog/built-product-without-real-data                /blog/built-product-without-real-data/index.html     200
-/blog/built-product-without-real-data/               /blog/built-product-without-real-data/index.html     200
+/blog/built-product-without-real-data/               /blog/built-product-without-real-data                301!
 /blog/case-study-writing                             /blog/case-study-writing/index.html                  200
-/blog/case-study-writing/                            /blog/case-study-writing/index.html                  200
+/blog/case-study-writing/                            /blog/case-study-writing                             301!
 /blog/demo-works-shipping-is-different               /blog/demo-works-shipping-is-different/index.html    200
-/blog/demo-works-shipping-is-different/              /blog/demo-works-shipping-is-different/index.html    200
+/blog/demo-works-shipping-is-different/              /blog/demo-works-shipping-is-different               301!
 /blog/design-for-the-approval-gates                  /blog/design-for-the-approval-gates/index.html       200
-/blog/design-for-the-approval-gates/                 /blog/design-for-the-approval-gates/index.html       200
+/blog/design-for-the-approval-gates/                 /blog/design-for-the-approval-gates                  301!
 /blog/design-systems-that-get-used                   /blog/design-systems-that-get-used/index.html        200
-/blog/design-systems-that-get-used/                  /blog/design-systems-that-get-used/index.html        200
+/blog/design-systems-that-get-used/                  /blog/design-systems-that-get-used                   301!
 /blog/designer-who-codes-argument-is-over            /blog/designer-who-codes-argument-is-over/index.html 200
-/blog/designer-who-codes-argument-is-over/           /blog/designer-who-codes-argument-is-over/index.html 200
+/blog/designer-who-codes-argument-is-over/           /blog/designer-who-codes-argument-is-over            301!
 /blog/designing-for-trust-when-the-product-is-the-risk /blog/designing-for-trust-when-the-product-is-the-risk/index.html 200
-/blog/designing-for-trust-when-the-product-is-the-risk/ /blog/designing-for-trust-when-the-product-is-the-risk/index.html 200
+/blog/designing-for-trust-when-the-product-is-the-risk/ /blog/designing-for-trust-when-the-product-is-the-risk            301!
 /blog/everyones-portfolio-looks-good-now             /blog/everyones-portfolio-looks-good-now/index.html  200
-/blog/everyones-portfolio-looks-good-now/            /blog/everyones-portfolio-looks-good-now/index.html  200
+/blog/everyones-portfolio-looks-good-now/            /blog/everyones-portfolio-looks-good-now             301!
 /blog/finding-first-ux-job-guide                     /blog/finding-first-ux-job-guide/index.html          200
-/blog/finding-first-ux-job-guide/                    /blog/finding-first-ux-job-guide/index.html          200
+/blog/finding-first-ux-job-guide/                    /blog/finding-first-ux-job-guide                     301!
 /blog/finding-the-data-is-half-the-job               /blog/finding-the-data-is-half-the-job/index.html    200
-/blog/finding-the-data-is-half-the-job/              /blog/finding-the-data-is-half-the-job/index.html    200
+/blog/finding-the-data-is-half-the-job/              /blog/finding-the-data-is-half-the-job               301!
 /blog/how-to-interview-a-designer-now                /blog/how-to-interview-a-designer-now/index.html     200
-/blog/how-to-interview-a-designer-now/               /blog/how-to-interview-a-designer-now/index.html     200
+/blog/how-to-interview-a-designer-now/               /blog/how-to-interview-a-designer-now                301!
 /blog/i-just-wanted-to-send-someone-a-video          /blog/i-just-wanted-to-send-someone-a-video/index.html 200
-/blog/i-just-wanted-to-send-someone-a-video/         /blog/i-just-wanted-to-send-someone-a-video/index.html 200
+/blog/i-just-wanted-to-send-someone-a-video/         /blog/i-just-wanted-to-send-someone-a-video            301!
 /blog/if-you-make-people-do-math                     /blog/if-you-make-people-do-math/index.html          200
-/blog/if-you-make-people-do-math/                    /blog/if-you-make-people-do-math/index.html          200
+/blog/if-you-make-people-do-math/                    /blog/if-you-make-people-do-math                     301!
 /blog/research-without-users                         /blog/research-without-users/index.html              200
-/blog/research-without-users/                        /blog/research-without-users/index.html              200
+/blog/research-without-users/                        /blog/research-without-users                         301!
 /blog/scope-discipline-when-building-is-cheap        /blog/scope-discipline-when-building-is-cheap/index.html 200
-/blog/scope-discipline-when-building-is-cheap/       /blog/scope-discipline-when-building-is-cheap/index.html 200
+/blog/scope-discipline-when-building-is-cheap/       /blog/scope-discipline-when-building-is-cheap            301!
 /blog/shipping-got-cheap-hiring-got-harder           /blog/shipping-got-cheap-hiring-got-harder/index.html 200
-/blog/shipping-got-cheap-hiring-got-harder/          /blog/shipping-got-cheap-hiring-got-harder/index.html 200
+/blog/shipping-got-cheap-hiring-got-harder/          /blog/shipping-got-cheap-hiring-got-harder            301!
 /blog/taste-is-the-whole-job                         /blog/taste-is-the-whole-job/index.html              200
-/blog/taste-is-the-whole-job/                        /blog/taste-is-the-whole-job/index.html              200
+/blog/taste-is-the-whole-job/                        /blog/taste-is-the-whole-job                         301!
 /blog/the-work-is-deleting-not-generating            /blog/the-work-is-deleting-not-generating/index.html 200
-/blog/the-work-is-deleting-not-generating/           /blog/the-work-is-deleting-not-generating/index.html 200
+/blog/the-work-is-deleting-not-generating/           /blog/the-work-is-deleting-not-generating            301!
 /blog/two-bugs-ai-wrote-that-i-had-to-find           /blog/two-bugs-ai-wrote-that-i-had-to-find/index.html 200
-/blog/two-bugs-ai-wrote-that-i-had-to-find/          /blog/two-bugs-ai-wrote-that-i-had-to-find/index.html 200
+/blog/two-bugs-ai-wrote-that-i-had-to-find/          /blog/two-bugs-ai-wrote-that-i-had-to-find            301!
 /blog/user-research-shoestring-budget                /blog/user-research-shoestring-budget/index.html     200
-/blog/user-research-shoestring-budget/               /blog/user-research-shoestring-budget/index.html     200
+/blog/user-research-shoestring-budget/               /blog/user-research-shoestring-budget                301!
 /blog/verification-is-a-door-not-a-sticker           /blog/verification-is-a-door-not-a-sticker/index.html 200
-/blog/verification-is-a-door-not-a-sticker/          /blog/verification-is-a-door-not-a-sticker/index.html 200
+/blog/verification-is-a-door-not-a-sticker/          /blog/verification-is-a-door-not-a-sticker            301!
 /blog/what-ai-changed-and-what-it-didnt              /blog/what-ai-changed-and-what-it-didnt/index.html   200
-/blog/what-ai-changed-and-what-it-didnt/             /blog/what-ai-changed-and-what-it-didnt/index.html   200
+/blog/what-ai-changed-and-what-it-didnt/             /blog/what-ai-changed-and-what-it-didnt              301!
 /blog/what-one-person-can-ship-now                   /blog/what-one-person-can-ship-now/index.html        200
-/blog/what-one-person-can-ship-now/                  /blog/what-one-person-can-ship-now/index.html        200
+/blog/what-one-person-can-ship-now/                  /blog/what-one-person-can-ship-now                   301!
 /blog/when-trust-is-the-product                      /blog/when-trust-is-the-product/index.html           200
-/blog/when-trust-is-the-product/                     /blog/when-trust-is-the-product/index.html           200
+/blog/when-trust-is-the-product/                     /blog/when-trust-is-the-product                      301!
 /blog/why-enterprise-tools-lose-to-excel             /blog/why-enterprise-tools-lose-to-excel/index.html  200
-/blog/why-enterprise-tools-lose-to-excel/            /blog/why-enterprise-tools-lose-to-excel/index.html  200
+/blog/why-enterprise-tools-lose-to-excel/            /blog/why-enterprise-tools-lose-to-excel             301!
 /blog/wireframes-to-wow-visual-hierarchy             /blog/wireframes-to-wow-visual-hierarchy/index.html  200
-/blog/wireframes-to-wow-visual-hierarchy/            /blog/wireframes-to-wow-visual-hierarchy/index.html  200
+/blog/wireframes-to-wow-visual-hierarchy/            /blog/wireframes-to-wow-visual-hierarchy             301!
 /blog/you-dont-replace-excel-by-being-better         /blog/you-dont-replace-excel-by-being-better/index.html 200
-/blog/you-dont-replace-excel-by-being-better/        /blog/you-dont-replace-excel-by-being-better/index.html 200
+/blog/you-dont-replace-excel-by-being-better/        /blog/you-dont-replace-excel-by-being-better            301!
+
+
+# Added 2026-12-04: the same rule for the 22 live pages that had none. This
+# list was written by hand on 2026-08-21 and every page added since went
+# without one. Netlify served both
+# their forms as a 200 regardless, from its own directory-index handling,
+# which is also why the 200 rewrites above were no-ops: a redirect rule is
+# shadowed when a file exists at the request path. That shadowing is why
+# every rule here carries the forced `!` — without it the 301 would lose to
+# the index.html sitting at the trailing-slash path and change nothing.
+/blog/a-passing-check-is-a-claim/                    /blog/a-passing-check-is-a-claim                     301!
+/blog/ai-ate-the-junior-job/                         /blog/ai-ate-the-junior-job                          301!
+/blog/ai-powered-prototype-weekend/                  /blog/ai-powered-prototype-weekend                   301!
+/blog/chatgpt-vs-claude-vs-gemini-for-ux/            /blog/chatgpt-vs-claude-vs-gemini-for-ux             301!
+/blog/designers-shipping-ai-code/                    /blog/designers-shipping-ai-code                     301!
+/blog/designing-ai-first-products-that-ship/         /blog/designing-ai-first-products-that-ship          301!
+/blog/designing-ai-native-interfaces/                /blog/designing-ai-native-interfaces                 301!
+/blog/designing-trust-into-ai/                       /blog/designing-trust-into-ai                        301!
+/blog/figma-to-production-with-ai/                   /blog/figma-to-production-with-ai                    301!
+/blog/learning-ai-design-with-claude/                /blog/learning-ai-design-with-claude                 301!
+/blog/one-person-or-a-team/                          /blog/one-person-or-a-team                           301!
+/blog/portfolio-proof-not-pictures/                  /blog/portfolio-proof-not-pictures                   301!
+/blog/prompt-engineering-for-designers/              /blog/prompt-engineering-for-designers               301!
+/blog/solo-building-with-ai/                         /blog/solo-building-with-ai                          301!
+/blog/the-business-case-for-design/                  /blog/the-business-case-for-design                   301!
+/blog/trust-is-a-design-material/                    /blog/trust-is-a-design-material                     301!
+/blog/what-is-an-ai-first-product-designer/          /blog/what-is-an-ai-first-product-designer           301!
+/project/email-creation-ai/                          /project/email-creation-ai                           301!
+/services/ai-product-design/                         /services/ai-product-design                          301!
+/services/design-systems/                            /services/design-systems                             301!
+/services/prototype-to-ship/                         /services/prototype-to-ship                          301!
+/services/ux-strategy-research/                      /services/ux-strategy-research                       301!
 
 # /projects and /store/product/* used to be served here as a 200 shell. That is a
 # soft 404: a crawler got HTTP 200 and a body byte-identical to the 404 shell, no
