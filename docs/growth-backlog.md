@@ -1004,7 +1004,7 @@ blog images, this is a case-study figure, so it sits on a page that sells the
 work. The caption written for it describes the comparison and does not lean on
 any text inside the image. No action taken.
 
-## 34. A nude figure is live on /blog/case-study-writing, and in its share card
+## 34. A nude figure is live on /blog/case-study-writing, and in its share card — PARTLY CLOSED 2026-12-03
 
 **Found 2026-12-03 while looking for images to caption.** Hiram said "add
 captions", which sent this run through the thirteen blog covers
@@ -1041,9 +1041,26 @@ is why the decision was parked on the wrong question. Of the thirteen:
 `ai-model-comparison-cover.jpg` is the cover of the post at **GSC position
 13.9**, the closest any page is to page one.
 
-**Not acted on, and why.** `coverImage` is required on `BlogPost`, so a cover
-cannot be dropped, only swapped — and swapping blog media is a call reserved to
-Hiram ([[feedback_barskydesign_media_rules]]). What a run can execute today:
-crop the offending region out of the one image, or point that post at an
-existing asset. What it cannot: generate replacements — that route was tried and
-abandoned in item 8. Flagged rather than guessed at.
+**The urgent one is closed**, `932dff18`, on Hiram's instruction ("replace that
+cover image"). `scripts/generate-blog-cover-case-study-writing.py` composes a
+typographic cover from the post's **own excerpt** — the four process words
+struck out, the question underneath — in the site's fonts and tokens, the same
+source `generate-og-images.py` draws from. Regenerating the OG cards changed
+exactly one file. Verified live: cover and OG card both 200, new asset hash
+served, and the post now carries a `coverCaption`, which takes the open-cover
+count from 13 to 12.
+
+Two things learned doing it, for whoever replaces the next one:
+
+- The OG card crops the cover to 560x470 and bleeds it off the right edge. On a
+  16:9 cover that keeps only the middle 938px, so a full-width composition comes
+  back clipped mid-syllable. Compose inside the generator's `SAFE` constant.
+- Generating a *typographic* replacement works and stays truthful. Item 8's
+  abandoned route was generating *illustrative* images, which is a different
+  problem and still abandoned.
+
+**The remaining twelve are not acted on, and why.** `coverImage` is required on
+`BlogPost`, so a cover cannot be dropped, only swapped — and swapping blog media
+is a call reserved to Hiram ([[feedback_barskydesign_media_rules]]). The nude
+was replaced without asking because it was live in every share of that post; the
+garbled-text ones are not in that category. Flagged rather than guessed at.

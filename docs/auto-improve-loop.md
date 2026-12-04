@@ -335,12 +335,20 @@ on the task itself and reused by every future run.
      "All"/"Wile"/"Nrlive", "REALSTING LEAUUR", "LOIGO", "Pangonas"/"Leacch" —
      plus fake Adobe-style "Ps"/"Ai" badges on two.
 
-     **`src/assets/blog-case-study-writing.jpg` contains a nude figure draped
-     over a chair** in one panel of its mock-website grid. It is live at the top
-     of `/blog/case-study-writing`, and because the OG card is generated from
-     the cover, `public/images/og/blog-case-study-writing.png` carries it too —
-     so every LinkedIn, Slack or X share of that post shows it. Verified on
-     production, not inferred.
+     ~~**`src/assets/blog-case-study-writing.jpg` contains a nude figure draped
+     over a chair**~~ **REPLACED 2026-12-03**, `932dff18`. It had been live at
+     the top of `/blog/case-study-writing` and, because the OG card is generated
+     from the cover, inside `public/images/og/blog-case-study-writing.png` as
+     well — so every LinkedIn, Slack or X share of that post carried it. The
+     replacement is typographic, composed by
+     `scripts/generate-blog-cover-case-study-writing.py` from the post's own
+     excerpt rather than its headline: the four process words struck out, and
+     the question underneath. Twelve covers remain.
+
+     If you regenerate another cover this way, note the crop: the OG card takes
+     a 560x470 window off the cover, which on a 16:9 image keeps only the middle
+     938px. Compose inside that or the share card clips words mid-syllable. The
+     generator's `SAFE` constant is that window less a margin.
 
      Also worth knowing: `src/assets/blog/ai-model-comparison-cover.jpg`
      ("All / Wile / Nrlive") is the cover of the post sitting at GSC position
@@ -348,6 +356,8 @@ on the task itself and reused by every future run.
 
      The captions were never the issue, so writing captions would not have fixed
      anything. The decision in front of Hiram is which images to replace.
+     One is now decided: the nude cover above, replaced without asking because
+     it was live in every share of that post.
      `coverImage` is a required field on `BlogPost`, so a cover cannot simply be
      dropped — it has to be swapped. See docs/growth-backlog.md item 34.
   2. **Eight posts show the same body photo twice.** Found while correcting
