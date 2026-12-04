@@ -110,6 +110,84 @@ const wrap = (intro: string, inline: string, alt: string, caption: string, body:
  */
 const postsInFileOrder: BlogPost[] = [
   {
+    id: "25",
+    title: "A passing check is a claim, not a result",
+    excerpt: "Five times this year my own tooling told me something was done when it was not. None of the five looked like a failure. Here is what each one was hiding, and the three questions that catch them without reading any code.",
+    author: "Hiram Barsky",
+    date: "December 3, 2026",
+    readTime: "6 min read",
+    coverImage: "/blog/a-passing-check-is-a-claim-cover.jpg",
+    coverCaption: "A green check reports that one specific test did not object. Whether it was capable of objecting is a separate question, and it is the one worth asking.",
+    tags: ["Shipping", "Process", "Product Development"],
+    slug: "a-passing-check-is-a-claim",
+    content: `
+      <p>If you are paying someone to build software, nearly everything you learn about it arrives as a claim. The build passed. The bug is fixed. The copy is live. You are not positioned to check any of it yourself, so you take the claim and move on, which is the only sensible thing to do with your afternoon.</p>
+
+      <p>I run the checks on my own work, and five times this year they told me something was done when it was not. The useful part is not that they were wrong. It is that none of the five looked wrong. Every one of them looked exactly like success.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">1. The check that could not fail</h2>
+
+      <p>This site runs a TypeScript check before every build, and it had been passing for months. I eventually did the obvious thing and broke the code on purpose: one line assigning the string "nope" to a number.</p>
+
+      <p>It passed.</p>
+
+      <p>The command was pointed at a config file that lists other projects and contains no files of its own, so it compiled nothing and exited zero. That is correct behaviour and completely useless. Pointed at the real project, it reported twelve errors that had been sitting there the whole time.</p>
+
+      <p>Then the part that argues against me: I swept the same pattern across eight other repositories of mine, and every one had the identical no-op command. Every one was genuinely clean underneath it. This site was the outlier, not the pattern. Which is exactly what makes it worth checking, because a pattern that is usually harmless is a pattern nobody looks at.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">2. The gate that stopped working without anyone touching it</h2>
+
+      <p>Another check fails the build if a page ships text that is invisible, which happens when a fade-in animation never fires and the text stays at zero opacity. It was written correctly. It looked for the two things that appear together in the animation library's output: an opacity of zero and a transform.</p>
+
+      <p>Months later, the site's own heading animation was changed to hide text with opacity alone and no transform. The gate kept passing because it was still looking for a pair. The one case that could actually occur on this site was the one case it could not see.</p>
+
+      <p>I proved it by injecting seven stuck words into a page and running the real build. It wrote them into the output and printed "nothing shipped at opacity 0", exit zero.</p>
+
+      <blockquote class="my-6 border-l-4 border-primary/40 pl-5 italic text-muted-foreground">Nobody edited that gate. The code it was guarding moved, and the gate stayed where it was. Checks rot in place.</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">3. The fix that was made to the page and not to the thing machines read</h2>
+
+      <p>Last July I went through this site removing claims I could not support: an hourly rate, a project count, a conversion percentage, a certification I do not hold. I fixed the case studies. I fixed the structured data that search engines read. I did not open the one file sitting behind the homepage questions and answers, because the page looked right.</p>
+
+      <p>Those four invented claims stayed live in the source that answer engines quote back, in machine-readable form, for four more months. They had been noticed twice in that window and written down both times.</p>
+
+      <p>A note in a file that says "this is broken" is not a fix. It is a record that you knew.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">4. The sweep that missed because of one capital letter</h2>
+
+      <p>That same cleanup ran a search across the whole codebase for the old positioning language, and reported it clean. The search was case sensitive. Six more instances were sitting there in a different case.</p>
+
+      <p>One of them was a badge in the header, rendered on all sixty-six pages of the site. No text search I ran matched it. I found it by looking at a screenshot.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">5. The file that survived its own replacement</h2>
+
+      <p>This one is from tonight, which is why I am writing this at all. I replaced a cover image, regenerated the social share card built from it, rebuilt, confirmed the new file was being served at its new address, and reported it done.</p>
+
+      <p>A second copy of the old image existed at a different address, left over from an earlier version of the site. Nothing on the site linked to it. It was still served to anyone who requested it, byte for byte identical to the file I had just retired, hours after I said it was gone.</p>
+
+      <p>The replacement was real. The removal was not, and I had only checked the half I had touched.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">Three questions that are hard to answer falsely</h2>
+
+      <p>You do not need to read anyone's code to get better information than "it is done". Three questions do most of the work, and none of them require you to be technical.</p>
+
+      <p><strong>"Can you show me it failing?"</strong> Any check worth trusting can be made to fail on purpose in under a minute. If nobody can demonstrate that, nobody knows whether it works. This is the question that would have caught the first two above, and it is the one I now ask of my own tooling before I believe a clean result.</p>
+
+      <p><strong>"What address did you check?"</strong> Not the local copy, not the staging copy, not the dashboard that reports on the deploy. The live address a customer would hit. Four of the five failures above were invisible locally and visible in production.</p>
+
+      <p><strong>"What else has that shape?"</strong> Almost nothing breaks once. The stale image was one of eight leftovers of the same kind. The missed claim was one of six. A fix that addresses only the instance you reported is a fix with a known remainder, and you are the one who will find the rest.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4">The tradeoff</h2>
+
+      <p>All of this costs time, and the time is real. Proving a check can fail, checking production rather than the build log, and looking for siblings of every bug roughly doubles what verification costs on a small change. On a one-line copy edit that is not worth it, and I do not do it.</p>
+
+      <p>What it buys is the ability to say a thing is done and have that mean something. That matters most in exactly the situation where it is hardest to afford: a small team, one person doing the work, nobody else reading behind them. There is no second reviewer who will catch this. There is just whether the person doing it checked the half they did not touch.</p>
+
+      <p>I would rather tell you an estimate was wrong than tell you something shipped when it did not. The first one is annoying. The second one is the thing you cannot plan around, because it looks identical to the truth right up until a customer finds it.</p>
+    `
+  },
+
+  {
     id: "24",
     title: "When One Person Should Build Your Product, and When They Shouldn't",
     excerpt: "A designer then a developer, an agency, or one person who does both? What the handoff actually costs, where one person genuinely wins, and the four situations where hiring me would be the wrong call.",
@@ -2870,6 +2948,7 @@ export const BUILDER_SLUGS = [
   "trust-is-a-design-material",
   "scope-discipline-when-building-is-cheap",
   "designing-ai-first-products-that-ship",
+  "a-passing-check-is-a-claim",
 ] as const;
 
 // Deliberately NOT in the list above, after a second read:

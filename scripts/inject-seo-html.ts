@@ -295,8 +295,34 @@ function main() {
   ];
 
   let prerendered = 0;
+  const uncardedPosts: string[] = [];
   for (const route of routes) {
     if (writeRoute(template, route)) prerendered++;
+    // A post with no BLOG_IMAGE_MAP entry falls through to its cover image.
+    // That is not a missing-image failure, which is why nothing caught it: the
+    // page still gets an og:image, so it looks wired. What it gets is a
+    // 1400x788 cover under og:image:width 1200 / og:image:height 630, which
+    // this file hardcodes — the wrong aspect, declared as the right one, with
+    // no title or branding on it.
+    //
+    // This already happened once at scale: the seven wrap() posts shipped for
+    // months sharing one identical card (see the note on BLOG_IMAGE_MAP). It
+    // was fixed post by post, so the next post added was free to repeat it,
+    // and the next post added did. The gate is the fix; the entries were not.
+    if (route.startsWith("/blog/")) {
+      const { image } = seoInputFor(route);
+      if (!image?.includes("/images/og/")) uncardedPosts.push(route);
+    }
+  }
+
+  if (uncardedPosts.length) {
+    console.error(
+      `\n!  ${uncardedPosts.length} blog post(s) have no og card in BLOG_IMAGE_MAP ` +
+        `(src/data/seoData.ts), so they ship their cover at the wrong aspect:\n` +
+        uncardedPosts.map((r) => `     ${r}`).join("\n") +
+        `\n   Generate one with \`python3 scripts/generate-og-images.py\` and map the slug.\n`
+    );
+    process.exit(1);
   }
 
   // The SPA catch-all needs a shell with an *empty* root. Without this it would

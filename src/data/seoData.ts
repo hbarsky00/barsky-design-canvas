@@ -258,7 +258,8 @@ export const BLOG_IMAGE_MAP: Record<string, string> = {
   "verification-is-a-door-not-a-sticker": "https://barskydesign.pro/images/og/blog-verification-is-a-door-not-a-sticker.png",
   "a-filter-nobody-opens": "https://barskydesign.pro/images/og/blog-a-filter-nobody-opens.png",
   "if-you-make-people-do-math": "https://barskydesign.pro/images/og/blog-if-you-make-people-do-math.png",
-  "finding-the-data-is-half-the-job": "https://barskydesign.pro/images/og/blog-finding-the-data-is-half-the-job.png"
+  "finding-the-data-is-half-the-job": "https://barskydesign.pro/images/og/blog-finding-the-data-is-half-the-job.png",
+  "a-passing-check-is-a-claim": "https://barskydesign.pro/images/og/blog-a-passing-check-is-a-claim.png",
 };
 
 // Enhanced blog post SEO data
