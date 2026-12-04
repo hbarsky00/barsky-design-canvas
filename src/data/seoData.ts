@@ -549,8 +549,38 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   },
   "designing-ai-native-interfaces": {
     title: "Designing AI-Native Interfaces: Patterns Beyond the Chatbox",
-    description: "The chat bubble is the iframe of the AI era — useful, lazy, and rarely the right answer.",
-    modified: "2026-12-03"
+    /* 2026-12-04. The description here was the post's `excerpt` field
+       byte-for-byte — true of 11 of these 49 overrides, which means the
+       override was doing no work. Harmless on most of them; not on this one.
+       This is the page Google has elected: 462 impressions, 46% of the whole
+       site's search footprint, across twelve queries assigned unprompted —
+       "ai interface design" (58), "ai interfaces" (36), "ai-native ui" (15),
+       "ai native ui" (14), "beautiful ui for ai native interfaces" (11), "ai
+       native interface" (9), "ai-native design" (9) and five more. It took 0
+       clicks on every named query.
+
+       "The chat bubble is the iframe of the AI era" is a good first line of a
+       post and a poor search result: it names nothing the page contains and
+       none of the language anyone typed. The replacement names four of the
+       post's own <h2>s — "Inline over modal", "Generative surfaces",
+       "Confidence as a first-class element", "Put the gate where the cost is"
+       — so it describes the page instead of selling it. 149 characters against
+       a median of 148 across these overrides.
+
+       No count in it on purpose. "Seven patterns" would have been a number the
+       page does not support: two of those headings are a counter-case ("When
+       the chatbox is the right answer") and a tradeoff, not patterns.
+
+       The other ten excerpt-as-description posts are deliberately left alone.
+       This one has query data; they have none, and rewriting ten descriptions
+       on one page's evidence is how a site-wide edit nobody asked for happens.
+
+       Bounded honestly: a description cannot move a ranking, and nothing at
+       average position 51.7 gets clicked whatever it says. The instrument is
+       CTR on those twelve queries and it only means anything once position
+       moves. If it has not moved in 30 days, this is untested, not failed. */
+    description: "AI interface design past the chat panel: inline over modal, generative surfaces, confidence as a visible element, and where to put the approval gate.",
+    modified: "2026-12-04"
   },
   "chatgpt-vs-claude-vs-gemini-for-ux": {
     title: "ChatGPT vs Claude vs Gemini for UX Workflows — Barsky Design",

@@ -1876,3 +1876,45 @@ whatever it says. The instrument is CTR on those twelve queries, and the test is
 only meaningful if position improves first. So: re-read in 30 days, report
 position first and CTR second, and if position has not moved, say that the
 description change is untested rather than that it did not work.
+
+## 57. The 59% homepage bounce is NOT speed and NOT layout — measured, so nobody re-investigates
+
+GA4 puts `/` at **375 sessions, 220s average engagement, 59% bounce** — the
+site's largest entry point by far, and the surface 77% of traffic (Hiram's own
+outbound) lands on. GA4's bounce is the inverse of engagement, so 59% means
+that many sessions ended under 10 seconds with no second page and no
+conversion. On a link someone was sent deliberately, that looks like a defect.
+
+Measured the live homepage at 375x812, the real mobile geometry:
+
+```
+TTFB 157ms · FCP 232ms · LCP 1064ms (hero-phone.webp) · load 487ms
+total image weight 253 KB
+above the fold: H1 at y=77, positioning paragraph at y=287,
+                "See My Work" y=449, "Book a Call" y=513,
+                "Available for new projects" y=585
+```
+
+**So it is neither.** LCP is well inside the 2.5s threshold with no throttling,
+the H1 states what he does, and both CTAs — including "Book a Call" — are above
+the fold on a phone. There is no sub-10-second exit that these numbers explain.
+
+The likelier reading is the one `project_barskydesign_audience_mismatch`
+already carries: the problem is who arrives, not what they find. A glance-and-go
+from a LinkedIn feed is traffic quality, not a page to fix. **A future run should
+not spend a cycle redesigning the homepage on the strength of that 59%**, and
+should not re-measure speed — it is recorded here.
+
+**One marginal thing found while measuring, deliberately not acted on.**
+`hero-phone.webp` is the mobile LCP element, **98 KB — the heaviest asset on the
+page** — and it has no `srcset`, because `public/images/catchbuddy/hero-phone.webp`
+has no generated variants (its natural width is 448px, so the project's `-700`
+/ `-1100` convention does not apply without upscaling, which is forbidden).
+Meanwhile `fetchpriority="high"` sits on its sibling `hero-desktop-700.webp`,
+which is the LCP at desktop widths but not at 375px.
+
+Both are real. Neither is worth a change while LCP is 1064ms: re-encoding the
+heaviest asset to save perhaps 300ms on a slow connection, and moving a priority
+hint between two images both discovered in the initial HTML, is optimising a
+metric that is already green. Entry condition for revisiting: field LCP (CrUX,
+not this lab reading) above 2.5s on mobile.
