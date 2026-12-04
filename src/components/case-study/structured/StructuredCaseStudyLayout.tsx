@@ -283,7 +283,18 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                     projectId={caseStudyData.id}
                     className="rounded-lg shadow-sm"
                     hoverToPlay={true}
-                    showControls={false}
+                    /* `showControls` was false, measured 2026-12-04 on
+                       /project/dae-search — the one native-mp4 user-testing
+                       video on the site (the other three studies use Loom,
+                       which renders an iframe with controls=1). With
+                       controls off the element reported `focusable: false`
+                       and `tabIndex: 0`, so a 29-second video captioned
+                       "Demonstration of the advanced search functionality"
+                       had no keyboard route to play it at all — hover was
+                       the only way in. Controls restore the keyboard and
+                       pointer-agnostic route; hover-to-play still works on
+                       top of them. */
+                    showControls
                   />
                 </motion.div>
               )}

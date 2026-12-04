@@ -119,6 +119,13 @@ const ProjectVideo: React.FC<ProjectVideoProps> = ({
           src={src}
           title={title}
           className="w-full h-auto"
+          /* `playsInline`, added 2026-12-04. Every other <video> in this
+             codebase carries it — IdentityBadge, SingleCaseStudyPreview and
+             both branches of EditableVideo — and this native branch was the
+             only one without. Without it iOS Safari takes a playing video
+             fullscreen, which for an inline figure inside a case study is the
+             wrong behaviour. */
+          playsInline
           controls={showControls}
           muted={hoverToPlay}
           loop={hoverToPlay}
