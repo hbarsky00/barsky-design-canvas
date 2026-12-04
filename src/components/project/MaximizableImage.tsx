@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { useImageMaximizer } from "@/context/ImageMaximizerContext";
 import { shouldShowEditingControls } from "@/utils/devModeDetection";
 import ImageOverlay from "./image/ImageOverlay";
@@ -235,11 +236,27 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
       ) : (
         <img 
           src={currentSrc} 
+          /* `sizes` has been on this tag for months with no srcSet to choose
+             from, so every figure shipped its 1536px original. Measured on a
+             375px phone on 2026-12-04, /project/herbalink delivered 1,737 KB
+             that way, eight figures at 2.3-2.75x the painted size.
+
+             Safe for the lightbox: handleMaximize passes `currentSrc`, the
+             state value, not whichever candidate the browser picked, so
+             clicking a figure still opens the full-size file. */
+          srcSet={srcSetFor(currentSrc)}
           alt={alt} 
           title={imageTitle} 
           width={resolvedWidth}
           height={resolvedHeight}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
+          /* Measured on /project/herbalink, widest figure per viewport:
+                375 -> 343    768 -> 720    1024 -> 929    1440 -> 1200
+             i.e. about 94vw until the layout caps it near 1200. The old value
+             said 70vw above 1200px, which is 1008 where the box is 1200 — it
+             had never mattered because there was no srcSet. 92vw at 375 asks
+             for 690 device px and lands on the 700 copy; 100vw asked for 750
+             and pulled the 1100. */
+          sizes="(max-width: 1024px) 92vw, 1200px"
           loading={priority ? "eager" : "lazy"} 
           onClick={handleMaximize} 
           onKeyDown={handleImageKeypress} 

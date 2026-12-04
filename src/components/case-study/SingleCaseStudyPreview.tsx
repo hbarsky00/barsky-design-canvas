@@ -1,5 +1,6 @@
 import React from "react";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -106,6 +107,12 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
         <div className="flex justify-center h-full cursor-pointer">
           <img {...imgDims(relatedStudy.images.primary)} 
             src={relatedStudy.images.primary} 
+            /* Measured on /project/herbalink: 375 -> 335, 768 -> 705,
+               1024 -> 493, 1440 -> 634. These two related-study cards were the
+               last images on a case study with no srcset at all, still pulling
+               their 1536px originals onto a phone. */
+            srcSet={srcSetFor(relatedStudy.images.primary)}
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 50vw, 45vw"
             alt={relatedStudy.images.alt}
             className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105" loading="lazy" />
         </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { ImageAnnotation } from "@/data/structuredCaseStudies";
 import { getResponsiveTruncatedText } from "@/utils/captionStyles";
 
@@ -67,6 +68,11 @@ const AnnotatedImage: React.FC<AnnotatedImageProps> = ({
       <div className="overflow-hidden rounded-lg">
         <img {...imgDims(src)}
           src={src}
+          /* No `sizes` here before, so this one needs both. Conservative on
+             purpose: a `sizes` that understates the box ships a blurry image,
+             and this component is reused at several widths. */
+          srcSet={srcSetFor(src)}
+          sizes="(max-width: 768px) 100vw, 70vw"
           alt={alt}
           className="w-full h-auto shadow-sm transition-transform duration-500 ease-out group-hover:scale-105"
           loading="lazy"

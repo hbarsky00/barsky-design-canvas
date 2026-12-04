@@ -47,6 +47,7 @@ const homeSrc = read("src/data/homeCaseStudies.ts");
 const shippedSrc = read("src/data/shippedProducts.ts");
 const heroSrc = read("src/components/hero/EditorialHero.tsx");
 const blogSrc = read("src/data/blogData.ts");
+const studySrc = read("src/data/structuredCaseStudies.ts") + read("src/data/caseStudyHeroes.ts");
 
 const targets = new Set([
   ...[...homeSrc.matchAll(/primary:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
@@ -56,6 +57,12 @@ const targets = new Set([
   // bundled by Vite under /assets/ with a content hash, so there is no stable
   // path to write a variant beside; they fall through to the full image.
   ...[...blogSrc.matchAll(/coverImage:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
+  // Case-study figures. Measured on a 375px phone on 2026-12-04,
+  // /project/herbalink delivered 1,737 KB of images, every one of them the
+  // 1536px original, eight of them at 2.3-2.75x what the slot paints. These
+  // are the pages that sell the work. The lightbox is unaffected: it opens
+  // the `src` prop, not the candidate the browser picked.
+  ...[...studySrc.matchAll(/"(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
 ]);
 
 let made = 0, skipped = 0, tooSmall = 0, missing = 0, savedBytes = 0;
