@@ -951,3 +951,55 @@ five `.mp4`s are referenced by nothing in `src/`, `prerendered-bodies/` or
 `dist/`. A first pass appeared to find `catchbuddy-hero` in two source files;
 that was a prefix collision with `catchbuddy-hero-landing.webp`, a 57K image
 that is genuinely used. The item stands as written and is still Hiram's call.
+
+## 29 — CLOSED 2026-12-03 (afternoon)
+
+Hiram said delete. All five `.mp4`s removed from
+`public/uploads/lovable-uploads/` (27MB measured, the 28MB in the original
+entry was rounded). Last reference check before deleting found them named
+nowhere but this backlog file. Recoverable from `6c19db0c` if one is ever
+wanted again.
+
+## 32. Every live case-study image now carries a caption
+
+Hiram said add them, which supersedes "captions are his words" for this pass
+only ([[feedback_barskydesign_media_rules]] otherwise stands).
+
+Five images were rendering with no caption or with a short section kicker
+standing in for one. Each caption was written after opening the image, not off
+its alt text, and each says something the alt does not — the alt describes the
+artefact, the caption says what came out of it:
+
+| Study | Image | Was |
+|---|---|---|
+| dae-search | `research-interviews.webp` | kicker fallback |
+| dae-search | `research-current-experience.webp` | nothing |
+| email-creation-ai | `research-wide.webp` | nothing |
+| herbalink | `research-interviews.webp` | kicker fallback |
+| crypto | `competitive.webp` | nothing |
+
+Every number in them is read off the board in the image (12 interviews, 5
+insights, 4 findings, 8 interviews, 6 industries, 12+8 participants). Nothing
+invented. Verified in the local build on dae-search, herbalink and
+email-creation-ai; `check-case-study-prose` went 112 → 116 sentences.
+
+On dae-search and herbalink this also promotes `blurb` to the section lead,
+which is the behaviour added in item 31 — the authored caption takes the image
+slot and the kicker moves up rather than being lost.
+
+**The only case-study images still without a caption are
+`investor-loan-app`'s two**, and that study is deliberately off the site
+([[feedback_investor_loan_study_pulled]]). Left alone on purpose.
+
+## 33. `crypto/competitive.webp` has garbled AI text baked in
+
+Noticed while writing its caption, recorded so it is not rediscovered. The
+three phone mockups are labelled Coinbase / Binance / Kraken correctly, but the
+text inside them is AI gibberish: "combase", "Bitoein", "Ethersum", "Marker
+trends", "TRANBdroensc", "$303,24000 BEC".
+
+Same class as item 8's seven blog images, which Hiram parked with "ok move on"
+— **this is a record, not a re-ask.** Difference worth noting: item 8 is inline
+blog images, this is a case-study figure, so it sits on a page that sells the
+work. The caption written for it describes the comparison and does not lean on
+any text inside the image. No action taken.

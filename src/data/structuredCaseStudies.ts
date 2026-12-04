@@ -361,6 +361,8 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/crypto/competitive.webp",
           alt: "Competitor analysis exposing beginner exploitation",
+          caption:
+            "Coinbase, Binance and Kraken side by side. Three answers to the same screen, and none of them built for someone's first trade.",
         },
         {
           src: "/images/crypto/site-map.webp",
@@ -599,10 +601,14 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/dae-search/research-interviews.webp",
           alt: "Research board: 12 interviews with analysts, consultants and data stewards, 4 personas, 25+ search scenarios",
+          caption:
+            "Twelve interviews reduced to five recurring problems, and one takeaway: people needed to trust a dataset, not just locate it.",
         },
         {
           src: "/images/dae-search/research-current-experience.webp",
           alt: "Annotated walkthrough of the existing DAE search screen, marking where users lost the thread",
+          caption:
+            "The old search screen, with the four places people lost the thread marked on it: what to type, which filter to use, what a result meant, and whether it could be trusted.",
         },
       ],
     },
@@ -776,6 +782,8 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/herbalink/research-interviews.webp",
           alt: "User research board: 12 people seeking natural support and 8 herbalists interviewed, with insights, quotes and pain points",
+          caption:
+            "Twelve people seeking herbal care and eight practising herbalists on one board. The insights kept landing on the same thing: who to trust, and how to know before booking.",
         },
       ],
     },
@@ -1953,6 +1961,8 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/email-creation-ai/research-wide.webp",
           alt: "Research board: 8 user interviews and 12 pain points, with key insights, user quotes and the industries covered",
+          caption:
+            "Eight interviews across six industries and twelve pain points, with one unanimous ask: faster emails that still sound like the person sending them.",
         },
       ],
     },
