@@ -77,6 +77,17 @@
     # "analytics was off". It is a silent partial loss on whatever falls back,
     # which includes unload-time hits where sendBeacon is unavailable.
     #
+    # Verified live after deploy: the probe above now records zero violations,
+    # and a negative control (an image from a host img-src does not list) still
+    # records one — so the zero is the policy, not a dead listener.
+    #
+    # Refinement from that same check: googletagmanager.com/a is not *the* GA4
+    # collector, it is one of two. On the verification loads this property
+    # posted to https://www.google-analytics.com/g/collect instead, a host
+    # img-src has always allowed. Which endpoint gtag picks varies between
+    # loads, and that is precisely why this was a partial loss rather than an
+    # outage — and why it survived months of correct-looking checks.
+    #
     # Worth keeping, because the note above this one says enforcement was
     # "verified clean in a real browser across the homepage, /contact and a
     # case study: zero violations". That was true and still missed this. A

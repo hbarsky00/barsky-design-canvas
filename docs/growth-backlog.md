@@ -1742,3 +1742,67 @@ Options, with the simulated cost of each in the design log: leave it; weight
 overlap by tag rarity (simulated, barely helps, makes one target worse); or
 break ties by something else entirely. **Changing it restyles the related block
 on all 50 posts**, which is why this is flagged rather than done.
+
+## 54. The buyer/practice split decides who ever sees a CTA — and search demand lands on the wrong side
+
+`src/pages/BlogPost.tsx` renders the only conversion block on the blog as
+`isBuilderPost(slug) && <WorkWithMe />`. `BUILDER_SLUGS` is the buyer-facing
+track; `practicePosts` is its complement, written to people who design for a
+living. So 32 of 50 posts offer no way to hire him, **deliberately** — the
+component's header documents the reasoning, and showing it everywhere would be
+the dead-field mistake.
+
+What was wrong is which side two specific pages sat on. Both pages Google has
+actually elected were on the practice track:
+
+| page | Search Console | was on buyer track? |
+|---|---|---|
+| `designing-ai-native-interfaces` | 462 impressions, 46% of the whole site, pos 51.7 | no |
+| `what-is-an-ai-first-product-designer` | pos **9.4** for "ai product designer" (21), "ai first designer" (7), "ai first design" (5) | no |
+
+**Done 2026-12-04:** `what-is-an-ai-first-product-designer` appended to
+`BUILDER_SLUGS` (position 19, so `/blog` gains a card and the homepage, which
+uses its own hand-picked three, does not move). Its queries are hiring queries
+and its own closing section is titled "Do you actually need one?", ending "you
+need someone who designs the AI part" — addressed to a buyer, offering nothing
+to click.
+
+`designing-ai-native-interfaces` deliberately **not** moved, although it is four
+times the traffic: "ai interface design", "ai-native ui", "beautiful ui for ai
+native interfaces" are asked by someone building an interface, not buying one.
+Volume is not the test for that list; who is asking is.
+
+**Still his:** the other 31 practice-track posts are a judgement call per post,
+not a batch. The file says adding a slug is a claim that a non-designer would
+read it, and that claim is his to make. Two candidates a future run could put to
+him with evidence rather than taste: anything that starts drawing hiring-shaped
+queries in GSC, and `the-business-case-for-design`, which the file already
+records as a deliberate near-miss exclusion.
+
+**Measurement, not a fix:** re-read GSC in 30 days for
+`what-is-an-ai-first-product-designer`. The CTA cannot change its position; it
+can only change what a reader who arrives does next, and the only instrument
+that sees that is `form_start` / `form_submission` (currently 4 / 3 in 90 days,
+item 51). One extra submission would be a 33% move on a base of three, so treat
+any single-digit change as noise and say so.
+
+## 55. `WorkWithMe` sits inside `div.prose`, so corpus phrase counts over it are contaminated
+
+`WorkWithMe` renders `<aside class="not-prose …">` *inside* the post's
+`div.prose`. `not-prose` strips the typography, not the containment. Measured
+consequence: counting "internal tools" across the prose container returns **18
+of 50 posts**, and all 18 are the same CTA sentence — zero real editorial
+occurrences.
+
+No live defect: linker-injected links landing inside the CTA block is **0**, so
+none of the 12 existing rules' phrases hit that paragraph. But that is luck, not
+design, and the next rule added could steal a click from "Tell me about the
+project" on every buyer-facing post at once.
+
+**Cheap guard worth adding:** the postbuild gates already walk every prerendered
+body. One more assertion — no `rel="internal"` anchor inside the
+`aria-labelledby="work-with-me"` aside — would make that impossible to ship
+silently. Not done tonight because the linker changes were already in flight and
+a gate written in the same pass as the code it guards proves nothing.
+
+Related: `docs/design-log.md` 2026-12-04 evening, §3.

@@ -2961,6 +2961,28 @@ export const BUILDER_SLUGS = [
   "scope-discipline-when-building-is-cheap",
   "designing-ai-first-products-that-ship",
   "a-passing-check-is-a-claim",
+  /* Added 2026-12-04 from Search Console, not from a re-read of the prose.
+     This post was on the practice track, so it rendered no `WorkWithMe`
+     block — and it is the one page on this site Google ranks well: position
+     9.4 for "ai product designer" (21 impressions), plus "ai first designer"
+     (7) and "ai first design" (5). Those are hiring queries. Its own last
+     section is titled "Do you actually need one?" and closes with "you need
+     someone who designs the AI part" — written to a buyer deciding, and
+     offering them nothing to click. The classification was wrong, not
+     borderline.
+
+     `designing-ai-native-interfaces` is deliberately NOT added with it,
+     although it is the bigger page by far (462 impressions, 46% of the whole
+     site's search footprint). Its queries are craft queries — "ai interface
+     design", "ai-native ui", "beautiful ui for ai native interfaces" — asked
+     by someone building the interface, not buying one. Traffic volume is not
+     the test for this list; who is asking is. Keeping the bigger page out is
+     what makes this edit a judgement rather than a grab.
+
+     Appended, not inserted: `BlogPreview` uses its own hand-picked
+     HOMEPAGE_PICKS and only tops up from `builderPosts` when a pick has gone
+     missing, so position 19 changes /blog and nothing on the homepage. */
+  "what-is-an-ai-first-product-designer",
 ] as const;
 
 // Deliberately NOT in the list above, after a second read:

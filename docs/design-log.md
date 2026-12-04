@@ -5243,3 +5243,113 @@ spent the first hour on the one that produces fewer, because it was the one
 with a file named after it. The question "what actually produces this effect
 today" is measurable in about ten lines, and worth asking before editing the
 thing whose name matches the problem.
+
+## 2026-12-04, evening — the CSP fix verified live, and three readings that were wrong before they were right
+
+### 1. The GA4 image-fallback block is fixed, and the check can fail
+
+`netlify.toml`'s new `img-src` is live (deploy reached the CDN ~90s after the
+push). Re-ran the probe that proved the defect, against
+`https://barskydesign.pro/blog/designing-ai-native-interfaces`:
+
+```
+probe https://www.googletagmanager.com/a?id=G-VYKW0Y9K0T&e=ccd_probe
+  -> violations: 0        (was {"d":"img-src","u":".../googletagmanager.com/a"})
+```
+
+Then the part that makes that zero worth anything — a negative control, because
+a listener that never fires and a policy that never blocks look identical:
+
+```
+probe https://example.com/ccd-negative-control.png
+  -> violations: 1  {"d":"img-src","u":"https://example.com/ccd-negative-control.png"}
+```
+
+The listener fires. The zero is real. And a clean load plus one in-app
+navigation recorded **0 violations** with GA4 hits landing.
+
+One correction to the comment I left in `netlify.toml`: it reads as though
+`googletagmanager.com/a` *is* the GA4 collector. It is one of two. On tonight's
+loads the same property posted to `https://www.google-analytics.com/g/collect`
+instead — a host `img-src` has always allowed. So the endpoint gtag picks varies
+between loads, which is exactly why this was a silent *partial* loss and not an
+outage, and why it survived months of correct-looking checks.
+
+### 2. I nearly re-introduced a bug the 2026-12-03 run had removed
+
+Measuring whether SPA route changes send a `page_view`, I clicked a real
+react-router link from `/blog` to `/blog/designing-ai-native-interfaces`, waited
+5s, and read the collect hits: **one**, with `dp=.../blog`. No second page_view.
+
+That reading says the claim `src/lib/analytics.ts` used to justify deleting
+`trackPageView` — "GA4 enhanced measurement already sends page_view on the
+initial load AND on SPA history changes" — is false, and that the fix is to
+restore it.
+
+It is not false. Reading again a few seconds later:
+
+```
+page_view dl=https://barskydesign.pro/blog
+page_view dl=https://barskydesign.pro/blog/designing-ai-native-interfaces
+```
+
+The route-change hit arrives, just later than a 5-second window. Had I acted on
+the first reading I would have restored a manual `page_view` on top of a working
+automatic one and double-counted every navigation on the site — the precise
+error that run measured its way out of. **A zero that should be a one is a
+timing claim before it is a defect claim.** Wait longer, read twice.
+
+### 3. The third confounded-container error today, and the container I thought was safe
+
+Looking for a phrase to anchor a link to `/project/business-management` — the
+#2 engagement page at 491s, with **zero** inbound links from the 50 posts — I
+counted candidate phrases inside `div.prose`, the container the linker actually
+transforms. "internal tools" came back in **18 posts**, which looks like a
+strong anchor.
+
+All 18 are the same sentence: `WorkWithMe`'s CTA block, "I design and develop
+SaaS, web apps, mobile apps and internal tools". Real editorial occurrences:
+**zero**. Linking it would have put an `<a>` to a case study inside the
+conversion CTA on 18 posts, competing with "Tell me about the project".
+
+`div.prose` is not the clean container I had assumed. `WorkWithMe` renders
+`<aside class="not-prose ...">` *inside* it, so `not-prose` strips the typography
+but not the containment, and any corpus count over `div.prose` is contaminated
+by one boilerplate paragraph multiplied by however many posts carry it.
+
+Checked the live consequence while I was there: linker-injected links landing
+inside the CTA block — **0**. No defect, and the existing 12 rules' phrases all
+miss that paragraph by luck rather than by design.
+
+Dropped the business-management link. The only honest anchors are in
+`why-enterprise-tools-lose-to-excel` ("internal tool", "small businesses",
+"invoicing") — one post, one link. Not worth teaching `LinkRule` to carry
+non-blog hrefs for a single product.
+
+### 4. What the CTA audit found instead
+
+32 of 50 posts render no `WorkWithMe` block, which reads like a gap until you
+read the gate: `isBuilderPost(slug) && <WorkWithMe />`, where `BUILDER_SLUGS`
+is the **buyer-facing** track and `practicePosts` is its complement. The 32 are
+posts written to people who design for a living, and withholding a hire-me
+block from them is deliberate and documented in the component's own header.
+Adding it to all 50 would have been the dead-field mistake again.
+
+But the gate exposed a real one. **Both pages Google has actually elected are
+on the practice track**, so neither offers a way to hire him:
+
+| page | GSC | on buyer track? |
+|---|---|---|
+| `designing-ai-native-interfaces` | 462 impressions, 46% of the site, pos 51.7 | no |
+| `what-is-an-ai-first-product-designer` | pos **9.4** for "ai product designer" | no |
+
+`what-is-an-ai-first-product-designer` is now on it. Its queries are hiring
+queries, and its closing section is literally titled "Do you actually need
+one?", ending "you need someone who designs the AI part" — addressed to a buyer
+and offering nothing to click. Appended at position 19, so `/blog` gains a card
+and the homepage, which uses its own hand-picked three, does not move.
+
+`designing-ai-native-interfaces` stays out despite being four times the traffic.
+Its queries — "ai interface design", "ai-native ui", "beautiful ui for ai native
+interfaces" — are asked by someone building an interface, not buying one. Volume
+is not the test for that list; who is asking is.

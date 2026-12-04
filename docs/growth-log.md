@@ -1865,3 +1865,47 @@ query, not only brand ones, so the data is consistent with this reading without
 establishing it. It also lines up with backlog item 35, which found the owned
 domain not surfacing on its own brand query. If it needs settling, the
 instrument is a logged-out brand search read by hand, not another API call.
+
+## G15 — 2026-12-04, evening. The analytics fix is verified live, and the hiring query now has somewhere to go
+
+**Deployed and verified, not inferred.** The `img-src` fix reached the CDN ~90s
+after the push. Against the live page that provoked the defect, the probe to
+`googletagmanager.com/a` now records **0** CSP violations, and a negative
+control (an image from a host the policy does not list) still records **1** — so
+the zero is the policy and not a dead listener. A clean load plus one in-app
+navigation: 0 violations, GA4 hits landing.
+
+One refinement to what G-series earlier recorded: `googletagmanager.com/a` is
+one of *two* collectors GA4 uses, not the collector. On tonight's loads the same
+property posted to `www.google-analytics.com/g/collect`, a host `img-src` has
+always allowed. Which one gtag picks varies per load — which is why this was a
+silent partial loss rather than an outage, and why months of correct-looking
+checks missed it.
+
+**The one page Google ranks well now asks for the work.** Search Console puts
+`what-is-an-ai-first-product-designer` at position **9.4** for "ai product
+designer" (21 impressions), plus "ai first designer" (7) and "ai first design"
+(5). Those are hiring queries. The post was on the practice track, so
+`src/pages/BlogPost.tsx` rendered no `WorkWithMe` block on it: the page closed
+with "you need someone who designs the AI part" and offered nothing to click.
+It is on the buyer track as of tonight.
+
+Deliberately **not** moved with it: `designing-ai-native-interfaces`, which is
+four times the traffic (462 impressions, 46% of the site's whole footprint). Its
+queries are craft queries — "ai interface design", "ai-native ui" — asked by
+someone building an interface, not buying one. Volume is not the test for that
+list; who is asking is.
+
+**What this can and cannot move.** A CTA cannot change a ranking. The only
+instrument that sees its effect is `form_start` / `form_submission`, currently
+**4 / 3 in 90 days**. One extra submission is a 33% move on a base of three, so
+any single-digit change over the next month is noise and the next run should say
+so out loud rather than claim a lift.
+
+**Not done, with the reason.** No link added to `/project/business-management`,
+the #2 engagement page (491s) with zero inbound links from the 50 posts. The
+phrase that looked like a strong anchor — "internal tools", 18 posts — is the
+`WorkWithMe` CTA sentence repeated, with zero real editorial occurrences;
+linking it would have put a case-study link inside the conversion CTA on 18
+pages. The only honest anchors live in one post, which is not worth teaching the
+linker to carry non-blog hrefs for.
