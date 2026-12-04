@@ -5028,3 +5028,218 @@ worth writing down, because the instruction would justify more than was right.
     case-study prose         116 sentences match
     responsive images        258 <img>, 164 using a smaller copy, 740 paths resolve
     blog SEO overrides       50 slugs, no undefined
+
+---
+
+## 2026-12-04 (evening, interactive) — two fixes the analytics pointed at
+
+Both of these were invisible to every instrument this loop has used, because
+both needed a number from outside the repo to even become visible.
+
+### 1. GA4's image-fallback transport was blocked by our own CSP
+
+`netlify.toml`'s `img-src` listed `https://www.google-analytics.com` and not
+`https://www.googletagmanager.com`, while `script-src` and `connect-src` both
+allowed googletagmanager. **GA4 no longer posts to google-analytics.com** — it
+sends measurement hits to `https://www.googletagmanager.com/a?id=G-...`, and it
+has three transports for them: `sendBeacon` and `fetch`, governed by
+`connect-src` and allowed here, and an `<img>` fallback, governed by `img-src`
+and blocked.
+
+**Observed, not inferred.** A real load of
+`/blog/designing-ai-native-interfaces` logged five GA4 hits taking the image
+path and being refused — `gtm.init`, `gtm.dom`, `gtm.js`, `gtag.config` and
+`gtm.historyChange-v2`, the last being the SPA route-change event. Then
+reproduced deterministically, because a console buffer is not proof: a
+`securitypolicyviolation` listener plus one probe image to that endpoint
+returns `effectiveDirective: "img-src"`, blocked.
+
+**Stated honestly: this is not "analytics was off."** The `connect-src` path
+carries most hits, which is why there is data at all. It is a silent partial
+loss on whatever falls back to the image — notably unload-time hits where
+`sendBeacon` is unavailable.
+
+Fixed by adding googletagmanager to `img-src`, plus
+`https://*.google-analytics.com` to close the class rather than the instance:
+`connect-src` already trusts that wildcard and GA4 routes some accounts through
+regional collectors that the single `www.` entry would block in exactly the
+same way. Only the googletagmanager block was *observed*; the regional one is
+the same shape, not a sighting, and the comment in the file says so.
+
+**Three things worth keeping.**
+
+The note directly above this one in `netlify.toml` says enforcement was
+*"verified clean in a real browser across the homepage, /contact and a case
+study: zero violations."* That was true, carefully done, and still missed
+this — **a violation on a fallback path does not appear on a load where the
+primary path works.** A clean console on three routes cannot rule one out. The
+only reliable test is to provoke the fallback.
+
+The `report-uri` has been posting these to Netlify's function logs since
+August. `netlify/functions/csp-report.js` says in its own header that it exists
+"to answer one question once — what breaks?". The answer was logged for three
+months and nobody read it. **A reporting endpoint nobody reads is not
+monitoring.**
+
+And twice in this investigation my *tooling* produced the finding rather than
+the site: a `<title>` regex without an attribute wildcard reported every page's
+title "MISSING", and a zsh loop over the real titles died on their em dashes
+([[reference_no_timeout_on_this_mac]] territory — same class). Both false
+alarms were caught by comparing against a page I knew was fine. **Check the
+checker before filing the bug.**
+
+### 2. The internal link graph pointed away from the only page with demand
+
+`src/components/blog/InternalLinkEnhancer.tsx`. Search Console says
+`/blog/designing-ai-native-interfaces` is 46% of the site's search footprint
+across twelve queries, and `what-is-an-ai-first-product-designer` owns the
+hiring end of the same cluster. Measured inside `<main>` across all 68
+prerendered bodies, **each had exactly one inbound internal link**, while nine
+posts with no measurable impressions had thirteen to fifteen.
+
+Three rules added, pointing at those two pages and at
+`chatgpt-vs-claude-vs-gemini-for-ux` (position 9.2, already page one). They sit
+in the buyer-facing block because that is what they are: somebody searching
+"ai product designer" is hiring one.
+
+**Nothing was displaced to make room, and that was checked rather than
+assumed.** `maxLinksPerPost` is 3, and the nine existing rules were using **26
+of 150 slots** — 24 of 50 posts received zero links and not one post was at the
+cap, because the phrases are deliberately narrow (see the 2026-11-17 note in
+that file about the linker that rewrote Hiram's sentences). The new rules fill
+empty slots. The deliberately-last practitioner rule stays last.
+
+### 3. And the hard-coded tooltips had already drifted — four of twelve
+
+Each rule carried its own `title` string for the link's tooltip. Checked
+against `blogPosts` while adding mine: **four of the twelve disagreed with the
+post they point at.** `design-for-the-approval-gates` was missing the second
+half of its title ("— Not the AI"), `built-product-without-real-data` had the
+wrong case, and two were mine, invented from the slug a minute earlier and
+caught before they shipped.
+
+Nothing had changed the posts. The copies here were simply never re-read after
+the titles were edited, and **no gate can see this**, because a stale string
+beside live data is valid TypeScript forever.
+
+So there is no copy any more. `blogPosts` was already imported in this file for
+`RelatedPosts`, which is the entire fix: `tooltipFor(slug)` asks the data.
+Quotes are escaped, because the value now comes from authored content instead
+of a curated literal and one double quote in a post title would close the
+attribute early.
+
+**This is the covers-and-captions lesson one layer over.** On 2026-12-03,
+replacing twelve blog covers made three freshly-written captions false while
+`check:captions` stayed green, because that checker counts captions and cannot
+read one. Same shape here: a hard-coded title beside the data it describes goes
+stale silently, and the fix is the same both times — **stop keeping a second
+copy of something that already exists.**
+
+### 4. The actual reason the demand page had no inbound links: one wrong tag
+
+The phrase rules in fix 2 above took `/blog/designing-ai-native-interfaces`
+from 1 inbound link to 3, and then stopped — because I measured the corpus and
+it cannot support more. "AI feature" appears in **3** post bodies, "AI-native"
+in 1, "chatbox" in 1, "AI interface" in 1. The vocabulary Hiram actually
+writes is "a model" (21 posts) and "the model" (18), and the 2026-11-17 note in
+that file forbids single generic phrases as anchors — correctly, because
+twenty-one links reading "the model" are worse for a reader than two that mean
+something.
+
+**And my first measurement of that said 18 posts, not 3.** I had counted
+`AI feature` across all of `<main>`, which includes the `RelatedPosts`
+excerpts and the blog nav — so I was counting other posts' titles as if they
+were this post's body. Re-measured inside the `div.prose` the linker actually
+transforms: 3. **Exactly the confounded-sample error from 2026-12-04's
+morning** ([[feedback_pick_an_unconfounded_sample]]), in a new costume, four
+hours later.
+
+So the phrase linker was the wrong mechanism to lean on. **It is not what
+produces most inbound links** — `RelatedPosts` is. That component sorts every
+other post by shared-tag count and takes the top three, which is where the 13
+to 15 inbound links on some posts come from, against 26 of 150 slots used by
+the phrase rules.
+
+**The root cause, measured:** the site's two dominant tags are `AI` (21 posts)
+and `Product Design` (18). `designing-ai-native-interfaces` was tagged
+`["AI UX", "Interface Design", "Patterns"]` — rarity 1, 2, 1. **It did not
+carry the `AI` tag**, so it shared zero tags with any of the 21 AI posts and
+could never surface in their Related Posts. `what-is-an-ai-first-product-designer`
+had a single tag, `["Craft"]`, which loses the shared-count sort almost always.
+
+One tag appended to each of three posts — `AI`, which is simply true of all
+three. Appended rather than prepended on purpose: `BlogLanding` and
+`BlogPreview` render `post.tags.slice(0, 2)`, so tag **order is user-visible**
+and the chips on the index are unchanged.
+
+**Simulated before building — and the simulation was WRONG, which only showed
+up when the built output disagreed with it.** The numbers I recorded first
+(6 / 12 / 8 inbound) came from a model that ordered posts by their position in
+`blogData.ts`. `blogPosts` is exported as
+`[...postsInFileOrder].sort((a, b) => published(b) - published(a))` — **date
+descending** — and `Array.prototype.sort` is stable, so ties in
+`RelatedPosts`' shared-tag count break toward the **newest** post, not the one
+earliest in the file.
+
+Re-modelled with date order, the simulation reproduces the built output
+exactly, and the real numbers are:
+
+| page | inbound before | after | via RelatedPosts |
+|---|---|---|---|
+| designing-ai-native-interfaces | 1 | **3** | 0 |
+| what-is-an-ai-first-product-designer | 1 | **5** | 2 |
+| chatgpt-vs-claude-vs-gemini-for-ux | 2 | **2** | 1 |
+
+So the tag change did far less than I claimed, and the first attempt's
+"over-concentration at 24" that I congratulated myself for avoiding **was never
+going to happen** — that figure was an artifact of the wrong sort order.
+
+**The real constraint, measured: `RelatedPosts` is governed by recency, not
+relevance.** Nine of the ten most-linked posts sit at array positions #0–#14 —
+the fifteen newest. `designing-ai-native-interfaces` is **#42 of 50** (May 28,
+2026) and `chatgpt-vs-claude-vs-gemini-for-ux` is **#43**. Links to the 15
+newest posts total 100; to the 15 oldest, 18. Most tag overlaps are ties at one
+or two shared tags, so recency decides almost every slot, and **no accurate
+tagging will put an older post into that block at scale.**
+
+I tried the obvious alternative and **did not ship it**: weighting shared tags
+by rarity (IDF-style, so "AI UX" held by one post counts for more than "AI"
+held by twenty-two). Simulated, it moves the three targets from 0/2/1 to
+1/1/1 — it makes one *worse* — and only shifts newest-15 inbound from 100 to
+91. It cannot help, because the rare tags on these pages are **unique to
+them**: "AI UX" and "Patterns" are held by one post each, which is the post
+itself. A rarity bonus needs someone to share the rare tag.
+
+Changing the tie-break itself would restyle the related block on all 50 posts
+and is a design decision, not a loop fix. Flagged in the backlog with the
+numbers.
+
+### 5. One post's "Related Articles" shared nothing with it at all
+
+Found while measuring the above, and the only reader-facing defect in it:
+`/blog/designing-trust-into-ai` was tagged `["AI Trust", "UX Patterns",
+"Hallucinations"]` — **all three held by no other post** — so its three
+"Related UX Design Articles" shared zero tags with it and were simply the three
+newest posts on the site. One of 50, verified by reading the rendered sections
+out of all 50 built bodies rather than from the data.
+
+The cause is visible in the taxonomy: five posts are about trust and they use
+**three different tags for it** — `AI Trust` (1 post), `Trust & Safety` (2),
+`Trust` (2).
+
+Appended `AI`, `Trust & Safety` and `Product Design` — each plainly true of a
+post called "Designing trust into AI". Its related set becomes
+`built-product-without-real-data`, `the-work-is-deleting-not-generating` and
+`when-trust-is-the-product`, sharing two tags each, one of them a trust post.
+Posts receiving zero related-links goes **8 → 7**, so this also undoes the
+small regression the earlier tag edit caused.
+
+**Not done: consolidating the taxonomy.** 34 of 59 tags are used exactly once.
+Merging them is an editorial judgement over 50 posts of settled content and it
+belongs to Hiram, not to this pass. Filed with the numbers.
+
+**The generalisable bit.** Two mechanisms produced inbound links here and I
+spent the first hour on the one that produces fewer, because it was the one
+with a file named after it. The question "what actually produces this effect
+today" is measurable in about ten lines, and worth asking before editing the
+thing whose name matches the problem.

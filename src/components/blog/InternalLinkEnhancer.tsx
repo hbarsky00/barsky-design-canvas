@@ -13,9 +13,29 @@ interface LinkRule {
   /** Phrases to look for in the post body, matched case-insensitively. */
   phrases: string[];
   targetSlug: string;
-  /** Tooltip only. It is never used as the link text — see below. */
-  title: string;
 }
+
+/**
+ * The tooltip, read from the post the link points at.
+ *
+ * Each rule used to carry its own hard-coded `title` string. Four of the
+ * twelve disagreed with the post they pointed at when this was checked on
+ * 2026-12-04 — `design-for-the-approval-gates` was missing the second half of
+ * its title ("— Not the AI"), `built-product-without-real-data` had the wrong
+ * case, and two were simply wrong. Nothing had changed the posts; the copies
+ * here were just never re-read after the titles were edited, and no gate can
+ * see it, because a hard-coded string beside live data is valid TypeScript
+ * forever.
+ *
+ * So there is no copy any more. `blogPosts` was already imported in this file
+ * for `RelatedPosts`, which is the whole fix: ask the data.
+ *
+ * Quotes are escaped because the value now comes from authored content rather
+ * than from a curated literal, and one double quote in a post title would
+ * otherwise close the attribute early.
+ */
+const tooltipFor = (slug: string): string =>
+  (blogPosts.find((p) => p.slug === slug)?.title ?? '').replace(/"/g, '&quot;');
 
 /**
  * Internal linking rules.
@@ -53,52 +73,86 @@ interface LinkRule {
 const getLinkingRules = (): LinkRule[] => [
   {
     phrases: ['replace Excel', 'spreadsheet', 'Excel'],
-    targetSlug: 'why-enterprise-tools-lose-to-excel',
-    title: 'Why Enterprise Tools Lose to Excel'
+    targetSlug: 'why-enterprise-tools-lose-to-excel'
   },
   {
     phrases: ['approval chain', 'compliance review', 'regulated'],
-    targetSlug: 'design-for-the-approval-gates',
-    title: 'In Regulated Work, Design for the Gates'
+    targetSlug: 'design-for-the-approval-gates'
   },
   {
     phrases: ['the demo', 'a demo', 'happy path'],
-    targetSlug: 'demo-works-shipping-is-different',
-    title: 'The Demo Works. Shipping Is a Different Job.'
+    targetSlug: 'demo-works-shipping-is-different'
   },
   {
     phrases: ['hire a designer', 'hiring a team', 'an agency', 'handoff'],
-    targetSlug: 'one-person-or-a-team',
-    title: "When One Person Should Build Your Product, and When They Shouldn't"
+    targetSlug: 'one-person-or-a-team'
   },
   {
     phrases: ['cold start', 'before you have the data'],
-    targetSlug: 'built-product-without-real-data',
-    title: 'Shipping an AI Feature Before You Have the Data'
+    targetSlug: 'built-product-without-real-data'
   },
   {
     phrases: ['scope discipline', 'what not to ship', 'prioritisation'],
-    targetSlug: 'scope-discipline-when-building-is-cheap',
-    title: 'Scope Discipline When Building Is Cheap'
+    targetSlug: 'scope-discipline-when-building-is-cheap'
   },
   {
     phrases: ['trust and safety', 'trust & safety'],
-    targetSlug: 'designing-for-trust-when-the-product-is-the-risk',
-    title: 'Designing for Trust When the Product Is the Risk'
+    targetSlug: 'designing-for-trust-when-the-product-is-the-risk'
+  },
+  /* Added 2026-12-04, from Search Console rather than from judgement — the
+     first time this file has had data behind it.
+
+     Over the last 90 days the site drew ~1,000 impressions and 10 clicks.
+     **One post took 462 of those impressions, 46% of the whole site's search
+     footprint**: /blog/designing-ai-native-interfaces, at average position
+     51.7. Google has elected it, unprompted, for twelve distinct queries —
+     "ai interface design" (58), "ai interfaces" (36), "ai-native ui" (15),
+     "ai native ui" (14), "beautiful ui for ai native interfaces" (11),
+     "ai native interface" (9), "ai-native design" (9), and five more — 175
+     impressions across the cluster, every one of them answered by that single
+     URL. `what-is-an-ai-first-product-designer` owns the hiring end of the
+     same cluster: "ai product designer" (21), "ai first designer" (7),
+     "ai first design" (5).
+
+     I checked for cannibalisation first, because that is the usual reason a
+     relevant page sits on page 5, and it is NOT the problem here: query ×
+     page shows exactly one URL per query, so Google has already consolidated
+     the cluster on its own. The problem is only position.
+
+     And these two pages had **one inbound internal link each**, measured
+     inside `<main>` across all 68 prerendered bodies — while nine posts that
+     draw no measurable impressions at all had thirteen to fifteen. The link
+     graph was arguing for the pages nobody searches for.
+
+     Nothing is displaced to fix that. `maxLinksPerPost` is 3 and the nine
+     rules above it were using **26 of 150 slots**: 24 of 50 posts received
+     zero links and not one post was at the cap, because the phrases are
+     deliberately narrow (see the 2026-11-17 note). These rules go in the
+     buyer-facing block because that is what they are — somebody searching
+     "ai product designer" is hiring one — and they fill empty slots. */
+  {
+    phrases: ['AI-native', 'chatbox', 'AI interface', 'AI feature'],
+    targetSlug: 'designing-ai-native-interfaces'
+  },
+  {
+    phrases: ['AI-first product designer', 'AI product design', 'AI product'],
+    targetSlug: 'what-is-an-ai-first-product-designer'
+  },
+  {
+    phrases: ['which model', 'ChatGPT'],
+    targetSlug: 'chatgpt-vs-claude-vs-gemini-for-ux'
   },
   // Cross-audience: a design system is a thing both a buyer and a practitioner
   // ask about, so this one stays.
   {
     phrases: ['design system'],
-    targetSlug: 'design-systems-that-get-used',
-    title: 'Your design system now has two readers, and one of them is a model'
+    targetSlug: 'design-systems-that-get-used'
   },
   // Practitioner-facing, kept last so it only fires on posts that matched
   // nothing above.
   {
     phrases: ['user research', 'usability testing'],
-    targetSlug: 'user-research-shoestring-budget',
-    title: 'Research with no budget, when the tempting shortcut is a model'
+    targetSlug: 'user-research-shoestring-budget'
   }
 ];
 
@@ -146,7 +200,7 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
         // not edit.
         enhancedContent = enhancedContent.replace(
           phraseRegex,
-          `<a href="/blog/${rule.targetSlug}" class="text-blue-600 hover:text-blue-700 underline underline-offset-2 transition-colors duration-200" title="${rule.title}" rel="internal">$1</a>`
+          `<a href="/blog/${rule.targetSlug}" class="text-blue-600 hover:text-blue-700 underline underline-offset-2 transition-colors duration-200" title="${tooltipFor(rule.targetSlug)}" rel="internal">$1</a>`
         );
 
         usedSlugs.add(rule.targetSlug);

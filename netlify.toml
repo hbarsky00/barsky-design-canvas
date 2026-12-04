@@ -57,7 +57,45 @@
     # Google's font origins were dropped from style-src/font-src when the fonts
     # were self-hosted, and cdn.loom.com never needed an entry once those
     # thumbnails moved in-house.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.google-analytics.com https://images.unsplash.com; media-src 'self' blob:; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://www.loom.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; report-uri /.netlify/functions/csp-report;"
+    #
+    # 2026-12-04: www.googletagmanager.com added to img-src. It was already in
+    # script-src and (via the wildcard) connect-src, and the omission from
+    # img-src was blocking live analytics hits.
+    #
+    # GA4 no longer posts to google-analytics.com. gtag sends measurement hits
+    # to https://www.googletagmanager.com/a?id=G-..., and it has three
+    # transports for them: sendBeacon and fetch, both governed by connect-src
+    # and both allowed here, and an <img> fallback governed by img-src, which
+    # was not. Observed on a real load of /blog/designing-ai-native-interfaces:
+    # five GA4 hits taking the image path and being blocked — gtm.init,
+    # gtm.dom, gtm.js, gtag.config and gtm.historyChange-v2, the last of which
+    # is the SPA route-change event. Reproduced deterministically with a
+    # securitypolicyviolation listener and a probe image to that endpoint:
+    # effectiveDirective "img-src", blocked.
+    #
+    # Most hits land, because the connect-src path carries them — this is not
+    # "analytics was off". It is a silent partial loss on whatever falls back,
+    # which includes unload-time hits where sendBeacon is unavailable.
+    #
+    # Worth keeping, because the note above this one says enforcement was
+    # "verified clean in a real browser across the homepage, /contact and a
+    # case study: zero violations". That was true and still missed this. A
+    # violation on a *fallback* path does not appear on a load where the
+    # primary path works, so a clean console on three routes cannot rule one
+    # out. The report-uri below has been logging these to Netlify's function
+    # logs since August; the endpoint was built to answer "what breaks?" and
+    # nobody read the answer.
+    #
+    # `https://*.google-analytics.com` goes into img-src in the same edit, to
+    # close the class rather than the one instance: connect-src already trusts
+    # that wildcard, and GA4 routes some accounts through regional collectors
+    # (region1.google-analytics.com and friends) that img-src's single `www.`
+    # entry would block exactly as it blocked googletagmanager. Only the
+    # googletagmanager block was actually observed here — the regional one is
+    # the same shape, not a sighting. It costs nothing in exposure, because a
+    # wildcard that connect-src already allows is a strictly better
+    # exfiltration channel than an <img> ever is.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com; media-src 'self' blob:; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://www.loom.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; report-uri /.netlify/functions/csp-report;"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     
 [[headers]]

@@ -1570,3 +1570,175 @@ three false, silently, with `check:captions` still green: that checker counts
 captions, it cannot read one. **A caption is coupled to its image. Swap art,
 re-read the caption under it.** No gate catches this, and the failure mode is
 three confident descriptions of pictures that are not there.
+
+---
+
+## Added / changed 2026-12-04 (evening, interactive) — measured, so several items are reweighted
+
+Both analytics sources are readable for the first time. Full numbers in
+`docs/growth-log.md` G6–G11. The effect on this list:
+
+## 7 — CLOSED. Analytics access
+
+Search Console (`GW` / `sc-domain:barskydesign.pro`) and GA4 (`GAWA` /
+property `486168940`) both read this run. Every earlier entry that said "no
+credentials a scheduled run can read" is superseded.
+
+## 1 — the 49:9 ratio is reweighted, not closed, and the reweighting is the point
+
+Item 1 says the content library is five times the commercial surface and "the
+commercial surface is where a buyer converts." **The commercial surface is not
+where buyers arrive.** GA4, 90 days: Direct **462 sessions** (314 users),
+Organic Social 67, Organic Search **56**, AI Assistant 6. Search is 9% of
+sessions; Hiram's own outbound is 77%.
+
+Search Console puts a number on the ceiling: **~1,000 impressions and 10 clicks
+a quarter, with 0 clicks on all 64 named queries** — the 10 sit in the
+anonymised bucket. Two clicks a month.
+
+So the ratio is real and it is not the binding constraint. **No on-site change
+converts a channel this size.** This does not make the content library a
+mistake; it makes "fix the ratio" the wrong next move, and it is the first time
+there has been evidence either way. Left open, reweighted **down**.
+
+## 48. The one page search demand actually lands on — PARTLY FIXED
+
+`/blog/designing-ai-native-interfaces`: **462 of ~1,000 impressions, 46% of the
+whole footprint**, average position **51.7**, two clicks. Google has assigned it
+twelve distinct queries unprompted. `what-is-an-ai-first-product-designer` owns
+the hiring end: "ai product designer" (21), "ai first designer" (7 at position
+**9.4**), "ai first design" (5).
+
+**Cannibalisation ruled out, and it was the first thing checked**, since it is
+the usual reason a relevant page sits on page five: query × page returns
+exactly one URL per query across every row above three impressions. Google has
+consolidated the cluster on its own. The problem is position alone.
+
+**Fixed this run:** both pages had one inbound internal link while nine
+zero-impression posts had thirteen to fifteen. Three linker rules added; 120
+of 150 link slots were unused, so nothing was displaced. See the design log.
+
+**Correction to the fix, worth reading before copying the approach:** the
+phrase linker was the *wrong mechanism* and only got these pages from 1 inbound
+link to 3. The corpus cannot support more — "AI feature" appears in 3 post
+bodies, "AI-native" in 1 — and the vocabulary Hiram actually writes ("a model",
+21 posts) is exactly what that file's own rules forbid as anchor text.
+
+**`RelatedPosts` is what produces inbound links at scale**, by shared-tag count,
+and the real cause was one tag: the site's dominant tags are `AI` (21 posts) and
+`Product Design` (18), and the post carrying 46% of search demand was tagged
+`["AI UX", "Interface Design", "Patterns"]` — **it did not carry `AI`**, so it
+shared zero tags with any of them and could never appear. One true tag appended
+to three posts took them to **3 / 5 / 2** inbound.
+
+**And the honest ceiling, which is the part worth carrying forward:**
+`RelatedPosts` is governed by **recency, not relevance**. `blogPosts` is sorted
+date-descending and JS sort is stable, so ties on shared-tag count break toward
+the newest post. Nine of the ten most-linked posts sit in the fifteen newest;
+`designing-ai-native-interfaces` is **#42 of 50** and gets **0** links from that
+block. Links to the 15 newest total 100, to the 15 oldest 18.
+
+**So no accurate tagging will raise an older page through that block**, and the
+first numbers written here (6 / 12 / 8) were wrong — they came from a model that
+used file order instead of date order, and were corrected when the built output
+disagreed. Rarity-weighting the overlap was simulated and **rejected**: it moves
+the targets to 1/1/1, making one worse, because these pages' rare tags are
+unique to them. Full working in the design log.
+
+**Still open, and genuinely uncertain:** whether internal links move a page
+from position 51. They are the cheapest legitimate lever and the right one to
+pull first, but this loop cannot claim a ranking outcome
+(`docs/growth-metrics.md`). Re-read position for these two slugs in 30 days.
+That is a measurement, not a fix, and it is the honest next step.
+
+## 49. Impressions are up 6.4x and clicks are down — and both obvious readings are wrong
+
+Jun→Nov: impressions 68 → 434, clicks 1 → 6 → 4 → 5 → 3 → **2**, average
+position 12.6 → 43.5.
+
+Filed because this is the number most likely to be misread, in either
+direction. "Visibility up 6x" is true and worth nothing — the new impressions
+arrive in the AI-native long tail at positions 30–75, which generate
+impressions and never clicks. "Rankings dropped" is **not supported by
+anything here** — average position is impression-weighted, so hundreds of new
+impressions at position 50 drag the average down without a single existing
+ranking moving.
+
+Nothing to fix. It is here so that a future run quoting the impression growth
+as progress has to walk past this paragraph.
+
+## 14 — now has evidence on one half, and the open half is unchanged
+
+GA4 average session duration by landing page gives the case studies the deepest
+engagement on the site: `/project/email-creation-ai` **592s**,
+`/project/business-management` **491s**, `/project/herbalink` **385s**,
+`/project/catchbuddy` **296s**, against `/` at 220s. That is the first
+*evidence* for item 14's premise — the strongest asset is the one four fifths
+of the library never points at.
+
+It does not answer item 14. Item 14's open question is **which** study pairs
+with **which** post, engagement data cannot say, and the standing answer stands:
+a third CTA that is right two times in ten is worse than two that are always
+right. **Still Hiram's yes.**
+
+## 50. Blog session counts are crawler-diluted and must not be compared with case-study counts
+
+~40 posts show one or two sessions, zero engaged, durations **0.0000s–3s**,
+nearly all Direct. That reads like broken tracking and is not: the same routes
+record `one-person-or-a-team` at **344.9s engaged**,
+`what-one-person-can-ship-now` at **264.8s**, and
+`chatgpt-vs-claude-vs-gemini-for-ux` at **175.0s from Organic Search**. A
+measurement that captures a five-minute read is not failing to capture a
+one-minute one.
+
+Two standing consequences, which is why this is filed rather than discarded:
+blog sessions are **not comparable** to case-study sessions as if both were
+people, and the real blog readers stay **three to six minutes** — the opposite
+of a bounce problem. Any future run reading "100% bounce rate" off the blog and
+proposing a fix should stop here.
+
+## 51. Conversion baseline: three form submissions in 90 days
+
+`form_start` 4, `form_submission` 3, `click` 22, across 597 sessions. Recorded
+with no inference attached, as the first conversion number this project has
+had. The contact form is settled
+([[feedback_barskydesign_contact_form_settled]]) and three submissions from 462
+direct sessions is **not** evidence against it. It is the number.
+
+## 52. The tag taxonomy is fragmented: 34 of 59 tags are used exactly once
+
+**Evidence (2026-12-04):** 50 posts carry 59 distinct tags; **34 are used by
+exactly one post.** Five posts are about trust and use three different tags for
+it — `AI Trust` (1 post), `Trust & Safety` (2), `Trust` (2). `designing-ai-native-interfaces`
+carries `AI UX` (1) and `Patterns` (1), both unique to itself.
+
+Two consequences, both measured. Tags are the only input to `RelatedPosts`, so a
+post whose tags are unique is **isolated in the relatedness graph in both
+directions** — it receives no links and shows arbitrary ones. And a rarity
+weighting, which is the standard fix for a graph dominated by one common tag,
+**cannot work here**, because the rare tags have no one to share them with.
+
+One instance was reader-facing and is fixed: `/blog/designing-trust-into-ai`
+had all three tags unique, so its three "Related UX Design Articles" shared
+zero tags with it and were just the newest three posts. That was 1 of 50,
+checked by reading the rendered section out of every built body.
+
+**Not done, and Hiram's call.** Consolidating 59 tags toward a coherent set is
+an editorial judgement across 50 posts of settled content — the same class as
+item 19's typography plugin, where the work is a design review and not a fix.
+The cheap version is merging only the three trust tags into one; the full
+version is a taxonomy pass. Either way the tags are **user-visible** —
+`BlogLanding` and `BlogPreview` render `tags.slice(0, 2)`, so order matters and
+any pass has to append or re-order deliberately rather than sort alphabetically.
+
+## 53. `RelatedPosts`' tie-break is recency, and that is a design decision nobody has made
+
+Stated separately from item 52 because it is a different fix with a different
+owner. Ties on shared-tag count resolve to the newest post, as a side effect of
+`blogPosts` being date-sorted for the homepage's `slice(0, 3)` and JS sort being
+stable. Nothing chose it for the related-articles block.
+
+Options, with the simulated cost of each in the design log: leave it; weight
+overlap by tag rarity (simulated, barely helps, makes one target worse); or
+break ties by something else entirely. **Changing it restyles the related block
+on all 50 posts**, which is why this is flagged rather than done.

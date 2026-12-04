@@ -1673,3 +1673,195 @@ catchbuddy.fit, herbalink.live, stips.bet, ringrival.today, recastvid.com.
 That keeps `liveProof` pointing somewhere real, keeps the five-vs-six count in
 backlog item 23 a positioning question rather than a correctness one, and adds
 evidence to item 24: Ring Rival's own `<title>` is *Ring Rival*, spaced.
+
+---
+
+## 2026-12-04 (evening, interactive) — the first full read of both analytics sources
+
+Every earlier entry in this file that mentions measurement says some version
+of *"no GA4 Data API or Search Console credentials a scheduled run can read"*.
+Both are readable now (`project_barskydesign_measurement_ids`, ds_id `GW` with
+`sc-domain:barskydesign.pro`, ds_id `GAWA` with property `486168940`). This is
+the first entry written with numbers instead of around them, and the numbers
+change what the open items are worth.
+
+### G6. The whole organic channel is 56 sessions and ~10 clicks a quarter
+
+Last 90 days, Search Console, `sc-domain:barskydesign.pro`:
+
+- **~1,000 impressions, 10 clicks.** All 10 clicks sit on `(unknown)` —
+  Search Console's anonymised-query bucket. **Every one of the 64 named
+  queries has 0 clicks.**
+- GA4 sessions by channel: **Direct 462** (314 users), Organic Social 67,
+  **Organic Search 56**, AI Assistant 6, Referral 3.
+
+So search is 9% of sessions and Hiram's own outbound is 77%. Nothing on the
+site converts a channel that delivers two clicks a month.
+
+### G7. One post is 46% of the site's entire search footprint, at position 51.7
+
+`/blog/designing-ai-native-interfaces` drew **462 of ~1,000 impressions** and 2
+clicks, average position **51.7**. Google has elected it, unprompted, for
+twelve distinct queries: "ai interface design" (58 impressions), "ai
+interfaces" (36), "ai-native ui" (15), "ai native ui" (14), "beautiful ui for
+ai native interfaces" (11), "ai native interface" (9), "ai-native design" (9),
+"ai interface designs" (6), "designing ai interfaces" (5), "ai native ui
+design" (4), "ai ux patterns" (4), "design patterns for ai interfaces" (4).
+`what-is-an-ai-first-product-designer` owns the hiring end of the same
+cluster — "ai product designer" (21), "ai first designer" (7), "ai first
+design" (5).
+
+**I checked cannibalisation first and it is not the problem.** A query × page
+read returns exactly one URL per query across all 26 rows with more than three
+impressions: Google has already consolidated the cluster by itself. The
+problem is only position.
+
+**The actionable half:** both pages had **one inbound internal link**, measured
+inside `<main>` across all 68 prerendered bodies, while nine posts that draw no
+measurable impressions had thirteen to fifteen each. Fixed this run — see the
+design log.
+
+### G8. Impressions are up 6.4x and clicks are down. The growth is not progress
+
+| month | impressions | clicks | avg position |
+|---|---|---|---|
+| Jun | 68 | 1 | 12.6 |
+| Jul | 132 | 6 | 16.1 |
+| Aug | 121 | 4 | 32.7 |
+| Sep | 111 | 5 | 13.5 |
+| Oct | 297 | 3 | 33.9 |
+| Nov | 434 | 2 | 43.5 |
+| Dec (3 days) | 30 | 0 | 47.9 |
+
+Impressions grew 6.4x from June to November while clicks fell from a high of
+six a month to two, and the impression-weighted average position went from
+12.6 to 43.5.
+
+**Read it carefully, because the obvious reading is wrong twice over.** The
+first wrong reading is "visibility is up 6x" — it is, and it is worth nothing,
+because the new impressions arrive in the AI-native long tail at positions
+30–75, which produce impressions and never clicks. The second wrong reading is
+"rankings dropped" — **nothing here shows that.** Average position is
+impression-weighted, so adding hundreds of impressions at position 50 drags the
+average down on its own without any existing ranking moving. Both the
+celebration and the alarm would be unsupported.
+
+What *is* supported: the organic channel is two clicks a month and the trend in
+clicks is flat-to-down over six months.
+
+### G9. Most blog "sessions" are a crawler, and the few humans read for minutes
+
+GA4 shows ~40 blog posts with one or two sessions each, zero engaged sessions,
+and average durations between **0.0000s and 3s**, nearly all classified Direct.
+That reads like broken instrumentation, and **it is not** — the test that
+settles it is that the same route pattern also records
+`/blog/one-person-or-a-team` at **344.9s engaged**,
+`/blog/what-one-person-can-ship-now` at **264.8s**, and
+`/blog/chatgpt-vs-claude-vs-gemini-for-ux` at **175.0s from Organic Search**.
+A measurement that records a five-minute read cannot be failing to record a
+one-minute one. The 0.0s mass is non-human traffic walking the sitemap once.
+
+Two consequences. Blog session counts are **diluted by crawlers** and should
+not be compared with case-study session counts as if both were people. And the
+handful of real blog readers stay for **three to six minutes**, which is the
+opposite of a bounce problem.
+
+### G10. The deepest engagement on the site is the case studies
+
+GA4, 90 days, average session duration by landing page: `/project/email-creation-ai`
+**592s**, `/project/business-management` **491s**, `/project/herbalink` **385s**,
+`/project/catchbuddy` **296s**, `/blog` index **273s** at a 9% bounce rate,
+`/project/dae-search` **134s**, `/` **220s** at 59% bounce across 375 sessions.
+
+The case studies are the strongest asset by the only behavioural measure
+available, which is the first piece of *evidence* for backlog item 14 — the one
+that says four fifths of the content library points at none of them. It still
+does not answer item 14, because item 14's open question is *which* study pairs
+with *which* post, and engagement data cannot say.
+
+### G11. Three form submissions in 90 days
+
+GA4 events: `form_start` 4, `form_submission` 3, `click` 22, `page_view` 1,451,
+`session_start` 597. Recorded as the conversion baseline, with no inference
+attached. The contact form is settled
+([[feedback_barskydesign_contact_form_settled]]) and three submissions from
+462 direct sessions is not evidence against it — it is the number, and it is
+the first time there has been one.
+
+`sitemap_submitted` appears 1,428 times, above `page_view`. **Not a new
+finding:** that was dead code removed on 2026-12-03 (`src/utils/seoUtils.ts`
+header), so the count is pre-fix residue inside a 90-day window. Checked
+before filing rather than after.
+
+### G12. The domain consolidation finished in December — and the clicks have not followed yet
+
+`sc-domain:barsky.design`, the domain 301'd to `.pro` on 2026-11-12:
+
+| month | impressions | clicks | avg position |
+|---|---|---|---|
+| Jul | 67 | 1 | 18.1 |
+| Aug | 92 | 2 | 38.9 |
+| Sep | 72 | 2 | 14.3 |
+| Oct | 130 | 4 | 11.1 |
+| Nov | 89 | 4 | 16.1 |
+| **Dec** | **0** | **0** | — |
+
+**The good half:** zero impressions in December means Google has fully dropped
+the retired domain and the entity is no longer split across two sites. That was
+the entire goal of `project_barskydesign_findability` and it is now done,
+confirmed from Google's side rather than from our redirect config.
+
+**The half worth watching:** the retired domain was the *better* performer.
+Through October and November it ranked at positions 11.1 and 16.1 and drew **4
+clicks a month**, while `.pro` over the same two months ranked 33.9 and 43.5 and
+drew 3 then 2. Combined click volume was 7 in October and 6 in November. With
+barsky.design now at zero, `.pro` carries it alone — at two clicks a month.
+
+**Explicitly not a conclusion.** December is three days of data, and a
+post-migration dip while Google re-attributes a 301'd domain is the ordinary
+case, not the alarming one. The reason this is filed is that it is the exact
+shape of thing that gets noticed six months late: nothing in the repo would
+ever show it, and the next person to look will see only `.pro`'s numbers and
+have no idea a better-ranking domain was folded into them.
+
+**The measurement, with a date:** re-read both properties after 2027-01-05. If
+`.pro`'s clicks have not risen toward the combined 6–7 a month by then, the 301
+has lost value rather than moved it, and *that* is a defect with a cause worth
+hunting. Before then, there is nothing to act on.
+
+### G13. Device split, which calibrates this morning's responsive-image work
+
+GA4, 90 days: **desktop 493 sessions** (196 engaged, 208s), **mobile 127** (61
+engaged, 177s), tablet 1. Search Console: desktop 732 impressions / 8 clicks /
+position 39.7; **mobile 119 / 2 clicks / position 21.7**; tablet 11 / 0 / 11.4.
+
+Recorded because this morning's work cut phone image payloads by 72–86% across
+the site, and the number that work was never checked against is "how many
+visitors are on a phone." The answer is **20% of sessions** — so the work was
+right and it was not the biggest lever, and both halves of that are worth
+having written down.
+
+Two things that argue it mattered more than 20% suggests. Mobile **engages
+better**: 48% of mobile sessions are engaged against 40% of desktop, at
+comparable duration. And mobile **ranks nearly twice as well** in search —
+position 21.7 against desktop's 39.7, with a higher click rate (1.7% vs 1.1%)
+on a sixth of the impressions. Whatever reaches page two does it on a phone.
+
+### G14. Where the 10 clicks probably come from — stated as an inference, not a measurement
+
+All 10 clicks sit in Search Console's anonymised `(unknown)` bucket, and the
+pages that earn them are `/` (40 impressions, position 7.15, 2 clicks),
+`/about` (37, **4.76**, 2) and `/contact` (52, 15.9, 1) — the three best
+positions on the site. A query × page read for `/about` and `/contact` returns
+**zero rows**, and a query filter for "barsky" or "hiram" also returns **zero
+rows**: his own name does not appear as a named query anywhere.
+
+The likely reading is that those are name searches, anonymised because they are
+low-volume — which would mean the site earns **no non-brand organic clicks at
+all**, and the organic channel is people who already know who he is.
+
+**Marked as an inference on purpose.** Search Console anonymises any rare
+query, not only brand ones, so the data is consistent with this reading without
+establishing it. It also lines up with backlog item 35, which found the owned
+domain not surfacing on its own brand query. If it needs settling, the
+instrument is a logged-out brand search read by hand, not another API call.

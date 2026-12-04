@@ -312,7 +312,7 @@ const postsInFileOrder: BlogPost[] = [
     readTime: "4 min read",
     coverImage: "/blog/what-is-an-ai-first-product-designer-hero.jpg",
     coverCaption: "The chip is the part everyone points at. The role is mostly about what the product does when the thing on it is unsure.",
-    tags: ["Craft"],
+    tags: ["Craft", "AI"],
     slug: "what-is-an-ai-first-product-designer",
     content: `
       <p>Everyone slapped "AI" on their title this year, so let me cut through it. An AI-first product designer designs a product where the AI is the thing — the chatbot, the recommender, the generator, the agent. And I own how the model behaves. Not the engineers. Me. What does it do when it’s confident? When it’s guessing? When it’s confidently, gloriously wrong? That’s the job. Everything else is just screens. Regular UX assumes the thing behind the button is predictable: push it, get the same answer, every time. AI-first throws that out. The system’s a guess machine, and you either design for that or you ship something that falls apart the second it meets a real person.</p>
@@ -734,7 +734,7 @@ const postsInFileOrder: BlogPost[] = [
     readTime: "6 min read",
     coverImage: aiNativeCover,
     coverCaption: "The chat box is where an AI feature goes when nobody decided where it should go. Useful, quick to ship, and almost never the shape of the problem.",
-    tags: ["AI UX", "Interface Design", "Patterns"],
+    tags: ["AI UX", "Interface Design", "Patterns", "AI"],
     slug: "designing-ai-native-interfaces",
     content: wrap(
       "Slapping a chat panel on every product is the 2026 equivalent of putting a hamburger menu on every page. AI-native design starts when the model disappears into the workflow instead of demanding its own room.",
@@ -794,7 +794,7 @@ const postsInFileOrder: BlogPost[] = [
     readTime: "5 min read",
     coverImage: modelCompareCover,
     coverCaption: "Asking which model is best assumes the answer holds all week. It does not — the useful question is narrower and gets re-asked every time the task changes.",
-    tags: ["AI Tools", "Comparison", "Workflow"],
+    tags: ["AI Tools", "Comparison", "Workflow", "AI"],
     slug: "chatgpt-vs-claude-vs-gemini-for-ux",
     content: wrap(
       "Short answer: there is no single best AI model for UX work — Claude wins at structured synthesis and IA, ChatGPT wins at fast generalist ideation, and Gemini wins at reasoning over screenshots. After a week of running the same prompts through all three, my workflow now uses each one on purpose instead of picking one and forcing every task through it.",
@@ -904,7 +904,7 @@ const postsInFileOrder: BlogPost[] = [
     readTime: "5 min read",
     coverImage: trustCover,
     coverCaption: "Being wrong is survivable and expected. The struck line is the failure everyone designs for; the line underneath is the one that actually costs you the user.",
-    tags: ["AI Trust", "UX Patterns", "Hallucinations"],
+    tags: ["AI Trust", "UX Patterns", "Hallucinations", "AI", "Trust & Safety", "Product Design"],
     slug: "designing-trust-into-ai",
     content: wrap(
       "Every AI-powered product I have shipped lives or dies on one design decision: how it behaves when it is uncertain. Get this right and users forgive almost anything else.",
