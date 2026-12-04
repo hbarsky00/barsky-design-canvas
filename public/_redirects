@@ -56,6 +56,14 @@
 /project/crypto             /                                   301
 /project/qr-code-builder    /                                   301
 /project/roi-design-builder /                                   301
+# roicalc was missing from this list, so /case-studies/roicalc took the
+# /case-studies/* splat to /project/roicalc and fell through to the /* 404
+# rule -- the only one of 21 case-study slugs that chained into a 404
+# instead of landing on /. It was barsky.design's #2 page by impressions
+# (58 in 90 days at position 21.2 for "design system roi calculator"), so
+# it is a URL Google has seen. The old domain already sends it to / itself;
+# this fixes the same path on this domain. (2026-12-03, found in GSC data.)
+/project/roicalc            /                                   301
 /project/splittime          /                                   301
 /project/valora-bet         /                                   301
 /project/farmflow      /                                   301
