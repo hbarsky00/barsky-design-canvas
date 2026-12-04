@@ -72,7 +72,11 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
     <article className="pb-20">
       {/* Lede */}
       <header className="bg-gradient-to-b from-slate-50 via-white to-white">
-        <div className="mx-auto max-w-4xl px-5 py-14 sm:px-6 sm:py-20">
+        {/* max-w-3xl, matching the body column below. It was max-w-4xl until
+            2026-12-03, which hung the H1, the chips and the primary CTA 64px
+            left of every section under them at >=1280px. Measured on
+            production; invisible at <=768, where both clamp to the viewport. */}
+        <div className="mx-auto max-w-3xl px-5 py-14 sm:px-6 sm:py-20">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">
             Services
           </p>
