@@ -107,6 +107,33 @@ COVERS = {
         "AI will change everything.",
         "Here is my actual week.",
     ),
+
+    # --- the last three, 2026-12-04 ---------------------------------------
+    # These three had no garbled text and were left alone in the first pass
+    # for that reason: generic is taste, gibberish is a defect. Hiram asked
+    # for them too, so the whole set of twelve is now typographic and drawn
+    # from the posts rather than three stock scenes and nine AI collages.
+    # What they were: a flat purple illustration of someone at a screen, a
+    # flat illustration of two people with laptops, and a stock photo of a
+    # man holding a tablet in an office.
+    "learning-ai-design-with-claude": (
+        "src/assets/blog/ai-claude-starter-cover.jpg",
+        "ZERO TO SHIPPING WITH CLAUDE",
+        "A tool you open when stuck.",
+        "A daily thinking partner.",
+    ),
+    "user-research-shoestring-budget": (
+        "src/assets/blog-user-research-budget.jpg",
+        "RESEARCH WITH NO BUDGET",
+        "We cannot afford research.",
+        "The substitute costs more.",
+    ),
+    "finding-first-ux-job-guide": (
+        "src/assets/blog-finding-ux-job.jpg",
+        "THE TAKE-HOME TEST",
+        "Send us a sample project.",
+        "The artefact proves nothing.",
+    ),
 }
 
 W, H = 1400, 788
