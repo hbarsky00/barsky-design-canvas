@@ -64,3 +64,60 @@ export const srcSetFor = (
   if (original) parts.push(`${src} ${original[0]}w`);
   return parts.join(", ");
 };
+
+/**
+ * The measured width of a blog post's prose column, as a `sizes` value.
+ *
+ * Measured on the live site at 375 / 768 / 1440: 279, 509, 509. The column is
+ * `prose-lg`, whose max-width is 65ch — about 509px at that font size — so a
+ * body image never gets wider than 509 no matter how wide the window is. Above
+ * a ~670px viewport the cap binds; below it the box is about 74vw. 76vw and
+ * 520px each sit just above the measured box, because a `sizes` that
+ * understates picks a candidate too small and ships a blurry image.
+ *
+ * Note this is NARROWER than the post's featured image (343 / 705 / 832),
+ * which is full-bleed in the card while the prose carries px-8 lg:px-12.
+ */
+export const BLOG_BODY_SIZES = "(max-width: 767px) 76vw, 520px";
+
+/**
+ * Adds `srcset` and `sizes` to every <img> in a blog body that has smaller
+ * copies on disk and isn't already wired.
+ *
+ * The 58 body images across the 50 posts are hand-written <img> tags inside
+ * the `content` template strings in blogData.ts, every one of them serving a
+ * 1400-1600px original into a 279px column on a phone. The obvious fix — a
+ * regex pass over blogData.ts adding the attributes to all 58 tags — is the
+ * one thing this project has explicitly banned: an automated edit inside 50
+ * published post bodies is how an SEO linker came to rewrite Hiram's
+ * sentences on 30 of 48 live posts. Automation may wrap text, never replace
+ * it.
+ *
+ * So nothing is written to the source. The attributes are added at render
+ * time, which also means the next post written gets them for free without
+ * anyone remembering to.
+ *
+ * Only ever adds attributes inside an <img> start tag. It cannot touch a
+ * character of body copy: every replacement is anchored to `<img` and bounded
+ * by the first `>`, and the only thing inserted is two attributes. An <img>
+ * that already carries a srcset is returned untouched, so a hand-tuned one
+ * wins over this.
+ *
+ * `srcset`/`sizes` are both in the sanitizer's ALLOWED_ATTR, so they survive
+ * DOMPurify — worth stating, because `width`, `height` and `loading` were
+ * silently stripped from every blog image for months for exactly that reason.
+ */
+export const withResponsiveImages = (html: string): string => {
+  if (!html) return html;
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (/\ssrcset\s*=/i.test(tag)) return tag;
+    const src = tag.match(/\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!src) return tag;
+    const srcSet = srcSetFor(src);
+    if (!srcSet) return tag;
+    return tag.replace(
+      /^<img\b/i,
+      `<img srcset="${srcSet}" sizes="${BLOG_BODY_SIZES}"`
+    );
+  });
+};

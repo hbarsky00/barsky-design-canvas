@@ -57,6 +57,15 @@ const targets = new Set([
   // bundled by Vite under /assets/ with a content hash, so there is no stable
   // path to write a variant beside; they fall through to the full image.
   ...[...blogSrc.matchAll(/coverImage:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
+  // Blog BODY images: hand-written <img> tags inside the `content` template
+  // strings. Harvesting only `coverImage:` missed these, and they are the
+  // bigger problem — the prose column measures 279px on a phone and never
+  // exceeds 509px on any screen, while these ship 1400-1600px originals into
+  // it. Caught because /blog/if-you-make-people-do-math still served
+  // order-ticket.jpg at 1600px after the covers were wired: that post's other
+  // body image happened to also be its cover, so it looked handled and was
+  // not. An image that is only ever a body image had no variant to pick.
+  ...[...blogSrc.matchAll(/<img[^>]+src="(\/[^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
   // Case-study figures. Measured on a 375px phone on 2026-12-04,
   // /project/herbalink delivered 1,737 KB of images, every one of them the
   // 1536px original, eight of them at 2.3-2.75x what the slot paints. These

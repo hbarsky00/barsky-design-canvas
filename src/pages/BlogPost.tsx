@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Header from '@/components/Header';
@@ -87,6 +88,12 @@ const BlogPostPage: React.FC = () => {
                   <div className="w-full h-96 overflow-hidden">
                     <img {...imgDims(metadata?.featuredImage || staticPost?.coverImage)}
                       src={metadata?.featuredImage || staticPost?.coverImage}
+                      srcSet={srcSetFor(metadata?.featuredImage || staticPost?.coverImage)}
+                      /* Measured on the live page: the column is 343 at 375,
+                         705 at 768, and caps at 832 from 896 up. This is the
+                         LCP image on all 50 posts and it was serving the
+                         1400px cover to a phone that paints it 343 wide. */
+                      sizes="(max-width: 895px) 94vw, 832px"
                       alt={post.title}
                       className="w-full h-full object-cover"
                     />

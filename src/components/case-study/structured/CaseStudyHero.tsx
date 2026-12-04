@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import ProjectActionsCompact from "@/components/project/ProjectActionsCompact";
 import { imgDims } from "@/utils/imageDims";
+import { srcSetFor } from "@/utils/responsiveImage";
 import { StructuredCaseStudyData } from "@/data/structuredCaseStudies";
 import {
   getCaseStudyHero,
@@ -96,6 +97,55 @@ const HeroImage: React.FC<HeroImageProps> = ({
     ? "h-auto mx-auto w-full max-w-[13.5rem] sm:max-w-[16rem] md:max-w-none"
     : "h-auto w-full";
 
+  /* Measured on the built dist at 375 / 768 / 1024 / 1440 across every live
+     case study, not guessed. The main board runs the full rail until lg and
+     then shares a split rail with the copy, so its box SHRINKS at 1024
+     (705 -> 493) before growing back to 634 at 1440 — a curve no single vw
+     value describes. A board at 2.2:1 or wider stacks under the copy instead
+     and keeps the whole rail (705 / 945 / 1216), and on a phone it sits in a
+     swipe rail at a fixed 240px height, which makes it 720px WIDE on a 375px
+     screen: the one case where the obvious `100vw` would have understated the
+     box by half. A portrait phone screen is capped at 13.5rem on a phone and
+     is an inset elsewhere, so it never needs more than ~230px.
+
+     Every stop is set just above the widest box measured in its range. A
+     `sizes` that understates the box picks a candidate too small and ships a
+     blurry image, which is worse than shipping the original. */
+  /* The main board's curve, from 768 up. Used by the <source>, and by the
+     <img> too when there is no phone asset to swap in. */
+  const boardSizes = wideScroll
+    ? "95vw"
+    : "(max-width: 1023px) 92vw, (max-width: 1279px) 50vw, 46vw";
+
+  /* The <source> only ever applies at 768 and up, where `media` is the main
+     board — whatever shape the phone asset happened to be.
+
+     Getting this wrong is not theoretical: the first version of this code
+     derived ONE `sizes` from `portrait`, which is measured on the PHONE
+     asset, and handed it to the <source> as well. On /project/catchbuddy the
+     phone asset is a portrait screenshot, so the desktop board went out with
+     `sizes="170px"` against a 634px box — a 3.7x understatement, which the
+     browser answers by fetching the smallest candidate. The hero of a case
+     study, visibly soft, on every desktop. Caught by measuring at 1440, not
+     by reading the diff. */
+  const sourceSizes = boardSizes;
+
+  /* The <img> is the phone asset when there is one, and then it only ever
+     paints below 768. With no phone asset it is the whole image at every
+     width and needs the full curve. */
+  const imgSizes = mobileMedia
+    ? portrait
+      ? "230px"
+      : "92vw"
+    : portrait
+    ? "(max-width: 767px) 230px, 170px"
+    : wideScroll
+    ? /* The swipe rail gives a 3:1 board a fixed 240px height on a phone,
+         which makes it 720px WIDE inside a 375px viewport. `95vw` would be
+         356 — the one place the obvious answer understates by half. */
+      "(max-width: 767px) 740px, 95vw"
+    : boardSizes;
+
   const img = (
     <picture>
       {/* One request per viewport: the phone never downloads the desktop board
@@ -103,13 +153,16 @@ const HeroImage: React.FC<HeroImageProps> = ({
       {mobileMedia && (
         <source
           media="(min-width: 768px)"
-          srcSet={media.src}
+          srcSet={srcSetFor(media.src) ?? media.src}
+          sizes={sourceSizes}
           width={large.width || undefined}
           height={large.height || undefined}
         />
       )}
       <img
         src={small.src}
+        srcSet={srcSetFor(small.src)}
+        sizes={imgSizes}
         alt={small.alt}
         width={smallDims.width || undefined}
         height={smallDims.height || undefined}

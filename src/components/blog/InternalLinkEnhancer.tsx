@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/blogData';
 import { sanitizeHtml } from '@/utils/htmlSanitizer';
+import { withResponsiveImages } from '@/utils/responsiveImage';
 
 interface InternalLinkEnhancerProps {
   content: string;
@@ -158,9 +159,21 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
   };
   
   const enhancedContent = enhanceContentWithLinks(content);
-  
+
+  /* Adds srcset/sizes to the body images, which are hand-written <img> tags
+     inside the `content` template strings in blogData.ts — 58 of them across
+     the 50 posts, every one serving a 1400-1600px original into a prose
+     column measured at 279px on a phone and never wider than 509px anywhere.
+     Done here rather than in blogData.ts on purpose: an automated edit inside
+     50 published post bodies is the exact move that produced the linker bug
+     documented at the top of this file. This one cannot reach a character of
+     body copy — it only ever inserts two attributes inside an <img> start
+     tag. Runs after the linker, which only adds <a> wrappers, and before the
+     sanitizer, whose ALLOWED_ATTR already permits both attributes. */
+  const withImages = withResponsiveImages(enhancedContent);
+
   // Sanitize HTML to prevent XSS attacks
-  const sanitizedContent = sanitizeHtml(enhancedContent);
+  const sanitizedContent = sanitizeHtml(withImages);
   
   return (
     <div 
