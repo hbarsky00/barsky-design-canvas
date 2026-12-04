@@ -42,6 +42,40 @@ const Header: React.FC = () => {
   const shouldShowHeader = !isHomePage || isScrolledPastHero;
 
   const headerRef = React.useRef<HTMLElement | null>(null);
+
+  /* `inert` while the header is hidden — WCAG 2.4.7 Focus Visible.
+
+     The class list below hides the homepage header by taking it off-screen
+     (`-translate-y-full opacity-0`), and the comment there, from 2026-11-26,
+     says that removes both the hit-testability and the "tab stops before any
+     content". It removed the first and not the second. A transform moves an
+     element visually; it does not take it out of the tab order.
+
+     Measured 2026-12-04 on the built homepage, Tab pressed from scrollY 0:
+
+       1440px  stop  1  "Skip to main content"   effOpacity 1  on screen
+               stops 2-8  Go to homepage / Case Studies / Services / Store /
+                          Blog / About / Contact Me
+                          effOpacity 0, onScreen false, scrollY stays 0
+               stop  9  "See My Work"            effOpacity 1  on screen
+        390px  stops 2-3  Go to homepage, Open navigation menu — same
+
+     Because the header is `position: fixed`, the browser cannot scroll those
+     stops into view either, so a keyboard user presses Tab seven times with
+     the focus ring nowhere on screen before reaching anything visible. This
+     is homepage-only — `/services`, `/blog` and the case studies show the
+     header from scrollY 0, which is why no route-wide sweep ever caught it.
+     Reproduced identically on production before being fixed here.
+
+     `inert` is the native answer: it removes the subtree from the tab order
+     and from hit-testing in one attribute, and lifts the moment the header
+     reveals. Set imperatively on the ref that already exists here because
+     React 18 does not type `inert` as a JSX attribute. */
+  React.useEffect(() => {
+    const el = headerRef.current;
+    if (el) el.inert = !shouldShowHeader;
+  }, [shouldShowHeader]);
+
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
     
