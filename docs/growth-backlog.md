@@ -1003,3 +1003,47 @@ Same class as item 8's seven blog images, which Hiram parked with "ok move on"
 blog images, this is a case-study figure, so it sits on a page that sells the
 work. The caption written for it describes the comparison and does not lean on
 any text inside the image. No action taken.
+
+## 34. A nude figure is live on /blog/case-study-writing, and in its share card
+
+**Found 2026-12-03 while looking for images to caption.** Hiram said "add
+captions", which sent this run through the thirteen blog covers
+`check:captions` reports as open. Opening them — rather than trusting the note
+describing them — showed the captions were never the problem.
+
+**The urgent one.** `src/assets/blog-case-study-writing.jpg` is a grid of
+mock-website screenshots, and the lower-left panel is a photorealistic **nude
+figure draped over a chair**. Confirmed by cropping and enlarging that region,
+not by glancing at a thumbnail. It is live:
+
+- top of `https://barskydesign.pro/blog/case-study-writing`, served as
+  `/assets/blog-case-study-writing-i1tyF4hv.jpg` (verified on production)
+- **and inside `public/images/og/blog-case-study-writing.png`**, which is the
+  `og:image` and `twitter:image` for that post — the OG card embeds the cover,
+  so every LinkedIn, Slack or X share of the post renders it
+
+**The wider finding.** The parked note in `docs/auto-improve-loop.md` said these
+covers were "typographic title cards" and "generic stock photos", and that a
+truthful caption could not be written for them. That description is wrong, which
+is why the decision was parked on the wrong question. Of the thirteen:
+
+- **9 have garbled AI text baked in**: "Propent"/"Procent"
+  (prompt-engineering), "Alrcing"/"dayesllond" (ai-native-interfaces),
+  "All"/"Wile"/"Nrlive" (ai-model-comparison), "REALSTING LEAUUR" (ai-trust),
+  "LOIGO" (figma-to-production), "Pangonas"/"Leacch" (visual-hierarchy), plus
+  design-systems, ai-in-design and case-study-writing. Two carry fake
+  Adobe-style "Ps"/"Ai" badges.
+- **4 are clean but generic**: finding-ux-job and prototype-weekend (stock
+  photos, the latter the hooded-figure-at-a-laptop trope), user-research-budget
+  and claude-starter (flat illustrations, purple-gradient).
+- **0 are typographic title cards.**
+
+`ai-model-comparison-cover.jpg` is the cover of the post at **GSC position
+13.9**, the closest any page is to page one.
+
+**Not acted on, and why.** `coverImage` is required on `BlogPost`, so a cover
+cannot be dropped, only swapped — and swapping blog media is a call reserved to
+Hiram ([[feedback_barskydesign_media_rules]]). What a run can execute today:
+crop the offending region out of the one image, or point that post at an
+existing asset. What it cannot: generate replacements — that route was tried and
+abandoned in item 8. Flagged rather than guessed at.

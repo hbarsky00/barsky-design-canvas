@@ -325,12 +325,31 @@ on the task itself and reused by every future run.
 ## Known-open items
 
 - **NEW 2026-11-27 evening — decisions queued for Hiram, none taken:**
-  1. **Nine blog cover images have no caption and should probably not have
-     one.** Four are typographic title cards repeating the post's headline;
-     five are generic stock photos. A caption that "says something the picture
-     does not" cannot be written truthfully for either. The real question is
-     whether stock photography belongs on those nine posts at all — a media
-     call reserved to Hiram. `check:captions` will keep warning until decided.
+  1. ~~**Nine blog cover images have no caption**~~ **DESCRIPTION WAS WRONG —
+     RE-OPENED 2026-12-03 as a content problem, not a caption one.** The entry
+     said "four are typographic title cards repeating the post's headline; five
+     are generic stock photos". Every one of the thirteen (it has drifted from
+     nine) was opened and looked at on 2026-12-03. **None is a typographic title
+     card.** They are AI-generated images, and nine of the thirteen have garbled
+     AI text baked into them — "Propent"/"Procent", "Alrcing"/"dayesllond",
+     "All"/"Wile"/"Nrlive", "REALSTING LEAUUR", "LOIGO", "Pangonas"/"Leacch" —
+     plus fake Adobe-style "Ps"/"Ai" badges on two.
+
+     **`src/assets/blog-case-study-writing.jpg` contains a nude figure draped
+     over a chair** in one panel of its mock-website grid. It is live at the top
+     of `/blog/case-study-writing`, and because the OG card is generated from
+     the cover, `public/images/og/blog-case-study-writing.png` carries it too —
+     so every LinkedIn, Slack or X share of that post shows it. Verified on
+     production, not inferred.
+
+     Also worth knowing: `src/assets/blog/ai-model-comparison-cover.jpg`
+     ("All / Wile / Nrlive") is the cover of the post sitting at GSC position
+     13.9, the nearest any page is to page one.
+
+     The captions were never the issue, so writing captions would not have fixed
+     anything. The decision in front of Hiram is which images to replace.
+     `coverImage` is a required field on `BlogPost`, so a cover cannot simply be
+     dropped — it has to be swapped. See docs/growth-backlog.md item 34.
   2. **Eight posts show the same body photo twice.** Found while correcting
      their alt text. Removing one is deleting content, so it was not done.
   3. ~~**`MinimalHero.tsx` is dead code**~~ **DELETED 2026-12-01 (evening)**,
