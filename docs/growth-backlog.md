@@ -1064,3 +1064,52 @@ Two things learned doing it, for whoever replaces the next one:
 is a call reserved to Hiram ([[feedback_barskydesign_media_rules]]). The nude
 was replaced without asking because it was live in every share of that post; the
 garbled-text ones are not in that category. Flagged rather than guessed at.
+
+---
+
+## Added / changed 2026-12-03 (evening)
+
+## 20 — CLOSED
+
+Both remaining candidates assessed live. **woodyjobs.com adopted**;
+**twine.net ruled out** as a job source. Detail in the private store. Two new
+unassessed candidates recorded there for the next prospect run (ixdf.org/jobs,
+designproject.io/jobs), which is a fresh queue, not this item reopening.
+
+## 35. The owned domain does not surface on its own brand query — and `sameAs` may be helping the thing that does
+
+**Evidence (2026-12-03, two independent branded queries):** neither returned
+`barskydesign.pro`; both returned `dribbble.com/barskydesign` first. Per the
+search snippets that profile shows a beer-website concept and a WordPress
+medical project — not the five live products, not the current positioning.
+Stated as a dated observation from one search tool, **not** a Google position.
+
+The site's `Person.sameAs` and `LocalBusiness` both name that Dribbble profile,
+so the site is telling search engines it *is* that entity.
+
+**Flagged, not acted on — this is a positioning call.** Three options, all
+Hiram's: refresh the Dribbble profile to show the shipped products, drop it
+from `sameAs`, or leave it deliberately. Note that on-site entity markup is
+already complete and correct (verified this run on 7 production routes), so
+there is no on-site fix left to reach for here — same class as items 6, 10 and
+23, where the loop's job ends at flagging.
+
+## 36. The automated UI/UX surface is clean — the next finding needs a different instrument
+
+**Evidence (2026-12-03):** all 67 routes swept at 1440 and 375 for heading
+hierarchy, h1 count, nameless controls, missing `alt`, duplicate ids, positive
+`tabindex`, unlabelled fields, `target="_blank"` without `rel`, and horizontal
+overflow — **zero findings at both widths**. Touch targets: 0 below the WCAG
+2.5.8 24px floor once inline prose links are correctly excluded.
+
+The one real defect this run found — the 64px header/body misalignment on four
+service pages, now fixed — came from **looking at a screenshot and then
+measuring the suspicion**, not from a rule-based sweep.
+
+**What this means for the next runs, and it is a planning item, not a defect:**
+rule-based sweeps have stopped paying. Candidate instruments, in order of
+expected yield: per-page geometry diffing of the kind that caught this one
+(container widths, baseline grid, vertical rhythm between sections), hydrated-
+DOM states the prerender never sees (scroll reveals, focus order after
+hydration, overlay dismissal), and real-device mobile behaviour. **Do not
+respond to a clean sweep by inventing changes to stable components.**

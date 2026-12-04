@@ -4549,3 +4549,55 @@ because step 6 of the gate, the step you actually follow, said only
 "`capture-bodies`, then `npm run build` again". Step 6 now carries the order
 and the diagnostic: **a markup change that produces a zero-line diff on
 `prerendered-bodies/` means the capture missed, not that nothing moved.**
+
+---
+
+# 2026-12-03 (evening run)
+
+## One improvement shipped, and why only one
+
+**`ServiceLongform.tsx` ran two left edges down the same page.** The header was
+in `max-w-4xl`, every section beneath it in `max-w-3xl`. Both `mx-auto`, so from
+1280px up the eyebrow, the H1, the subtitle, the chips and the primary CTA all
+sat **64.0px left** of the rest of the page, on all four `/services/*` detail
+pages. The reader's left rag steps right once, permanently, immediately after
+the call to action.
+
+| | before | after |
+|---|---|---|
+| h1 left @1440 | 296px | 360px |
+| h2 left @1440 | 360px | 360px |
+| **Δ @1440** | **64.0px** | **0.0px** |
+| **Δ @1280** | **64.0px** | **0.0px** |
+| Δ @768 | 0.0px | 0.0px |
+
+Measured on production with Playwright before the change and again after the
+deploy. **Narrowed the header rather than widening the body** — widening the
+body would have pushed prose past the 53ch measure the site standardised on in
+backlog item 16. Commit `63f06f74`, live and re-measured at 1440, 1280 and 768.
+
+**Why it survived every previous pass:** at ≤768 both containers clamp to the
+viewport and Δ is 0. The drift exists only on desktop, and the mobile passes
+are the ones this loop runs most.
+
+## The run's larger finding: the automated surface is clean, and one checker lied
+
+A full Playwright sweep of **all 67 routes at 1440 and 375** — headings, h1
+count, level skips, nameless interactive controls, missing `alt`, duplicate
+ids, positive `tabindex`, unlabelled form fields, `target="_blank"` without
+`rel`, horizontal overflow — returned **zero findings at both widths**. That is
+the result of the last three weeks of runs, and it is why this run shipped one
+measured improvement instead of ten invented ones.
+
+**The one apparent finding was my own checker being wrong, and it is worth
+writing down.** A naive touch-target check reported **46 of 67 routes** failing
+a 44px minimum. Re-run excluding inline links in prose — which WCAG 2.5.8
+exempts — it fell to **4 routes**, all of them inline links 25–32px tall inside
+a heading or a div rather than a `<p>`. Against the actual 2.5.8 AA floor of
+24px: **0 routes**. 46 → 4 → 0.
+
+Had the first number been reported, this run would have "fixed" 46 routes of
+non-defects and changed the site's link styling for nothing. **A checker's
+first number is a hypothesis.** Same class as the `tsc --noEmit` no-op and the
+caption gate that was never in `package.json`: prove the checker before
+trusting what it says about the code.

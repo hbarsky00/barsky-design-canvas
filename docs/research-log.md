@@ -1453,3 +1453,52 @@ Analytics. No GA4 Data API or Search Console credentials readable by a
 scheduled run. Every finding above is a deterministic check against the repo,
 the built output, the live site, or a dated source URL. **No before-and-after
 measurement of anything exists in this run and none is claimed.**
+
+---
+
+# 2026-12-03 (evening run)
+
+## The run opened blocked, and that is the first thing to record
+
+Session `local_6141c441` ("barskydesign.pro") was **live and working in this
+repository** when this run started at 20:51 ET — it had pushed `22d1fccd` five
+minutes earlier, at 20:46:49, and went on pushing until 20:59. Playbook §32 is
+explicit: never run while another agent is actively modifying the repository.
+
+**All repository writes were held for the first ~25 minutes** and the run spent
+them on work that touches nothing: production fetches, Playwright sweeps against
+the live site, desk research, and the private prospect store outside the repo.
+The other session went idle at 20:59:54; `git fetch` then showed it had advanced
+`main` to `87635daa`. Only then did this run edit anything.
+
+It also left `src/data/imageDimensions.json` modified in the working tree. That
+file was **deliberately not staged** — see [[feedback_agent_lanes_no_catchall_add]];
+a catch-all stage has twice committed another agent's work here. Staging was by
+explicit path.
+
+**Consequence for the day's deployment:** the morning run's batch was already on
+`origin` before this run began, pushed by that interactive session rather than by
+the morning scheduled run, which had reported holding it locally. Today
+therefore had two pushes, not one — the first not this loop's.
+
+## Sources read live, with dates
+
+- `https://uiuxjobsboard.com/design-jobs/freelance` — read 2026-12-03, 28
+  non-expired listings parsed.
+- `https://www.woodyjobs.com/freelance-contract` — read 2026-12-03, adopted as
+  the second prospect source. Closes the open half of growth-backlog item 20.
+- `https://www.woodyjobs.com/design/212821-...-petroapp` and
+  `.../211178-...-7learnings` — both read in full, quoted not paraphrased.
+- `https://petroapp.com` — HTTP 200, 2026-12-03, company identity confirmed
+  against the listing.
+- `https://www.twine.net/find/jobs` 307, `/find/jobs/design` 404 — **not usable
+  as a job source**, recorded so item 20's third candidate is not retried.
+
+## Unavailable, stated as unavailable
+
+Analytics, unchanged. No GA4 Data API or Search Console credentials readable by
+a scheduled run. Every finding in this run is a deterministic measurement
+against production, or a dated source URL. **No before-and-after traffic or
+conversion measurement exists here and none is claimed.** The one
+before-and-after in this run is a *geometry* measurement — pixel offsets on
+production — not a growth result.

@@ -1491,3 +1491,82 @@ GA4 (`G-VYKW0Y9K0T`) is installed and Search Console is verified, and this loop
 can read neither — no Data API credentials, no Search Console API access. Every
 item above is a change shipped or a fact verified, never a result measured.
 See `docs/growth-metrics.md`.
+
+---
+
+# 2026-12-03 (evening run) — 4 growth initiatives, 1 qualified prospect
+
+## 1. The brand SERP: the owned domain is absent from its own name query
+
+**Two independent branded queries, run 2026-12-03.** Neither returned
+`barskydesign.pro` anywhere in the result set:
+
+- `"Hiram Barsky" product designer` → top result `dribbble.com/barskydesign`.
+- `Barsky Design product designer portfolio barskydesign.pro` → again Dribbble;
+  the search tool reported it "couldn't find barskydesign.pro" at all.
+
+**Stated honestly: this is one search tool's result set on one day, not a
+Google ranking, and it is not a position number.** It is recorded as a dated
+observation, which is the only form of search evidence this loop can produce.
+
+**What makes it worth recording anyway:** the result that *does* rank is, per
+the search snippets, a profile showing a beer-purchase website concept and a
+WordPress medical site — work that predates and contradicts the settled
+positioning ("I design and develop SaaS, web apps, mobile apps and internal
+tools"). The five live products are not on it. The owned domain is where the
+current argument lives, and it is the one not surfacing.
+
+I could not verify the Dribbble profile's contents by fetching it — the page
+returns only navigation chrome to a non-JS client — so **its contents are
+reported as search-snippet evidence, not as something read directly.**
+
+## 2. On-site entity hardening is finished — the remaining lever is off-site
+
+Audited production structured data directly rather than from notes. The Person
+entity is **complete and correct on every page sampled** (7 routes): `@id`,
+name, `url`, `jobTitle`, a description carrying the positioning verbatim,
+nine `knowsAbout` entries, `hasOccupation` with an O*NET code
+(15-1255.00), `address`, `worksFor` resolving to `#organization`, and
+`sameAs` → LinkedIn, GitHub, Dribbble. `LocalBusiness` carries `founder`
+pointing at it, four `makesOffer` Services, geo, and `hasMap`.
+
+**I twice guessed this was broken and was twice wrong** — first that no Person
+entity existed, then that its `@id` was a dangling reference. Both checks
+disproved it. Writing that down because the next run should not re-audit this:
+**on-site entity work is done.** Combined with finding 1, the conclusion is
+that the entity problem is now entirely off-site — which is where
+[[project_barskydesign_findability]] already said the remaining ground was.
+
+**One decision for Hiram, flagged not acted on:** the site's own `sameAs`
+tells search engines the Dribbble profile *is* this entity. If that profile
+represents the work poorly, `sameAs` is actively lending it authority. Three
+options — update the profile, drop it from `sameAs`, or leave it. Changing what
+the business claims as itself is a positioning decision, not a scheduled run's.
+
+## 3. Market evidence for the positioning, from live listings
+
+Not a hypothesis this time — live postings read 2026-12-03 asking for exactly
+the "designer who ships the code" shape, including an **"AI-Fluent" design
+systems consultant** role and a "Freelance Design Engineer" role on ixdf.org,
+and a $60–100/hr band quoted in one of them for design-system work requiring
+React or Figma-variables implementation. This is the third and fourth
+independent signal behind closed backlog item 2; recorded as market evidence,
+**not** as demand data, and no rate claim goes on the site.
+
+## 4. Prospect sources: item 20 closed, with a replacement and a dead end
+
+`woodyjobs.com/freelance-contract` adopted as the second source — it states
+per-listing whether a role is open-and-verified or closed-on-a-date, which is
+precisely the failure mode that burned the 2026-12-01 run. `twine.net` ruled
+out as a job source (307/404; its indexed pages are hire-a-freelancer
+directories). Detail and the overlap caveat are in the private store.
+
+**Prospects: 1 qualified (PetroApp, 91/100), not 5.** Both boards read in full;
+after dedupe against P1–P16 and after removing hybrid-onsite roles and
+wrong-discipline roles, one remained. Outreach draft prepared, **nothing sent**.
+
+## Nothing here is a growth result
+
+Four initiatives, all research and measurement; none of them changed a file.
+The only shipped change this run is the UI/UX one. No traffic, ranking or
+conversion effect is claimed, and none is measurable from here.
