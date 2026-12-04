@@ -1828,3 +1828,51 @@ for it — nothing reaches the site without passing — but it does mean the aut
 of a new phrase rule finds out from a failed build rather than from the editor.
 
 Related: `docs/design-log.md` 2026-12-04 evening, §3.
+
+## 56. Eleven SEO descriptions are the post's excerpt verbatim — including the page that is 46% of the search footprint
+
+`getBlogSEO()`'s override map exists so a post can have a description written
+for the SERP rather than for the top of the page. **For 11 of 49 posts the
+description is byte-identical to the `excerpt` field in `blogData.ts`**, so the
+override is doing no work on those.
+
+That is mostly harmless — until it lands on the one page Google has elected.
+`designing-ai-native-interfaces` draws **462 impressions, 46% of the whole
+site's search footprint**, across twelve queries Google assigned it unprompted:
+"ai interface design" (58), "ai interfaces" (36), "ai-native ui" (15), "ai
+native ui" (14), "beautiful ui for ai native interfaces" (11), "ai native
+interface" (9), "ai-native design" (9) and five more. Its description was
+
+> The chat bubble is the iframe of the AI era — useful, lazy, and rarely the
+> right answer.
+
+which is a good first line of a post and a poor search result: it names none of
+what the page contains and none of the language anyone is searching. 462
+impressions, 0 clicks on any named query.
+
+**Changed 2026-12-04, this page only:**
+
+> AI interface design past the chat panel: inline over modal, generative
+> surfaces, confidence as a visible element, and where to put the approval gate.
+
+149 characters, against a median of 148 across the 49 overrides. Every clause
+maps to a real `<h2>` in the post — "Inline over modal", "Generative surfaces",
+"Confidence as a first-class element", "Put the gate where the cost is" — so it
+describes the page rather than selling it, and it carries no count, because
+counting the sections would have meant inventing a number ("seven patterns"
+is not a claim the page supports: two of those headings are a counter-case and
+a tradeoff, not patterns).
+
+**Deliberately not a batch.** The other ten excerpt-as-description posts are
+left alone. This one has query data behind it; they have none, and rewriting ten
+descriptions on the strength of one page's evidence is the move that produces a
+site-wide edit nobody asked for. If a future run wants to take another, the
+entry condition is the same: GSC shows real impressions on queries the current
+description does not speak to.
+
+**Measurement, honestly bounded.** A description cannot move a ranking — this
+page is at average position **51.7**, and nothing at position 51 gets clicked
+whatever it says. The instrument is CTR on those twelve queries, and the test is
+only meaningful if position improves first. So: re-read in 30 days, report
+position first and CTR second, and if position has not moved, say that the
+description change is untested rather than that it did not work.

@@ -5353,3 +5353,37 @@ and the homepage, which uses its own hand-picked three, does not move.
 Its queries — "ai interface design", "ai-native ui", "beautiful ui for ai native
 interfaces" — are asked by someone building an interface, not buying one. Volume
 is not the test for that list; who is asking is.
+
+### 5. Then I moved it again, because the reason I appended it was not a reason
+
+I put `what-is-an-ai-first-product-designer` at the end of `BUILDER_SLUGS` and
+wrote a comment justifying "appended, not inserted" on the grounds that it
+leaves the homepage untouched. Then I checked `BlogPreview` properly: it uses
+its own hand-picked `HOMEPAGE_PICKS` and only tops up from `builderPosts` when
+one of those picks has gone missing. **Position inside the list reaches `/blog`
+and nothing else.** Inserting would have left the homepage untouched too. The
+justification was true and irrelevant — caution dressed up as a reason.
+
+With no side effect to weigh, the ordering question is just the list's own
+stated rule: strongest buyer-recognition first. And this is the only entry on
+it with *measured* buyer recognition — position 9.4 for "ai product designer" —
+rather than an editorial read.
+
+Measured the live grid before moving it, at 1440 and at 573:
+
+```
+1440: cols 341/341/341, rows [3,3,3,3,3,3,1], last card 341px, left-aligned
+ 573: single column, 19 cards, 31 craft items
+```
+
+So 19 cards is six full rows plus one trailing card either way; the geometry is
+not the question, only which post trails. It was the page Google ranks, dead
+last, alone, seven rows down.
+
+Now at **position 3**, not 1. `one-person-or-a-team` keeps the top: it has the
+deepest measured engagement of any post on the site (344.9s). Position 3 also
+fixes something `BlogPreview`'s own header complains about for the homepage and
+which applied just as much to `/blog`'s first visible row — "that track opens
+with both Excel pieces", so two of the three cards above the fold were about the
+same competitor. The companion Excel piece moves to 4, and
+`a-passing-check-is-a-claim` becomes the trailing card.

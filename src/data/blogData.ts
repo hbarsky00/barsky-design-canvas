@@ -2945,6 +2945,37 @@ export const blogPosts: BlogPost[] = [...postsInFileOrder].sort(
 export const BUILDER_SLUGS = [
   "one-person-or-a-team",
   "why-enterprise-tools-lose-to-excel",
+  /* Moved here from the end of this list later the same day, 2026-12-04, once
+     measuring showed the two reasons it was appended were not reasons.
+
+     It went on the list at all because Search Console ranks it at position
+     **9.4** for "ai product designer" (21 impressions), plus "ai first
+     designer" (7) and "ai first design" (5) — hiring queries — and because its
+     own closing section is titled "Do you actually need one?" and ends "you
+     need someone who designs the AI part". On the practice track it rendered
+     no `WorkWithMe` block, so that sentence was addressed to a buyer with
+     nothing to click.
+
+     It was appended rather than inserted out of caution about side effects.
+     There are none: `BlogPreview` uses its own hand-picked HOMEPAGE_PICKS and
+     only tops up from `builderPosts` when a pick has gone missing, so position
+     inside this list reaches `/blog` and nothing else. With that known, the
+     ordering question is just the list's own stated rule — strongest
+     buyer-recognition first — and this is the only entry here with measured
+     evidence of buyer recognition rather than an editorial read.
+
+     Position 3, not 1: `one-person-or-a-team` holds the top and has the
+     deepest measured engagement of any post on the site (344.9s). Position 3
+     also fixes something `BlogPreview`'s own header complains about for the
+     homepage and which applied just as much to `/blog`'s first visible row —
+     "that track opens with both Excel pieces", so two of the three cards above
+     the fold were about the same competitor. Now they are not.
+
+     The grid geometry does not change — 19 cards is 6 rows of 3 and one
+     trailing card either way, measured at 1440 with every card 341px and
+     nothing stretched. Only which post trails does, and it is now
+     `a-passing-check-is-a-claim` rather than the page Google ranks. */
+  "what-is-an-ai-first-product-designer",
   "you-dont-replace-excel-by-being-better",
   "demo-works-shipping-is-different",
   "design-for-the-approval-gates",
@@ -2961,28 +2992,6 @@ export const BUILDER_SLUGS = [
   "scope-discipline-when-building-is-cheap",
   "designing-ai-first-products-that-ship",
   "a-passing-check-is-a-claim",
-  /* Added 2026-12-04 from Search Console, not from a re-read of the prose.
-     This post was on the practice track, so it rendered no `WorkWithMe`
-     block — and it is the one page on this site Google ranks well: position
-     9.4 for "ai product designer" (21 impressions), plus "ai first designer"
-     (7) and "ai first design" (5). Those are hiring queries. Its own last
-     section is titled "Do you actually need one?" and closes with "you need
-     someone who designs the AI part" — written to a buyer deciding, and
-     offering them nothing to click. The classification was wrong, not
-     borderline.
-
-     `designing-ai-native-interfaces` is deliberately NOT added with it,
-     although it is the bigger page by far (462 impressions, 46% of the whole
-     site's search footprint). Its queries are craft queries — "ai interface
-     design", "ai-native ui", "beautiful ui for ai native interfaces" — asked
-     by someone building the interface, not buying one. Traffic volume is not
-     the test for this list; who is asking is. Keeping the bigger page out is
-     what makes this edit a judgement rather than a grab.
-
-     Appended, not inserted: `BlogPreview` uses its own hand-picked
-     HOMEPAGE_PICKS and only tops up from `builderPosts` when a pick has gone
-     missing, so position 19 changes /blog and nothing on the homepage. */
-  "what-is-an-ai-first-product-designer",
 ] as const;
 
 // Deliberately NOT in the list above, after a second read:
