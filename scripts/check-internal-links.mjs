@@ -61,6 +61,49 @@ const missing = new Map();
 const viaRedirect = new Map();
 const badFragment = new Map();
 
+/**
+ * Nothing may be linked from inside the end-of-post conversion block.
+ *
+ * `WorkWithMe` authors exactly two links — "Tell me about the project"
+ * (/contact) and "See how I work" (/services) — and it renders
+ * `<aside class="not-prose ...">` INSIDE the post's `div.prose`. `not-prose`
+ * strips the typography, not the containment, so the CTA paragraph is part of
+ * the string `InternalLinkEnhancer` runs its phrase rules over.
+ *
+ * Measured 2026-12-04: zero linker links land in there today, but that is
+ * luck, not design. The CTA says "I design and develop SaaS, web apps, mobile
+ * apps and internal tools" — one rule whose phrase happens to be "internal
+ * tools" or "design system" or "mobile apps" would put a competing link beside
+ * the only ask on the page, on every buyer-facing post at once, and no
+ * existing gate would see it. This is the same shape as the linker bug that
+ * rewrote 30 live posts' sentences before anything checked.
+ *
+ * If the block legitimately gains a third link, add its href here.
+ */
+const CTA_ALLOWED_HREFS = new Set(["/contact", "/services"]);
+const ctaIntruders = new Map();
+let ctaBlocksSeen = 0;
+
+const checkCtaBlock = (html, from) => {
+  let at = html.indexOf('aria-labelledby="work-with-me"');
+  while (at !== -1) {
+    const open = html.lastIndexOf("<aside", at);
+    const close = html.indexOf("</aside>", at);
+    if (open !== -1 && close !== -1) {
+      ctaBlocksSeen++;
+      const block = html.slice(open, close);
+      for (const m of block.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+        const href = m[1].split("#")[0].split("?")[0];
+        if (CTA_ALLOWED_HREFS.has(href.replace(/\/$/, "") || "/")) continue;
+        const key = `${from || "/"} -> ${m[1]}`;
+        if (!ctaIntruders.has(key)) ctaIntruders.set(key, 0);
+        ctaIntruders.set(key, ctaIntruders.get(key) + 1);
+      }
+    }
+    at = html.indexOf('aria-labelledby="work-with-me"', at + 1);
+  }
+};
+
 /** id="..." / name="..." present in a built page, indexed on first need. */
 const idCache = new Map();
 const idsOf = (pagePath) => {
@@ -83,6 +126,7 @@ const walkPages = (dir) => {
     if (e.name !== "index.html") continue;
     const html = readFileSync(p, "utf8");
     const from = "/" + p.replace(/^dist\/?/, "").replace(/index\.html$/, "").replace(/\/$/, "");
+    checkCtaBlock(html, from);
     for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       let href = m[1];
       if (IGNORE.test(href)) continue;
@@ -138,6 +182,19 @@ if (badFragment.size) {
   console.error("\nEither add the id to the target page, or point the href at one that exists.");
 }
 
+if (ctaIntruders.size) {
+  console.error(
+    `\n❌ links injected into the end-of-post conversion block (${ctaIntruders.size}):`
+  );
+  for (const [key] of ctaIntruders) console.error(`  ✗ ${key}`);
+  console.error(
+    "\nThat aside is the only ask on a buyer-facing post. Either stop the\n" +
+    "phrase rule in src/components/blog/InternalLinkEnhancer.tsx from matching\n" +
+    "the CTA's own words, or — if the block really did gain a link — add its\n" +
+    "href to CTA_ALLOWED_HREFS in this file."
+  );
+}
+
 if (missing.size) {
   console.error(`\n❌ internal links to pages that do not exist (${missing.size}):`);
   report("✗", missing);
@@ -145,8 +202,9 @@ if (missing.size) {
   process.exit(1);
 }
 
-if (badFragment.size) process.exit(1);
+if (badFragment.size || ctaIntruders.size) process.exit(1);
 
 console.log(
-  `\u{1f517} internal links: ${pages.size} pages, no dead links, no dead anchors.`
+  `\u{1f517} internal links: ${pages.size} pages, no dead links, no dead anchors; ` +
+  `${ctaBlocksSeen} conversion blocks carry only their own two links.`
 );

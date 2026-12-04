@@ -1799,10 +1799,32 @@ none of the 12 existing rules' phrases hit that paragraph. But that is luck, not
 design, and the next rule added could steal a click from "Tell me about the
 project" on every buyer-facing post at once.
 
-**Cheap guard worth adding:** the postbuild gates already walk every prerendered
-body. One more assertion — no `rel="internal"` anchor inside the
-`aria-labelledby="work-with-me"` aside — would make that impossible to ship
-silently. Not done tonight because the linker changes were already in flight and
-a gate written in the same pass as the code it guards proves nothing.
+**Guard added, and proven to fail (2026-12-04).** `scripts/check-internal-links.mjs`
+now slices every `aria-labelledby="work-with-me"` aside out of the built HTML
+and allows exactly two hrefs inside it, `/contact` and `/services`. Anything
+else names the page and the href and exits 1, which stops the postbuild chain
+(the gate is third in `package.json`'s `postbuild`, verified by grep rather than
+assumed — a gate that is not in that string never runs).
+
+Checked the way a checker has to be checked: injected one anchor into the CTA
+paragraph of `dist/blog/one-person-or-a-team/index.html`, in exactly the shape
+the linker emits, and the gate reported
+
+```
+❌ links injected into the end-of-post conversion block (1):
+  ✗ /blog/one-person-or-a-team -> /project/business-management
+EXIT=1
+```
+
+then passed again once the file was restored. It also deliberately checks *any*
+anchor rather than only `rel="internal"`, so a hand-authored link in that block
+is caught too, and its pass line prints the block count — **19**, which matches
+`BUILDER_SLUGS` exactly and is a free cross-check that the CTA is rendering
+where it should.
+
+Remaining gap, named rather than fixed: the gate sees only the built output, so
+it catches the mistake at build time, not at edit time. That is the right place
+for it — nothing reaches the site without passing — but it does mean the author
+of a new phrase rule finds out from a failed build rather than from the editor.
 
 Related: `docs/design-log.md` 2026-12-04 evening, §3.
