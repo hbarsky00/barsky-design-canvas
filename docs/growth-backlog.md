@@ -1547,3 +1547,26 @@ not deleted here because deleting media is Hiram's call and nothing is broken.
   and the Dribbble `sameAs`. All positioning calls where the loop's job ends
   at flagging.
 - **The three clean-but-generic covers.**
+
+## 34 — fully closed. All twelve covers replaced
+
+Hiram asked for the three clean-but-generic ones as well, so the whole set of
+twelve is now typographic and drawn from the posts: claude-starter,
+user-research-budget and finding-ux-job joined the nine garbled ones.
+
+They were held back in the first pass on a rule, and the rule still stands for
+the next time — **generic is taste, gibberish is a defect, and a media swap
+with no defect behind it is his call, not the loop's.** He made the call; the
+rule was not wrong for having waited.
+
+`blog-finding-ux-job.jpg` was 1024x576, the smallest source of the twelve, so
+it also stops being the one cover upscaled into its slot
+([[feedback_never_upscale_images]]).
+
+**And it produced a rule worth more than the covers.** The three captions
+written for those images an hour earlier described the OLD art — "the artefact
+in his hands", "two people and a laptop each". Replacing the images made all
+three false, silently, with `check:captions` still green: that checker counts
+captions, it cannot read one. **A caption is coupled to its image. Swap art,
+re-read the caption under it.** No gate catches this, and the failure mode is
+three confident descriptions of pictures that are not there.
