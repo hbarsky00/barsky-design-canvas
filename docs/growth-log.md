@@ -1915,3 +1915,47 @@ phrase that looked like a strong anchor — "internal tools", 18 posts — is th
 linking it would have put a case-study link inside the conversion CTA on 18
 pages. The only honest anchors live in one post, which is not worth teaching the
 linker to carry non-blog hrefs for.
+
+## G16 — 2026-12-04, early afternoon. The strongest off-site signal points at a dead domain
+
+Validated the structured data across all 68 built pages first: **0 invalid
+JSON-LD blobs, 0 pages without any** — 68 × LocalBusiness / WebSite / WebPage /
+Person / Organization, 55 BreadcrumbList, 50 BlogPosting, 7 Service, 5 Article.
+Nothing broken on-site.
+
+Then followed the one claim in there that points off-site. The `LocalBusiness`
+node's `hasMap` names a Google Business Profile
+(`cid=2899520852231886467`). Opened it:
+
+- **name: "Website designer"** — a category string, not "Barsky Design"
+- **website: `http://barsky.design/`** — the domain retired 2026-11-12
+- phone and hours match the site's schema exactly, and the listing's cover photo
+  reads "Barsky Design — PRODUCT & AI DESIGN"
+
+So it is certainly his, and Google indexes the name field rather than the
+picture. The verified Business Profile — the strongest entity signal a
+one-person practice has — carries neither his name nor his live URL, and sends
+everyone to a 301.
+
+**Both are dashboard fields and neither is in this repo.** business.google.com →
+Edit profile → Business name (`Barsky Design`) and Website
+(`https://barskydesign.pro/`). A verified-listing name change goes to review for
+a few days. Full detail, including place id, in `docs/growth-backlog.md` item 58.
+
+**What was deliberately NOT done in the repo.** `SAME_AS` in
+`structuredDataUtils.ts` is missing the Business Profile, and the obvious move
+is to add it with a footer link, the way Dribbble was added on 2026-12-02.
+Claiming `sameAs` on a listing called "Website designer" that points at
+`barsky.design` would publish the wrong name into the entity graph and link the
+retired domain from the live one. That change is correct only after the two
+fields are fixed and the listing re-checked.
+
+**Also closed, so nobody re-opens them.** The case studies — the deepest
+engagement on the site at 592s / 491s / 385s / 296s — already end with an
+inline `data-netlify` contact form ("Tell me what you're working on and where
+it's stuck. Short messages are fine."), not just a link. And
+`what-is-an-ai-first-product-designer` has a purpose-written 151-character
+description, not an excerpt copy, so there is nothing to improve there; its
+0 clicks on 21 impressions at position 9.4 is **expected** at a ~1.5% CTR
+(0.3 clicks), not a signal, and changing its title on that basis would be
+acting on noise.

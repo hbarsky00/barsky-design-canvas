@@ -1918,3 +1918,51 @@ heaviest asset to save perhaps 300ms on a slow connection, and moving a priority
 hint between two images both discovered in the initial HTML, is optimising a
 metric that is already green. Entry condition for revisiting: field LCP (CrUX,
 not this lab reading) above 2.5s on mobile.
+
+## 58. The Google Business Profile is named "Website designer" and still points at the retired domain — HIS to fix, two fields
+
+The site's `LocalBusiness` node on all 68 pages carries
+`hasMap: https://maps.google.com/maps?cid=2899520852231886467`. Opened it
+2026-12-04 and read the listing:
+
+| field | what the listing says | what the site says |
+|---|---|---|
+| **name** | **"Website designer"** | `name: "Barsky Design"` |
+| **website** | **`http://barsky.design/`** | `url: "https://barskydesign.pro/"` |
+| phone | (201) 668-4754 | `+1-201-668-4754` ✓ |
+| hours | Open · closes 5 PM | `Mo-Fr 09:00-17:00` ✓ |
+
+It is unmistakably his — the phone matches and the cover photo reads **"Barsky
+Design — PRODUCT & AI DESIGN"**. But Google indexes the *name field*, not the
+picture, and that field is a generic category string. Place id
+`0x619f053204327e75:0x283d2ada501e9683` / `/g/11xg67n32h`.
+
+**Why this is worth more than anything in this repo right now.** A verified
+Business Profile is the strongest entity signal a one-person practice has, and
+this one:
+
+1. **does not carry his name or his brand**, so nothing ties it to "Hiram
+   Barsky" or "Barsky Design" for an engine resolving the entity — the exact
+   split `project_barskydesign_findability` was opened for; and
+2. **sends every visitor and every crawler to `barsky.design`**, the domain
+   retired on 2026-11-12, over plain HTTP. It 301s, so a human lands in the
+   right place and the association is probably still passed — but the canonical
+   public record of the business advertises a dead domain.
+
+**Both are dashboard fields; neither can be changed from this repo.**
+business.google.com → the listing → *Edit profile*:
+- **Business name** → `Barsky Design` (or `Hiram Barsky — Barsky Design`).
+  Google rejects keyword stuffing, so the real brand, not a category phrase.
+- **Website** → `https://barskydesign.pro/` (https, no trailing path).
+
+A name change on a verified listing usually goes into review for a few days.
+
+**Repo-side follow-up, deliberately conditional.** `SAME_AS` in
+`src/utils/seo/structuredDataUtils.ts` does not list the Business Profile, and
+the file's own rule is that only profiles the site itself links may appear
+there — so it would need a footer link too, the way Dribbble was added on
+2026-12-02. **Do not do it yet.** Claiming `sameAs` on a listing named "Website
+designer" whose website field points away from this site would propagate the
+wrong name into the entity graph and link the dead domain from the live one.
+Add the footer link and the `sameAs` entry *after* the two dashboard fields are
+corrected, and verify the listing again first.
