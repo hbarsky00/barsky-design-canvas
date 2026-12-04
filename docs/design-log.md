@@ -4601,3 +4601,88 @@ non-defects and changed the site's link styling for nothing. **A checker's
 first number is a hypothesis.** Same class as the `tsc --noEmit` no-op and the
 caption gate that was never in `package.json`: prove the checker before
 trusting what it says about the code.
+
+---
+
+# 2026-12-03, second evening firing — the fix that was reported closed
+
+The 21:00 ET slot ran 20:51–21:31 and pushed. The scheduler fired again at
+21:32, one minute after that run finished — the overlap failure mode, not a new
+slot. **No second batch of ten was invented for it.** It was spent re-checking
+the thing the previous run had just declared closed, which turned out to be the
+right use of an accidental run.
+
+## The nude cover was never actually taken down
+
+`932dff18` replaced `src/assets/blog-case-study-writing.jpg` and regenerated
+the OG card, and backlog item 34's urgent half was closed on that. The same
+image also existed as `public/blog-case-study-writing.jpg`. `public/` is copied
+to the deploy root verbatim, and that copy was never touched:
+
+```
+GET https://barskydesign.pro/blog-case-study-writing.jpg
+200, 54593 bytes, 1024x576, md5 5ee1756f5d14ee680bd6761b917c385b
+```
+
+byte-identical to `git show 932dff18^:src/assets/blog-case-study-writing.jpg`.
+It served for the rest of the day, at a public URL, after being reported gone.
+
+**Found by measuring, not by reading the note.** The entry point was a single
+uncommitted line in the working tree — `imageDimensions.json`, one key,
+`[1024,576] → [1400,788]`. Asking why a dimension table still described a
+retired file is what led to the retired file still being on disk.
+
+## The fix was the class, not the file
+
+Eight `public/blog-*.jpg` covers are Lovable-era leftovers. `blogData.ts`
+imports covers from `@/assets`, so none of the eight has a root-path reference
+in `src/`, `public/`, `index.html` or `prerendered-bodies/`. **Four of the five
+that shared a basename with `src/assets` had already diverged from it** — the
+nude was the one that mattered, not the only one that had gone stale. All eight
+deleted: 552K out of every deploy and no second copy left to go stale behind a
+future replacement.
+
+**The `/blog-*.jpg` strings in `dist/` are not references.** They are
+`"@asset/blog-….jpg"` keys inside the bundled `imageDimensions` table, and a
+regex for `/blog-x.jpg` matches them as substrings. Six apparent callers, zero
+real ones. Match the whole key, not a suffix of it.
+
+## A stale dimension is not only a layout shift
+
+`MaximizableImage` resolves width from `imgDims` and applies it as a ceiling:
+
+```
+src/components/project/MaximizableImage.tsx:213
+...(resolvedWidth ? { maxWidth: resolvedWidth, marginInline: 'auto' } : {})
+```
+
+So a table that *understates* a source holds the figure below the rail it was
+sized for — the mirror image of the never-upscale rule, and a second reason the
+table has to track the file.
+
+## The recapture that was not needed, and how that was established
+
+`prerendered-bodies/blog__case-study-writing.html` (captured 21:10) already
+carried `width="1400" height="788"`, identical to the fresh build. The capture
+runs against the regenerated on-disk table, so the markup had been right since
+the replacement; only the committed source disagreed. **Checked the artifact
+instead of running `capture-bodies` on the assumption it was stale.**
+
+## Gate added, and proven to fail first
+
+`scripts/check-duplicate-assets.mjs`, in `prebuild` — a source condition, so it
+fails before the duplicate is copied into `dist`. Proven both directions before
+wiring:
+
+- restored `public/blog-case-study-writing.jpg` from `8de00688^` → **exit 1**,
+  names the pair
+- removed it → **exit 0**, `41 bundled assets, no public/ duplicate`
+
+Enforceable at zero: a recursive sweep of `public/` (644 files) against
+`src/assets` (41) finds no remaining pair, so it starts green.
+
+## The lesson, in one line
+
+Today's loop doc already said *a cached description of a thing is not the
+thing*. This run says the narrower version: **a commit that replaces a file is
+not proof the old file is gone.** `curl` the URL.

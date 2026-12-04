@@ -709,3 +709,34 @@ on the task itself and reused by every future run.
   before anything was pushed. **Either `git rm --cached` + commit immediately,
   or verify `git status` is clean of unrelated staged paths before each
   commit.**
+
+- **A commit that replaces a file is not proof the old file is gone.** The nude
+  cover was replaced in `src/assets` and the OG card regenerated, and item 34's
+  urgent half was closed on that. `public/blog-case-study-writing.jpg` — copied
+  verbatim to the deploy root, imported by nothing — kept serving the retired
+  image at a public URL with a 200 for the rest of the day. Found by asking why
+  one uncommitted line in `imageDimensions.json` still described a file that
+  had been replaced. **`curl` the URL you claim is gone**, and when a file
+  exists in two places, fix the class: four of the five `public/`↔`src/assets`
+  pairs had already diverged. Gated now in `prebuild`
+  (`check-duplicate-assets.mjs`), proven to exit 1 on the restored condition
+  before it was wired.
+
+- **`"@asset/foo.jpg"` contains `/foo.jpg`.** A sweep for root-path references
+  to the eight orphaned covers reported six live callers in `dist/`. All six
+  were keys in the bundled `imageDimensions` table, matched as substrings.
+  Anchor the pattern or match the whole key — a suffix match on a path invents
+  callers, which is the argument that nearly kept a nude image live.
+
+- **Check the captured artifact before re-capturing it.** A markup change
+  normally means `capture-bodies`. The dimension fix did change an `<img>`'s
+  width/height, but `prerendered-bodies/blog__case-study-writing.html` already
+  carried `width="1400" height="788"` — capture runs against the regenerated
+  on-disk table, so only the *committed* source had been wrong. One `grep` of
+  the artifact replaced a full re-capture and re-build.
+
+- **An extra firing is not an extra batch.** The 21:00 slot ran 20:51–21:31 and
+  pushed; the scheduler fired again at 21:32. Spending that run re-verifying
+  the previous run's closure claim found a live nude image. Spending it
+  inventing ten more fixes would have found nothing. **When a run starts and the
+  day's work is already shipped, audit the claim, do not top up the count.**

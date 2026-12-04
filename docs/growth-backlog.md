@@ -1113,3 +1113,72 @@ expected yield: per-page geometry diffing of the kind that caught this one
 DOM states the prerender never sees (scroll reveals, focus order after
 hydration, overlay dismissal), and real-device mobile behaviour. **Do not
 respond to a clean sweep by inventing changes to stable components.**
+
+---
+
+## Added / changed 2026-12-03 (second evening firing)
+
+## 34 — REOPENED AND NOW ACTUALLY CLOSED
+
+The urgent half was closed on `932dff18`, which replaced
+`src/assets/blog-case-study-writing.jpg` and regenerated the OG card. It missed
+`public/blog-case-study-writing.jpg`, copied verbatim to the deploy root and
+byte-identical to the retired file. Verified still serving tonight: **200,
+54593 bytes, 1024x576, md5 `5ee1756f5d14ee680bd6761b917c385b`** — the nude, at
+a public URL, hours after being reported gone.
+
+Closed properly in `8de00688` by deleting the whole class: all eight orphaned
+`public/blog-*.jpg` covers, none of them referenced by any root path, four of
+the five that shadowed a bundled asset already divergent from it. Gated in
+`28c77922`. **Production re-verified after deploy** — see the execution report.
+
+The twelve remaining garbled-text covers are untouched and still Hiram's call.
+This reopening was about one file surviving its own replacement, not about the
+media decision.
+
+## 37. `check-content-dates.mjs` is in no npm script, and cannot fail
+
+**Confirmed 2026-12-03.** `grep -rn check-content-dates package.json scripts/
+.github/ netlify.toml` returns one hit: the usage comment inside the script
+itself. It runs only when someone types it. This is the third instance of the
+pattern already recorded in [[feedback_read_the_whole_checker_output]] — a gate
+that exists, reads as coverage, and never executes.
+
+It also **exits 0 with findings** (`EXIT:0` alongside `13 of 51 routes stale`),
+by design: its own header says a flagged route means "look at the commit", not
+"bump the date", because it cannot tell a copy rewrite from a class tweak.
+
+So there are two separable questions, and only the first is the loop's:
+
+- **Wire it as a reporter** in a run's diagnostic step so the drift is seen
+  twice a day. Cheap, no build risk. *Not done this run* — a third commit
+  changing `package.json` on an accidental firing is scope creep; queued.
+- **Make it a hard gate** — not possible without first judging 13 routes'
+  commits and extending `STYLE_ONLY`. That is real work and a real decision.
+
+## 38. 13 of 51 routes declare a `modified` date older than their last content commit
+
+**Measured 2026-12-03** via `node scripts/check-content-dates.mjs`. These feed
+`Article`/`BlogPosting.dateModified` and the sitemap's `<lastmod>`, so search
+engines are being told the content is older than it is.
+
+Two of the thirteen are explained and newly caused: `design-systems-that-get-
+used` and `wireframes-to-wow-visual-hierarchy` show git `2026-12-03` because
+today's caption work added a `coverCaption` to their blocks in `blogData.ts` —
+a real visible-copy change. **Not caused by tonight's image deletion**: the
+script derives each post's date from `git log -L` on its block in
+`blogData.ts`, which no image commit touches. Verified before blaming it.
+
+**Nothing bumped.** Writing a `dateModified` the content does not justify is
+fabrication in the one field search engines read literally. Each of the
+thirteen needs its commit read. Queued as a unit of work, not a quick fix.
+
+## 39. The scheduler fired the evening slot twice
+
+**2026-12-03.** The 21:00 ET run ran 20:51–21:31 and pushed; a second run
+started 21:32. Same failure mode as
+[[feedback_scheduled_runs_never_terminate]]: a run overlapping its own next due
+time produces an extra firing. The second firing did **not** manufacture a
+second batch of ten — it re-verified the previous run's closure claim, which is
+how item 34 was caught. Recorded so the day's counts are not double-read as
+two full evening batches.
