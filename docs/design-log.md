@@ -4952,3 +4952,79 @@ Six commits, all local. Morning run — not pushed.
 
 **Still open: 12 of 50 blog covers have no `coverCaption`.** Unchanged, still
 Hiram's decision.
+
+---
+
+# 2026-12-04 — afternoon, "fix them all"
+
+Hiram cleared the open-decision list in one line and asked for a push. Seven
+backlog items closed, one half-closed with the other half named, nine covers
+replaced and the last twelve captioned. Fourteen commits.
+
+## The visible work
+
+| | change | evidence |
+|---|---|---|
+| Covers | 9 replaced, garbled AI text baked in | read off the images, listed in `1edb278e` |
+| Captions | 12 written, `check:captions` now 50/50 | the build's standing warning is gone |
+| Item 22 | one ring over five case studies | every start reaches 5/5 |
+| Item 19 | 8 inert class usages deleted | 0 occurrences in built CSS, each counted first |
+| Item 23 | `llms.txt` says five products | was the only surface saying six |
+| Item 24 | canonical "Ring Rival" | the product's own `<title>` |
+| Item 43 | 2 dead `proof` slugs | rendered nothing, read as live |
+
+## Three things that went wrong on the way, and were caught
+
+- **The rationale shipped into the public file.** The item-23 comment went
+  inside the template literal, so it came out as an HTML comment in
+  `public/llms.txt`. Moved to a source comment. **Read the generated file,
+  not the generator** — and this is the second time this session that reading
+  the artefact rather than the input caught something.
+
+- **The build failed, correctly, and that was the gate working.** Replacing
+  the covers changed their dimensions, so Vite emitted new asset hashes while
+  the committed bodies still pointed at the old ones. `check-responsive-images`
+  stopped it: *9 image path(s) in shipped pages resolve to no file.*
+  `npm run rebuild` is the documented path and cleared it. Without that gate
+  this would have shipped nine broken cover images with every other check
+  green — the exact failure mode `feedback_commit_the_prerendered_bodies` was
+  written about.
+
+- **The inventory was wrong again.** The note on the twelve covers said nine
+  garbled including one already fixed, so eight were expected. Opening all
+  twelve found **nine**: `ai-prototype-weekend-cover.jpg` was filed as "clean
+  but generic — the hooded-figure-at-a-laptop trope" and the code on its
+  screen is gibberish too. That note had itself been written to correct an
+  earlier wrong note. **A description of an image is not the image**, twice
+  over now.
+
+## What was deliberately not done
+
+Scope discipline on an instruction as broad as "fix them all" is the part
+worth writing down, because the instruction would justify more than was right.
+
+- **Item 19's other half.** Registering @tailwindcss/typography restyles
+  headings, links, lists, quotes and rhythm across 50 posts at once and
+  collides with the `.prose h2.text-section-title` overrides. A design review,
+  not a fix.
+- **Item 8, the seven garbled inline blog images.** Parked by an explicit "ok
+  move on" and a standing instruction not to raise it again. A general "fix
+  them all" does not reopen an item closed by a specific instruction, and the
+  covers were a different list.
+- **The three clean covers.** claude-starter, user-research-budget and
+  finding-ux-job have no garbled text and no false badge. Generic is taste;
+  gibberish is a defect. Only the defect was fixed.
+- **Post-body prose.** ~10 "Ring-Rival" mentions stay. Gated, settled, and
+  automated substitution inside post bodies is forbidden here.
+
+## Technical quality
+
+    typecheck (app + node)   pass
+    build                    EXIT 0 (after one correct failure, see above)
+    capture-bodies           68/68
+    image captions           50 of 50 covers — the standing warning is gone
+    internal links           68 pages, no dead links, no dead anchors
+    prose integrity          50 post bodies match source
+    case-study prose         116 sentences match
+    responsive images        258 <img>, 164 using a smaller copy, 740 paths resolve
+    blog SEO overrides       50 slugs, no undefined
