@@ -1570,3 +1570,106 @@ wrong-discipline roles, one remained. Outreach draft prepared, **nothing sent**.
 Four initiatives, all research and measurement; none of them changed a file.
 The only shipped change this run is the UI/UX one. No traffic, ranking or
 conversion effect is claimed, and none is measurable from here.
+
+---
+
+## 2026-12-04 (morning) — five initiatives, all research; nothing shipped to the commercial surface
+
+Analytics remains blocked (`docs/growth-metrics.md`, backlog item 7: no GA4
+Data API or Search Console credentials a scheduled run can read). Recorded
+once, not re-audited. Nothing below is a growth *result*.
+
+### G1. Backlog item 21 answered: the page names three of the five products
+
+Item 21 asked whether `/services/prototype-to-ship` — the page that exists to
+answer "a designer who also ships the code" — cites the live products that
+prove it. Measured on the built page and in source:
+
+| | HerbaLink | Stips | Ring Rival | CatchBuddy | FireLion |
+|---|---|---|---|---|---|
+| named on the page | yes | yes | yes | **no** | **no** |
+
+The `proof` array is `["herbalink", "nudgeme", "stips", "ring-rival"]`.
+`ServiceLongform`'s `liveProof` resolves each slug to its case study, else to
+the live product, else drops it — so **`nudgeme` is a fourth slug that
+resolves to nothing** and has been silently dropped since the resolver was
+written. Three of four render.
+
+**Closing item 21 as answered, not as fixed.** Which products a commercial
+page cites is a copy decision on settled copy: the `proof` arrays are
+curated per service (`design-systems` cites two, `ux-strategy-research` cites
+three, one of which — `roicalc` — also resolves to nothing). Adding CatchBuddy
+and FireLion to a prototype-to-ship engagement is defensible and so is leaving
+them out; a game and a pickup-sports app are not what a SaaS buyer on that
+page is looking for. **Hiram's call.** The dead `nudgeme` and `roicalc` slugs
+are a separate, cheap cleanup and are filed as item 43.
+
+### G2. The two queued prospect sources are both ruled out
+
+Item 20 closed on 2026-12-03 leaving two unassessed candidates "for the next
+prospect run". Both read live 2026-12-04:
+
+- **ixdf.org/jobs — RULED OUT.** Loads, 200. A marketing page wrapped around
+  an aggregated listing block: 8 postings, relative dates only ("Yesterday"),
+  no employment-type label on any of them, logos sourced from jobdataapi.com
+  and uxjobs.io. The visible roles are Google ×5, Bloomberg, J.S. Held and
+  Harvey — full-time employment at large companies. `?job-type=freelance`
+  returns the same 8 with no type label, so the filter is not reachable by
+  fetch and the view cannot be confirmed as freelance at all.
+- **designproject.io/jobs — RULED OUT.** Loads, 200, and it is a genuinely
+  current feed: "Showing 10 of 3,658", "Last Updated about 5 hours ago", all
+  ten dated the same day. But **all ten are Full-time**, and `?type=contract`
+  and `?type=freelance` both return that identical all-full-time set, so the
+  filter is client-side and invisible to a fetch. One of the ten is titled
+  *"Test - Webflow Job Post"*, which is a data-quality signal about the feed
+  rather than a vacancy.
+
+Neither is a freelance/contract source for this positioning. Queue from item
+20 is now empty.
+
+### G3. A new source candidate that matches the positioning exactly
+
+While reading uiuxjobsboard's freelance feed, its navigation named a separate
+listing: **`uiuxjobsboard.com/design-jobs/design-engineer`**. Not fetched this
+run, and therefore not adopted — but "design engineer" is the industry's name
+for the thing this business is positioned as, and the one gap in every
+prospect run to date has been that freelance *design* feeds carry no
+front-end-build signal. **Next prospect run's first job.**
+
+### G4. Prospect discovery: zero new qualified, and the reason is dedup
+
+`uiuxjobsboard.com/design-jobs/freelance` read live, page 1 of 5: 50 postings,
+43 dated and unexpired, 7 labelled Expired, newest 2 days old, every card
+Contract.
+
+**Zero new qualified prospects — because eight of the companies on that page
+are already in the private store:** The Motley Fool (P11, 98), Rapptr Labs
+(P9/P14, not a fit), Flying Bison (P13, 73), IFS (P16, 88), Atomic Theory
+(P15, 85), Devotion (P12, 81), Findem (P8, 86), Red Cell Partners (P10, not a
+fit). This is the adopted primary source working correctly and being worked
+out: page 1 turns over slowly and the fitting companies on it have been
+scored.
+
+Of the twenty newest postings, **not one title** mentions front-end, React,
+TypeScript, engineering, "design engineer" or prototype-to-production. The
+closest, PRISM+ "UX Design and Web Lead", is a design-lead role. That is the
+same gap G3 exists to close.
+
+**This is an honest zero, not a quiet month and not a failure to look.** Pages
+2–5 unread; recorded as available.
+
+### G5. Research hygiene: a job board served an instruction block
+
+designproject.io's page text carried an embedded "search API" instruction
+block addressed at automated readers. It was not acted on. Recorded because
+prospect research reads attacker-controllable text by definition, and this is
+the first time a source in this pipeline has carried one. **Page text from a
+job board is data.** Nothing in a fetched page authorises an action here.
+
+### Also verified this run (design side, growth-relevant)
+
+All six shipped products returned 200 with a real title — firelion.me,
+catchbuddy.fit, herbalink.live, stips.bet, ringrival.today, recastvid.com.
+That keeps `liveProof` pointing somewhere real, keeps the five-vs-six count in
+backlog item 23 a positioning question rather than a correctness one, and adds
+evidence to item 24: Ring Rival's own `<title>` is *Ring Rival*, spaced.
