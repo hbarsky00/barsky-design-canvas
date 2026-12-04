@@ -1182,3 +1182,53 @@ time produces an extra firing. The second firing did **not** manufacture a
 second batch of ten — it re-verified the previous run's closure claim, which is
 how item 34 was caught. Recorded so the day's counts are not double-read as
 two full evening batches.
+
+## 38 — CLOSED 2026-12-03, and a correction to how it was reported
+
+~~13 of 51 routes declare a `modified` date older than their last content
+commit~~ **CLOSED.** All 18 judged (the 13, plus 5 the fixed checker exposed):
+8 bumped, 11 scoped as punctuation, `51 routes, 0 where git is newer than
+declared`. Detail in `ac6f70a1`.
+
+**Correction to the entry above.** It said the two 2026-11-12 routes were
+flagged because "today's caption work added a `coverCaption` to their blocks".
+That was wrong. All 13 traced to a single commit, `712fe607`, the em-dash and
+thin-post commit — not the caption commit. The claim was written from the
+plausible neighbouring commit instead of from `git log -L`, which names the
+commit directly. **Running the query was one command and it was not run.**
+
+A second error in the same investigation, caught before it reached a decision:
+the first per-post word comparison split `blogData.ts` on `slug:` boundaries,
+but `slug` sits *below* `title`, `excerpt`, `readTime` and `coverImage` in every
+object, so each "post" was one post's body plus the next post's header. It
+reported `learning-ai-design-with-claude` as having changed a word when the
+change was a `readTime` field in a neighbouring object. Re-run with brace
+matching, it is punctuation-only. **Object boundaries, not the field that
+happens to be nearest.**
+
+## 37 — PARTLY CLOSED 2026-12-03
+
+`check-content-dates.mjs` is now `npm run check:content-dates`. Deliberately
+**not** added to the build chain: it exits 0 with findings by design, because
+its own header says it cannot tell a copy rewrite from a class tweak, so it is
+a reporter. The remaining half — whether it should ever become a hard gate —
+needs the judgement loop below to stay cheap, and it now is.
+
+## 40. The checker's range measured the body and called it the post — FIXED
+
+Found while judging item 38. `-L/slug: "x"/,/^  },\?$/` started at the `slug`
+line, which is below `title`, `excerpt`, `author`, `date`, `readTime`,
+`coverImage` and `tags`. So the report could not see a title or excerpt
+rewrite, and `712fe607`'s two `excerpt` and three `readTime` changes passed
+silently. `excerpt` feeds `og:description`; `title` feeds the SEO title.
+
+Fixed in `94fa1675` by brace-matching each object and passing an explicit line
+range. **Widening it immediately surfaced 5 routes the old range had hidden**,
+four of which turned out to need a real date bump — so the blind spot was not
+theoretical, it was holding four wrong `dateModified` values live.
+
+`STYLE_ONLY` also gained per-route scoping (`"<hash>:<route-key>"`), because
+`712fe607` is a copy rewrite for three posts and punctuation for eleven, and a
+bare hash would have to misdescribe one group. Verified selective, not a
+blanket mute: the three expanded posts still read `git 2026-12-03` from that
+very commit.

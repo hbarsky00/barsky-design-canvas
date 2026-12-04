@@ -4686,3 +4686,60 @@ Enforceable at zero: a recursive sweep of `public/` (644 files) against
 Today's loop doc already said *a cached description of a thing is not the
 thing*. This run says the narrower version: **a commit that replaces a file is
 not proof the old file is gone.** `curl` the URL.
+
+## The 13 stale dates, judged — and two of my own errors on the way
+
+Asked to work through item 38. The useful part is not the eight bumps, it is
+that **the instrument was wrong twice and the first report was wrong once.**
+
+**All 13 traced to one commit, not the one I had named.** The previous report
+said the caption work caused them. `git log -L` on each post's block names
+`712fe607` for all thirteen — the em-dash-and-thin-posts commit. The earlier
+claim came from picking the plausible same-day commit instead of asking.
+
+**That commit cannot be classified as a whole**, which is the interesting part.
+It expanded three posts by 2,967 words *and* converted 17 em-dash asides to
+parens elsewhere. `STYLE_ONLY` was per-hash, so either way round it would have
+lied: skip it and three real rewrites stop being recorded; keep it and eleven
+punctuation edits claim a content update. Scoped it per route instead.
+
+**My first verification was contaminated and nearly produced a wrong verdict.**
+Splitting `blogData.ts` on `slug:` looked right and is not: `slug` sits below
+`title`, `excerpt`, `readTime` and `coverImage`, so every "post" was one body
+plus the next post's header. It reported a word change in
+`learning-ai-design-with-claude` that was really a `readTime` field belonging
+to another object. Brace matching fixed it; the post is punctuation-only.
+
+**The same off-by-one-object error was in the checker itself, and it had been
+hiding live defects.** Its range started at the `slug` line, so it had never
+been able to see a `title` or `excerpt` rewrite. Widening it to the whole
+object **surfaced 5 routes immediately, 4 of which genuinely needed a bump** —
+including `case-study-writing`, which got a new cover and a caption today.
+
+### What the judgements came out as
+
+| | |
+|---|---|
+| Bumped, real content change | **8** — 3 expansions, 1 new cover + caption, 4 `coverCaption` additions |
+| Scoped, punctuation only | **11** — identical word sequence after stripping non-alphanumerics |
+| Stale after | **0 of 51** |
+
+The four `2026-11-28` bumps are `8ec7f000`; the other four posts in that same
+commit already declared `2026-11-28`, so those four were simply missed — the
+corpus agreeing with itself, not a date being invented. Nothing was bumped on
+a judgement call about whether punctuation "counts": the test was whether the
+word sequence changed.
+
+**The one genuinely ambiguous case, written down because it will recur.**
+`figma-to-production-with-ai` gained exactly four words — "where a", "and a" —
+because unwrapping `handoff - designer ships X, dev rebuilds it - is` leaves a
+sentence that needs connectives. Four new words, identical meaning. Treated as
+punctuation. A word-count diff alone would have called it a content change.
+
+### The lesson
+
+Today opened with a fix that was reported closed and was still live, and closes
+with a checker that reported zero because it was measuring two-thirds of the
+record. Same shape both times: **the thing reporting success was never pointed
+at the whole object.** Verified the fixed checker can still fail — rolled one
+date back to `2026-01-01`, got `1 stale`, restored.
