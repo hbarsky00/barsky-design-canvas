@@ -45,6 +45,68 @@ COVERS = {
         "The thing works.",
         "The check did not object.",
     ),
+
+    # --- 2026-12-04, on Hiram's "fix them all" (backlog items 33/34) --------
+    # Nine covers with AI-garbled text baked in, replaced in place so no import
+    # changes. Each line below is drawn from that post's OWN title or excerpt;
+    # nothing here is a new claim. Every one of the nine was opened and read
+    # before being listed — the note describing them had one miscategorised
+    # (ai-prototype-weekend was filed as "clean but generic"; its laptop screen
+    # is gibberish too).
+    "prompt-engineering-for-designers": (
+        "src/assets/blog/prompt-engineering-cover.jpg",
+        "WHAT A PROMPT ACTUALLY IS",
+        "Make it look better.",
+        "The brief you'd hand a person.",
+    ),
+    "chatgpt-vs-claude-vs-gemini-for-ux": (
+        "src/assets/blog/ai-model-comparison-cover.jpg",
+        "CHATGPT  ·  CLAUDE  ·  GEMINI",
+        "Which one is best?",
+        "Which one for this hour.",
+    ),
+    "designing-trust-into-ai": (
+        "src/assets/blog/ai-trust-cover.jpg",
+        "WHERE TRUST ACTUALLY BREAKS",
+        "The model was wrong.",
+        "It was wrong and sounded sure.",
+    ),
+    "designing-ai-native-interfaces": (
+        "src/assets/blog/ai-native-interfaces-cover.jpg",
+        "PATTERNS BEYOND THE CHATBOX",
+        "Add a chat bubble.",
+        "The iframe of the AI era.",
+    ),
+    "figma-to-production-with-ai": (
+        "src/assets/blog/figma-to-production-cover.jpg",
+        "FIGMA TO PRODUCTION",
+        "Then hand it to engineering.",
+        "Same hands, straight to live.",
+    ),
+    "ai-powered-prototype-weekend": (
+        "src/assets/blog/ai-prototype-weekend-cover.jpg",
+        "IDEA TO WORKING PROTOTYPE",
+        "Someday, when there is time.",
+        "A weekend, and a URL.",
+    ),
+    "wireframes-to-wow-visual-hierarchy": (
+        "src/assets/blog-visual-hierarchy.jpg",
+        "WHAT GENERATED LAYOUTS MISS",
+        "Clean, balanced, consistent.",
+        "Nothing is more important.",
+    ),
+    "design-systems-that-get-used": (
+        "src/assets/blog-design-systems.jpg",
+        "YOUR SYSTEM'S SECOND READER",
+        "Written for the developer.",
+        "A model reads it too.",
+    ),
+    "ai-enhanced-ux-designer-future": (
+        "src/assets/blog-ai-in-design.jpg",
+        "AN HONEST INVENTORY",
+        "AI will change everything.",
+        "Here is my actual week.",
+    ),
 }
 
 W, H = 1400, 788
