@@ -17,7 +17,10 @@ interface ResearchSection {
   emergingThemes: EmergingTheme[];
   researchImage?: string;
   researchImageAlt?: string;
-  researchImages?: { src: string; alt: string; }[];
+  // Must stay in step with ResearchSection in src/data/structuredCaseStudies.ts.
+  // This copy omitted `caption`, so every authored research-image caption was
+  // silently discarded — found 2026-12-03 by check-case-study-prose.ts.
+  researchImages?: { src: string; alt: string; caption?: string; }[];
   researchVideo?: string;
 }
 
@@ -28,10 +31,6 @@ interface ResearchSectionTwoColProps {
 const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
   researchSection
 }) => {
-  // Debug logging
-  console.log('🔍 ResearchSectionTwoCol - researchSection:', researchSection);
-  console.log('🔍 ResearchSectionTwoCol - researchImages:', researchSection.researchImages);
-  console.log('🔍 ResearchSectionTwoCol - researchImage:', researchSection.researchImage);
   
   // Consolidate all media items
   const allMedia = [
@@ -42,19 +41,27 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
     ...(researchSection.researchImages || [])
   ].filter(Boolean);
 
-  console.log('🔍 ResearchSectionTwoCol - allMedia:', allMedia);
-  console.log('🔍 ResearchSectionTwoCol - allMedia length:', allMedia.length);
   
-  // Log each image URL individually
-  allMedia.forEach((media, index) => {
-    console.log(`🔍 Image ${index + 1}:`, media.src);
-  });
+
+  // `blurb` and an authored image caption were competing for one slot. blurb was
+  // rendered ONLY as the caption on the first research image, so a caption written
+  // on that image had nowhere to go — and this file's copy of the type omitted
+  // `caption` entirely, so it was dropped without a word. Found 2026-12-03 by
+  // check-case-study-prose.ts.
+  //
+  // Both are real content and neither may be lost: business-management's blurb is
+  // the only place "47 small business owners" appears anywhere in that study, and
+  // catchbuddy's is a distinct insight its subhead does not make. So blurb moves up
+  // to a section lead exactly when the first image carries its own caption, and
+  // otherwise stays where it has always been. Nothing duplicates, nothing drops,
+  // and no image loses the caption it had.
+  const firstHasOwnCaption = Boolean(allMedia[0]?.caption);
+  const leadBlurb = firstHasOwnCaption ? researchSection.blurb : undefined;
 
   // Dynamic layout based on media count
   const hasMedia = allMedia.length > 0 || researchSection.researchVideo;
   const isSingleMedia = allMedia.length === 1 && !researchSection.researchVideo;
   
-  console.log('🔍 ResearchSectionTwoCol - hasMedia:', hasMedia, 'isSingleMedia:', isSingleMedia);
   
   // Grid column classes
   // The media column was 4/10 or 5/12 — 40-42% of the row. That is fine for a
@@ -104,6 +111,11 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
           <h2 className="text-section-title text-foreground font-display mb-4 content-rail-center">
             Gathering insights
           </h2>
+          {leadBlurb && (
+            <p className="text-lg md:text-xl text-muted-foreground content-rail-center mb-4 leading-relaxed">
+              {leadBlurb}
+            </p>
+          )}
           <div className="text-lg md:text-xl text-muted-foreground content-spacing content-rail-center space-y-6">
             {researchSection.subhead.split('\n\n').map((section, index) => {
               const lines = section.split('\n');
@@ -193,7 +205,7 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
                         <MaximizableImage
                           src={image.src}
                           alt={image.alt || `Research image ${index + 1}`}
-                          caption={researchSection.blurb && index === 0 ? researchSection.blurb : undefined}
+                          caption={image.caption || (index === 0 && !firstHasOwnCaption ? researchSection.blurb : undefined)}
                           imageList={allMedia.map(img => img.src)}
                           currentIndex={index}
                           fit="contain"

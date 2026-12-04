@@ -36,9 +36,14 @@ const IterationsSection: React.FC<IterationsSectionProps> = ({ iterations }) => 
               <div className="text-xs tracking-widest uppercase text-neutral-500 font-medium text-center mb-3 px-4">
                 {iteration.label}
               </div>
+              {/* `blurb` is the authored caption for this board. It was declared on
+                  IdeationIteration, written on herbalink and email-creation-ai, and
+                  never passed to anything — so those boards rendered with no caption
+                  at all. Found 2026-12-03 by check-case-study-prose.ts. */}
               <MaximizableImage
                 src={iteration.imageSrc}
                 alt={iteration.alt}
+                caption={iteration.blurb}
                 annotations={iteration.annotations}
                 imageList={iterations.map(iter => iter.imageSrc)}
                 currentIndex={index}

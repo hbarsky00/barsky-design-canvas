@@ -879,3 +879,75 @@ Same shape as 2026-12-02's "the header is hidden at every viewport" and
 `closest('[aria-hidden="true"]')` and `tabindex="-1"` before it counts
 anything.** The second pass did and found the real one — an `<a>` wrapping a
 `<video>`, nameless by every route, fixed in `bdca4e19`.
+
+---
+
+## Added / changed 2026-12-03 (afternoon)
+
+## 31. Case-study prose had no gate, and three authored fields never rendered
+
+**How it was found.** The blog has `check-prose-integrity.mjs`; case studies had
+nothing. That gap bit this session: a prose pass edited fifteen sentences in
+`structuredCaseStudies.ts` while a capture was already in flight, four project
+bodies kept the old sentences, and **all six postbuild gates passed.** The only
+reason it was caught was grepping the old strings out of `prerendered-bodies/`
+by hand.
+
+**Shipped:** `scripts/check-case-study-prose.ts`, wired last in `postbuild`. It
+imports the real objects under `tsx` (no text parsing — the file's only runtime
+imports are `react` and `lucide-react`), walks every prose string of the five
+studies that prerender, and asserts each appears in the captured body. 112
+sentences across 5 studies. Proven to fail: a one-word edit without a recapture
+reports that study and exits 1; restoring it passes again.
+
+`visibleText`/`compact` moved to `scripts/lib/visible-text.mjs` so the two prose
+gates share one implementation. A copy in each file is this repo's signature bug.
+
+**Three findings came out of calibrating it. Two were real, one was a trap:**
+
+1. **`researchSection.researchImages[].caption` was dead data.**
+   `ResearchSectionTwoCol` keeps its own copy of the `ResearchSection` type and
+   that copy omits `caption`, so every authored research-image caption was
+   dropped silently. The same slot was filled by `researchSection.blurb`, so the
+   caption had nowhere to go. Fixed — and because `blurb` is also real content
+   (business-management's is the **only** place "47 small business owners"
+   appears anywhere in that study; catchbuddy's is an insight its subhead does
+   not make), blurb now moves up to a section lead exactly when the first image
+   carries its own caption, and otherwise stays where it was. Nothing dropped,
+   nothing duplicated, and no image lost the caption it had. dae-search and
+   herbalink are byte-identical after the change, which is the check that it is
+   surgical.
+
+2. **`ideationSection.iterations[].blurb` was never passed to anything.**
+   Declared on `IdeationIteration`, authored on herbalink and email-creation-ai,
+   and `IterationsSection` rendered `label`/`alt`/`annotations` but no caption at
+   all — so those two boards shipped captionless. Now passed as the image's
+   caption. Verified in the local build on both.
+
+3. **`sprintZeroSection.workshopKickoff` looks like the same bug and is not.**
+   It is declared, destructured from props and never rendered, while its two
+   siblings `explorations` and `decisionPoint` are — the exact shape of findings
+   1 and 2. Rendering it would have put the same words on the page twice: on
+   crypto and herbalink the text is already the opening of `explorations`
+   (prefixed "Sprint Zero / Exploration:"), and on splittime and
+   business-management it duplicates `images[0].caption` almost verbatim. Left
+   unrendered deliberately; it is in the gate's `SKIP_KEYS` with that reasoning.
+   **The lesson is the item:** three fields with identical symptoms, and the fix
+   for the third was to do nothing. Check what the string actually says before
+   calling an unrendered field a bug.
+
+Also removed in passing: seven `console.log` calls shipping to production in
+`ResearchSectionTwoCol`, firing on every case-study page load.
+
+**Still open, and Hiram's call, not a defect:** two research images (dae-search,
+herbalink) and one ideation board (email-creation-ai) have no authored caption
+and fall back to a short kicker or none. Captions are his words — flagged, not
+invented.
+
+## 29 — verified, claim holds
+
+Re-checked the "28MB of unreferenced video" claim rather than trusting it. All
+five `.mp4`s are referenced by nothing in `src/`, `prerendered-bodies/` or
+`dist/`. A first pass appeared to find `catchbuddy-hero` in two source files;
+that was a prefix collision with `catchbuddy-hero-landing.webp`, a 57K image
+that is genuinely used. The item stands as written and is still Hiram's call.
