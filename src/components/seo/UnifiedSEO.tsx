@@ -23,7 +23,16 @@ const UnifiedSEO: React.FC = () => {
   // Generate SEO data using unified builder
   const seoData = useMemo((): BuiltSEO => {
     const rawPathname = location?.pathname || '/';
-    const pathname = resolveUrlAliases(rawPathname);
+    /* Trailing slash stripped before anything reads this. React Router treats
+       `/blog/` and `/blog` as the same route, so `/blog/` renders the landing
+       page correctly — but this builder reads the raw pathname, and
+       `'/blog/'.startsWith('/blog/')` is true, so it took the blog-POST branch
+       with an empty slug and set the tab title to "Blog Post:  — Barsky
+       Design" on the live blog index. Measured on barskydesign.pro/blog/ on
+       2026-12-03: h1, cards and canonical were all right, only the title was
+       wrong. `/project/` had the same shape. Normalising here fixes both
+       branches at once rather than guarding each `startsWith`. */
+    const pathname = resolveUrlAliases(rawPathname).replace(/(.)\/+$/, '$1');
     
     devLog('🔒 SEO UNIFIED BUILDER:', { pathname });
     
