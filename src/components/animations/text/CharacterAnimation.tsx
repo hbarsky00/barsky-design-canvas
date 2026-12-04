@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CharacterAnimatedTextProps } from "./AnimatedTextTypes";
 import { characterAnimation } from "./CharacterAnimationVariants";
@@ -29,6 +29,23 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
   });
   const Tag = tag as any;
 
+  /* `MotionConfig reducedMotion="user"` at the app root (App.tsx) neutralises
+     transforms and transition *durations*, but a `delay` is neither, so the
+     per-word stagger survived it. Measured on the built homepage, 2026-12-04,
+     on the 16-word subtitle — ms from scrollIntoView, first word / last word:
+
+       prefers-reduced-motion: no-preference   1295 / 1864   spread 569ms
+       prefers-reduced-motion: reduce           254 /  822   spread 568ms
+
+     The transition is skipped (the first word arrives a second sooner) and
+     the sentence still assembles word by word over the same half second. A
+     reader who has asked the platform for less motion is the reader least
+     served by text that arrives in pieces. Scale 0 collapses every word's
+     delay to 0 and the run appears at once. `useReducedMotion` is already
+     the pattern here — FloatingConsultationBubble and
+     VideoCaseStudiesSection both use it. */
+  const prefersReducedMotion = useReducedMotion();
+
   /**
    * Every variant in CharacterAnimationVariants uses `custom` purely as a
    * delay multiplier (`delay: i * 0.03`, `i * 0.09` for typewriter, and so
@@ -56,12 +73,14 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
    * only the long ones compress.
    */
   const STAGGER_STEP_BUDGET = 6.5;
+  const staggerScale = (count: number) =>
+    prefersReducedMotion ? 0 : Math.min(1, STAGGER_STEP_BUDGET / Math.max(1, count - 1));
 
   // Render characters or words based on type
   const renderElements = () => {
     if (type === "character") {
       const chars = text.split("");
-      const charScale = Math.min(1, STAGGER_STEP_BUDGET / Math.max(1, chars.length - 1));
+      const charScale = staggerScale(chars.length);
       return chars.map((char, index) => <motion.span key={`char-${index}`} custom={index * charScale} variants={characterAnimation[animation]} className={animation === "typewriter" ? "inline-block" : ""} style={{
         display: "inline-block",
         whiteSpace: "pre"
@@ -82,7 +101,7 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
       // so this also drops the trailing margin the last word used to carry,
       // which was pushing centred headings a quarter-em off centre.
       const words = text.split(" ");
-      const wordScale = Math.min(1, STAGGER_STEP_BUDGET / Math.max(1, words.length - 1));
+      const wordScale = staggerScale(words.length);
       return words.map((word, index) => <React.Fragment key={`word-${index}`}>
           {index > 0 ? " " : null}
           <motion.span custom={index * wordScale} variants={characterAnimation[animation]} className="inline-block">
