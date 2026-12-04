@@ -2012,3 +2012,31 @@ read on a case study is reading some of its own footprints.
 setting, not a repo change. The 90-day baseline in
 `project_barskydesign_analytics_baseline` carries this contamination; subtract
 roughly 5% site-wide and more on the case studies when using it.
+
+### 59b. The 90-day window also straddles the case-study retirement — about 15% of it is not live traffic
+
+Checked whether the retired `/project/*` routes still render, because GA4 shows
+sessions on them. They do not — all nine (`farmflow`, `ring-rival`, `crypto`,
+`bz-essentials`, `investor-loan-app`, `stips`, `fire-lion`, `recast`,
+`gold2crypto`) resolve to `https://barskydesign.pro/` through the redirect
+chain. No defect.
+
+The rows are **historical residue**. A date breakdown ends them cleanly:
+
+```
+first row 2026-09-05 · last cluster 2026-09-22 · one straggler /project/crypto 2026-10-02
+nothing since
+```
+
+So the redirects landed on or about **2026-09-22**, and the rolling 90-day
+window still reaches back behind that date. Sessions on routes that no longer
+exist: farmflow 21, ring-rival 13, bz-essentials 9, crypto 7,
+investor-loan-app 5 — **55**.
+
+**Taken with item 59, roughly 15% of the 90-day window is neither a visitor nor
+a live page**: ~55 sessions of dead-route residue plus ~32 of this loop's own
+verification reloads, against roughly 600 session starts. The channel
+conclusions survive it (search is ~9% of sessions either way), but any per-page
+count drawn from the full 90 days is inflated, and a window that straddles a
+site change cannot be read as one period. **Prefer `last_30_days` for anything
+compared against future measurements**, and say which window was used.
