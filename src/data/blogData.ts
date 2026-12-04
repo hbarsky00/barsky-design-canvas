@@ -2446,6 +2446,7 @@ const postsInFileOrder: BlogPost[] = [
     date: "October 27, 2026",
     readTime: "6 min read",
     coverImage: blogCaseStudyWriting,
+    coverCaption: "Strike the four process words out and the case study loses nothing. What is left underneath is the part a hiring manager was reading for.",
     tags: ["Portfolio", "Career", "Writing", "Case Studies"],
     slug: "case-study-writing",
     content: `
