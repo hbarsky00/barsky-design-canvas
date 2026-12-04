@@ -1421,3 +1421,129 @@ adds a prospect.
   lateral (always render the panel, or drop an authored hint), so **flagged,
   not acted on**. `aria-expanded` is correct throughout, which is the
   load-bearing half.
+
+---
+
+## Added / changed 2026-12-04 (afternoon) — "fix them all"
+
+Hiram cleared the whole open-decision list in one line. Seven items closed,
+one deliberately only half-closed, and one correction to an inventory that had
+already been corrected once.
+
+## 43 — CLOSED
+
+`nudgeme` and `roicalc` removed from the two `proof` arrays. The resolver
+fallthrough stays — it is what makes a retired study safe to leave in a list.
+
+## 24 — CLOSED. Canonical is "Ring Rival", spaced
+
+Decided on the product's own evidence: `ringrival.today`'s `<title>` is "Ring
+Rival — Free Mobile Boxing Game" (200, re-verified 2026-12-04), and
+`shippedProducts.ts`, the homepage card and `llms.txt` already agreed.
+
+Aligned every surface where the site speaks in its own voice — a
+`seoData.ts` meta description, a sprite-sheet `alt`, and the labels in
+`generate-linkedin-card.py` and `generate-og-images.py`. The ~10 "Ring-Rival"
+mentions **inside post bodies are untouched**: that prose is settled,
+`check-prose-integrity` gates it, and automated substitution in post bodies is
+forbidden here. The result is coherent rather than lateral — the site's own
+voice says "Ring Rival" and the essays keep the hyphen their author typed.
+
+## 23 — CLOSED. `llms.txt` now says five
+
+Recast dropped from the product list. It stays live (200 today); it is simply
+not part of the five-product showcase.
+
+The direction was the whole question, and it went this way because **"five" is
+load-bearing on six human-facing surfaces** — the homepage heading, the
+exit-intent copy, a blog `coverCaption`, the `seoFaqs` answer, and the title
+of an **indexed post**, "Five products nobody asked for". `llms.txt` was the
+single outlier and is the file an assistant quotes.
+
+Adding Recast to the showcase instead is still open and now has a price:
+those six surfaces, one an indexed post title, plus the real 2x capture at
+`/images/shipped/` that `shippedProducts.ts` requires before a row is added.
+
+**Caught while verifying, worth keeping:** the first attempt put the rationale
+inside the template literal, so it shipped as an HTML comment in the public
+`llms.txt`. Moved to a source comment. **Read the generated file, not the
+generator.**
+
+## 22 — CLOSED. One ring over all five
+
+Was two closed cycles; now `herbalink → catchbuddy → dae-search →
+business-management → email-creation-ai → herbalink`. Verified every start
+reaches 5/5. Chosen over showing two siblings, which costs nothing
+editorially but dilutes a section built deliberately spare.
+
+The two new edges carry problem-level reasons, which is the standard the
+original rationale set: catchbuddy → dae-search is trust as the product one
+step over (trusting a stranger, then trusting a result); email-creation-ai →
+herbalink is verification before output counts. **Cost, stated plainly:**
+catchbuddy no longer reaches herbalink in one hop, and "large regulated org,
+complex data" is gone.
+
+## 19 — HALF closed, and the half left is still his
+
+The classes that generate nothing are deleted: five `prose-lg` and the three
+`prose-headings:` / `prose-p:` / `prose-a:` variants, each counted at **0
+occurrences in the built CSS** before removal. `prose` stays (9 live rules in
+index.css) and `max-w-none` stays (Tailwind core, present).
+
+**Registering the plugin is NOT done and was not what "fix them all" was
+applied to.** It restyles headings, links, lists, quotes and vertical rhythm
+across 50 posts in one change and collides with the `.prose
+h2.text-section-title` overrides and the md-sys tokens. That is a design
+review over a sample of posts, not a fix.
+
+Corrected alongside: `BLOG_BODY_SIZES` credited its 509px cap to `prose-lg`'s
+65ch. The cap is `max-w-measure` (`53ch`). **The value is measured and
+unchanged** — only the explanation was wrong, and a wrong explanation beside a
+right number is how someone later "fixes" the number.
+
+## 34 — CLOSED, and the inventory was wrong a second time
+
+Nine covers replaced, not the eight the note predicted. All twelve were
+**opened and read** before anything was decided — which is the only reason the
+error surfaced: `ai-prototype-weekend-cover.jpg` was filed as "clean but
+generic", and the code on its laptop screen is gibberish too.
+
+**The lesson is the same one item 34 itself was created by, and it has now
+cost two corrections: a description of an image is not the image.** The note
+was written by someone who had looked; it was still wrong about one in twelve.
+
+The three genuinely clean covers — claude-starter, user-research-budget,
+finding-ux-job — are **left alone on purpose**. No garbled text, no false
+badge. Generic is a taste judgement and a media swap is Hiram's call;
+gibberish on a site whose argument is that the work is real is a defect. Only
+the defect was fixed. If he wants the other three replaced he will say so.
+
+## Covers: all 50 now captioned
+
+`check:captions` has printed "12 of 50 blog covers have no coverCaption — OPEN
+DECISION" in every build for weeks. It prints `50 covers captioned`. A future
+run reading that output will not re-litigate a settled decision.
+
+## 46. `public/images/og/ring-rival.png` is an orphan
+
+`/project/ring-rival` 301s to the homepage — the study was retired — so no
+live route references that card. Its label was corrected under item 24 so a
+regeneration is right, not because anything serves it. Cheap cleanup, same
+class as the eight orphaned `public/blog-*.jpg` covers deleted on 2026-12-03;
+not deleted here because deleting media is Hiram's call and nothing is broken.
+
+## Still open, and still his
+
+- **Item 19's other half** — register @tailwindcss/typography, or not.
+- **Item 8** — the seven garbled *inline* blog images. PARKED on his "ok move
+  on", all three generation routes blocked on a connector only he can grant.
+  **Not reopened by "fix them all"**: it was parked by an explicit instruction
+  not to raise it again, and the covers were a different list.
+- **Item 33** — `crypto/competitive.webp`, garbled text in a case-study
+  figure. Not a cover; case-study media, and its caption already avoids
+  leaning on any text inside the image.
+- **Item 23's alternative** — put Recast on the homepage instead.
+- **Items 6, 10, 35** — unsourced percentages, `LocalBusiness.serviceType`,
+  and the Dribbble `sameAs`. All positioning calls where the loop's job ends
+  at flagging.
+- **The three clean-but-generic covers.**
