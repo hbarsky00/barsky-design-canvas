@@ -13,6 +13,7 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "check:captions": "node scripts/check-image-captions.mjs",
     "check:duplicate-assets": "node scripts/check-duplicate-assets.mjs",
+    "check:content-dates": "node scripts/check-content-dates.mjs",
     "check:case-study-prose": "npx tsx scripts/check-case-study-prose.ts",
     "check:contrast": "node scripts/contrast-walk.mjs",
     "lint": "eslint .",

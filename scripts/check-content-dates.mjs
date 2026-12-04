@@ -18,16 +18,45 @@ const STYLE_ONLY = new Set([
   "5658d87a", // 2026-11-29 two photo-credit links gained rel=nofollow; no visible word changed
   "1674ec65", // 2026-11-30 three Fire Lion <img> capped at their natural width; class only,
               //            and check-prose-integrity confirms all 49 bodies still match source
+  // 2026-12-03 712fe607 expanded three posts (+2,967 words) AND converted 17
+  // double em-dash wraps to parens/commas across the rest. It is a copy change
+  // for the three and punctuation for the other ten, so it is scoped per route
+  // rather than skipped wholesale. The three expanded posts
+  // (prompt-engineering-for-designers, designing-ai-native-interfaces,
+  // chatgpt-vs-claude-vs-gemini-for-ux) are deliberately absent here and carry
+  // modified: 2026-12-03.
+  //
+  // Verified per post, not taken from the commit message: each object was
+  // compared across 712fe607^..712fe607 with all non-alphanumeric characters
+  // stripped. Nine came back with an identical word sequence. The tenth,
+  // figma-to-production-with-ai, gained exactly four connectives ("where a",
+  // "and a") because unwrapping "handoff - designer ships X, dev rebuilds it -
+  // is" leaves a sentence that needs them. Same meaning, so same date.
+  "712fe607:what-is-an-ai-first-product-designer",
+  "712fe607:portfolio-proof-not-pictures",
+  "712fe607:designers-shipping-ai-code",
+  "712fe607:designing-ai-first-products-that-ship",
+  "712fe607:trust-is-a-design-material",
+  "712fe607:the-business-case-for-design",
+  "712fe607:learning-ai-design-with-claude",
+  "712fe607:figma-to-production-with-ai",
+  "712fe607:built-product-without-real-data", // excerpt em-dashes -> commas; word sequence identical
+  "712fe607:design-systems-that-get-used",
+  "712fe607:wireframes-to-wow-visual-hierarchy",
 ]);
 
 const seo = readFileSync("src/data/seoData.ts", "utf8");
 const app = readFileSync("src/App.tsx", "utf8");
 
-const git = (args) =>
+// `key` is the route's own key, so an entry can be scoped to one route as
+// `<hash>:<key>`. A bare `<hash>` still skips the commit everywhere. The scoped
+// form exists because a single commit can be a copy rewrite for one post and
+// punctuation for another, and a bare hash would have to lie about one of them.
+const git = (args, key) =>
   execSync(`git log --no-patch --format='%h %cs' ${args}`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
     .split("\n")
     .map((l) => l.trim().split(" "))
-    .find(([hash]) => hash && !STYLE_ONLY.has(hash))?.[1] ?? "(none)";
+    .find(([hash]) => hash && !STYLE_ONLY.has(hash) && !STYLE_ONLY.has(`${hash}:${key}`))?.[1] ?? "(none)";
 
 const declared = (map, key) => {
   const block = seo.slice(seo.indexOf(`export const ${map}`));
@@ -47,13 +76,45 @@ for (const line of app.split("\n")) {
   if (!m || line.includes("Navigate") || /^\s*(\{\s*)?\/[/*]/.test(line)) continue;
   const file = new RegExp(`${m[2]} = React\\.lazy\\(\\(\\) => import\\("@/(.+?)"\\)`).exec(app)?.[1];
   if (!file) continue;
-  rows.push([`/project/${m[1]}`, declared("PROJECT_SEO_MAP", m[1]), git(`-- src/${file}.tsx`)]);
+  rows.push([`/project/${m[1]}`, declared("PROJECT_SEO_MAP", m[1]), git(`-- src/${file}.tsx`, m[1])]);
 }
 
-// Blog posts: one file, so ask git about each post's block.
-const blog = readFileSync("src/data/blogData.ts", "utf8");
-for (const slug of new Set([...blog.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]))) {
-  rows.push([`/blog/${slug}`, declared("BLOG_SEO_MAP", slug), git(`-L'/slug: "${slug}"/,/^  },\\?$/:src/data/blogData.ts'`)]);
+// Blog posts: one file, so ask git about each post's own object.
+//
+// The range used to be /slug: "x"/,/^  },\?$/ — slug line to closing brace.
+// But `slug` sits BELOW title, excerpt, author, date, readTime, coverImage and
+// tags in every object, so that range saw only the body. 712fe607 changed two
+// `excerpt` fields and three `readTime` fields and the report stayed silent:
+// excerpt feeds og:description, title feeds the SEO title, and a rewrite of
+// either is exactly the content change dateModified exists to describe.
+//
+// So resolve each object's real line span by brace matching and ask git about
+// that. `git log -L<start>,<end>:<file>` follows the range back through
+// history, so the line numbers only have to be right for the current file.
+const blogPath = "src/data/blogData.ts";
+const blog = readFileSync(blogPath, "utf8");
+
+const objectSpan = (src, at) => {
+  let i = at, depth = 0;
+  while (i > 0) {
+    if (src[i] === "}") depth++;
+    else if (src[i] === "{") { if (depth === 0) break; depth--; }
+    i--;
+  }
+  let j = i, d = 0;
+  while (j < src.length) {
+    if (src[j] === "{") d++;
+    else if (src[j] === "}") { d--; if (d === 0) break; }
+    j++;
+  }
+  const line = (idx) => src.slice(0, idx).split("\n").length;
+  return [line(i), line(j)];
+};
+
+for (const m of blog.matchAll(/slug: "([a-z0-9-]+)"/g)) {
+  const slug = m[1];
+  const [from, to] = objectSpan(blog, m.index);
+  rows.push([`/blog/${slug}`, declared("BLOG_SEO_MAP", slug), git(`-L${from},${to}:${blogPath}`, slug)]);
 }
 
 let stale = 0;
