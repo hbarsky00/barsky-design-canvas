@@ -25,7 +25,7 @@
  * prerendered output. This gate reads the builder instead.
  */
 import { readFileSync } from "node:fs";
-import { getBlogSEO } from "../src/data/seoData";
+import { getBlogSEO, BLOG_SEO_MAP } from "../src/data/seoData";
 
 /* Slugs are read out of blogData.ts as text rather than imported: the module
    imports .jpg assets, which tsx cannot load outside Vite. The regex matches
@@ -59,6 +59,19 @@ if (offenders.length) {
   process.exit(1);
 }
 
+/* Slug-set drift between BLOG_SEO_MAP and blogData, reported rather than
+   failed. Both directions are survivable by design -- getBlogSEO omits absent
+   keys, and it is only ever called with a blogData slug, so an orphan key is
+   unreachable -- but both have cost a run to re-derive, so the count is on the
+   build line now. Raise either to a hard failure only with a case where it
+   actually breaks something. */
+const mapped = new Set(Object.keys(BLOG_SEO_MAP));
+const orphans = [...mapped].filter((s) => !slugs.includes(s));
+const unmapped = slugs.filter((s) => !mapped.has(s));
+
 console.log(
-  `🏷  blog SEO overrides: ${slugs.length} slugs, no field returned as undefined.`
+  `🏷  blog SEO overrides: ${slugs.length} slugs, no field returned as undefined` +
+    `; map/blogData drift: ${orphans.length} orphan key(s), ${unmapped.length} post(s) with no entry.`
 );
+if (orphans.length) console.log(`     orphan keys (unreachable): ${orphans.join(", ")}`);
+if (unmapped.length) console.log(`     posts with no entry (title derived from blogData): ${unmapped.join(", ")}`);

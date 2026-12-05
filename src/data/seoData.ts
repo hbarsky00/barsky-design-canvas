@@ -263,7 +263,20 @@ export const BLOG_IMAGE_MAP: Record<string, string> = {
 };
 
 // Enhanced blog post SEO data
-export const BLOG_SEO_MAP: Record<string, { title: string; description: string; published?: string; modified?: string; }> = {
+/* title and description are optional because getBlogSEO omits each key when it
+   has no value (see the comment there). A slug can therefore carry dates alone
+   and keep the title UnifiedSEO derives from blogData.
+
+   Two keys here are for posts that no longer exist, and both are inert --
+   getBlogSEO is only ever called with a slug read out of blogData, so neither
+   is reachable. Checked 2026-12-05 rather than deleted, so the next run does
+   not re-investigate them:
+     portfolio-red-flags-no-interviews -- retired; public/_redirects:5 301s it
+       to /blog/everyones-portfolio-looks-good-now. The entry preserves the old
+       title the redirect inherits nothing from.
+     ai-in-design -- removed long ago with no redirect; /blog/ai-in-design 404s.
+       Its title still says "2025". Dead data, not a stale live claim. */
+export const BLOG_SEO_MAP: Record<string, { title?: string; description?: string; published?: string; modified?: string; }> = {
   // Carried over from barsky.design. Each post shipped its own short SERP
   // title/description there because the excerpts run long (one is 294
   // characters); without these the excerpt gets cut mid-sentence.
@@ -277,7 +290,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "What is an AI-first product designer?",
     description: "An AI-first product designer owns the whole experience of a product whose core value comes from AI \u2014 including how the model behaves when it\u2019s wrong.",
     published: "2026-07-18",
-    modified: "2026-11-28"
+    modified: "2026-12-04"
   },
   "portfolio-proof-not-pictures": {
     title: "Build a portfolio for robots and humans",
@@ -323,7 +336,7 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "Designing Trust into AI: Handling Hallucinations",
     description:
       "What to show a user when the model is not sure, and how to design the moment an AI gets something wrong.",
-    modified: "2026-11-28"
+    modified: "2026-12-04"
   },
   "a-filter-nobody-opens": {
     title: "A Filter Nobody Opens Isn't a Feature",
@@ -467,13 +480,13 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "The Take-Home Test Stopped Proving Anything | Design Hiring — Barsky Design",
     description: "Every candidate now submits work a model helped produce, so the artefact tells you little. What a design hiring process has to measure instead.",
     published: "2026-11-10",
-    modified: "2026-11-12"
+    modified: "2026-12-04"
   },
   "design-systems-that-get-used": {
     title: "Design Systems Now Have Two Readers, One Is a Model — Barsky Design",
     description: "Component libraries used to be written for the developer who opened the docs. Now a model reads them at volume. What that changes about documentation.",
     published: "2026-11-03",
-    modified: "2026-11-12"
+    modified: "2026-12-04"
   },
   "portfolio-red-flags-no-interviews": {
     title: "UX Portfolio Red Flags | Why You're Not Getting Interviews — Barsky Design",
@@ -483,13 +496,13 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "What I Actually Use AI For, Hour by Hour — Barsky Design",
     description: "An inventory, not a prediction: where a model genuinely saves hours in design and front-end work, where it quietly costs more, and the line between the two.",
     published: "2026-10-20",
-    modified: "2026-11-12"
+    modified: "2026-12-04"
   },
   "user-research-shoestring-budget": {
     title: "User Research With No Budget | And the Shortcut to Avoid — Barsky Design",
     description: "You can afford real research. What you cannot afford is the convincing substitute. How to run five useful conversations for nothing.",
     published: "2026-10-13",
-    modified: "2026-11-12"
+    modified: "2026-12-04"
   },
   "built-product-without-real-data": {
     title: "Shipping an AI Feature Before You Have the Data | Cold Start — Barsky Design",
@@ -507,8 +520,17 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
     title: "Generated Layouts Have the Same Problem | Visual Hierarchy — Barsky Design",
     description: "Ask for a page and you get something clean, balanced and completely flat. Why hierarchy is the judgement that does not come in the box.",
     published: "2026-10-06",
-    modified: "2026-11-12"
+    modified: "2026-12-04"
   },
+  /* Dates only. The derived title and excerpt-description this post already
+     serves are correct, so there is nothing to override -- but without
+     `modified` here its dateModified and <lastmod> track the publish date
+     forever, which is what check-content-dates was reporting as "(none)". */
+  "a-passing-check-is-a-claim": {
+    published: "2026-12-03",
+    modified: "2026-12-03"
+  },
+
   "case-study-writing": {
     title: "A Case Study Is a Record of Decisions | How to Write One — Barsky Design",
     description: "Most portfolio case studies describe a process and never say what was at stake. The structure that forces out the decisions, the constraint and the trade.",
@@ -540,12 +562,12 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   "learning-ai-design-with-claude": {
     title: "Learning AI Design with Claude: A Designer's Starter Kit",
     description: "How to get from zero to shipping AI-assisted design work using Claude as your daily thinking partner.",
-    modified: "2026-11-28"
+    modified: "2026-12-04"
   },
   "prompt-engineering-for-designers": {
     title: "Prompt Engineering for Designers: From Brief to Pixel",
     description: "Prompts are the new design brief. Here is the structure that consistently turns a vague ask into usable output.",
-    modified: "2026-12-03"
+    modified: "2026-12-04"
   },
   "designing-ai-native-interfaces": {
     title: "Designing AI-Native Interfaces: Patterns Beyond the Chatbox",
@@ -585,17 +607,17 @@ export const BLOG_SEO_MAP: Record<string, { title: string; description: string; 
   "chatgpt-vs-claude-vs-gemini-for-ux": {
     title: "ChatGPT vs Claude vs Gemini for UX Workflows — Barsky Design",
     description: "I ran the same week of design work through all three. Here is where each one actually pulled its weight.",
-    modified: "2026-12-03"
+    modified: "2026-12-04"
   },
   "ai-powered-prototype-weekend": {
     title: "Building Your First AI-Powered Prototype in a Weekend",
     description: "A two-day plan to go from idea to a working AI prototype your users can actually click through.",
-    modified: "2026-11-28"
+    modified: "2026-12-04"
   },
   "figma-to-production-with-ai": {
     title: "From Figma to Production with AI: A Modern Designer's Stack",
     description: "The handoff is dead. Here is the AI-assisted stack I use to ship designs straight into a live React app.",
-    modified: "2026-11-28"
+    modified: "2026-12-04"
   },
   "what-ai-changed-and-what-it-didnt": {
     title: "What AI Changed About Design Work, and What It Didn't",

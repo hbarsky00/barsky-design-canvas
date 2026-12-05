@@ -32,6 +32,23 @@ const STYLE_ONLY = new Set([
   // figma-to-production-with-ai, gained exactly four connectives ("where a",
   // "and a") because unwrapping "handoff - designer ships X, dev rebuilds it -
   // is" leaves a sentence that needs them. Same meaning, so same date.
+  // 2026-12-05: two more judged per route by comparing the post object's word
+  // sequence across <hash>^..<hash> with tags stripped and non-alphanumerics
+  // collapsed, which is the method the 712fe607 block above established.
+  //
+  // cbb342e9 changed one <img alt> on the-work-is-deleting-not-generating:
+  // "Ring-Rival sprite sheet" -> "Ring Rival sprite sheet", the canonical-name
+  // sweep. No visible word moved and the image is the same file.
+  //
+  // 746ef412:one-person-or-a-team is not a content change at all -- it is this
+  // script's own line-range method misreporting. That commit INSERTED a new
+  // post object (id 25, a-passing-check-is-a-claim) above it, so every line of
+  // the older post shifted and `git log -L<from>,<to>` attributed the insertion
+  // to the range. Worth remembering before trusting any single -L blame here:
+  // an insertion anywhere earlier in blogData.ts looks like an edit to
+  // everything below it.
+  "cbb342e9:the-work-is-deleting-not-generating",
+  "746ef412:one-person-or-a-team",
   "712fe607:what-is-an-ai-first-product-designer",
   "712fe607:portfolio-proof-not-pictures",
   "712fe607:designers-shipping-ai-code",
