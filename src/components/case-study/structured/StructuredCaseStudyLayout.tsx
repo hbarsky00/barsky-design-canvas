@@ -19,11 +19,20 @@
    case study, on five case studies.
 
    aria-labelledby references any element, so a <span> names the region exactly
-   as well while staying out of the heading outline. The four labels NOT
-   converted (user-testing, final-product, post-launch, technical) are
-   load-bearing: their sections have no visible h2, only an h3 or nothing, so
-   removing the h2 there would skip a heading level. Verified after the change
-   by re-walking the outline of all five case studies.
+   as well while staying out of the heading outline.
+
+   user-testing and final-product were held back that day as "load-bearing" --
+   their visible heading was an h3, so dropping the sr-only h2 would have
+   skipped a level. That read the constraint backwards: the h3 WAS the defect.
+   Both visible headings carried text-section-title over the h3 default
+   text-subsection-title, so they rendered as section titles while announcing as
+   subsections, and the conflicting pair resolved by stylesheet order rather
+   than intent. Promoted to h2 and the labels converted to <span> on 2026-12-05,
+   which is what the other eleven sections already did.
+
+   Still <h2>, deliberately: post-launch and technical. Neither section renders
+   on any of the five live case studies (no caseStudyData supplies them), so
+   there is nothing to measure and nothing to gain by touching them.
 
    " Section" was dropped from the converted labels at the same time. The
    <section> already announces as "region", so "Overview Section, region" said
@@ -251,7 +260,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               aria-labelledby="user-testing-heading" 
               className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]"
             >
-              <HeadingHierarchy level="h2" id="user-testing-heading" className="sr-only">{caseStudyData.userTestingSection.title} Section</HeadingHierarchy>
+              <span id="user-testing-heading" className="sr-only">{caseStudyData.userTestingSection.title}</span>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -262,7 +271,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                 <div className="inline-flex items-center rounded-full bg-purple-100 px-3 py-1 text-eyebrow text-purple-700 header-spacing">
                   {caseStudyData.userTestingSection.eyebrow || "VALIDATION & TESTING"}
                 </div>
-                <HeadingHierarchy level="h3" className="text-section-title text-foreground font-display content-rail-center">
+                <HeadingHierarchy level="h2" className="text-section-title text-foreground font-display content-rail-center">
                   {caseStudyData.userTestingSection.title}
                 </HeadingHierarchy>
               </motion.div>
@@ -364,7 +373,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               aria-labelledby="final-product-heading" 
               className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]"
             >
-              <HeadingHierarchy level="h2" id="final-product-heading" className="sr-only">{caseStudyData.finalProductSection.title} Section</HeadingHierarchy>
+              <span id="final-product-heading" className="sr-only">{caseStudyData.finalProductSection.title}</span>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -375,7 +384,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                 <div className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-eyebrow text-green-700 header-spacing">
                   {caseStudyData.finalProductSection.eyebrow || "THE RESULT"}
                 </div>
-                <HeadingHierarchy level="h3" className="text-section-title text-foreground font-display content-rail-center">
+                <HeadingHierarchy level="h2" className="text-section-title text-foreground font-display content-rail-center">
                   {caseStudyData.finalProductSection.title}
                 </HeadingHierarchy>
               </motion.div>

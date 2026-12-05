@@ -16,9 +16,7 @@ const IterationsSection: React.FC<IterationsSectionProps> = ({ iterations }) => 
       className="section-snap scroll-mt-[calc(var(--header-height,64px)+1rem)] py-4"
       aria-labelledby="iterations-heading"
     >
-      <h2 id="iterations-heading" className="sr-only">
-        Design Iterations Section
-      </h2>
+      <span id="iterations-heading" className="sr-only">Design iterations</span>
       
       <div className="w-full px-4 md:px-8">
         {/* The grid is built for a pair of iterations. With one, it parked the
