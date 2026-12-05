@@ -17,10 +17,23 @@
 # same post). Nothing consolidated anything; the canonical tag was arguing the
 # case alone, and a canonical is a hint.
 #
-# They are 301s as of that date, so the claim is true now. It was written as a
-# description of intent and then read for months as a description of behaviour,
-# which is the whole failure: a comment asserting an outcome has to be checked
-# against the server, exactly like code.
+# They are still 200s. Measured 2026-12-04, after the revert: all 68 sitemap
+# URLs answer 200 at BOTH forms. Three attempts to make the slash form 301 onto
+# the canonical ended in a revert, the third of them taking the whole site down
+# for six minutes, because a _redirects rule whose source is /x/ also matches
+# /x, so a forced 301 from /x/ to /x loops /x onto itself fifty hops deep. The
+# 200 rewrites that shadow such a rule are the only thing that was preventing
+# that loop. See item 60 in docs/growth-backlog.md; do not retry it here.
+#
+# So the canonical tag really is arguing the case alone, and it is correct on
+# both forms — verified live on /about/, /contact/ and
+# /blog/one-person-or-a-team/, each pointing at the slashless URL. That is a
+# hint rather than a rule, and it is what we have.
+#
+# The original failure stands as the lesson: that claim was written as a
+# description of intent and then read for months as a description of behaviour.
+# A comment asserting an outcome has to be checked against the server, exactly
+# like code — which is why this paragraph cites a date and a probe.
 #
 # pretty_urls lives under [build.processing.html], not the parent table.
 # Put in the parent Netlify silently ignores it — the deploy went green and

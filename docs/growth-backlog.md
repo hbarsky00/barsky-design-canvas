@@ -2075,6 +2075,15 @@ reads the actual request path, and must be verified with `curl -IL` on the
 **slashless** form — the one in every canonical tag and sitemap entry — before
 being called done.
 
+**State of the live site, measured after the revert (2026-12-04).** All 68
+sitemap URLs answer **200 at both forms** — probed one by one, not sampled.
+`public/_redirects` now holds 0 forced 301s and 91 `index.html` 200 rewrites,
+listing each page's slashless and trailing-slash form explicitly, which matches
+what the server does. The canonical tag was spot-checked on the *slash* form of
+`/about/`, `/contact/` and `/blog/one-person-or-a-team/`: all three point at the
+slashless URL. So nothing is broken and nothing is consolidated by the server —
+the canonical is doing it alone, exactly as the top of `netlify.toml` now says.
+
 **Is it worth another attempt?** Probably not soon. Every page already serves a
 correct `<link rel="canonical">` and `og:url` pointing at the slashless form, so
 consolidation is already being argued for; a 301 would only make it binding.

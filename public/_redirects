@@ -95,7 +95,15 @@
 
 /project/smarterhealth      /                                   301
 
-# Prerendered routes
+# Prerendered routes.
+#
+# Each page is listed twice on purpose, slashless and with a trailing slash,
+# both rewriting to the same index.html with a 200. Yes, that means every page
+# is reachable at two URLs. Do not try to 301 the slash form onto the slashless
+# one here: a rule whose source is /x/ also matches /x, so the forced redirect
+# loops /x onto itself and takes the site down. That has now been attempted
+# three times. The canonical tag is the consolidation; see the comment at the
+# top of netlify.toml and item 60 in docs/growth-backlog.md.
 /                                                    /index.html                                          200
 /services                                            /services/index.html                                 200
 /services/                                           /services/index.html                                 200
