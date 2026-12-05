@@ -25,12 +25,34 @@ If a row already exists, improve that page instead of adding one.
 | `/about` | evaluating buyer | "who am I hiring" | settled |
 | `/contact` | decided buyer | "start" | settled, do not touch |
 
-## Hypotheses, not verified keyword opportunities
+## Hypotheses — now MEASURED, and the measurement is negative (2026-12-04)
 
-The task prompt lists seventeen candidate search terms. **None has been
-validated** — this loop has no keyword-volume source and no Search Console
-access (see `docs/growth-metrics.md`). They are written down as hypotheses so a
-later run with data can test them, and so nobody mistakes them for research:
+The claim that used to open this section — "this loop has no keyword-volume
+source and no Search Console access" — is **false as of 2026-12-04**. Search
+Console reads fine (`GW` / `sc-domain:barskydesign.pro`); see the corrected
+section in `docs/growth-metrics.md`.
+
+So the seventeen candidate terms are no longer untested. Over the last 28 days
+GSC returned **34 named queries carrying 204 impressions, and not one of them
+is any of these terms or anything shaped like them.** Tested mechanically for
+*hire*, *freelance*, *agency*, *consultant*, *cost*, *price*, *near me*, *nyc*,
+*new jersey*, *mvp*, *saas*: **zero matches.** 29 of the 34 queries contain
+"ai".
+
+What that does and does not establish:
+
+- **Confirmed:** none of these terms currently brings this site an impression.
+  The site is not competing for them at all — not ranking badly, absent.
+- **Not established:** that the terms have no demand. GSC shows queries a site
+  already surfaces for; it cannot show demand a site is invisible to. Absence
+  here is absence of *our* visibility, not absence of searchers. This loop
+  still has no keyword-volume source, so the volume question is open.
+- **The practical read:** writing a page against one of these terms is still a
+  bet, and it is now a bet taken with the knowledge that the site starts from
+  zero visibility on it rather than from a weak position. That is a harder
+  start, not an easier one.
+
+The terms, kept for the record rather than as a plan:
 
 - *hire a SaaS product designer* · *SaaS UX design services* ·
   *SaaS redesign consultant* · *MVP design and development* ·
@@ -54,3 +76,18 @@ follow evidence of demand, not one comment.
 - A page per keyword variant of a need already in the table.
 - Any page making a claim — rate, timeline, availability, guarantee — that is
   on the FLAGGED list in `docs/auto-improve-loop.md`.
+
+## What the site is actually visible for (2026-12-04, GSC 28 days)
+
+Not in the table above, and worth separating from the hypotheses because this
+is measured rather than proposed. All three page-1 queries are **questions**:
+"has design become more uniform since ai tools and templates took over?"
+(position 7.50), "ai first designer" (9.43), "gpt vs claude vs gemini" (10.00).
+Twenty-four of the 34 named queries sit at position 31–89 — those are the
+head-shaped ones.
+
+This does not mean "write more questions" is the strategy; one 28-day window
+with 3 anonymised clicks cannot carry a strategy. It means the next commercial
+page should be argued for on the strength of the service it describes, not on
+a keyword this site has been measured as invisible to. Reasoning in item 64 of
+`docs/growth-backlog.md`.
