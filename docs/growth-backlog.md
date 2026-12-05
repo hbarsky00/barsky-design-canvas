@@ -2182,3 +2182,115 @@ people who already know to look for it, and organic search is not currently
 bringing it new ones. The levers that remain are off-site, and the on-site work
 that pays is conversion on direct traffic — which is what the homepage contact
 block (item 61) was.
+
+## 63. `/store` sells to designers, and it holds the third slot in the global nav — FLAGGED, his call
+
+**Evidence (2026-12-04, read out of `dist/store/index.html` and
+`src/components/header/useHeaderNavigation.tsx`).**
+
+`NAV_LINKS` is six items in this order:
+
+```
+Case Studies · Services · Store · Blog · About · Contact Me
+```
+
+`/store` is third of six, ahead of Blog, About and Contact Me, on **every page
+of the site** — the one piece of UI a visitor cannot navigate away from.
+
+What it leads to: two $10 template packs. Read the page's own words on who they
+are for — *"Designers writing up work they have already done and getting stuck
+on how to frame it. People moving into product design who have shipped things
+but…"* — and what they contain: *"Five structures for writing up work you have
+already done — each one a sequence of prompts that forces the specifics a
+hiring manager reads for."*
+
+That is a product sold to **job-seeking designers**, and the global nav gives it
+more prominence than About or Contact. For the founder the positioning line
+names — "I design and develop SaaS, web apps, mobile apps and internal tools" —
+the third thing the site offers is a $10 PDF for someone else's portfolio.
+
+**This is the audience-mismatch finding one level up.** The known version of
+that problem is editorial: 49 of 66 URLs are posts and roughly 28 of 48 are
+written to designers rather than to buyers. The nav version is structural and
+cheaper to change — it is one array in one file, and it is the only instance
+where the designer-facing audience occupies permanent site-wide real estate.
+
+**Why this is flagged and not fixed.** Every available action is a decision
+about Hiram's business that nothing in this repo settles:
+
+- *Reorder* — move Store after About, or last before Contact. Smallest change,
+  one array, fully reversible, and it still demotes a thing he may be actively
+  selling.
+- *Demote out of the header* — keep the page and the route, link it from the
+  footer and from the three blog posts that already point at it. Larger.
+- *Leave it* — correct if the template packs are real revenue, or if he wants
+  the designer audience addressed. A quiet $10 product can still be the one
+  that pays for itself.
+
+This loop cannot tell which. **It has no sales data for the store** — there is
+no cart, no checkout and no payment provider (see `docs/FUNCTIONAL_SPEC.md`,
+corrected the same day), so every sale is a `/contact` email and arrives in an
+inbox this loop does not read. Guessing the revenue in order to justify
+reordering the nav would be inventing a fact of exactly the kind the hard-rules
+list exists to stop.
+
+**One thing that is not flagged and is already true:** the page itself is sound.
+Title and `h1` present, 538 words, `noindex` not set, three internal links out
+to related posts, and its "Request this" buttons go to `/contact` with a line
+under each explaining what pressing it does. Nothing here is a defect to fix;
+the question is only how much of the nav it should own.
+
+**Entry condition for acting:** Hiram says whether the store is a business or a
+leftover. One sentence from him closes this.
+
+## 64. The only queries this site reaches page 1 on are questions — head terms sit at 35–89
+
+**Evidence (GSC, `sc-domain:barskydesign.pro`, last 28 days, pulled
+2026-12-04 evening).** 428 impressions, 3 clicks — all three on `(unknown)`,
+so no named query has ever been clicked in this window. Of 34 named queries
+carrying 204 impressions:
+
+| | |
+|---|---|
+| at avg position ≤ 10 | **3** |
+| at avg position > 30 | **24 of 34** |
+| containing "ai" | 29 of 34 (176 of 204 impressions) |
+| with hiring intent | **0** |
+
+The three at page 1, in full, because their shape is the finding:
+
+| query | avg position | impressions |
+|---|---|---|
+| has design become more uniform since ai tools and templates took over? | 7.50 | 6 |
+| ai first designer | 9.43 | 7 |
+| gpt vs claude vs gemini | 10.00 | 1 |
+
+Two of the three are **sentences**. A third nearly-page-1 query is as well:
+"which ai solution offers the smoothest workflow from figma to production?" at
+10.25. Meanwhile every query shaped like a term someone types to buy something
+— "ai product designer" (56.5), "ai interface design" (75.1), "ai interfaces"
+(59.3) — sits where nothing is ever seen, let alone clicked.
+
+**The honest reading, and the dishonest one this is written to prevent.**
+
+The dishonest one is "pivot to question content, it works." It does not say
+that. Three queries, fourteen impressions between them, zero clicks, one
+28-day window. Nothing in that supports a content strategy, and a run that
+produces ten question-shaped posts off this paragraph has invented a mandate.
+
+What it does support is narrower and more useful: **a new commercial page
+cannot be justified by a keyword on this list.** The site is absent from every
+head term, so a `/services/*` page argued for on search demand is arguing from
+a position of zero visibility, which is a harder start than a weak ranking.
+The remaining honest argument for any new commercial page is the service
+itself — that he does the work and no page describes it — which is where
+`docs/keyword-map.md`'s "designer who ships code" candidate already sits.
+
+**Why the asymmetry is plausible rather than mysterious, labelled Hypothesis.**
+A long question has almost no competition and almost no volume; a two-word head
+term has the opposite. Position is relative to who else answered. This needs no
+new research to act on, because the action either way is "do not pick pages by
+keyword here" — but it must not be promoted to Confirmed on one window.
+
+**Entry condition for revisiting:** 90 days, or any named query recording a
+click. Report position before CTR, as item 56 requires.
