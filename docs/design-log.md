@@ -5501,3 +5501,49 @@ unique on the site), and whether five case studies that each open cold from
 search establish credibility in the same order. The first two are opinions and
 need the `bencium-innovative-ux-designer` lens; the third is the
 relationship-design playbook's top candidate and is still unstarted.
+
+### BLOCKED 2026-12-04 (evening) — `git push` refused: no approval available in an unattended run
+
+The evening run's five commits are verified and **sitting unpushed on local
+main**. `git push origin main` was refused by the permission layer with "needs
+a person's approval, and nobody has opened this scheduled run."
+
+This is a **different failure from the November dead runs** and must not be
+confused with them. Those runs started in `default` permission mode and shipped
+nothing while reporting success. This run did all of its work, passed the whole
+ship gate, and was stopped at the last hop only. Nothing is lost and nothing is
+half-applied.
+
+The commits, oldest first:
+
+```
+1cf4fa19  Record what the server actually does with trailing slashes
+e2f98d73  Delete the store checkout from the spec: it was never built
+cb837b4e  The no-analytics blocker is gone, and two docs still said otherwise
+f89c13b4  File two findings: the store's place in the nav, and what search sees
+d10d30cb  Log the evening run: eight axes measured clean, two stale docs fixed
+```
+
+Gate status at the point of the block: `npm run typecheck` exit 0,
+`npm run build` exit 0 with all nine postbuild gates green, `_redirects` rule
+count unchanged at 129 with the `/*` catch-all still last. `capture-bodies`
+deliberately **not** run and not needed — the batch touches `docs/*.md`,
+`netlify.toml` comments and `_redirects` comments only. `git diff --name-only`
+against the pre-batch commit returns nothing under `src/`, so no rendered
+markup, copy or route changed and there is no prerendered body to refresh.
+
+**Working-tree risk is zero but the batch is not inert.** `public/_redirects`
+and `netlify.toml` are deployed config. Both changes are comment-only and were
+checked that way (rule count identical before and after), so whoever pushes
+this is publishing documentation, not behaviour.
+
+**What the next run must do first:** reconcile these five before adding to
+them, exactly as section 4 of the prompt requires. They are a full day old by
+the next morning run, so they belong to the *previous* day's batch and the push
+that carries them is not that run's own push. Do not re-derive the work; it is
+done and logged.
+
+**Not retried.** The refusal is a decision, not a transient error, and hammering
+it is how a loop burns a run. No alternative route to publishing was attempted
+and none should be: there is no version of "work around the approval" that is
+not the loop deploying without authorisation.
