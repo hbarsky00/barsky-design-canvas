@@ -380,6 +380,35 @@ const SNAP = (y) => `(async () => {
     if (window.scrollY === last) break;
     last = window.scrollY;
   }
+  /* Then wait for the reveal to finish. Scroll settling is not paint settling:
+     this site fades sections in on scroll (nine on the homepage) and fires a
+     fixed overlay past 60%, and two rAFs is ~32ms against a 350ms entry.
+     Sampling mid-fade measures a composite nobody ever sees.
+
+     Measured 2026-12-05 at the exact 2-rAF sample point, homepage @375 in the
+     band where the scroll prompt fires: the card read opacity 0.104 with 36
+     finite animations running, its button already carrying the right
+     blue-to-purple gradient. The gate scored that frame 1.00:1 white-on-white
+     for "Tell me about it" and failed the build. The button's real painted
+     contrast is 5.87:1 at the blue end and 5.38:1 at the purple -- both pass.
+     It was also non-deterministic: one failure, then three clean runs on the
+     same build, which is worse than a wrong answer because it trains the
+     reader to disbelieve the gate.
+
+     Waits on animations rather than on a delay, for the same reason the scroll
+     loop above does. framer-motion drives opacity and transform through WAAPI,
+     so getAnimations() sees them. Infinite ones are skipped -- a looping
+     decoration never settles and must not hang the gate -- and the whole wait
+     is bounded at 600ms per step. */
+  for (let t = 0; t < 24; t++) {
+    const settling = document.getAnimations().filter((a) => {
+      if (a.playState !== "running") return false;
+      const iterations = a.effect && a.effect.getTiming ? a.effect.getTiming().iterations : 1;
+      return iterations !== Infinity;
+    });
+    if (!settling.length) break;
+    await new Promise((r) => setTimeout(r, 25));
+  }
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
   const vh = window.innerHeight;
