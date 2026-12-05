@@ -5389,3 +5389,115 @@ which applied just as much to `/blog`'s first visible row — "that track opens
 with both Excel pieces", so two of the three cards above the fold were about the
 same competitor. The companion Excel piece moves to 4, and
 `a-passing-check-is-a-claim` becomes the trailing card.
+
+---
+
+## 2026-12-04 (evening) — CRAFT/FLOW: eight-axis sweep, zero defects. The run's output is the measurement.
+
+Twenty UI/UX changes were the target and **two were shipped, neither of them
+visual**, because the axes this run could measure deterministically came back
+clean and the prompt is explicit that targets are not permission to manufacture
+work. What follows is what was measured, so the next run does not re-measure
+it, and so a quiet run stays distinguishable from a dead one.
+
+Method: `npm run build` (exit 0, all nine postbuild gates green), served out of
+`dist/` by `scripts/_srv.mjs` on 4197, driven by Playwright through the Chrome
+already on this machine (`chromium.launch({ channel: 'chrome' })` — the bundled
+browsers are still not installed). 13 routes × 3 viewports (375 / 768 / 1440),
+plus targeted probes below.
+
+Routes: `/`, `/about`, `/contact`, `/services`,
+`/services/ai-product-design`, `/services/web-development`, `/store`, `/blog`,
+`/project/herbalink`, `/project/catchbuddy`, `/project/dae-search`,
+`/blog/designing-ai-native-interfaces`, `/blog/one-person-or-a-team`.
+
+| axis | result |
+|---|---|
+| horizontal overflow (`scrollWidth > innerWidth`) | **0** across 39 route/width pairs |
+| heading hierarchy (skipped levels, `h1` count ≠ 1) | **0** |
+| real text clipping (`overflow:hidden` + `scrollWidth > clientWidth`) | **0** |
+| touch targets under 44px | **0** outside the documented exceptions |
+| above-the-fold content invisible at load, `prefers-reduced-motion: reduce` | **0** across 7 routes × 3 viewports |
+| contact-form field accessible names (Chrome a11y tree) | all 4 named |
+| LCP / CLS | 80–920 ms / ≤ 0.0001 |
+| 404 route, mobile menu keyboard behaviour | both correct, detail below |
+
+### The false positive, written down because it cost a probe
+
+The target sweep reported **78 `SMALLTARGET` and 78 `NONAME` findings**, which
+read as a substantial a11y backlog for about ten minutes. Both collapsed:
+
+- 13 of the 26 per-viewport small targets are the **skip link** at 1×1 —
+  `sr-only` until focused, which is the whole design. Nine more are the contact
+  fields at 258×**44** and three are "Send message" at 155×**44**: `h-11` is
+  exactly 44px, so they pass and my `< 44` comparison caught the boundary.
+  One real sub-44 item remains and is not a defect: a card-title link at
+  245×25 inside a fully clickable card.
+- The `NONAME` hits were **my checker's fault, not the site's.** It looked for
+  `aria-label`, `title`, text content and nested `img[alt]` — and not for
+  `<label for>`. Chrome's own accessibility tree, asked directly via
+  `page.accessibility.snapshot()`, returns four textboxes named `NAME`,
+  `EMAIL`, `SUBJECT`, `MESSAGE`, associated through `label[for=":r0:-form-item"]`
+  and friends. The form is correctly labelled. This is the fourth entry in this
+  log in the "check the checker" family: **a heuristic that reimplements an
+  accessible-name calculation will get it wrong — ask the browser.**
+
+### Reduced motion: scroll-gated, and that is not the defect it looked like
+
+With `reducedMotion: 'reduce'` the homepage reports 9 sections at `opacity: 0`
+at load and `/services` reports 6, identical to the `no-preference` run — so
+the reveal system does not consult the media query. That looked like a finding
+until the second half of the probe: after a scripted scroll to the bottom,
+**zero elements remain hidden on any route**, and the first-viewport probe finds
+**nothing invisible above the fold** at any of the three widths. So no visitor
+is ever shown an empty screen; the reveals sit below the fold where they
+belong. Not a conformance failure at AA, and not worth touching a working
+reveal system to satisfy a media query no user is losing content to.
+
+The homepage header reporting `opacity: 0` at load is also correct behaviour,
+already hardened: it is `inert` while hidden (2026-12-04 afternoon), so the
+seven off-screen tab stops that used to precede any content are gone.
+
+### Two interaction probes, both clean
+
+**Mobile menu, 390px.** Opens on a 44×44 "Open navigation menu" button.
+`aria-expanded` flips to `true`. Twelve Tab presses while open: **0 off-screen
+stops**, first four land on Case Studies / Services / Store / Blog. `Escape`
+closes it and **returns focus to the toggle** — measured, not assumed. It is a
+disclosure rather than a `role="dialog"`, so there is no focus trap and none is
+required; the one thing it does not do is lock body scroll (`overflow` reads
+`hidden auto`, so vertical scroll passes through to the page behind). Noted,
+not filed: the panel is full-height and the menu closes on selection.
+
+**404.** `/this-route-does-not-exist-xyz` serves `<title>Page not found —
+Barsky Design</title>`, `<h1>That page isn't here</h1>`,
+`robots: noindex, follow`, and four escape links — `/#case-studies`,
+`/services`, `/blog`, `/contact`. Nothing to fix.
+
+### What shipped instead
+
+Both are documentation that had drifted from the code, which is the defect
+class this log has paid for most often:
+
+1. **`FUNCTIONAL_SPEC.md` documented a store checkout that has never existed** —
+   a `/store/success` route backed by `StoreSuccess.tsx`, and a flow of
+   "product selection → checkout → /store/success confirmation". `src/App.tsx`
+   registers `/store` and nothing under it; `find src -iname '*StoreSuccess*'`
+   is empty; both `/store/success` and `/store/product/*` answer 404. There is
+   no cart and no payment provider — `ProductCard.tsx` says so in its own
+   header, where an earlier run deleted an "Added to your cart!" message for
+   confirming nothing. The code knew and the spec did not.
+2. **`growth-metrics.md` and `keyword-map.md` both still said this loop has no
+   analytics access**, four days after backlog item 7 closed that. Corrected
+   with a live GSC pull. Detail in `docs/growth-log.md`; the search-surface
+   findings are backlog items 63 and 64.
+
+### Where the next CRAFT run should look, since these axes are exhausted
+
+Not at another width sweep. The remaining untested surfaces are the ones a
+headless probe cannot judge: typographic rhythm on the long case studies at
+768px, the `/store` page's total absence of imagery (0 `<img>` in `<main>`,
+unique on the site), and whether five case studies that each open cold from
+search establish credibility in the same order. The first two are opinions and
+need the `bencium-innovative-ux-designer` lens; the third is the
+relationship-design playbook's top candidate and is still unstarted.

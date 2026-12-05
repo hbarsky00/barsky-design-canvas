@@ -2062,3 +2062,87 @@ same loop then reads.
 Filed as backlog item 59 with the fix — use a `#fragment` rather than a query
 string for cache-busting, because GA4 records `pagePath` without the fragment,
 so the reload stops creating a new row and stops being counted as a visit.
+
+---
+
+## 2026-12-04 (evening) — G16: the no-access claim was four days stale, and 28 days of GSC says the keyword plan is a bet from zero
+
+### The correction first
+
+`docs/growth-metrics.md` carried a section headed "The blocker: collection is
+not the same as access", whose core sentence was "**This loop cannot read
+it**", and which concluded "there is no before-and-after measurement of
+anything." `docs/keyword-map.md` repeated it: "no keyword-volume source and no
+Search Console access."
+
+Backlog item 7 closed both on 2026-12-04 and **neither file was updated**, so
+any run that read growth-metrics.md before reaching for a connector would have
+concluded it had no numbers and skipped a measurement it can take. That is the
+same failure as the caption gate that was documented as running in `prebuild`
+and was not in `package.json`: a document asserting a state of the world that
+stopped being true, left where the next reader trusts it.
+
+Re-confirmed before writing the correction rather than taking item 7's word for
+it: `GW` / `sc-domain:barskydesign.pro` returns rows.
+
+### What 28 days of search actually looks like
+
+| | |
+|---|---|
+| impressions | 428 |
+| clicks | **3**, all on `(unknown)` |
+| named queries | 34, carrying 204 impressions, **0 clicks** |
+| named queries containing "ai" | 29 of 34 (176 of 204 impressions) |
+| at avg position ≤ 10 | 3 |
+| at avg position > 30 | 24 of 34 |
+| with hiring intent | **0** |
+
+"Hiring intent" was tested mechanically rather than by reading the list: any
+query containing *hire*, *freelance*, *agency*, *consultant*, *cost*, *price*,
+*near me*, *nyc*, *new jersey*, *mvp* or *saas*. Zero of 34. The nearest thing
+is "prompt design services" — 1 impression, position 13.
+
+This is **backlog item 62's conclusion reproduced on a different window.** Item
+62 read 90 days; this is 28. Two windows agreeing is worth more than one
+observation, and it is the reason this is now written as settled rather than as
+a finding: no hiring-intent query reaches this site.
+
+### The consequence for the keyword plan
+
+The seventeen candidate terms in `docs/keyword-map.md` were recorded as
+hypotheses "so a later run with data can test them". There is data now, and the
+result is negative: the site returns **no impressions on any of them**.
+
+The distinction that matters, and it is written into the file so it cannot be
+read loosely later: this is **absence of our visibility, not absence of
+searchers.** GSC reports queries a site already surfaces for; it is structurally
+incapable of showing demand a site is invisible to. So the volume question is
+still open — this loop still has no volume source — and the terms have not been
+disproved as opportunities. What has changed is the starting position: a page
+written against one of them begins at zero visibility rather than at a weak
+ranking, which is a harder bet, not an easier one.
+
+Filed as item 64, with the misreading it is written to prevent stated
+explicitly: three page-1 queries carrying fourteen impressions between them do
+not justify a pivot to question-shaped content, and a run that produces ten
+such posts off that paragraph has invented its own mandate.
+
+### What access does not buy
+
+Three clicks in 28 days, all anonymised. Nothing on this site can have a change
+attributed to it. The rule that no run reports a lift is unchanged and was
+restated in `growth-metrics.md` alongside the new access, together with the two
+traps access introduces that this log has already paid for — GA4 `landingPage`
+vs `pagePath` differing 10x, and this loop's own verification reloads being
+5-6% of session starts, concentrated on the pages it then reads.
+
+### Prospects
+
+**None researched this run.** No discovery was attempted, so there is nothing
+to report and nothing was added to `~/barsky-growth-private/`. Recorded as a
+gap rather than left to look like a quiet result: the run's time went to the
+eight-axis UI sweep (see `docs/design-log.md`) and to the two document
+corrections above. Item 62 is also relevant to how much prospecting is worth
+here — the measured finding is that the site is not reached by buyers, which is
+an argument for fixing reach before building a pipeline, not for skipping
+prospect work indefinitely.
