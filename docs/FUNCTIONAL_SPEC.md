@@ -29,8 +29,7 @@ Personal portfolio and design consultancy site for Hiram Barsky, Lead Product De
 | `/services/mobile-app-design` | Mobile Design | `MobileAppDesign.tsx` | Service detail page |
 | `/services/web-development` | Web Dev | `WebDevelopment.tsx` | Service detail page |
 | `/contact` | Contact | `Contact.tsx` | Contact form, lead capture |
-| `/store` | Store | `Store.tsx` | Digital products |
-| `/store/success` | Purchase Success | `StoreSuccess.tsx` | Post-purchase confirmation |
+| `/store` | Store | `Store.tsx` | Template packs, sold by request |
 | `/blog` | Blog | `Blog.tsx` | Blog listing |
 | `/blog/:slug` | Blog Post | `BlogPost.tsx` | Individual article |
 
@@ -127,8 +126,22 @@ For SEO metadata:
 
 ### 4.5 Store
 
-- **Digital products**: Design resources, templates, UX tools
-- **Purchase flow**: Product selection → checkout → `/store/success` confirmation
+- **What is sold**: two $10 template packs — case-study structures and content
+  structures. Not "design resources, templates, UX tools"; that was boilerplate.
+- **How it is sold**: by request. "Request this" links to `/contact`; the card
+  says so in a line under the button — "Sold by request — tell me which one and
+  I will send a payment link and the files."
+- **There is no purchase flow.** No cart, no checkout, no payment provider, and
+  no `/store/success` route — `src/App.tsx` registers `/store` and nothing
+  below it, so `/store/success` 404s. This spec described the funnel as
+  "product selection → checkout → `/store/success` confirmation" and named a
+  `StoreSuccess.tsx` that has never existed in `src/`. Corrected 2026-12-04
+  after `curl` returned 404 on both `/store/success` and a `/store/product/*`
+  path, and `find src -iname '*StoreSuccess*'` returned nothing.
+- `src/components/store/ProductCard.tsx` already carries this fact in its own
+  header, where a previous run removed an "Added to your cart!" confirmation
+  that confirmed nothing. The code knew; the spec did not. A spec that
+  documents a checkout nobody built is how the next run "repairs" one.
 
 ### 4.6 Services
 
