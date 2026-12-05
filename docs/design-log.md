@@ -5547,3 +5547,140 @@ done and logged.
 it is how a loop burns a run. No alternative route to publishing was attempted
 and none should be: there is no version of "work around the approval" that is
 not the loop deploying without authorisation.
+
+## 2026-12-05 (morning) — three verified fixes, all found by distrusting a check
+
+Morning run, so nothing is pushed. **Reconciled first, as section 4 requires:**
+the previous evening's five commits are still unpushed and were not re-derived.
+This run adds three more, so **nine commits now sit on local main** and the
+day's push carries two days' work. Detail of the block is in the
+BLOCKED 2026-12-04 entry above; it is still the top blocker and is still a
+decision, not an error.
+
+Where the previous run pointed this one — typographic rhythm at 768px, `/store`
+imagery, and whether the five case studies establish credibility in the same
+order — the third was the relationship-design playbook's top candidate and is
+what got walked. It produced the first fix. The other two are still open.
+
+### 1. `442ce452` — the duplicate-heading fix was two-thirds done
+
+Walking the five case studies' heading outlines for credibility order turned up
+something else: **nine adjacent heading pairs where one name contains the
+other**, so a screen-reader user heard the same section announced twice in a
+row. `6105dbff` (2026-12-02) had fixed ten of these and documented four as
+load-bearing because their visible heading was an `h3`.
+
+That read the constraint backwards. **The `h3` was the defect.** Both visible
+headings already carried `text-section-title` in `className` over the `h3`
+default `text-subsection-title` — so they rendered at section size while
+announcing as subsections, and which size won was decided by stylesheet source
+order, not intent. `font-medium` where their nine siblings are `font-semibold`.
+Promoted to `h2`, labels converted to `<span>`.
+
+A third source sat in a different file, which is why that commit missed it:
+`IterationsSection.tsx` carried its own `sr-only` `h2` "Design Iterations
+Section" immediately after the visible `h2` "Multiple iterations".
+
+| | before | after |
+|---|---|---|
+| redundant adjacent heading pairs, five case studies | **9** | **1** |
+| headings ending in " Section", all 68 built routes | 7 | **0** |
+| skipped heading levels | 0 | 0 |
+| `aria-labelledby` references resolving | all | all (11–17 per page) |
+
+The one left is not this bug: herbalink's visible `h2` "Gathering insights"
+followed by a visible `h3` "Gathering insights from users and practitioners".
+Settled case-study prose, so **flagged, not rewritten**.
+
+Still `<h2>` deliberately: `post-launch` and `technical`. No `caseStudyData`
+supplies either, so neither renders anywhere.
+
+### 2. `afe4fe55` — 15 drifted `dateModified` dates, and the map they live in
+
+`check-content-dates` reported 15 of 52 routes stale. The blame clustered into
+five commits, each judged by comparing the post object's **word sequence**
+across `<hash>^..<hash>` with tags stripped — the method the `712fe607` block
+in that script established — not by reading the commit message. Twelve bumped
+(coverCaptions added, captions rewritten, new in-body anchor words); two scoped
+`STYLE_ONLY`.
+
+**One of those two was the script lying about itself.** `746ef412` never
+touched `one-person-or-a-team`. It *inserted a new post object above it*, so
+`git log -L<from>,<to>` attributed the insertion to the shifted range. Written
+into the script: an insertion anywhere earlier in `blogData.ts` looks like an
+edit to everything below it.
+
+15 stale → 1, and the last was a different gap: `a-passing-check-is-a-claim`
+had no `BLOG_SEO_MAP` entry at all, so its `dateModified` tracked the publish
+date with nothing able to move it. **Checked what it actually served before
+calling it a bug** — title, description and `BlogPosting` schema were all
+correct, because `getBlogSEO` omits absent keys since the 2026-12-03 fix. So it
+needed dates alone, which the type forbade; `title`/`description` are now
+optional, matching what that function has contracted all along.
+
+Two orphan keys found in the same pass and **kept, documented in place** so
+this is not re-derived a third time: both unreachable, since `getBlogSEO` is
+only ever called with a slug read out of `blogData`.
+`portfolio-red-flags-no-interviews` 301s (`public/_redirects:5`);
+`ai-in-design` 404s and its title still says "2025" — dead data, not a stale
+live claim.
+
+Verified in `dist`: `dateModified` **and** sitemap `<lastmod>` both read
+2026-12-04 for the bumped posts. No prerendered body changed, so no re-capture
+was owed — confirmed by an empty `git status` on `prerendered-bodies/`.
+
+### 3. `c9991272` — the contrast gate was measuring sections mid-fade
+
+`check:contrast` failed the build: **1.00:1, white on white**, the homepage's
+"Tell me about it" button at 375px. The button is fine. Measured in Chrome
+against the real painted element: `linear-gradient(to right, rgb(49,79,246),
+rgb(147,51,234))` under white text — **5.87:1** at the blue end, **5.38:1** at
+the purple.
+
+`SNAP()` waited for `window.scrollY` to stop and then two rAFs, about 32ms,
+against a 350ms entry animation on a `position:fixed` card that fires past 60%
+scroll. Measured at the exact sample point:
+
+| at the 2-rAF sample point | |
+|---|---|
+| card opacity | **0.103953** |
+| button background | the correct gradient, already applied |
+| finite animations running | **36** |
+
+**And it was non-deterministic** — one failure, then three clean runs on the
+same build. That is worse than a wrong answer: a gate that disagrees with
+itself teaches the next reader to ignore it, which this repo has paid for
+twice. The wait is now on `getAnimations()` rather than on a delay, infinite
+animations skipped, bounded at 600ms per step. Re-measured after: opacity 1,
+0 running.
+
+Not only that card: **the homepage fades in nine sections on scroll**, so any
+of them could be sampled part-faded — which invents failures like this one and
+can also wash a background out until real low-contrast text passes.
+
+Proved it can still fail, in the card that was previously unmeasurable: set
+that card's supporting line to `text-gray-100` on `bg-white`, rebuilt, gate
+reported **1.10:1 (needs 4.5)** naming the exact sentence, deterministically.
+Restored, rebuilt, clean.
+
+### Gate status
+
+`npm run typecheck` 0 · `npm run build` 0, nine postbuild gates green ·
+`capture-bodies` run for fix 1 only (68/68, diff confined to the five case
+studies), correctly not run for 2 and 3 · `check:contrast` clean ·
+`check-content-dates` 1 of 52 · `check-internal-links` no dead links.
+
+### Confirmed live, pre-fix
+
+`https://barskydesign.pro/project/herbalink/` returns 200 and still serves
+**3** headings ending in " Section". The fix is local only. Nothing in this run
+has reached a visitor.
+
+### Where the next run should look
+
+Both remaining CRAFT candidates are untouched and both need the
+`bencium-innovative-ux-designer` lens rather than a probe: **typographic rhythm
+on the long case studies at 768px**, and **`/store`'s total absence of imagery**
+(0 `<img>` in `<main>`, unique on the site — and note backlog 63 is still open
+on whether that page should keep its nav slot at all, so imagery there may be
+work on a page that moves).

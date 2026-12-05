@@ -2146,3 +2146,64 @@ corrections above. Item 62 is also relevant to how much prospecting is worth
 here — the measured finding is that the site is not reached by buyers, which is
 an argument for fixing reach before building a pipeline, not for skipping
 prospect work indefinitely.
+
+## 2026-12-05 (morning) — a thin growth half, stated as thin
+
+This run's budget went to a chain of three verified defects on the design side
+(`docs/design-log.md`, same date). The growth half below is what was actually
+done. It is under the five-initiative target and **the shortfall is not padded
+out with research nobody asked for**, per the prompt's own instruction not to
+manufacture work.
+
+### G — done and verified
+
+1. **Twelve `dateModified` dates corrected, which is technical SEO, not
+   bookkeeping.** `BLOG_SEO_MAP.modified` feeds `BlogPosting.dateModified` and
+   the sitemap's `<lastmod>`. Twelve posts had gained real visible copy on
+   2026-12-04 (coverCaptions written, captions rewritten, new in-body anchor
+   words) while still declaring older dates, so both signals were understating
+   freshness on a quarter of the blog. Verified in `dist` that both now read
+   2026-12-04. Commit `afe4fe55`.
+
+2. **`BlogPosting` schema confirmed present and correct**, after my own probe
+   first said it was absent. The route-scoped block carries
+   `data-seo-route` and sits as a top-level JSON **array**, which my traversal
+   mishandled; the page has `WebPage`, `Person`, `Organization` and
+   `BlogPosting` with `headline`, `datePublished` and `dateModified`. **No
+   finding filed, because there was none.** This is the fifth entry in the
+   "check the checker" family and the second in this run alone.
+
+3. **AEO surface re-confirmed clean.** `public/llms.txt` is present, 119 lines,
+   and its summary still matches the established positioning verbatim. Nothing
+   in it is stale. `robots.txt` explicitly allows `GPTBot`, `ChatGPT-User`,
+   `OAI-SearchBot`, `ClaudeBot`, `Claude-User`, legacy `anthropic-ai`,
+   `Googlebot` and `Bingbot`. No change made and none needed.
+
+4. **Live-versus-local divergence measured, not assumed.**
+   `barskydesign.pro/project/herbalink/` returns 200 and still serves the
+   pre-fix markup. **Nine commits are unpushed** and nothing from either of the
+   last two runs has reached a visitor.
+
+### Not done this run, and why
+
+- **No analytics pull.** GSC was read 2026-12-04 evening (428 impressions, 3
+  clicks, 28 days — items 56 and 64). One day later there is nothing new to
+  read, and re-pulling to fill a slot would be activity, not measurement. The
+  entry condition on item 64 is 90 days or any named query recording a click.
+- **No prospect research, no outreach drafts.** `~/barsky-growth-private/` is
+  unchanged. Zero prospects discovered this run.
+- **No competitor research, no content, no backlink work.**
+- **No new commercial page.** Item 64 already closed the search-demand argument
+  for one: the site is absent from every head term, so a `/services/*` page
+  argued from this keyword set argues from zero visibility. The remaining
+  honest argument is the service itself, which is where `docs/keyword-map.md`'s
+  "designer who ships code" candidate already sits, and it needs Hiram.
+
+### Still blocked on one sentence from Hiram
+
+Unchanged: **item 63** — whether `/store` is a business or a leftover. It holds
+a permanent global-nav slot ahead of About and Contact for a $10 PDF aimed at
+job-seeking designers, and this loop has no sales data for it because there is
+no cart and no payment provider. It now also blocks a design decision: `/store`
+is the only page on the site with no imagery in `<main>`, which is the next
+CRAFT candidate, and fixing that is wasted work if the page loses its slot.
