@@ -5684,3 +5684,94 @@ on the long case studies at 768px**, and **`/store`'s total absence of imagery**
 (0 `<img>` in `<main>`, unique on the site — and note backlog 63 is still open
 on whether that page should keep its nav slot at all, so imagery there may be
 work on a page that moves).
+
+## 2026-12-05 (evening) — a wide sweep that found one finding and no defects
+
+**No dead runs to report.** `list_task_runs` returns five runs, all
+`succeeded`. The November failure mode (default permission mode, shipped
+nothing, reported success) has not recurred. The standing blocker is one hop
+later and unchanged: `git push` was refused on 2026-12-04 evening, so **eleven
+commits from three runs sit unpushed** and nothing from any of them has reached
+a visitor.
+
+### What was measured
+
+A deliberately objective sweep, written to find defects rather than to confirm
+the site is fine: 12 routes × 3 viewports (375/768/1440) = **36 page-viewport
+combinations**, driven through Playwright against the built `dist/`. Per page:
+horizontal overflow, touch targets under 44px, `<img>` with no `alt`
+attribute, interactive elements with no accessible name, heading-level skips,
+`<h1>` count, unlabeled form controls. Then a second pass on focus: every
+focusable element on 8 routes, and real `Tab` traversal on the homepage.
+
+**Result: zero confirmed UI/UX defects.** The target was ten fixes. Three are
+not being shipped as fixes because the evidence did not support them, and
+**the shortfall is reported rather than padded** — per the prompt's own
+instruction not to manufacture work.
+
+### Four candidates that did not survive their own evidence
+
+Recorded in full, because each cost real time and the next run should not
+re-spend it:
+
+1. **"Typographic rhythm on the long case studies at 768px"** — the candidate
+   the morning run left. Measured line length per paragraph on `/project/herbalink/`
+   by rendering the computed font into a canvas: **32–75 characters per line,
+   none over 75**, which is inside the conventional 45–75 band. Section gaps
+   measured from rendered rects are a consistent **48px** wherever two sections
+   adjoin; the 148px, 514px and 834px gaps in the first pass are non-`<section>`
+   blocks sitting between them, not spacing drift. **No defect. Candidate closed.**
+
+2. **The homepage header is `inert`** — and it is supposed to be. At scrollY 0
+   the header is hidden, `header.inert === true`, and 90 `Tab` presses never
+   enter it. That is the documented 2026-12-04 fix (`Header.tsx:76`), not a
+   regression. **The question worth asking was whether it lifts**, since a
+   stale dependency there would leave the nav permanently unreachable. It
+   lifts: scrolled past the hero, `inert === false` at both 1440px and 375px,
+   and the nav is reachable at tab stops 2–8. **Verified working, not broken.**
+
+3. **Nine focus rings "failing" contrast at ~1.03:1** — a false positive of my
+   own checker, which resolved each element's background by walking ancestors
+   for the first opaque `background-color`. Every ancestor was
+   `rgba(0,0,0,0)`, so it walked to the page background and compared a white
+   ring against near-white — while the element actually sits on a **purple
+   gradient**. This is the exact failure `scripts/contrast-walk.mjs` was
+   written to avoid, reinvented in an afternoon. Captured at 2x: white ring,
+   purple gradient, plainly visible.
+
+4. **A second sampler, reading real painted pixels, was also wrong** — it
+   reported ring colour identical to background colour at 1.00:1 on ~25
+   elements, which means it sampled the same pixel twice rather than finding
+   two failures. **Not used for any conclusion.**
+
+Two of these four are checker errors, which puts this run's tally in the
+"check the checker" family at **seven**. The lesson is not new and it held
+again: a measurement that disagrees with a screenshot loses to the screenshot.
+
+### The one thing that is real: backlog 65
+
+**39% of focusable elements (95 of 243 across six routes) never receive the
+site's own focus-ring rule**, despite that rule being unlayered and
+`!important`. Full evidence, the per-route table and four ruled-out hypotheses
+are in `docs/growth-backlog.md` item 65.
+
+Filed, deliberately not fixed. In Chrome the fallback is the browser's
+contrast-adaptive ring and **no element measured ends up without a visible
+indicator** — so the user-visible impact here is nil, and a "fix" that moved
+the Chrome number would prove nothing about Safari, which is the browser the
+finding is actually about and which this machine cannot test.
+
+### Gate status
+
+`npm run typecheck` 0 · `npm run build` 0, nine postbuild gates green ·
+`check:contrast` clean, no text box fails AA against its real painted
+background · `check-content-dates` **0 of 52 stale**, down from 1 ·
+`check-internal-links` 68 pages, no dead links · `capture-bodies` **not run and
+not owed** — this run changed no file under `src/`, only `docs/`.
+
+### Where the next run should look
+
+Not at the CRAFT candidates: one is closed above and `/store`'s imagery is
+still gated behind backlog 63, which is Hiram's call. Backlog 65 is the open
+design question with the most behind it, and it needs a browser this machine
+does not have.
