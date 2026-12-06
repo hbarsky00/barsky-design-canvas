@@ -5775,3 +5775,43 @@ Not at the CRAFT candidates: one is closed above and `/store`'s imagery is
 still gated behind backlog 63, which is Hiram's call. Backlog 65 is the open
 design question with the most behind it, and it needs a browser this machine
 does not have.
+
+### Push refused a second time — the batch is now 14 commits across four runs
+
+`git push origin main` was refused with the same message as 2026-12-04:
+*"needs a person's approval, and nobody has opened this scheduled run."*
+
+**Not retried, and no alternative publishing route attempted.** The refusal is
+a decision by the permission layer, not a transient error, and the earlier
+entry already settled that a scheduled run does not work around it.
+
+What that leaves:
+
+| | 2026-12-04 evening | 2026-12-05 evening |
+|---|---|---|
+| commits held | 5 | **14** |
+| runs whose work is unshipped | 2 | **4** |
+| live site | pre-fix markup | **unchanged, still pre-fix** |
+
+This is the single blocking item for this loop and it is **not** a
+November-style dead run — the distinction matters because the symptom at a
+glance is identical. Those started in default permission mode and shipped
+nothing while reporting success. These four runs did the work, passed the full
+gate, and were stopped at the last hop with everything committed and nothing
+lost.
+
+Gate at the point of this block: `typecheck` 0 · `build` 0 with all nine
+postbuild gates green · `capture-bodies` not owed, since `git diff HEAD --
+src/ public/` is empty for this batch's own changes and no rendered markup
+moved.
+
+**What is actually held.** The 14 include the three content fixes from the
+2026-12-05 morning run that a visitor would see — the duplicate-heading fix
+across five case studies, 15 reconciled `dateModified` dates and the sitemap
+they regenerate, and the contrast gate's non-determinism fix — plus the
+trailing-slash revert and the `/about` CTA fix from 2026-12-04. Everything
+else is documentation.
+
+**For Hiram, one sentence:** the work is committed and verified on `main`
+locally at `/Users/hirambarsky/dev/barsky-design-canvas`; `git push origin main`
+from an interactive session publishes all 14, and nothing else is needed.
