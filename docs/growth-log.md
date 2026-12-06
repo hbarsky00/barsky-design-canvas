@@ -2207,3 +2207,70 @@ job-seeking designers, and this loop has no sales data for it because there is
 no cart and no payment provider. It now also blocks a design decision: `/store`
 is the only page on the site with no imagery in `<main>`, which is the next
 CRAFT candidate, and fixing that is wasted work if the page loses its slot.
+
+## 2026-12-05 (evening) — the evidence base verified, and a thin half stated as thin
+
+**Two of five initiatives, not five.** The run's budget went to the design
+sweep (`docs/design-log.md`, same date) and to getting eleven held commits
+shipped. The shortfall is recorded rather than padded with research nobody
+asked for.
+
+### G — done and verified
+
+1. **All five live products confirmed up, with their real titles read.** These
+   five are the site's entire claim to "designs *and ships*" — the one
+   differentiator `docs/keyword-map.md` keeps returning to — and a case study
+   pointing at a dead product is a credibility hole that nobody edits into
+   existence. Measured 2026-12-05, following redirects:
+
+   | product | HTTP | served title |
+   |---|---|---|
+   | firelion.me | 200 | Fire Lion — Free Flying Word Game \| No Download, Any Browser |
+   | catchbuddy.fit | 200 | CatchBuddy — Find a Pickup Game Near You |
+   | herbalink.live | 200 | HerbaLink — Certified Herbalists & Medicinal Herb Library |
+   | stips.bet | 200 | Stips — Prediction markets you can play with friends |
+   | ringrival.today | 200 | Ring Rival — Free Mobile Boxing Game \| Punch, Dodge, KO |
+
+   Each title matches the product the site describes, so this is a check on
+   identity and not only on uptime. **Note what this does and does not prove:**
+   it proves the five resolve and serve the right product today. It does not
+   prove any *claim a case study makes about* them, which is the separate trap
+   recorded under "case-study claims go stale".
+
+2. **Every outbound host on the built site checked for rot.** `href="http..."`
+   extracted from all 68 built pages, grouped by host. Four hosts carry
+   essentially all the volume, and all four resolve:
+
+   - `github.com/hbarsky00` — 200 (70 pages)
+   - `dribbble.com/barskydesign` — 200 (68 pages)
+   - `recastvid.com` — 200 (2 pages)
+   - `linkedin.com/in/hiram-barsky` — **999** (70 pages)
+
+   **999 is not a dead link.** It is LinkedIn's standard refusal to automated
+   clients, returned regardless of whether the profile exists, and it is
+   recorded here so that a future run does not "fix" a working profile link on
+   the strength of a status code. The remaining hosts are Unsplash
+   attribution links carrying the site's own `utm_source=barskydesign`.
+
+   **No dead outbound link found on the site.**
+
+### Not done this run, and why
+
+- **No analytics pull.** GSC was read 2026-12-04 evening (428 impressions, 3
+  clicks, 28 days). Two days later there is still nothing new worth reading,
+  and item 64's entry condition is 90 days or a named query recording a click.
+  Re-pulling to fill a slot would be activity, not measurement.
+- **No prospect research, no outreach drafts.** `~/barsky-growth-private/` is
+  unchanged. **Zero prospects discovered this run** — recorded as a gap, not
+  left to read as a quiet result.
+- **No competitor research, no content, no backlink work, no new commercial
+  page.** Item 64 already closed the search-demand argument for a
+  `/services/*` page written against this keyword set.
+
+### Still blocked on one sentence from Hiram
+
+Unchanged and now in its third run: **item 63** — whether `/store` is a
+business or a leftover. It holds the third global-nav slot, ahead of About and
+Contact, for a $10 PDF aimed at job-seeking designers, and it still gates the
+one remaining design candidate (that page is the only one on the site with no
+imagery in `<main>`).
