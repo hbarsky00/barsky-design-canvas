@@ -2294,3 +2294,104 @@ keyword here" — but it must not be promoted to Confirmed on one window.
 
 **Entry condition for revisiting:** 90 days, or any named query recording a
 click. Report position before CTR, as item 56 requires.
+
+## 65. 39% of focusable elements never receive the site's focus-ring rule — and the rule is `!important`
+
+**Status: open, root cause NOT determined. Filed rather than fixed, because
+every fix I could write for it would be a guess at a cascade I could not
+explain.**
+
+`src/index.css:364` carries a deliberate global focus style, written in
+response to a site-wide failure where `* { outline: none !important }` had
+hidden every focus ring on the site:
+
+```css
+:focus-visible {
+  outline: 2px solid hsl(var(--ring)) !important;
+  outline-offset: 2px !important;
+}
+```
+
+Measured 2026-12-05 (evening) on the built site, Chrome, 1440px, by focusing
+every visible `a[href]` and `button:not([disabled])` on six routes and reading
+`getComputedStyle` — counting an element as "site rule" only when all three of
+`outline-width: 2px`, `outline-offset: 2px` and `outline-color: rgb(49,79,246)`
+held:
+
+| route | site rule | browser default | % default |
+|---|---|---|---|
+| `/` | 28 | 29 | **51%** |
+| `/blog/` | 37 | 33 | 47% |
+| `/services/` | 22 | 11 | 33% |
+| `/store/` | 18 | 8 | 31% |
+| `/contact/` | 25 | 8 | 24% |
+| `/about/` | 18 | 6 | 25% |
+| **total** | **148** | **95** | **39%** |
+
+### What this is NOT
+
+Four hypotheses tested and each ruled out by measurement, so none of them is
+re-derived next time:
+
+1. **Not an unresolved custom property.** `--ring` resolves to
+   `231 92% 58%` → `rgb(49, 79, 246)` on a *failing* element and a *working*
+   element alike, confirmed by appending a probe `<div>` inside each and
+   reading its computed `color`.
+2. **Not a competing site rule.** `outline:3px` appears nowhere in
+   `dist/assets/*.css`, nor in the critical CSS inlined into `dist/store/index.html`.
+   `grep` for `outline.*currentColor` across `src/` returns nothing.
+3. **Not `focus-visible:outline-none` on the component.** The skip link and the
+   header logo carry no `outline-none` class and still fall back; several
+   elements that *do* carry it still get the site rule.
+4. **Not a failure to match.** `CSS.getMatchedStylesForNode` over CDP, with
+   `focus`/`focus-visible` forced, lists the `:focus-visible` rule as matched,
+   origin `regular`, with `!important` on both declarations — and it still
+   loses to the user-agent rule (`outline-style: auto`,
+   `outline-color: -webkit-focus-ring-color`).
+
+### Why this is a finding and not an emergency
+
+**In Chrome the visible result is fine.** Chrome's default ring is
+contrast-adaptive: it renders as the element's own contrasting colour, which is
+why the fallback reads white on dark buttons (`rgb(255,255,255)`), near-black
+on light ones (`rgb(17,19,23)`) and blue on the blue-text CTA — three values
+that look like a bug in a table and look correct on screen. Captured focused at
+2x on `/store/` "Request this": the white ring is plainly visible against the
+blue→purple gradient. **No element measured was left without a visible ring.**
+
+The concern is the engines this loop cannot test here. Chrome is the only
+browser on this machine, and Safari and Firefox do not draw an adaptive ring —
+they draw a fixed one, which on a dark button or a dark hero may be the weaker
+indicator. **That is a hypothesis, not a measurement, and it is the reason to
+resolve this rather than close it.**
+
+### What it would take to close
+
+Determine why an `!important` declaration that CDP reports as matched does not
+win.
+
+**Cascade layers were the obvious answer and they are ruled out.** For
+important declarations layer order inverts, so a layered `!important` losing to
+an unlayered one would have explained this exactly — except `grep -o "@layer[^{;]*"`
+over `dist/assets/*.css` returns **nothing**. The built stylesheet has no
+layers, and the rule ships unlayered and important, verbatim:
+
+```
+:focus-visible{outline:2px solid hsl(var(--ring))!important;outline-offset:2px!important;border-radius:2px}
+```
+
+So the remaining candidates are narrower and none is confirmed: a user-agent
+declaration that CDP does not flag as important but that Chrome treats as
+such for `outline-style: auto`; or a computed-value-time invalidation of the
+shorthand on particular elements. Both are guesses.
+
+Re-measure the same six routes with the same script before claiming any
+change. The counting script is reproducible: focus each element, require all
+three of width/offset/colour to match. Note that the split reproduces under
+**real `Tab` presses**, not only programmatic `.focus()` — checked on `/`,
+where "Book a Call" takes the site rule and "See My Work" two stops earlier
+does not.
+
+**Do not "fix" this by raising specificity until Chrome's number moves.** The
+number moving in Chrome proves nothing about Safari, which is the browser the
+finding is actually about.
