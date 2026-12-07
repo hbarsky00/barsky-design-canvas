@@ -5915,3 +5915,44 @@ Not at design quality. Six axes came back clean tonight on top of three
 clean sweeps earlier this week, and the one open design question (item 65,
 focus rings) needs Safari. The honest next move is commercial surface, gated on
 a real query — see `docs/weekly-review-2026-12-06.md`.
+
+### Push refused a third time — two commits held, not fourteen
+
+`git push origin main` was refused with the same message as 2026-12-04 and
+2026-12-05: *"needs a person's approval, and nobody has opened this scheduled
+run."*
+
+**Not retried, and no alternative publishing route attempted.** The refusal is a
+decision by the permission layer, not a transient error, and that was settled
+two entries ago.
+
+What is different this time, and it matters: the backlog did **not** rebuild.
+
+| | 2026-12-04 | 2026-12-05 | 2026-12-06 |
+|---|---|---|---|
+| commits held | 5 | 14 | **2** |
+| runs unshipped | 2 | 4 | **1** |
+| live site | pre-fix | pre-fix | **current except tonight** |
+
+The 14 were pushed by Hiram on 2026-12-05 and verified live at the top of this
+entry. So the held set is just tonight's two: `1ab4f48d` (footer touch targets)
+and `67b6360d` (logs, rules and the weekly review). One is a CSS rule; the other
+is documentation. **Nothing a visitor sees is waiting except the footer tap
+area**, which is a usability improvement, not a defect fix.
+
+This is not a November-style dead run. The work is done, the gate is green, and
+everything is committed.
+
+Gate at the point of the block: `typecheck` **0** · `build` **0** with all nine
+postbuild gates green, run *after* the CSS change · `capture-bodies` not owed,
+since no rendered markup or copy moved.
+
+**For Hiram, one sentence:** two commits are on `main` locally at
+`/Users/hirambarsky/dev/barsky-design-canvas`; `git push origin main` from an
+interactive session publishes both, and nothing else is needed.
+
+A standing note for whoever reads this third identical entry: the loop cannot
+fix this from inside a scheduled run, and three entries saying so is enough.
+Either the scheduled task needs a permission mode that allows the push, or the
+evening deploy is a human step by design — that is Hiram's call, not the loop's,
+and it should be decided rather than rediscovered nightly.
