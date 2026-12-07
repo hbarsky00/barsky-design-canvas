@@ -527,6 +527,7 @@ export const BLOG_SEO_MAP: Record<string, { title?: string; description?: string
      `modified` here its dateModified and <lastmod> track the publish date
      forever, which is what check-content-dates was reporting as "(none)". */
   "a-passing-check-is-a-claim": {
+    description: "Five times this year my own tooling reported done when it was not. What each one was hiding, and three questions that catch them without reading code.",
     published: "2026-12-03",
     modified: "2026-12-03"
   },

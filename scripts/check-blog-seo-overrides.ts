@@ -59,6 +59,40 @@ if (offenders.length) {
   process.exit(1);
 }
 
+/* Every post must carry its own meta description, 70-160 characters.
+   Added 2026-12-07, after /blog/a-passing-check-is-a-claim shipped on
+   2026-12-03 with only `published`/`modified` in BLOG_SEO_MAP and no
+   `description`. With no override the field falls back to the post's
+   blogData excerpt, which is written for the blog listing and is not length-
+   constrained: that post served a 219-character description for four days,
+   roughly 60 characters of it truncated in results.
+
+   `scripts/seo_audit_all_routes.py` already flagged it as `description LONG`
+   and nothing acted on that, because the script prints `PROBLEMS: n` and
+   exits 0 -- it reports, it does not gate. That is the "gate on disk is not a
+   gate in the build" failure in docs/auto-improve-loop.md, so the check lives
+   here instead, inside a gate postbuild already runs.
+
+   Thresholds match that script exactly (>160 LONG, <70 THIN) so the two
+   instruments cannot disagree. All 50 posts measured 85-157 at the time this
+   was added, so the invariant held when it was turned on. */
+const BAD_DESC: string[] = [];
+for (const slug of slugs) {
+  const d = (getBlogSEO(slug) as { description?: string } | null)?.description;
+  if (!d) BAD_DESC.push(`${slug} -> no description (falls back to the blogData excerpt)`);
+  else if (d.length > 160) BAD_DESC.push(`${slug} -> ${d.length} chars, over 160`);
+  else if (d.length < 70) BAD_DESC.push(`${slug} -> ${d.length} chars, under 70`);
+}
+if (BAD_DESC.length) {
+  console.error(
+    `\n\u2717 ${BAD_DESC.length} post(s) have a meta description outside 70-160 characters:\n` +
+      BAD_DESC.map((o) => `     ${o}`).join("\n") +
+      `\n\n  Add or shorten \`description\` for the slug in BLOG_SEO_MAP (src/data/seoData.ts).\n` +
+      `  Without one the excerpt is used verbatim and search results truncate it.\n`
+  );
+  process.exit(1);
+}
+
 /* Slug-set drift between BLOG_SEO_MAP and blogData, reported rather than
    failed. Both directions are survivable by design -- getBlogSEO omits absent
    keys, and it is only ever called with a blogData slug, so an orphan key is
@@ -70,7 +104,7 @@ const orphans = [...mapped].filter((s) => !slugs.includes(s));
 const unmapped = slugs.filter((s) => !mapped.has(s));
 
 console.log(
-  `🏷  blog SEO overrides: ${slugs.length} slugs, no field returned as undefined` +
+  `🏷  blog SEO overrides: ${slugs.length} slugs, no field returned as undefined, all descriptions 70-160 chars` +
     `; map/blogData drift: ${orphans.length} orphan key(s), ${unmapped.length} post(s) with no entry.`
 );
 if (orphans.length) console.log(`     orphan keys (unreachable): ${orphans.join(", ")}`);
