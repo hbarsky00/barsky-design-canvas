@@ -2397,10 +2397,80 @@ number moving in Chrome proves nothing about Safari, which is the browser the
 finding is actually about.
 
 
-## 66. The case studies are a bigger front door than /services, and they end with no ask
+## 66. The case studies are a bigger front door than /services  — [CLOSED, half of it was a false finding]
 
-**Status: open, evidence complete, deliberately not implemented. Needs one
-decision from Hiram.**
+**Status: CLOSED 2026-12-07 (same run that filed it). The traffic half is real
+and stands. The "no ask" half was wrong — my instrument could not see the ask
+that is already there. Hiram authorised reusing `WorkWithMe` on the strength of
+the wrong half; it was NOT shipped, because the correct facts remove the
+reason for it.**
+
+### What was wrong
+
+I counted `href="/contact"` and `href="/services"` in the case-study bodies,
+got 2 and 2 — the header and footer present on all 68 pages — and concluded the
+studies close with nothing but site chrome.
+
+**They close with an embedded contact form.** `StructuredCaseStudyLayout.tsx:581`
+renders `<CaseStudyContactSection />` inside
+`<section id="contact-section">`, and that component renders the real
+`ContactForm`. Verified in the built pages and in the prerendered bodies for all
+five studies: 1 `<form>`, 6 inputs/textareas, `h2` reading **"Get in Touch"**.
+
+A form posts; it does not link. **An href count cannot see a conversion element
+that is not a link, and the section's own label is `sr-only`, so a heading scan
+would have missed it too.** Both of my instruments were blind to it in the same
+way.
+
+The full closing sequence on every case study is: client testimonial (where one
+exists) -> `#more-work` related study -> `#contact-section` with the form. That
+is a complete ask, and a stronger one than two links, because it needs no click.
+
+### Why `WorkWithMe` was not shipped despite being authorised
+
+It authors `Tell me about the project -> /contact` and `See how I work ->
+/services`. Rendered where it would have gone, the first of those is a link to
+a page whose form is already on screen, directly above that form. Two competing
+asks, the weaker one first. That is worse than the current page, not better.
+
+Consent was given on my report, and my report was wrong on the point that
+mattered. Shipping anyway would have been acting on an authorisation that the
+correct facts would not have produced.
+
+### What survives, and is still worth something
+
+The **traffic** half, which no instrument error touches:
+
+| landing page (GA4 `landingPagePlusQueryString`, 28d to 2026-12-07) | sessions |
+|---|---|
+| `/` | 187 (~198 with tracking variants) |
+| `/project/herbalink` | 10 |
+| `/project/dae-search` | 8 |
+| `/project/email-creation-ai` | 4 |
+| **case studies combined** | **22** |
+| **`/services`** | **6** |
+
+Case studies are a **3.7x bigger entry point than the commercial hub**, and
+they already convert with a form rather than a link. So the commercial path
+that matters is case study -> form, and it exists. `/services` getting 6 entry
+sessions is a *findability* fact about `/services`, not a gap in the studies.
+
+Keep the dimension attached to those numbers: this is **entry** sessions, not
+the 2026-12-06 review's "21 sessions" for `/services`, which counted every
+view. Both are true.
+
+### Do not reopen this as "case studies need a CTA"
+
+They have one. Any future version of this item has to start from the form at
+`#contact-section` and say what is wrong with *it* — and the contact form is
+settled and is not to be re-audited.
+
+---
+
+## 66-note. The original filing, kept for the record
+
+**Superseded by the CLOSED block above. Retained because the reasoning that
+produced a false finding is more useful than its deletion.**
 
 Filed 2026-12-07 (morning). Not a defect — an unexamined gap, and the first
 commercial-surface item that measured traffic actually justifies.

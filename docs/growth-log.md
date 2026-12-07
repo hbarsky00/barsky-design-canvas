@@ -2483,3 +2483,70 @@ an open question, not a reversal of one.
 4. **Loop — nothing on commercial surface until 2 is answered.** The measured
    bottleneck is the front door that already gets traffic, not a page that
    gets none.
+
+
+---
+
+# 2026-12-07 (morning, correction) — initiative 4 was a false finding
+
+Appended the same run, after Hiram authorised the change and before anything
+shipped. **Nothing was shipped.** Correcting the record is the deliverable.
+
+## What I got wrong
+
+Initiative 4 above says the five case studies "end with no ask" and are
+"offered the global nav." That is wrong.
+
+**Every case study ends with an embedded contact form.**
+`StructuredCaseStudyLayout.tsx:581` renders `<CaseStudyContactSection />`
+inside `<section id="contact-section">`; that component renders the real
+`ContactForm`. Verified across all five studies, in the built pages and in the
+prerendered bodies: 1 `<form>`, 6 inputs/textareas, an `h2` reading
+**"Get in Touch"**.
+
+The closing sequence on every study is testimonial (where one exists) ->
+`#more-work` -> `#contact-section` with the form.
+
+## Why both of my instruments missed it
+
+I counted `href="/contact"` and `href="/services"`, got 2 and 2, and read that
+as chrome-only. **A form posts; it does not link.** And the section's label is
+`<span id="contact-heading" class="sr-only">Contact</span>`, so a heading scan
+would have slid past it too.
+
+Two independent instruments, blind the same way, agreeing with each other —
+which is exactly why they were convincing. This is the tenth "check the
+checker" entry and the first where *agreement between two checks* was itself
+the trap: they shared an assumption (that a conversion element is a link), so
+they could not disconnfirm each other.
+
+## Why the authorised change was not shipped
+
+Hiram answered "Reuse WorkWithMe" on the strength of my report. `WorkWithMe`
+authors `Tell me about the project -> /contact` and `See how I work ->
+/services`. Rendered where it would have gone, the first is a **link to a page
+whose form is already on screen, immediately above that form** — two competing
+asks with the weaker one first, and a click added to a journey that currently
+needs none.
+
+The consent was real; the premise under it was not. Shipping on it would have
+made the page worse and would have been acting on an authorisation the correct
+facts would never have produced.
+
+## What survives
+
+The traffic measurement, which no instrument error touches: **case studies take
+22 entry sessions in 28 days against `/services`' 6** — a 3.7x bigger front
+door. The correction actually *strengthens* the commercially useful reading:
+the bigger front door already converts with a form rather than a link, so the
+case-study path is the working one, and `/services` at 6 entry sessions is a
+findability problem about `/services` itself.
+
+Backlog item 66: **CLOSED**, with the false half named.
+
+## One small thing shipped instead
+
+`SimplifiedProjectDetail.tsx` imported `CaseStudyContactSection` and never
+rendered it — leftover from before that file delegated to
+`StructuredCaseStudyLayout`, which renders it. Dead import removed. Found only
+because the false finding sent me into this file.

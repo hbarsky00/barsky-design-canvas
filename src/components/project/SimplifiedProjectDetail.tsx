@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies";
-import CaseStudyContactSection from "@/components/case-study/CaseStudyContactSection";
 import StructuredCaseStudyLayout from "@/components/case-study/structured/StructuredCaseStudyLayout";
 
 

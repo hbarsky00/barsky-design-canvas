@@ -136,6 +136,26 @@ mandatory steps, not advice.
   site as broken, and acting on it widens tap areas inside paragraphs. Checked
   2026-12-07 across 62 routes: zero real touch-target defects.
 
+- **Counting links cannot find an ask that is not a link.** Added 2026-12-07,
+  the one that nearly shipped a change onto protected pages. I counted
+  `href="/contact"` in the five case-study bodies, got 2 (the header and
+  footer), and reported that case studies "end with no ask." They end with an
+  **embedded `ContactForm`** — `StructuredCaseStudyLayout.tsx:581`, inside
+  `<section id="contact-section">`, `h2` "Get in Touch", 6 fields, in the
+  prerendered bodies. A form posts; it does not link. The section's own label
+  is `sr-only`, so a heading scan misses it too.
+  **Before concluding a page lacks something, grep for the thing itself, not
+  for one way of linking to it** — `<form`, a component name, an `id` — and
+  open the built page.
+  The sharper lesson: **two checks that agree can share one blind assumption.**
+  Both of mine assumed a conversion element is an anchor, so their agreement
+  carried no independent information and read as confirmation. When two
+  instruments agree, ask what they have in common before trusting the overlap.
+- **An authorisation inherits the premise it was given.** Hiram approved a
+  change on that false report. The correct facts removed the reason for it, so
+  it was not shipped and the record was corrected instead. A yes to a
+  conclusion is not a yes to the conclusion's replacement.
+
 - **Prove a gate can fail before trusting it.** Whenever a gate is added,
   re-enabled or fixed: break the thing it checks, run the build, confirm a
   non-zero exit that names the problem, restore, confirm zero. Write the
