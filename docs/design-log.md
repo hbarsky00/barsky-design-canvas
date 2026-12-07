@@ -5956,3 +5956,165 @@ fix this from inside a scheduled run, and three entries saying so is enough.
 Either the scheduled task needs a permission mode that allows the push, or the
 evening deploy is a human step by design — that is Hiram's call, not the loop's,
 and it should be decided rather than rediscovered nightly.
+
+
+---
+
+# 2026-12-07 (morning) — two fixes, and 62 routes swept for the first time
+
+Run: morning. Commits: `2b8e5fe5`, `a691c55a`. **Not pushed** — morning runs
+commit locally by design; tonight's run ships the day's batch.
+
+## Reconciliation first
+
+| | |
+|---|---|
+| 2026-12-06 09:10 ET morning run | **SKIPPED**, `not_recorded` — machine asleep or app closed. Shipped nothing. Not a dead run: it never started. |
+| 2026-12-06 evening run | ran **22:42 ET**, ~1h40 late; succeeded |
+| Push backlog | **cleared** 2026-12-06 22:33 (through `43415d2b`) |
+| Commits held entering today | 3 (`1ab4f48d`, `67b6360d`, `89c06900`) |
+| A session still in `needs_input` | yes — the 2026-12-05 evening run, parked on the push prompt since 03:37Z |
+
+So the "third push refusal" entry below this one is accurate about its own two
+commits, and the 14-commit backlog it tabulates is genuinely gone.
+
+## Where this run looked, and why
+
+The previous entry's closing line said it: *"Not at design quality."* Six axes
+came back clean on 2026-12-05, on top of three clean sweeps earlier that week.
+Re-sweeping them to reach a count is the thing `docs/weekly-review-2026-12-06.md`
+put under **Stop doing**.
+
+What had *not* been swept is most of the site. Every sweep in this log covers
+the same six hub routes — `/`, `/blog/`, `/services/`, `/store/`, `/contact/`,
+`/about/`. That is 6 of 68. The 5 case studies, 49 posts, 7 service sub-pages
+and the rest had never been measured at 375px at all.
+
+### 62 routes at 375px, first time measured
+
+375x812, touch, 2x, 900ms settle after scrolling the full height so lazy images
+and fade-ins finish (the mid-fade trap from 2026-12-05 and the `naturalWidth`
+trap both came from measuring too early).
+
+| axis | result across 62 routes |
+|---|---|
+| Horizontal overflow | **0** |
+| `h1` not exactly one | **0** |
+| Skipped heading levels | **0** |
+| `<img>` with no `alt` attribute | **0** |
+| Page errors | **0** |
+
+**Touch targets: 0 real defects, and the instrument is why that needs saying.**
+The raw sweep flagged elements on all 62 routes. Every one falls in a class
+WCAG 2.5.8 exempts explicitly:
+
+- **inline prose links** (~20px tall, inside a sentence) — exempt under the
+  *Inline* exception: the target's size is constrained by the line-height of
+  the non-target text around it.
+- **the skip link at 1x1** — `sr-only focus:not-sr-only`, not visible until
+  focused, and 44px-tall once it is.
+
+A run that "fixes" those widens tap areas inside paragraphs and breaks the
+prose. Recorded so the next sweep does not re-flag them as 62 routes of
+failures.
+
+## Fix 1 — auto-injected prose links were the wrong blue (`2b8e5fe5`)
+
+Found by *reading the class names* the sweep printed, not by looking for it.
+
+`InternalLinkEnhancer` injected every link with `text-blue-600
+hover:text-blue-700`. The 42 hand-authored prose links in `blogData.ts` all use
+the token, `text-primary ... hover:text-primary/80`. Both can appear in one
+paragraph. Measured on the built site, 1440px, same 16px prose, same white
+background:
+
+| | colour | contrast |
+|---|---|---|
+| hand-authored (42) | `rgb(49, 79, 246)` | **5.87:1** |
+| auto-injected (34) | `rgb(37, 99, 235)` | **5.17:1** |
+
+Both pass AA, so this was never an accessibility failure — a consistency
+defect, and the token happens to be the better-contrast of the two. One line,
+at the one place that produces these links. 34 links across 26 posts.
+
+`check-prose-integrity`: 50 post bodies still match their source text. The
+linker still only wraps the author's own words.
+
+**Left alone deliberately:** the `Read More` card links in `RelatedPosts`
+(`text-blue-600`, 14px, 4.95:1 on `rgb(249,250,251)` — passes AA). Those are
+card CTAs, not prose, and `BlogPreview`'s sibling link matches them. Changing
+them is a visual decision about cards, not this defect.
+
+## Fix 2 — a 219-character meta description, and a gate for the class (`a691c55a`)
+
+`/blog/a-passing-check-is-a-claim` shipped 2026-12-03 with only `published` and
+`modified` in `BLOG_SEO_MAP`. With no `description` the field falls back to the
+post's blogData excerpt, which is written for the listing and is not length-
+constrained: **219 characters, live for four days**, roughly 60 of them
+truncated in results. The only one of 50 posts without an override.
+
+The gate is the more useful half, and it is the ninth "check the checker" entry.
+`seo_audit_all_routes.py` **had already flagged it** — `description LONG`, in
+its `PROBLEMS` list — and nothing acted on it, because that script prints
+`PROBLEMS: n` and **exits 0**. It reports; it does not gate. Exactly the "gate
+on disk is not a gate in the build" failure this doc names.
+
+Rather than wire a reporting script (and a `python3` dependency) into Netlify's
+build, the check went into `check-blog-seo-overrides.ts`, which `postbuild`
+already runs and which already imports `getBlogSEO`. Thresholds copied from the
+python script exactly (>160, <70) so two instruments cannot disagree.
+
+**Proved it can fail before trusting it**, per this doc's mandatory step:
+
+| injected fault | result |
+|---|---|
+| description removed | exit **1**, names the slug and "no description" |
+| padded to 170 chars | exit **1**, "170 chars, over 160" |
+| cut to 10 chars | exit **1**, "10 chars, under 70" |
+| restored | exit **0** |
+
+All 50 posts measure 85–157, so the invariant held when it was turned on. The
+build line now reads `all descriptions 70-160 chars`, so a passing run is
+visible rather than silent. `seo_audit_all_routes.py`: **PROBLEMS 1 -> 0.**
+
+## An instrument lesson, because I walked into a documented trap
+
+My own ad-hoc audit script reported **title, description and canonical MISSING
+on all 7 `/services/*` pages**. All three were present. The regex was
+`<meta name="description"`, and react-helmet emits `<meta data-rh="true"
+name="description"` — attribute order.
+
+`scripts/seo_audit_all_routes.py` already handles this, and carries a comment
+saying it reported MISS on all 66 routes for exactly this reason until
+2026-11-12. **The repo's instrument was right; mine was the naive one.**
+
+New rule, and the generalisation of all nine of these entries: *a script
+written during a run is itself an unverified instrument.* Check an ad-hoc
+checker against a route already known good before believing a wall of findings
+from it. Three false positive classes in one run, all from one regex.
+
+## Gate status
+
+`npm run typecheck` **0** · `npm run build` **0** twice, nine postbuild gates
+green both times · `capture-bodies` **68/68**, owed and run (the link class is
+rendered body markup; order was build -> capture -> build, and the 26 changed
+bodies are committed because Netlify never runs the capture) ·
+`check-prose-integrity` 50 bodies match · `check-internal-links` 68 pages, no
+dead links, 19 conversion blocks clean · `check:contrast` no AA failure ·
+`check-content-dates` **0 of 52** stale · `check:captions` 29 + 58 + 50 ·
+`check-responsive-images` 259 `<img>`, 744 paths resolve ·
+`seo_audit_all_routes.py` **0 problems** (was 1).
+
+Still 2 orphan `BLOG_SEO_MAP` keys, still deliberate, still documented in
+`seoData.ts` itself.
+
+## Where the next run should look
+
+Not at these axes again — 62 routes plus the six hubs is now the whole site,
+and it is clean. The one open design question (item 65, focus rings) still
+needs Safari, which this machine does not have, and the backlog says plainly
+not to move the Chrome number instead.
+
+The live question is in `docs/growth-log.md`: **the case studies are a bigger
+entry point than `/services` and they end with no ask.** Filed as item 66, not
+shipped, because new copy on a case study is Hiram's call.

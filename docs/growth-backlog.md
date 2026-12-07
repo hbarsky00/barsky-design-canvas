@@ -2395,3 +2395,83 @@ does not.
 **Do not "fix" this by raising specificity until Chrome's number moves.** The
 number moving in Chrome proves nothing about Safari, which is the browser the
 finding is actually about.
+
+
+## 66. The case studies are a bigger front door than /services, and they end with no ask
+
+**Status: open, evidence complete, deliberately not implemented. Needs one
+decision from Hiram.**
+
+Filed 2026-12-07 (morning). Not a defect — an unexamined gap, and the first
+commercial-surface item that measured traffic actually justifies.
+
+### The measurement
+
+GA4 property `486168940`, 28 days to 2026-12-07, dimension
+`landingPagePlusQueryString` (**entry** sessions, not pageviews):
+
+| landing page | sessions |
+|---|---|
+| `/` | 187 (~198 with `?trk=` and `fbclid` variants) |
+| `/project/herbalink` | 10 |
+| `/project/dae-search` | 8 |
+| `/project/email-creation-ai` | 4 |
+| **case studies, combined** | **22** |
+| **`/services`** | **6** |
+
+Case studies are a **3.7x bigger entry point than the commercial hub.**
+
+This is not in conflict with the 2026-12-06 review's "`/services` takes 21
+sessions in 28 days" — that counted every view of the page, this counts
+sessions that *begin* there. Keep the dimension attached to the number; this
+log has been burned by `landingPage` vs `pagePath` before.
+
+### What those 22 sessions are offered at the end
+
+Nothing beyond the site chrome. Counted in the prerendered bodies:
+
+| case study | `/contact` links | `/services` links | in-body CTA |
+|---|---|---|---|
+| herbalink | 2 | 2 | **none** |
+| dae-search | 2 | 2 | **none** |
+| catchbuddy | 2 | 2 | **none** |
+| email-creation-ai | 2 | 2 | **none** |
+| business-management | 2 | 2 | **none** |
+
+The 2 and 2 are the header and footer links present on all 68 pages. There is
+no `WorkWithMe` equivalent, and no conversion component anywhere under
+`src/components/case-study/` or `src/pages/CaseStudy*`.
+
+### Why this is worth a decision
+
+19 blog posts *do* get an end-of-content ask (`WorkWithMe`, on the
+`isBuilderPost` track). A case study is stronger evidence than any blog post —
+it is a shipped product someone can open — and it gets less.
+
+### Why it was not just done
+
+A CTA on a case study is **new copy on a protected page**. The standing rule is
+that case-study content is Hiram's call: report a clash, never write prose into
+one unasked. An unattended run choosing the words of the only ask on the
+strongest page on the site is precisely the thing that rule exists to prevent.
+
+No prior decision about a case-study CTA exists in `docs/design-log.md`,
+`docs/growth-log.md` or this file — the whole `WorkWithMe` history is blog-side.
+So this is an open question rather than a settled one, and the absence of a CTA
+reads as never-considered rather than deliberate. Worth confirming that is
+right before anything is built.
+
+### The decision, stated narrowly
+
+1. May a case study carry an end-of-study ask at all?
+2. If yes — `WorkWithMe` reused verbatim (two links, existing copy, zero new
+   prose, and it already renders inside a `.prose` container with `not-prose`),
+   or something written for case studies?
+
+Option (1) + reuse is the smallest possible change and introduces **no new
+copy**, which is why it is listed first. `check-internal-links` already guards
+that block against the linker injecting competing links into it, so reuse
+inherits a gate that new markup would not have.
+
+**Do not implement either without an answer.** And if the answer is no, record
+it here so the next run stops re-measuring this.

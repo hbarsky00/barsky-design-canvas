@@ -2331,3 +2331,155 @@ Reporting zero is the correct output; manufacturing five records is not.
 ### Weekly executive review
 
 Sunday. Written to `docs/weekly-review-2026-12-06.md`.
+
+
+---
+
+# 2026-12-07 (morning) — four windows now agree, and the funnel entry is not /services
+
+Run: morning. No growth code shipped this run; two measurements and one filed
+finding. Everything below was read live today or counted out of this repo.
+
+## Initiative 1 — Search read, 28 days (GSC `sc-domain:barskydesign.pro`)
+
+Read through the Supermetrics connector today, 2026-12-07.
+
+| | 2026-12-04 | 2026-12-06 | **2026-12-07** |
+|---|---|---|---|
+| Impressions | 428 | 433 | **435** |
+| Clicks | 3 | 3 | **3** |
+| CTR | — | — | **0.69%** |
+| Average position | — | 43.23 | **43.13** |
+| Named queries | 34 | 36 | **37** |
+| Impressions on named queries | 204 | 201 | **203** |
+| **Clicks on named queries** | **0** | **0** | **0** |
+| Queries containing "ai" | 29/34 | 31/36 | **31/37** |
+| **Queries with hiring intent** | **0** | **0** | **0** |
+
+All 3 clicks sit on `(unknown)` (232 impressions), which is GSC's anonymised
+bucket — so **not one click is attributable to a query that can be read.**
+
+**Zero hiring-intent queries, fourth consecutive window.** The closest thing in
+the whole 37 is `prompt design services` — 1 impression, position 13 — which is
+a service query for prompt design, not for product design or development. The
+rest are informational AI-interface terms: `ai interface design` (47 impr),
+`ai interfaces` (32), `ai product designer` (24), `prompt engineering for
+designers` (23).
+
+Do not read 433 -> 435 as anything. At this volume the 28-day window cannot see
+a week of fixes, and that limitation is the finding, not a caveat to it.
+
+## Initiative 2 — Traffic read, 28 days (GA4 property `486168940`)
+
+Dimension: `landingPagePlusQueryString` — **entry** pages. Named explicitly
+because this log has been bitten by `landingPage` vs `pagePath` differing by
+~10x and both reading as "engagement".
+
+| landing page | sessions (28d) |
+|---|---|
+| `/` | **187** (+6 `?trk=` +5 `fbclid` = ~198) |
+| `/project/herbalink` | 10 |
+| `/project/dae-search` | 8 |
+| `(not set)` | 7 |
+| `/blog/designing-ai-native-interfaces` | 7 |
+| **`/services`** | **6** |
+| `/project/email-creation-ai` | 4 |
+| `/contact` | 3 |
+
+**The finding of the run.** Case studies take **22 entry sessions** in 28 days
+(10 + 8 + 4). `/services`, the commercial hub, takes **6**. The case studies are
+a **3.7x bigger front door** than the commercial hub.
+
+This does not contradict the 2026-12-06 review's "21 sessions" for `/services` —
+that was every *view* of the page, this is sessions that *start* there. Both are
+true and they answer different questions. The entry number is the one that says
+where a stranger actually lands.
+
+**Also worth recording: no `?v=` rows in the top 25.** Last night's ban on
+query-string cache-busting appears to be holding; the 6.3% self-inflicted
+session share is no longer in the top rows. Not yet provable for the full
+window, since the 28 days still contains the days it happened.
+
+## Initiative 3 — Where in-prose links actually send a blog reader
+
+Measured on the built site, scoped to each post's prose container, across all
+50 posts. 254 in-prose internal links (34 auto-injected, 220 hand-authored).
+
+The first cut of this was wrong in an instructive way: counting hrefs in the
+prerendered bodies gave round numbers — `/store` 100, `/about` 100, `/` 150 —
+which are the header and footer on 50 pages, not editorial links. Scope to the
+prose container or measure the chrome.
+
+Of the commercial links, **38 of 39 are one component**, not editorial
+judgement: `WorkWithMe`, the end-of-post block, authoring exactly two links
+("Tell me about the project" -> `/contact`, "See how I work" -> `/services`).
+`check-internal-links` already reports it: *19 conversion blocks carry only
+their own two links.*
+
+**So 31 of 50 posts have no ask at the end — and that is deliberate.**
+`BlogPost.tsx:162` is `{staticPost && isBuilderPost(staticPost.slug) &&
+<WorkWithMe />}`, commented *"The next step, on the buyer-facing track only."*
+19 buyer-facing posts get the block; 31 craft/career/tooling posts do not, by
+design. The split also matches the review's "~28 of 48 written to designers".
+
+**No change made.** This is the third time this loop has checked a lever and
+found it already pulled correctly, and recording that is the point: a run that
+verifies a deliberate decision must look different from a run that never
+looked. Adding `WorkWithMe` to the other 31 would have put a buyer CTA on
+posts written for designers.
+
+## Initiative 4 — Case studies end with no ask (filed as item 66, not shipped)
+
+Follows directly from initiatives 2 and 3. All five case studies carry exactly
+`/contact: 2` and `/services: 2` — and those are the header and footer links on
+every page of the site. **There is no in-body CTA and no `WorkWithMe`
+equivalent on any case study.** `grep` for a conversion component across
+`src/pages/CaseStudy*` and `src/components/case-study/` returns nothing.
+
+So the shape is: 22 entry sessions land on the strongest evidence of capability
+the site has — five shipped products, with a sixth, `business-management`,
+published — read to the end, and are offered the global nav.
+
+Meanwhile 19 blog posts, which are weaker evidence than any case study, do get
+an end-of-content ask.
+
+**Deliberately not implemented this run.** A CTA on a case study is new copy on
+a protected page, and the standing rule is that case-study content is Hiram's
+call — report a clash, do not write prose into one unasked. No prior decision
+about a case-study CTA exists in this log, `docs/design-log.md` or
+`docs/growth-backlog.md`; the `WorkWithMe` history is all blog-side. So this is
+an open question, not a reversal of one.
+
+## Not done, and not claimed
+
+- **AI-search sightings: none recorded.** The four platforms the prompt names
+  (Google AI, ChatGPT Search, Perplexity, Copilot) remain unsampled from a
+  scheduled run. No queries were run today, so the sightings table is
+  unchanged — which means exactly that, not that visibility was checked and
+  found flat.
+- **Prospects: 0 discovered.** Unchanged from the 2026-12-06 review's reasoning,
+  which has not changed: this loop may not contact anyone, may not create
+  accounts, and may not advance a status without evidence.
+- **Outreach: 0.** Not authorised, not attempted.
+- **Competitor research: not re-run.** The 2026-12-02 finding stands — the SERP
+  for this positioning belongs to aggregators (Upwork, Toptal, Contra, Clutch,
+  Dribbble), not to peer designers' own sites. Nothing in today's query set
+  contradicts it, and re-deriving it would be manufactured work.
+- **No new commercial page.** The review's condition was "only where a query
+  exists to justify a page." Today's 37 queries contain no hiring intent, so
+  no query justifies one. Writing one anyway is the exact move §37 of the
+  prompt forbids.
+
+## Next, in priority order
+
+1. **Hiram — Google Business Profile (item 58).** Still named "Website designer",
+   still pointing at the retired `barsky.design`. Two fields, largest entity
+   signal available, currently wrong. Unchanged for three reviews.
+2. **Hiram — item 66, the case-study CTA.** Newly filed, with the entry
+   numbers behind it. One decision: may a case study carry an end-of-study ask,
+   and in whose words.
+3. **Hiram — `/store` (item 63) and the twelve garbled blog covers.** Both
+   still open, both unchanged.
+4. **Loop — nothing on commercial surface until 2 is answered.** The measured
+   bottleneck is the front door that already gets traffic, not a page that
+   gets none.

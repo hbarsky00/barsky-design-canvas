@@ -114,6 +114,28 @@ mandatory steps, not advice.
   behind a gate everyone believed was holding. **Read `package.json`, not the
   docs.** The same class killed `tsc --noEmit` for months and killed the
   scheduled task itself twice.
+- **A script written during a run is itself an unverified instrument.** Added
+  2026-12-07 after one ad-hoc regex produced three false-positive classes in a
+  row: it reported `title`, `description` and `canonical` MISSING on all seven
+  `/services/*` pages, and all three were present. The pattern was
+  `<meta name="description"`; react-helmet emits
+  `<meta data-rh="true" name="description"` — attribute order.
+  `scripts/seo_audit_all_routes.py` already handles this and carries a comment
+  saying it reported MISS on all 66 routes for the same reason until
+  2026-11-12. **Prefer the repo's own checker. If you must write one, run it
+  against a route already known good and confirm it reports that route clean
+  before believing a wall of findings from it.** The same run's DOM sweep
+  flagged touch-target failures on all 62 routes; every one was a WCAG 2.5.8
+  *exempt* class (see below). Two walls of nothing in one run, both from
+  instruments written that hour.
+- **WCAG 2.5.8 exempts inline and hidden targets — do not "fix" them.** An
+  inline prose link is ~20px tall because the line-height of the sentence
+  around it says so, and the spec's *Inline* exception covers exactly that.
+  The `sr-only focus:not-sr-only` skip link measures 1x1 until focused and 44px
+  after. A sweep that counts either as a failure will report every route on the
+  site as broken, and acting on it widens tap areas inside paragraphs. Checked
+  2026-12-07 across 62 routes: zero real touch-target defects.
+
 - **Prove a gate can fail before trusting it.** Whenever a gate is added,
   re-enabled or fixed: break the thing it checks, run the build, confirm a
   non-zero exit that names the problem, restore, confirm zero. Write the
