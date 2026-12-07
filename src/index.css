@@ -1755,4 +1755,25 @@ button, a, .interactive, [role="button"], input[type="submit"], input[type="butt
   footer[role="contentinfo"] a {
     min-height: 2.75rem;
   }
+
+  /* The height half of this was fixed on 2026-12-01; the width half was not
+     measured until 2026-12-06. The seven nav links are `inline-flex`, so each
+     target is only as wide as its own word: measured at 375px, Blog is 32px,
+     Store 38px, Home and About 43px, against a 327px column. Height 44 and
+     width 32 is still a 32px-wide thing to hit, and the 295px of dead space to
+     its right belongs to nothing.
+
+     Same separation of sentences as above: 32x44 PASSES WCAG 2.5.8, whose bar
+     is 24x24. This is the house 44px preference again, not a compliance fix.
+
+     `width: 100%` makes the row the target. The underline does not follow:
+     measured after, the <a> box is 327px and its text box is still 32px, so
+     `hover:underline` keeps underlining the word, not the row. Scoped to
+     coarse pointers so a mouse keeps triggering hover on the word it is
+     actually over, and scoped to the nav list so the social icons (44x44) and
+     the email/phone rows are untouched. */
+  footer[role="contentinfo"] nav[aria-label="Footer navigation"] li > a {
+    display: flex;
+    width: 100%;
+  }
 }
