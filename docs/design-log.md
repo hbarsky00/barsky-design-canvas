@@ -5815,3 +5815,103 @@ else is documentation.
 **For Hiram, one sentence:** the work is committed and verified on `main`
 locally at `/Users/hirambarsky/dev/barsky-design-canvas`; `git push origin main`
 from an interactive session publishes all 14, and nothing else is needed.
+
+## 2026-12-06 (evening) — one fix, two instruments caught lying, and the morning run never happened
+
+Run shape: **evening only.** The 09:10 ET morning run shows `not_recorded` in
+the task history, so this is the day's single run. Per the operating prompt, an
+evening run still executes and deploys when the morning one did not.
+
+### Reconciliation first: the 14-commit block is gone
+
+The four push-blocked runs from 2026-12-04/05 held 14 commits. **Those are
+shipped.** `git fetch` puts `origin/main` level with `HEAD` at `43415d2b`,
+pushed 2026-12-05 21:36 — by Hiram, interactively, which is exactly the
+resolution the last entry asked for.
+
+Verified on production rather than assumed, because a push is not a deploy:
+
+| route | headings ending " Section" |
+|---|---|
+| `/project/herbalink` | 0 |
+| `/project/catchbuddy` | 0 |
+| `/project/dae-search` | 0 |
+| `/project/email-creation-ai` | 0 |
+| `/project/business-management` | 0 |
+
+Live sitemap `lastmod` runs to 2026-12-04, matching the regenerated file in that
+batch. The block is closed; nothing is held.
+
+### The fix: footer nav targets were 32px wide
+
+`1ab4f48d`. The 2026-12-01 fix got the height right and never measured the
+width. At 375px on a coarse pointer, after a 900ms settle: Blog **32x44**, Store
+38x44, Home and About 43x44 — inside a 327px column, because each link is
+`inline-flex` and therefore only as wide as its own word.
+
+One rule inside the `@media (pointer: coarse)` block that already owns the
+height. Verified both ways on the built output: coarse pointer 375px, all seven
+**327x44**; fine pointer 1009px, all seven **unchanged** at `inline-flex` and
+24px tall. The text range stays 32–93px, so `hover:underline` still underlines
+the word and not the row. The other five footer links were measured and left
+alone — social icons are already 44x44, email and phone are 165x44 and 117x44.
+
+Separating the two sentences, as this repo insists: 32x44 **passes** WCAG 2.5.8,
+whose bar is 24x24. This was the house 44px preference.
+
+### Two instruments lied, and only one of them was mine
+
+**`img.naturalWidth` invented an entire defect class.** A sweep reported ten
+upscaled homepage images — `-700.webp` files apparently carrying 232–348 real
+pixels into boxes needing 429–686. All ten were false. The files are genuinely
+700px, confirmed twice: parsing the RIFF/VP8 header off disk (`700 x 394`), and
+`new Image()` + `decode()` on the identical `currentSrc` (returned 700). On a
+lazy image mid-load, `naturalWidth` came back **equal to the element's own CSS
+width** — 341 for a 341px box, 327 for a 327px box — and `complete` was `false`
+with `liveNatural` at 0 on several rows.
+
+This is the eighth "check the checker" entry and the second where the instrument
+manufactured a defect class from nothing. The file on disk beat the DOM reading,
+same as a screenshot beats a measurement. **There is no upscaling on this site.**
+Rule recorded in the loop doc.
+
+**And the loop broke its own item 59, twenty times.** See the growth log: 6.3%
+of the 28-day session count is this loop's own query-string cache-busting.
+
+### Measured clean, so it is not re-swept blind
+
+| axis | result |
+|---|---|
+| Horizontal overflow at 375px | **0** on `/`, `/contact`, `/services` |
+| Touch targets, all routes | nothing below WCAG 2.5.8's 24x24 |
+| `/services` heading structure | 1 h1, **0** skipped levels |
+| `/services` CTAs | 4, all resolving to `/contact` |
+| Non-descriptive link text | **0** ("here", "read more", "click here") |
+| `/contact` form inputs | 4 of 4 labelled, each with `aria-describedby` |
+
+The contact form was seen only as a side effect of a route-wide sweep. It is
+settled; it was not audited and nothing in it was touched.
+
+### Gate status
+
+`npm run typecheck` **0** · `npm run build` **0** twice, nine postbuild gates
+green both times · `check:captions` 29 + 58 + 50 all present ·
+`check-content-dates` **0 of 52** stale · `check-internal-links` 68 pages, no
+dead links or anchors · `check-prose-integrity` 50 bodies match ·
+`check-responsive-images` 259 `<img>`, none ignoring a smaller copy, 744 paths
+resolve · `capture-bodies` **not run and not owed** — the only `src/` change is
+a CSS rule, so no rendered markup or copy moved.
+
+One gate warning, left alone deliberately: `check-blog-seo-overrides` reports
+2 orphan keys. Both are **documented in `seoData.ts` itself** —
+`portfolio-red-flags-no-interviews` is retired with a 301 at `_redirects:5`, and
+`ai-in-design` was removed long ago and 404s, with a comment saying so. Verified
+live (301 and 404 respectively). An unrendered field may be deliberate; these
+are, and the comment is the right place for them.
+
+### Where the next run should look
+
+Not at design quality. Six axes came back clean tonight on top of three
+clean sweeps earlier this week, and the one open design question (item 65,
+focus rings) needs Safari. The honest next move is commercial surface, gated on
+a real query — see `docs/weekly-review-2026-12-06.md`.

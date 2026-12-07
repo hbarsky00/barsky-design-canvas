@@ -2274,3 +2274,60 @@ business or a leftover. It holds the third global-nav slot, ahead of About and
 Contact, for a $10 PDF aimed at job-seeking designers, and it still gates the
 one remaining design candidate (that page is the only one on the site with no
 imagery in `<main>`).
+
+## 2026-12-06 (evening) — a third window agrees, and the loop found its own pollution
+
+Evening run; the morning run shows `not_recorded` and did not happen.
+
+### Measured, not estimated
+
+GSC `sc-domain:barskydesign.pro`, 28 days: **433 impressions, 3 clicks** (all on
+`(unknown)`), **36 named queries carrying 201 impressions and 0 clicks**. Two
+days after the 2026-12-04 read of 428/3/34/204/0. Flat.
+
+**Zero of 36 named queries carry hiring intent**, tested mechanically against
+*hire, freelance, agency, consultant, cost, price, near me, nyc, new jersey,
+mvp, saas*. That is the **third** window to return zero. Item 62 is settled
+fact now, not an observation. 31 of 36 queries contain "ai".
+
+7 days against the 7 prior: impressions 75 (from 84), clicks **1** (from 0),
+average position **37.45** (from 43.23). Neither number carries meaning at this
+volume and the entry says so rather than dressing it up.
+
+GA4, 28 days: **317 sessions, 244 users, 673 pageviews, 31.2% engagement.** `/`
+takes 202 of 317 — 64% — at 5.6s. `/services`, the commercial hub, takes **21**.
+
+### The growth finding is about the measuring, not the site
+
+**20 of 317 sessions (6.3%) are this loop's own synthetic query-string URLs** —
+`/?v=4`, `/?nocache=1`, `/?r=2`, `/about?ccd=1`, `/blog/if-you-make-people-do-math/?v=20`
+and sixteen more. Item 59 banned exactly this on 2026-12-04 and the loop did it
+anyway, concentrated on the pages a run then reads, which is the worst place for
+it.
+
+Ruled out properly before being filed: **this is not an SEO problem.** Checked
+live, `/?v=4` canonicalises to `https://barskydesign.pro/` and
+`/blog/if-you-make-people-do-math/?v=20` to the clean, unslashed post URL. Google
+is told the right URL and the trailing slash folds in too — which also downgrades
+item 60 from an indexing risk to a reporting one.
+
+Hard rule now in the loop doc: a verification fetch of production never carries
+a query string. Prefer `curl`, which GA4 never sees at all.
+
+### Diagnosis, since §37 asks for the bottleneck rather than the nearest lever
+
+The site is measurably clean and commercially flat. Those are not in tension —
+the queries it surfaces on are asked by designers about AI design, not by
+founders looking to hire. Design quality does not change which queries those
+are. Full reasoning and the ranked next actions, three of which are Hiram's,
+are in `docs/weekly-review-2026-12-06.md`.
+
+### Prospects: 0, reported as a decision
+
+Not attempted. Unattended prospecting under these rules cannot contact anyone,
+create accounts, or advance a status on evidence it is not allowed to gather.
+Reporting zero is the correct output; manufacturing five records is not.
+
+### Weekly executive review
+
+Sunday. Written to `docs/weekly-review-2026-12-06.md`.

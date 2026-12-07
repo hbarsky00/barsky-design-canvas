@@ -798,3 +798,51 @@ on the task itself and reused by every future run.
   re-read the caption under it.** The failure mode is not a missing caption,
   which is gated; it is a confident description of a picture that is no
   longer there, which is not.
+
+## Set in stone 2026-12-06 (evening)
+
+- **`img.naturalWidth` on a lazy image reports a number that tracks layout, not
+  the decode.** A sweep for upscaled images reported ten on the homepage, every
+  one of them a `-700.webp` served into ~341 CSS px at DPR 2 and apparently
+  carrying only 341-348 real pixels. All ten were false. The files are 700px
+  wide — confirmed twice, by parsing the RIFF/VP8 header off disk
+  (`700 x 394`) and by `new Image(); src = <the same currentSrc>; await
+  decode()`, which returned 700. What produced the fake numbers: on an image
+  still mid-lazy-load, `naturalWidth` came back equal to the element's own CSS
+  width (341 for a 341px box, 327 for a 327px box, 232 for a 214px box), and
+  `complete` was `false` on several rows while `liveNatural` read `0`. A guard
+  of `i.complete ? skip : wait` makes it worse, because an image that finished
+  an *earlier, smaller* candidate reads as complete.
+
+  **Measure a served image by decoding its `currentSrc` in a fresh `Image()`,
+  never by reading `naturalWidth` off the element in the page.** This is the
+  eighth entry in the "check the checker" family, and the second where the
+  instrument invented a defect class that did not exist. No upscaling was found
+  on this site; do not refile it off a `naturalWidth` reading.
+
+- **The loop broke its own item 59, twenty times, and it is in the numbers.**
+  Item 59 (2026-12-04) says cache-bust verification loads with a `#fragment`,
+  never a query string, because a query string becomes its own `pagePath` row in
+  GA4. The 28-day window read this evening contains **20 sessions on 20
+  synthetic query-string URLs** — `/?v=4`, `/?v=9`, `/?r=2`, `/?m=1`,
+  `/?live=1`, `/?nocache=1`, `/about?ccd=1`, `/blog/?v=3`, `/blog/?v=4`,
+  `/blog?live=1`, `/project/business-management/?h=1`, and nine more under
+  `/blog/*` with `?a=1..3`, `?v=20`, `?live=1`/`?live=4`.
+
+  That is **6.3% of 317 sessions**, and it is concentrated on exactly the pages
+  a run then reads, which is the worst possible place for it. Nobody types
+  `?nocache=1`.
+
+  Two things this is *not*. It is not an SEO problem: the canonical on
+  `/?v=4` is `https://barskydesign.pro/` and on
+  `/blog/if-you-make-people-do-math/?v=20` it is the clean, unslashed
+  `/blog/if-you-make-people-do-math` — both checked live this evening, so
+  Google is told the right URL and the trailing slash is folded in too. And it
+  is not the trailing-slash rows (`/blog/` 7 sessions, `/project/herbalink/` 6,
+  `/contact/` 3): those are item 60 and some of them are real visitors, so they
+  are not this loop's to claim.
+
+  **The rule, with no exception: a verification fetch of production never
+  carries a query string.** Use `#v1`, or fetch with `curl` and read the bytes,
+  which GA4 never sees at all. Prefer `curl`: a browser load of production for
+  a markup check is a session, a fragment or not.

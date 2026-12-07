@@ -26,6 +26,83 @@ bootstrap (`public/js/analytics-bootstrap.js`, unreferenced, byte-identical to
 `gtag-init.js` minus a comment) was deleted on 2026-11-28 before it could ever
 fire a duplicate `config`.
 
+## Second window, measured 2026-12-06 (evening) — the shape held
+
+The 2026-12-04 read below is now confirmed against a fresh pull two days later.
+Both are GSC `sc-domain:barskydesign.pro`, last 28 days, fields
+`query, impressions, clicks, position`.
+
+| | 2026-12-04 | 2026-12-06 |
+|---|---|---|
+| Total impressions | 428 | **433** |
+| Total clicks | 3 | **3** — still all on `(unknown)` |
+| Named queries | 34 | **36** |
+| Impressions on named queries | 204 | **201** |
+| Clicks on named queries | 0 | **0** |
+| Named queries containing "ai" | 29 of 34 | **31 of 36** |
+| Named queries with hiring intent | 0 | **0** |
+
+Hiring intent re-tested with the same mechanical list (*hire, freelance, agency,
+consultant, cost, price, near me, nyc, new jersey, mvp, saas*). Zero matches, a
+**third** time, now across three windows. The nearest commercial shape is still
+`prompt design services` — 1 impression, position 13. Treat item 62 as settled
+fact, not an observation.
+
+Flat is the finding. A 28-day window that moves 428 → 433 while the loop ships
+fixes is not evidence the fixes failed; it is evidence this window cannot see
+them. Do not read it either way.
+
+### Last 7 days against the 7 before, same source
+
+| | prev 7d | last 7d |
+|---|---|---|
+| Impressions | 84 | 75 |
+| Clicks | 0 | **1** |
+| CTR | 0% | 1.33% |
+| Average position | 43.23 | **37.45** |
+
+One click. Position improved 5.8 places. **Neither number means anything on its
+own** — one click is one click, and average position moves when the *set* of
+queries that surfaced changes, which at 75 impressions it does. Recorded because
+a baseline needs entries, not because something happened.
+
+## GA4, last 28 days, measured 2026-12-06
+
+Property `486168940`. Totals, no dimension: **317 sessions, 244 users, 673
+pageviews, 31.2% engagement rate.**
+
+Per-page figures from the canonical set (`pagePath, sessions, screenPageViews,
+userEngagementDuration, avgUserEngagementDuration, engagementRate`), top rows:
+
+| page | sessions | avg engagement |
+|---|---|---|
+| `/` | 202 | 5.6s |
+| `/project/dae-search` | 23 | 11.3s |
+| `/services` | 21 | 16.6s |
+| `/blog` | 19 | 15.8s |
+| `/contact` | 19 | 11.7s |
+| `/project/herbalink` | 15 | 2.3s |
+| `/about` | 13 | 13.3s |
+| `/project/business-management` | 12 | 16.4s |
+| `/store` | 8 | 6.0s |
+
+Two things in that table are worth naming. `/` takes **64% of all sessions** and
+holds attention for 5.6 seconds. And `/services`, the commercial hub, draws 21
+sessions in 28 days — which is the real size of the commercial funnel here,
+against 49 blog routes.
+
+### 6.3% of those sessions are this loop's own
+
+20 of the 317 sit on synthetic query-string URLs the loop generated while
+verifying its own work, in direct violation of item 59. Quantified, named and
+ruled out as an SEO problem in `docs/auto-improve-loop.md` under
+"Set in stone 2026-12-06 (evening)". **Subtract them before quoting a session
+count, and never cache-bust with a query string again.**
+
+Real referral traffic in the same window, for contrast: `/?trk=public_profile__posts-text`
+carries 6 sessions (LinkedIn profile) and six distinct `fbclid` rows carry 6
+more. Those are visitors, not artifacts.
+
 ## The blocker is GONE — corrected 2026-12-04 (evening)
 
 **Everything the previous version of this section said is false now, and the
