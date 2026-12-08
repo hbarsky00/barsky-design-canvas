@@ -91,3 +91,33 @@ with 3 anonymised clicks cannot carry a strategy. It means the next commercial
 page should be argued for on the strength of the service it describes, not on
 a keyword this site has been measured as invisible to. Reasoning in item 64 of
 `docs/growth-backlog.md`.
+
+## The measured query→page map, 2026-12-08 (GSC 30 days)
+
+Replaces guessing with what Google actually serves. Every row is measured, not
+proposed. Numbers in `docs/growth-metrics.md`.
+
+| query cluster | page Google serves | impressions | position | the page that *should* own it |
+|---|---|---|---|---|
+| "ai interface design", "ai interfaces", "ai native ui", "ai ui patterns", "design patterns for ai interfaces" (16 variants) | `/blog/designing-ai-native-interfaces` | 267 | 29–87 | correct — craft queries, practitioner intent |
+| "ai product designer", "ai product designers", "product designer ai", "ai first designer" | `/blog/what-is-an-ai-first-product-designer` | 37 | 9.4–60.3 | **`/services/ai-product-design`** — see item 67 |
+| "prompt engineering for designers" | `/blog/prompt-engineering-for-designers` | 23 | 35.9 | correct — practitioner intent |
+| "which ai solution offers the smoothest workflow from figma to production?" | `/blog/figma-to-production-with-ai` | 5 | 8.4 | correct |
+| "has design become more uniform since ai tools…" | (question, page-1) | 6 | 7.5 | correct |
+| "beautiful ui for ai-native interfaces" | `/blog/designing-ai-native-interfaces` | 8 | 8–34 | correct |
+
+**One cannibalisation pair, and only one.** The role cluster is the only row
+where a blog post holds a query a commercial page was built for. Note what it
+is *not*: the services page is not out-ranked, it does not appear at all.
+Google has never shown it for any query in 30 days. That is an authority
+problem, not a wording problem — the page's title ("AI Product Design for
+AI-First Products"), H1 and 157-character description were each read this run
+and already carry the topic. **Do not "fix" this with a metadata rewrite; it
+would change nothing and would churn a settled page.**
+
+**Ruled out this run:** the whole `designing-ai-native-interfaces` cluster
+reads as practitioner demand ("how do I design these"), not buying demand.
+Mapping it onto a commercial page would be mapping the wrong reader. The
+2026-12-04 precedent for moving a post to the buyer track required *measured
+hiring-query evidence* ("ai product designer", "ai first designer"); this
+cluster has none, so the practice-track placement stands.

@@ -198,3 +198,67 @@ Conversion rate, revenue, client acquisition, traffic change, ranking position,
 or any AI-search "ranking". The first five need the access described above. The
 last does not exist: AI search results are variable observations, so
 `docs/aeo-log.md` records them as dated sightings, never as positions.
+
+## Measured search surface, 2026-12-08 (GSC 30 days, `sc-domain:barskydesign.pro`)
+
+Pulled through the Supermetrics connector, report type `STANDARD`, fields
+`query,pagepath,clicks,impressions,position`, `date_range_type=last_30_days`.
+Account string is exactly `sc-domain:barskydesign.pro` — there are 15 Search
+Console properties on this login and several are near-duplicates, so never
+select one by name.
+
+| | |
+|---|---|
+| Impressions, all pages | **467** |
+| Clicks | **3** |
+| Site CTR | 0.64% |
+| Named queries returned | 38 (one is the `(unknown)` anonymised bucket) |
+| Queries with at least one click | **0 named** — all 3 clicks sit in `(unknown)` |
+
+The three clicks, by landing page: `/blog/chatgpt-vs-claude-vs-gemini-for-ux`,
+`/blog/designing-ai-native-interfaces`, `/project/email-creation-ai` — one
+each.
+
+### One post is now 57% of the whole surface
+
+| page | impressions | share | avg position |
+|---|---|---|---|
+| `/blog/designing-ai-native-interfaces` | **267** | 57.2% | 55.6 |
+| `/blog/what-is-an-ai-first-product-designer` | 76 | 16.3% | 33.5 |
+| `/blog/prompt-engineering-for-designers` | 37 | 7.9% | 31.7 |
+| `/blog/chatgpt-vs-claude-vs-gemini-for-ux` | 25 | 5.4% | 10.5 |
+| `/contact` | 12 | 2.6% | 15.1 |
+| `/blog/what-ai-changed-and-what-it-didnt` | 10 | 2.1% | 7.6 |
+| everything else (18 rows) | 40 | 8.6% | — |
+
+The concentration has **moved**. The previously recorded figure was ~46% on
+`what-is-an-ai-first-product-designer`; that post is now 16.3% and
+`designing-ai-native-interfaces` has taken the top slot with a surface 3.5x
+larger. Do not carry the old number forward.
+
+### The commercial surface is 0.6% of impressions
+
+All eight `/services*` routes together: **3 of 467 impressions**.
+
+| route | impressions | position |
+|---|---|---|
+| `/services/mobile-app-design` | 2 | 7.5 |
+| `/services/web-development` | 1 | 66.0 |
+| the other six, including `/services` | **0** | — |
+
+`/services/ai-product-design` collects **zero** impressions while
+`/blog/what-is-an-ai-first-product-designer` absorbs every role-intent query:
+"ai product designer" (24 impressions, position 56.4), "ai first designer" (7,
+**position 9.43**), "ai product designers" (3), "product designer ai" (3).
+Filed as item 67 in `docs/growth-backlog.md`.
+
+### Correction to the 2026-11-28 baseline above
+
+The rows "Blog posts linking to a `/services` page from inside `<main>`: 1 of
+49" and "linking to `/contact` from inside `<main>`: 0 of 49" **are now stale
+and must not be re-measured as current state.** `WorkWithMe` shipped after
+that count and renders on the 19 buyer-track posts, each carrying `/contact`
+and `/services` inside `<main>`; `check-internal-links` reports "19 conversion
+blocks carry only their own two links" on every build. The missing step the
+baseline describes was closed for the buyer track. It is still open on the
+practice track, and that is a deliberate decision, not a gap — see item 67.
