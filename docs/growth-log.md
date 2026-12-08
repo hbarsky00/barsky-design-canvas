@@ -2550,3 +2550,59 @@ Backlog item 66: **CLOSED**, with the false half named.
 rendered it — leftover from before that file delegated to
 `StructuredCaseStudyLayout`, which renders it. Dead import removed. Found only
 because the false finding sent me into this file.
+
+## 2026-12-07 — evening run
+
+### Production verification (the reason the evening push matters)
+
+Checked with `curl`, never a browser load, per item 59 — a browser load of
+production for a markup check is a GA4 session.
+
+| route | production |
+|---|---|
+| `/` `/services` `/blog` `/contact` `/about` `/store` `/project/herbalink` | 200 |
+| `/blog/ai-in-design` | 404 (known, documented in `seoData.ts`, no redirect) |
+
+**The morning run's meta-description fix is not live, and will not be until a
+push lands.** `/blog/a-passing-check-is-a-claim` still serves the **220-char**
+description that Google truncates:
+
+> "Five times this year my own tooling told me something was done when it was
+> not. None of the five looked like a failure. Here is what each one was
+> hiding, and the three questions that catch them without reading any code."
+
+The built `dist/` carries the **151-char** replacement committed this morning
+in `a691c55a`. The gap is the unpushed queue, not a content problem.
+
+*Method note, worth keeping:* the first grep for the live description returned
+empty against **both** production and `dist/`, which reads like "the tag is
+missing" and is not. The tag is
+`<meta data-rh="true" name="description" ...>` — react-helmet puts `data-rh`
+first, so a pattern anchored on `<meta name="description"` matches nothing. An
+empty grep that matches neither side is a broken pattern, not a finding; match
+on `name="description" content="` instead.
+
+### Pending deployment queue
+
+Five commits are built, gated and unpushed:
+
+| commit | what |
+|---|---|
+| `2b8e5fe5` | auto-injected prose links take the site's own link colour |
+| `a691c55a` | the 219-char meta description above, plus a gate for the class |
+| `3cf11985` | morning run log + case-study CTA question filed |
+| `c5dceef9` | item 66 closed |
+| `e0117676` | case-study floating nav named, chip given a 44px target |
+
+Four of the five are from earlier runs. This is the fourth consecutive run to
+reach the push step with a queue already waiting.
+
+### Growth initiatives
+
+Five were targeted; **one** substantive action was justified and taken
+(production verification above, which found a live SERP-truncation defect still
+shipping). No keyword, content, prospect or backlink work this run — the run's
+budget went to the hydrated sweep and to disproving three of its four findings.
+Recorded rather than padded: items 62 and 64 already establish that no
+hiring-intent query reaches this site and that head terms sit at 35–89, and
+neither moves on anything that could have been invented in the time left.

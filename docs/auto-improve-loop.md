@@ -888,3 +888,61 @@ on the task itself and reused by every future run.
   carries a query string.** Use `#v1`, or fetch with `curl` and read the bytes,
   which GA4 never sees at all. Prefer `curl`: a browser load of production for
   a markup check is a session, a fragment or not.
+
+## Set in stone 2026-12-07 (evening)
+
+- **`getBoundingClientRect()` on an anchor does not measure a stretched link's
+  hit area.** `BlogLanding`'s card anchor reports **247x81** (its text box)
+  while the thing that actually receives clicks is its
+  `after:absolute after:inset-0` pseudo-element, covering the whole **341x476**
+  card. The touch-target sweep therefore filed every blog card on `/blog` as a
+  "245x25 tap target inside a 448px card, ~60% of it dead to clicks", at both
+  375 and 1440. **All of it false.** `document.elementFromPoint` at the cover
+  image's centre, the card's top-left and 75% down its height each returned
+  `LINK -> /blog/one-person-or-a-team`; the card is tappable corner to corner,
+  and the component's own comment had already recorded that decision, naming
+  the same 23px heading height the sweep thought it had discovered.
+
+  This is the ninth entry in the "check the checker" family and the third
+  instrument that invented a defect class. **Measure a tap target with
+  `elementFromPoint` over the area a thumb would land on, never with the
+  anchor's own rect** — a rect is the text box, and a stretched link, an
+  `::after` overlay or a padded parent all make it the wrong number. Any sweep
+  that reports a small target must hit-test before the finding is written down.
+
+- **Three artifacts, one real defect, in one evening — and the ratio is the
+  point.** The hydrated sweep over six routes at 375 and four at 1440 produced
+  exactly one genuine finding (the case-study FAB, fixed this run). The other
+  three died on re-measurement:
+  1. **24 "clipped" text nodes** on `/` — every one an `sr-only xl:hidden`
+     duplicate with `clientWidth: 1`, paired with a `hidden xl:inline` sibling.
+     Deliberate responsive text, not clipping.
+  2. **Seven "unnamed" form controls** — all four real inputs carry
+     `label[for]`; the sweep simply did not look for labels.
+  3. **Focus outside the viewport** after 12 `Tab` presses (`inViewport: false`,
+     `scrollY: 0`) — read mid-smooth-scroll. Re-read 1.5s later: `top: 440`,
+     `scrollY: 3215`, fully in view.
+  The settle rule from 2026-12-06 covers (3); (1) and (2) are the sweep not
+  knowing the site's own conventions. **A first-pass finding from a new
+  instrument is a candidate, not a defect.** On a site this heavily audited the
+  prior should be that the instrument is wrong, not the site.
+
+- **A FAB that hides on `visibility: hidden` does lose its tab stop.** The
+  mirror of the 2026-12-06 `-translate-y-full` finding, and worth recording so
+  the two are not confused. `FloatingCaseStudyNavigation` hides behind the
+  footer with `invisible pointer-events-none`; measured there, `.focus()`
+  fails, `document.activeElement` stays `BODY`, and `elementFromPoint` at the
+  button's centre returns the `FOOTER`. `visibility: hidden` removes
+  hit-testability *and* focusability; `transform` removes neither. **No `inert`
+  needed here** — do not refile this one.
+
+  An earlier reading in the same run said the opposite (`visibility: visible`,
+  `focusable: true`) because it ran before the footer's IntersectionObserver
+  had applied the class. Same lesson as the settle rule, in a new place.
+
+- **`window.scrollTo` fights the case-study routes and silently returns you to
+  0.** A sampling loop over `scrollHeight * [0, 0.1 ... 1.0]` reported
+  `scrollY: 0` for ten of eleven samples and `null` for the FAB throughout, so
+  the component read as absent. Real wheel events through the browser's own
+  scroll action put it on screen immediately. **Drive scroll with input events,
+  not `window.scrollTo`, on any route with scroll-restoration or anchor logic.**

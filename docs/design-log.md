@@ -6118,3 +6118,75 @@ not to move the Chrome number instead.
 The live question is in `docs/growth-log.md`: **the case studies are a bigger
 entry point than `/services` and they end with no ask.** Filed as item 66, not
 shipped, because new copy on a case study is Hiram's call.
+
+## 2026-12-07 — evening run
+
+**One defect found and fixed, three instrument artifacts caught before filing.**
+Full detail of the artifacts in `docs/auto-improve-loop.md`, "Set in stone
+2026-12-07 (evening)".
+
+### Fixed
+
+**`FloatingCaseStudyNavigation` — the drawer trigger had no accessible name.**
+Commit `e0117676`. Files: `src/components/case-study/FloatingCaseStudyNavigation.tsx`.
+Lens: accessibility / ux-review.
+
+- *Problem.* The 46x46 circular trigger that opens the Sections drawer on every
+  case study carried no `aria-label`, no text, and only two unlabelled SVGs
+  (the progress ring and a lucide `Menu` glyph). A screen reader announced
+  "button".
+- *Evidence.* Measured in the hydrated DOM at 375px on `/project/herbalink`,
+  scrolled to where the FAB is actually painted: `aria-label: null`,
+  `textContent: "(empty)"`, `visibility: visible`, `focusable: true`,
+  `hitTestable: true`. Every other interactive element on that page measured
+  44x44 with a real accessible name — including the "Sections" chip beside it,
+  which opens the same drawer and has carried `aria-label="Open sections"` all
+  along. A miss, not a decision.
+- *Before.* trigger name `(none)`; ring `<svg>` with no `aria-hidden` and no
+  `role`; `Menu` glyph likewise exposed; chip tap target 81x34.
+- *After.* trigger reads `Open sections (3 of 13)` — the label also carries the
+  reading position the ring draws, which nothing else exposed. Ring and glyph
+  `aria-hidden="true"`. Chip visual size unchanged at 81x34, tap height 44 via
+  a `::before` overlay. Drawer verified still opening, with "Research"
+  highlighted, matching "3 of 13".
+- *Scope.* Renders on all five case studies through `CaseStudyNavigation`.
+- *Prerender.* Not required: the FAB is client-only and appears on scroll;
+  `grep -l "bottom-6 left-4" prerendered-bodies/*.html` returns 0 of 69.
+- *Verification.* typecheck exit 0, build exit 0, all nine postbuild gates
+  green, re-measured in the hydrated DOM.
+
+### Checked and clean
+
+- `check-internal-links`, `check-prose-integrity`, `check-visible-content`,
+  `check-image-captions`, `check-case-study-prose`, `check-blog-seo-overrides`,
+  `check-responsive-images`, `check-duplicate-assets` — all green.
+- `check-content-dates`: 52 routes, 0 where git is newer than declared.
+- `check:contrast`: 28 route/viewport pairs, no text box fails AA against its
+  real painted background.
+- Hydrated sweep, 375px: `/`, `/services`, `/about`, `/contact`, `/blog`,
+  `/store`, `/project/herbalink`, `/blog/if-you-make-people-do-math`.
+  Zero horizontal overflow, zero heading-level skips, zero images without
+  width/height, zero missing `alt`.
+- Hydrated sweep, 1440px: `/`, `/services`, `/blog`, `/about`. Same, clean.
+- FAB chip contrast measured rather than eyeballed: `rgb(63,69,80)` on a
+  composited `rgb(241,243,248)`, **8.69:1** at 14px/500 — passes AA (needs 4.5).
+- Footer nav links read 24px tall at 1440 and are **deliberate**:
+  `min-h-11 lg:min-h-6`, the 2026-12-06 commit that widened them on touch.
+  24x24 is exactly WCAG 2.5.8 AA. Not a defect; do not refile.
+
+### Not advanced
+
+- **Item 65** (39% of focusable elements miss the site's `!important` focus
+  ring) left open and untouched. Its own filing says every available fix is a
+  guess at a cascade nobody has explained, and that the finding is about Safari
+  and Firefox, neither of which exists on this machine. Raising specificity
+  until Chrome's number moves would prove nothing. Nothing new to add this run.
+
+### Target
+
+Ten UI/UX improvements were targeted; **one** was justified. The sweep that
+produced it also produced three findings that did not survive re-measurement,
+and the deterministic gates found nothing at all. Manufacturing nine more would
+have meant restyling stable components to make a number. The honest reading of
+this run is that the site is clean and the instruments need more scepticism
+than the site does.
