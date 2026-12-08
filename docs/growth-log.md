@@ -2634,3 +2634,109 @@ an interactive session runs `git push origin main` in
 permission mode is changed so the evening run can complete its own mandate.
 Until one of those happens, every evening run will keep ending here and the
 queue will keep growing.
+
+## 2026-12-08 (morning run)
+
+No dead runs to report. The 2026-12-06 morning firing shows as **skipped,
+reason `not_recorded`** in the task's history (machine asleep, offline, or the
+app closed) — a skip, not a silent failure, and distinguishable from the
+2026-11-13/15 class because no session was created at all. The four runs since
+all produced commits.
+
+### The run's substantive work: the search surface, measured
+
+Full 30-day Search Console query→page read, the first since 2026-12-04.
+Numbers and method in `docs/growth-metrics.md`; measured map in
+`docs/keyword-map.md`; the decision-grade finding is item 67.
+
+Headlines, all measured:
+
+- **467 impressions, 3 clicks, 0.64% CTR.** No *named* query has a click; all
+  three sit in the `(unknown)` anonymised bucket.
+- **The concentration moved.** `/blog/designing-ai-native-interfaces` is now
+  **57%** of the entire surface (267 impressions, position 55.6). The figure
+  carried in memory and prior logs was ~46% on a different post, which is now
+  16.3%. Anyone still quoting 46% is quoting a stale number.
+- **The commercial surface is 0.6%** — all eight `/services*` routes together
+  collect 3 of 467 impressions, and six of them collect none.
+- **71.5% of impressions land on four practice-track pages** that deliberately
+  carry no conversion block. Item 67 exists to stop that being "fixed".
+- **One real cannibalisation:** `/services/ai-product-design` has zero
+  impressions while `/blog/what-is-an-ai-first-product-designer` holds the
+  role cluster and sits at **position 9.43 for "ai first designer"**.
+
+### Three things ruled out rather than shipped
+
+1. **Metadata rewrite on the dominant post.** Checked first: its title,
+   description and H1 already lead with "AI interface design". Position 55.6 is
+   authority, not wording. No change made.
+2. **FAQ schema on the services pages.** Looked like a clean AEO gap on all
+   eight routes; is deliberate and now permanently closed with Google's own
+   2026 deprecation notice. See `docs/aeo-log.md`.
+3. **Moving the 267-impression post to the buyer track.** Its 16 queries are
+   all craft queries. The site's own precedent requires measured *hiring*
+   intent. Placement stands.
+
+### Prospects: zero recorded, and the route is the finding
+
+Target was up to five. **None recorded, because none could be verified.** A
+search for current contract/founder design needs returned almost entirely
+freelance-marketplace listings (Upwork, Contra, Dribbble jobs) carrying
+relative dates — "posted 3 weeks ago" — that the search layer itself said it
+could not resolve to a real date. Recording any of them would have meant
+inventing a discovery date and a buying signal, which section 20 forbids.
+
+The method note worth keeping: **generic web search is the wrong instrument
+for this.** It surfaces marketplace supply-side pages, which are both
+unverifiable and a poor fit for the positioning — Hiram is not bidding on
+Upwork. Item 44 already points at a better route (the design-engineer feed
+replacing `uiuxjobsboard.com/design-jobs/freelance`); that is the one to try
+next, and it needs a direct fetch of a dated feed, not a search engine.
+
+### A guardrail in the scheduled prompt is wrong, and it is dangerous
+
+The prompt's section 30 states flatly: **"Business Management is retired."**
+It is not. `https://barskydesign.pro/project/business-management` returns
+**200**, titled "Enterprise Operations Platform | B2B UX Case Study", and the
+route is in the live sitemap. The actual decision, taken 2026-11-27, was that
+**the page stays published** and only its FLAGGED Blue Sky outcome numbers
+were softened to qualitative.
+
+Read literally, and combined with section 11's "never restore deliberately
+retired or hidden projects", that line could lead a future run to unpublish a
+live case study — the exact class of loss the "never remove case-study
+content" rule exists to prevent. **The page is live and must stay live.**
+SplitTime is hidden and the Investor Loan study is pulled; those two are
+correct. Business Management is not one of them.
+
+### Pending deployment queue — nine commits, fifth consecutive run
+
+This is a morning run, so no push was attempted; that is the schedule, not a
+refusal. The queue now holds **nine** commits: the seven carried in from
+2026-12-07 plus this run's two content commits (and the FAQ commit, making
+ten with logs).
+
+What the queue is still holding back, verified against production this run
+with `curl` and no query string:
+
+- `/blog/a-passing-check-is-a-claim` serves a **220-character** meta
+  description that Google truncates. The gated **151-character** replacement
+  has been in the local build since 2026-12-07 morning. Confirmed still
+  divergent today.
+- The case-study drawer trigger on all five case studies still announces as an
+  unnamed `button` to a screen reader in production.
+
+**Unchanged top blocker, now five runs old.** Either an interactive session
+runs `git push origin main` in `/Users/hirambarsky/dev/barsky-design-canvas`,
+or the scheduled task's permission mode changes. The evening run will reach
+the same gate tonight.
+
+### Growth initiatives
+
+Five were targeted. **Four substantive actions** were justified and taken: the
+30-day measurement, the measured keyword map, item 67, and the permanent
+closure of the FAQ-schema idea with a primary source. Two stale claims that
+would have misled future runs were corrected (`growth-metrics.md`'s in-article
+link baseline, `aeo-log.md`'s "no access" paragraph). Prospect, backlink and
+content work: none, and the prospect attempt is reported above as a failed
+route rather than padded with unverifiable names.

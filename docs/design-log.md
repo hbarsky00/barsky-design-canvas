@@ -6190,3 +6190,72 @@ and the deterministic gates found nothing at all. Manufacturing nine more would
 have meant restyling stable components to make a number. The honest reading of
 this run is that the site is clean and the instruments need more scepticism
 than the site does.
+
+## 2026-12-08 (morning run)
+
+### Diagnosed, and clean
+
+The eight `/services*` routes had never been swept in the hydrated DOM. They
+were this run's target because they are also the commercial priority — the
+growth half measured them at 0.6% of the search surface — so one sweep served
+both mandates.
+
+Swept at **375px**: `/services`, `/services/ai-product-design`,
+`/services/design-systems`, `/services/mobile-app-design`,
+`/services/prototype-to-ship`, `/services/ux-strategy-research`,
+`/services/ux-ui-design`, `/services/web-development`.
+Swept again at **1024px**: `/services`, `/services/ai-product-design`,
+`/store`.
+
+Every route returned zero on all eight checks: horizontal overflow, heading
+level skips, multiple or missing `h1`, `img` without `alt`, `img` without
+`width`/`height`, duplicate `id`, control with no accessible name, and tap
+target under 24px. **No defect found.**
+
+The sweep carried the corrections the last three runs paid for: a 500ms settle
+before measuring, label-aware naming (`aria-label`, `aria-labelledby`, `title`,
+text, `img[alt]`, `label[for]`, ancestor `<label>`, placeholder) before calling
+a control unnamed, and `elementFromPoint` hit-testing over the element centre
+before calling a target small. It produced **zero artifacts this run** — the
+first instrument in this family to do that, and the reason is that the
+corrections are now in it rather than discovered after it reports.
+
+### Instrument limitation, recorded
+
+**The 1024 pass was meant to be 1440 and was not.** `resize_window` with
+`width: 1440` answered "Viewport emulation cleared; the tab is back to the
+pane's responsive size" and the audit then reported `vw: 1024` — the pane's
+own width, which is narrower than the requested viewport and so silently wins.
+The numbers above are honest about this: they say 1024, not 1440. Anything
+that only breaks between 1024 and 1440 was **not** covered this run. To get a
+real 1440 either widen the pane first or read `innerWidth` back and refuse to
+record the pass if it does not match the request.
+
+### Deterministic gates
+
+`typecheck` exit 0. `build` exit 0, all nine postbuild gates green.
+`check:contrast` — 28 route/viewport pairs including all eight services
+routes, no text box fails AA. `check-content-dates` — 52 routes, 0 drifted.
+`check:duplicate-assets` — 41 bundled assets, no `public/` duplicate.
+
+### Checked and deliberate — do not refile
+
+- **Two orphan `seoData.ts` override keys.** The blog-SEO gate names
+  `portfolio-red-flags-no-interviews` and `ai-in-design` as "orphan keys
+  (unreachable)" on every build. Both are documented in `seoData.ts` itself:
+  the first is retired and 301s from `public/_redirects:5`, the second was
+  removed long ago with no redirect and 404s. The gate is reporting them
+  correctly; they are not a defect and the entries are not to be deleted.
+- **No `FAQPage` schema on any services route.** Deliberate, now documented
+  with the 2026 source — see `docs/aeo-log.md`.
+- **Item 65** (39% of focusable elements miss the site's `!important` focus
+  ring) untouched again. Nothing new; its filing already explains why a fix
+  from this machine would be a guess.
+
+### Target
+
+Ten UI/UX improvements were targeted; **zero** were justified, because zero
+defects were found. One code change shipped this run and it is a comment
+correction, not an improvement to the interface — logged in `aeo-log.md`
+because its content is an SEO decision. Manufacturing nine restyles of stable
+components to reach a number would be the thing this log exists to prevent.
