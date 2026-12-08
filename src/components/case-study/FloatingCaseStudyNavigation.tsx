@@ -98,11 +98,17 @@ const FloatingCaseStudyNavigation: React.FC<FloatingCaseStudyNavigationProps> = 
         <DrawerTrigger asChild>
           <motion.button
             className="relative bg-primary text-primary-foreground rounded-full p-3 shadow-lg border border-border/20 backdrop-blur-sm"
+            aria-label={
+              activeIndex >= 0
+                ? `Open sections (${activeIndex + 1} of ${navigation.length})`
+                : "Open sections"
+            }
             whileTap={{ scale: 0.95 }}
             whileHover={{ scale: 1.05 }}
           >
-            {/* Progress ring */}
-            <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 48 48">
+            {/* Progress ring. Decorative: the reading position it shows is in
+                the button's aria-label, so the graphic itself is hidden. */}
+            <svg aria-hidden="true" className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 48 48">
               <circle
                 cx="24"
                 cy="24"
@@ -124,12 +130,12 @@ const FloatingCaseStudyNavigation: React.FC<FloatingCaseStudyNavigationProps> = 
                 className="transition-all duration-300"
               />
             </svg>
-            <Menu className="h-5 w-5 relative z-10" />
+            <Menu aria-hidden="true" className="h-5 w-5 relative z-10" />
           </motion.button>
         </DrawerTrigger>
         <motion.button
           onClick={() => setIsOpen(true)}
-          className="inline-flex items-center gap-2 bg-muted/60 text-muted-foreground rounded-full px-3 py-1.5 border border-border/40 backdrop-blur-sm"
+          className="relative inline-flex items-center gap-2 bg-muted/60 text-muted-foreground rounded-full px-3 py-1.5 border border-border/40 backdrop-blur-sm before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']"
           whileTap={{ scale: 0.95 }}
           whileHover={{ scale: 1.05 }}
           aria-label="Open sections"
