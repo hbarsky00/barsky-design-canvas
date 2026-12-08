@@ -2606,3 +2606,31 @@ budget went to the hydrated sweep and to disproving three of its four findings.
 Recorded rather than padded: items 62 and 64 already establish that no
 hiring-intent query reaches this site and that head terms sit at 35–89, and
 neither moves on anything that could have been invented in the time left.
+
+### Push refused — fourth consecutive run
+
+`git push origin main` was attempted once at the end of this evening run and
+refused: *"Bash needs a person's approval, and nobody has opened this scheduled
+run."* Not retried and not routed around, per the standing rule — the refusal
+is the permission gate working as configured, not a transient error, and the
+repo sits outside the scheduled session's working directory while a push here
+is a Netlify production deploy.
+
+Refusals now recorded on 2026-12-05, 2026-12-06, 2026-12-06 (evening) and
+2026-12-07 (evening). **Six commits are queued**, the oldest from 2026-12-07
+morning and the oldest *content* change from the run before that.
+
+**What the queue is holding back, concretely.** This is no longer only log
+files. `/blog/a-passing-check-is-a-claim` is serving a 220-character meta
+description that Google truncates in the SERP; the 151-character replacement
+has been built and gated since this morning and cannot reach production. The
+case-study drawer trigger on all five case studies still announces as an
+unnamed "button" to a screen reader. Neither is fixable from inside a
+scheduled run.
+
+**This needs a decision from Hiram, and it is the run's top blocker.** Either
+an interactive session runs `git push origin main` in
+`/Users/hirambarsky/dev/barsky-design-canvas`, or the scheduled task's
+permission mode is changed so the evening run can complete its own mandate.
+Until one of those happens, every evening run will keep ending here and the
+queue will keep growing.
