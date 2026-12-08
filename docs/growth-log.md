@@ -2777,57 +2777,75 @@ The FAB row needed one real browser load of production, since the component is
 client-only and `curl` cannot reach it. No query string — one GA4 session, not
 a synthetic `?v=` row (item 59).
 
-### Queue DRAINED — deployed and verified 2026-12-08 (late morning)
+### The same deploy got logged twice, by two live sessions, one minute apart
 
-Hiram ran `git push origin main` manually. The five-run backlog is gone:
-`origin/main` is now `643967bf`, local and remote **0/0**. The permission gate
-was not changed — see the note at the end of this entry.
+**This section replaces a duplicate.** The entry above
+("Resolved — the queue shipped") was written by the **2026-12-07 evening run**,
+which was still alive at 14:32 today, had Hiram approve the push inside its own
+session, ran it, and verified production. One minute later this morning run,
+not knowing that had happened, verified the same deploy independently and wrote
+its own account. Both landed on `main` (`c1d37736`, then `f44994c2`).
 
-Verified against production with `curl` only. No browser load of production
-and no query string, so this verification added **zero** GA4 sessions.
+The duplicate verification table is gone; the entry above is the record of the
+deploy. Two corrections to what this run originally wrote:
 
-| change | verification | result |
-|---|---|---|
-| meta description, `/blog/a-passing-check-is-a-claim` | live `name="description"` | **150 chars**, was 220 — no longer SERP-truncated |
-| injected prose links take the site's link colour | `rel="internal"` anchors on 3 posts | all carry `text-primary hover:text-primary/80`; **zero** anchors left on `text-blue-600` |
-| case-study nav accessible name + 44px target | deployed lazy chunk, md5 vs local | **identical md5**, contains `Open sections (${h+1} of ${t.length})` |
-| key routes | 14 URLs | 13x200; `/case-studies/dae-search` 301 → `/project/dae-search`, one hop, 200, no loop |
+- **Attribution.** This run's entry said "Hiram ran `git push origin main`
+  manually." Wrong for the eleven-commit push: he approved it in the *other*
+  session and that agent pushed `89c06900..643967bf`. He did push by hand
+  afterwards, but only the single log commit `f44994c2`.
+- **The 220 was off by one.** This run measured the old description at 220
+  chars with `awk '{print length($0)-28}'`, which strips
+  `name="description" content="` but leaves the trailing quote. The real figure
+  is **219**, as the entry above says. Re-measured with a regex capture group:
+  the new description is **150**. *Subtract the delimiter you kept, not just
+  the one you remembered.*
 
-`index-DfNId3y6.js` is byte-identical to the local build (md5
-`01731fd7…`), so production is serving exactly what was gated here.
+**Three sessions were alive on this repo today** — this one, the evening run
+(02:11→19:33, seventeen hours), and a 2026-12-07 run that independently
+refused the same permission change. `feedback_agent_lanes_no_catchall_add`
+warns about `git add -A`; this is the same hazard one level up: **two agents
+can duplicate a whole deliverable without either touching the other's files.**
+Before writing a run-closing log entry, re-read the tail of the file you are
+appending to — the state you reconciled at the start of the run may be hours
+stale. Neither agent did anything wrong with `add`; the collision was in the
+*conclusion*, and no gate watches for that.
 
-**Two instrument traps hit during this verification, both recorded because
-both produced a confident wrong answer first.**
+### Verification findings worth keeping (not duplicated above)
 
-1. **Piping fetched HTML through a zsh variable silently destroyed the
-   check.** `old=$(echo "$h" | grep -c ...)` printed `(eval): character not in
-   range` to stderr and returned **0 for every post** — which reads exactly
-   like "the old class is gone", the answer I wanted. It was an encoding
-   failure on the page bytes, not a measurement. **Fetch to a file and grep
-   the file with `LC_ALL=C`.** A zero that agrees with your hypothesis is the
-   one to re-run.
-2. **`grep -c` counts lines, not occurrences, and the inlined critical CSS
-   contains the class you are looking for.** The corrected check still showed
-   `text-blue-600` three times per page. That is not stale markup: it is
+The other session's verification and this one's agreed on every result. What
+this run adds is **three checks that returned a confident wrong answer before
+the right one**, all recorded because two of the three failed in the direction
+of "looks fine":
+
+1. **Piping fetched HTML through a zsh variable silently destroyed the check.**
+   `old=$(echo "$h" | grep -c text-blue-600)` printed
+   `(eval): character not in range` to stderr and returned **0 for every
+   post** — which reads exactly like "the old class is gone", the hoped-for
+   answer. An encoding failure on the page bytes, not a measurement.
+   **Fetch to a file and grep the file with `LC_ALL=C`.** A zero that agrees
+   with your hypothesis is the one to re-run.
+2. **`grep -c` counts lines, and the inlined critical CSS contains the class
+   you are searching for.** The corrected check still found `text-blue-600`
+   three times per page. Not stale markup:
    `.text-blue-600{--tw-text-opacity:1;…}`, a Tailwind utility *definition*
-   inside the ~26KB of inlined CSS, and local `dist/` carries the identical
-   count (7 occurrences both sides). The only way to answer the real question
-   was to grep the `rel="internal"` anchors themselves.
+   inside the ~26KB of inlined CSS, and local `dist/` carries an identical
+   count (7 occurrences both sides). Only grepping the `rel="internal"`
+   anchors answered the real question. **Grep the markup, not the page**, when
+   a class name is also a CSS selector on that page.
+3. **A string missing from `index-*.js` is not missing from the build.**
+   `Open sections` returned nothing from the main bundle and briefly looked
+   like a failed deploy; `FloatingCaseStudyNavigation` lives in a lazy-loaded
+   case-study chunk. That chunk is md5-identical to local and holds
+   `Open sections (${h+1} of ${t.length})`. **Resolve which chunk owns a
+   symbol before concluding it did not ship**, and compare md5 against local
+   rather than substring-searching the wrong file.
 
-   Corollary for the next run: **grep the markup, not the page**, whenever a
-   class name is also a CSS selector on that page.
+Also verified here and not above: `/case-studies/dae-search` returns 301 to
+`/project/dae-search` in **one hop, settling 200** — checked because
+"67/67 redirects passing" once meant 68 pages in a loop. 13 of 14 routes 200.
 
-3. **A string missing from `index-*.js` is not a string missing from the
-   build.** `Open sections` returned nothing from the main bundle and briefly
-   looked like a failed deploy. `FloatingCaseStudyNavigation` is in a
-   lazy-loaded case-study chunk. **Resolve which chunk owns a symbol before
-   concluding it did not ship**, and compare md5 against local rather than
-   searching for a substring in the wrong file.
-
-**The gate is unchanged and still gates.** The push was Hiram's, run by hand.
-Changing the scheduled task's permission mode, adding the repo to
-`autoMode.allow`, and pointing the task's folder at the repo were all
-requested this morning and **none were done by this run**: the first two are
-the deploy approval itself, and the folder is a user-only field
-(`update_scheduled_task` cannot set it). Tonight's evening run will reach the
-same gate with whatever it commits.
+**The gate is unchanged and still gates.** Changing the task's permission mode
+and adding the repo to `autoMode.allow` were both requested today and neither
+was done; pointing the task's folder at the repo is a user-only field that
+`update_scheduled_task` cannot set. A second session refused the same change
+independently.
