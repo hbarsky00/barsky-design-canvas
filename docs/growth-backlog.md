@@ -2545,3 +2545,80 @@ inherits a gate that new markup would not have.
 
 **Do not implement either without an answer.** And if the answer is no, record
 it here so the next run stops re-measuring this.
+
+## 67. 72% of the search surface lands on pages built not to ask — and that is correct, not a bug
+
+Measured 2026-12-08, GSC 30 days. This item exists mainly to **stop a future
+run "fixing" it**, because every automated reading of it says "add a CTA" and
+that reading is wrong.
+
+### The measurement
+
+Of 467 impressions, the four largest landing pages are all on the **practice
+track**, which deliberately renders no `WorkWithMe` block:
+
+| page | impressions | track | `/contact` or `/services` inside `<main>` |
+|---|---|---|---|
+| `/blog/designing-ai-native-interfaces` | 267 | practice | no |
+| `/blog/prompt-engineering-for-designers` | 37 | practice | no |
+| `/blog/chatgpt-vs-claude-vs-gemini-for-ux` | 25 | practice | no |
+| `/blog/figma-to-production-with-ai` | 5 | practice | no |
+| **subtotal** | **334 = 71.5%** | | |
+| `/blog/what-is-an-ai-first-product-designer` | 76 | **buyer** | yes |
+
+Two of the three clicks in the window landed on practice-track pages.
+
+### Why this is not a missing CTA
+
+`WorkWithMe`'s own header states the rule: practice posts are written to people
+who design and build for a living, and a hire-me block under them is aimed at
+the wrong reader. The question is only whether *these* pages' demand is
+practitioner demand. It is. The 16 queries feeding the 267-impression page are
+"ai interface design", "ai interfaces", "ai native ui", "ai ui patterns",
+"design patterns for ai interfaces", "beautiful ui for ai-native interfaces" —
+every one of them asks *how to design the thing*, not *who can build mine*.
+
+The site already has a worked precedent for the opposite case. On 2026-12-04
+`what-is-an-ai-first-product-designer` was moved onto the buyer track
+specifically because Search Console showed it ranking for **hiring** queries
+("ai product designer", "ai first designer"), and the comment in
+`BUILDER_SLUGS` records that reasoning in full. The criterion is measured
+hiring intent. This cluster has none, so the placement stands.
+
+**Do not move `designing-ai-native-interfaces` to the buyer track, and do not
+add a conversion block to the practice track, on the strength of this item.**
+If someone later wants to, the thing to produce first is a query on this page
+with hiring intent — not a traffic share.
+
+### What it actually says
+
+This is the audience-mismatch finding (49 of 66 URLs are posts, ~28/48 written
+to designers) measured on the **search surface** rather than the content
+inventory, and it is sharper there: the site is not failing to convert buyers,
+it is reaching practitioners almost exclusively. 334 of 467 impressions are
+craft demand. Item 62 already establishes that no hiring-intent query reaches
+this site at volume; this quantifies what reaches it instead.
+
+The lever is therefore **not** CTA placement and **not** more posts of this
+kind. It is whether anything on this site can earn buyer-intent impressions at
+all — which is item 64's territory (head terms sit at 35–89) and unresolved.
+
+### The one genuine cannibalisation, stated narrowly
+
+`/services/ai-product-design` has **zero impressions in 30 days** while
+`/blog/what-is-an-ai-first-product-designer` holds the entire role cluster, at
+**position 9.43 for "ai first designer"**. Checked this run before filing: the
+services page's title, H1 and 157-character description each already carry the
+topic, so this is not a metadata defect. The post out-ranks it because the post
+has links and age and the page has neither.
+
+Options, none taken this run because each needs a decision rather than a fix:
+1. Leave it. The post ranks, converts via `WorkWithMe`, and the buyer reaches
+   `/services` from it anyway. Cheapest, and possibly correct.
+2. Link the post's `WorkWithMe` secondary CTA at `/services/ai-product-design`
+   instead of the `/services` hub, on this post only. Small, reversible, and
+   sends the measured role-intent reader to the matching page. **This changes a
+   settled component's behaviour per-post, so it is Hiram's call.**
+3. Build authority for the services page. Real work, no quick version.
+
+Recommendation if asked: option 2, scoped to this one post.
