@@ -2740,3 +2740,39 @@ would have misled future runs were corrected (`growth-metrics.md`'s in-article
 link baseline, `aeo-log.md`'s "no access" paragraph). Prospect, backlink and
 content work: none, and the prospect attempt is reported above as a failed
 route rather than padded with unverifiable names.
+
+### Resolved — the queue shipped 2026-12-08
+
+The refusal above was answered by Hiram directly ("Push them now") in the
+evening-run session, and the push went through: `89c06900..643967bf`.
+
+**Eleven commits, not the seven the entry above counted.** Between the refusal
+and the approval, the 2026-12-08 morning run committed four more
+(`b84b1aaa`, `ced26d25`, `6665a82a`, `643967bf`), so the push carried the whole
+range. Reviewed after the fact: all four are documentation, plus one
+comment-only edit to `src/components/seo/SeoFaqSection.tsx` recording that
+Google withdrew the FAQ rich result on 2026-05-07. Zero runtime impact.
+
+*The lesson, and it is the one from `feedback_agent_lanes_no_catchall_add`
+pointed at `push` rather than `add`:* **the range a push carries is decided
+when the push runs, not when the commits were reviewed.** Two sessions share
+this repo. An evening run that reconciles the queue at 21:00 and pushes at
+09:30 the next morning ships whatever the morning run committed in between.
+Re-read `git log origin/main..HEAD` immediately before pushing, not at the
+point the batch was assembled.
+
+**Verified on production** after the deploy:
+
+| check | result |
+|---|---|
+| `/blog/a-passing-check-is-a-claim` description | **219 → 150 chars**, truncation gone |
+| nine routes incl. `/`, `/services`, `/blog`, both case studies | all 200 |
+| prose links (`2b8e5fe5`) | `text-primary hover:text-primary/80 underline` serving |
+| case-study drawer trigger | `aria-label="Open sections (3 of 13)"` |
+| ring + `Menu` glyph | `aria-hidden="true"` |
+| "Sections" chip | 81x34 visually, tap height 44 |
+| unpushed remaining | 0 |
+
+The FAB row needed one real browser load of production, since the component is
+client-only and `curl` cannot reach it. No query string — one GA4 session, not
+a synthetic `?v=` row (item 59).
