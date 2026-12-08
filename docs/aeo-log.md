@@ -1666,3 +1666,55 @@ Perplexity, Copilot) remain unsampled here.
 `anthropic-ai`, plus `ClaudeBot` and `Claude-User`. GA4 `G-VYKW0Y9K0T` and the
 Search Console verification token are both present in the built HTML. Nothing
 changed; recorded so a future run does not re-derive it.
+
+## 2026-12-08 (morning) — the FAQ rich result is gone for everyone, and that closes a recurring idea
+
+**Researched, confirmed from the primary source.** Google Search Central's
+"Latest documentation updates" changelog, read 2026-12-08:
+
+- 2026-05-08, "Deprecating the FAQ rich result feature" — the feature "will no
+  longer appear in Google Search starting May 7, 2026."
+- 2026-06-15, "Removing documentation for the FAQ rich result feature" — "The
+  FAQ rich result feature is no longer shown in Google Search results."
+- The 2023-08-08 blog post
+  (`developers.google.com/search/blog/2023/08/howto-faq-changes`) is the
+  earlier, *narrower* change: rich results "will only be shown for well-known,
+  authoritative government and health websites."
+- On existing markup, the 2023 post: "While you can drop this structured data
+  from your site, there's no need to proactively remove it."
+
+Source URLs: `developers.google.com/search/docs/appearance/structured-data/faqpage`
+(now serves the changelog, not a FAQ page) and the 2023 blog post above.
+
+**Why this run went looking.** A structural audit of the eight `/services*`
+routes found no `FAQPage`/`Question` schema on any of them and no
+question-shaped headings on four, which reads like an obvious AEO gap. It is
+not a gap. `SeoFaqSection.tsx` already documented the decision not to emit
+FAQPage, and `grep -rl FAQPage dist` returns **0 of 68** routes — deliberate.
+
+**Two things were nonetheless wrong and are now fixed.**
+
+1. The component's stated *reason* was the 2023 government/health restriction.
+   That framing invites exactly the move this run nearly made: check whether
+   the restriction was lifted, find it was not *lifted* but superseded, and
+   mis-read the situation. The comment now cites the 2026 withdrawal.
+2. A second, bigger idea is closed by the same evidence: **do not build
+   `servicesFaqs`.** `seoFaqs.ts` records that `projectFaqs` and `servicesFaqs`
+   were deleted in the 2026-11-16 honesty pass because they carried invented
+   material ("measurable business impact", "improved conversion rates") and
+   rendered nowhere. Recreating them to chase a SERP feature that no longer
+   exists would reintroduce a fabrication risk for zero search upside.
+
+**Not claimed:** that FAQ-shaped content is useless to answer engines. Plain
+Q&A prose on a page is readable by any crawler; what is dead is the *rich
+result* and the schema's role in earning it. No AI platform was sampled this
+run, so nothing here is a sighting.
+
+### Correction to the "no access" paragraph above
+
+The paragraph that says "There is no Search Console or GA4 read access from a
+scheduled run" is **false and has been since 2026-12-04.** Both are readable
+through the Supermetrics connector, and this run pulled a 30-day Search
+Console query→page report (see `docs/growth-metrics.md`). The same stale claim
+was already corrected in `growth-metrics.md`; it survived here, which is how a
+run reading only this file would still conclude it had no numbers.

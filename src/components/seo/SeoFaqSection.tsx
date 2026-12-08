@@ -46,12 +46,23 @@ interface SeoFaqSectionProps {
  * state it was never written for.
  *
  * No FAQPage JSON-LD here, and it should not come back:
- *   1. Google restricted FAQ rich results to government and health sites in
- *      August 2023, so it rendered no SERP feature.
+ *   1. The FAQ rich result is GONE, for every site. Google's Search Central
+ *      changelog, read 2026-12-08: the 2026-05-08 entry "Deprecating the FAQ
+ *      rich result feature" says it "will no longer appear in Google Search
+ *      starting May 7, 2026", and the 2026-06-15 entry removed the FAQ
+ *      documentation outright. The earlier August 2023 change — which this
+ *      comment used to cite — only narrowed the feature to government and
+ *      health sites; that narrowing is now moot, and citing it invited a
+ *      future reader to check whether the restriction had been lifted. It was
+ *      not lifted; the whole feature was withdrawn.
  *   2. The old implementation was invalid anyway — answers in seoFaqs.ts contain
  *      literal newlines and the template interpolated them straight into a JSON
  *      string. It escaped notice only because this section sat inside a
  *      LazySection that never hydrated during prerender.
+ *
+ * Nothing to remove, either: `grep -rl FAQPage dist` returns 0 of 68 routes.
+ * Google's own guidance is that unused structured data causes no harm, so this
+ * is not a cleanup task — it is a note that the idea is permanently closed.
  */
 const SeoFaqSection: React.FC<SeoFaqSectionProps> = ({
   title = "Frequently Asked Questions",
