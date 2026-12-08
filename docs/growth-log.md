@@ -2776,3 +2776,58 @@ point the batch was assembled.
 The FAB row needed one real browser load of production, since the component is
 client-only and `curl` cannot reach it. No query string — one GA4 session, not
 a synthetic `?v=` row (item 59).
+
+### Queue DRAINED — deployed and verified 2026-12-08 (late morning)
+
+Hiram ran `git push origin main` manually. The five-run backlog is gone:
+`origin/main` is now `643967bf`, local and remote **0/0**. The permission gate
+was not changed — see the note at the end of this entry.
+
+Verified against production with `curl` only. No browser load of production
+and no query string, so this verification added **zero** GA4 sessions.
+
+| change | verification | result |
+|---|---|---|
+| meta description, `/blog/a-passing-check-is-a-claim` | live `name="description"` | **150 chars**, was 220 — no longer SERP-truncated |
+| injected prose links take the site's link colour | `rel="internal"` anchors on 3 posts | all carry `text-primary hover:text-primary/80`; **zero** anchors left on `text-blue-600` |
+| case-study nav accessible name + 44px target | deployed lazy chunk, md5 vs local | **identical md5**, contains `Open sections (${h+1} of ${t.length})` |
+| key routes | 14 URLs | 13x200; `/case-studies/dae-search` 301 → `/project/dae-search`, one hop, 200, no loop |
+
+`index-DfNId3y6.js` is byte-identical to the local build (md5
+`01731fd7…`), so production is serving exactly what was gated here.
+
+**Two instrument traps hit during this verification, both recorded because
+both produced a confident wrong answer first.**
+
+1. **Piping fetched HTML through a zsh variable silently destroyed the
+   check.** `old=$(echo "$h" | grep -c ...)` printed `(eval): character not in
+   range` to stderr and returned **0 for every post** — which reads exactly
+   like "the old class is gone", the answer I wanted. It was an encoding
+   failure on the page bytes, not a measurement. **Fetch to a file and grep
+   the file with `LC_ALL=C`.** A zero that agrees with your hypothesis is the
+   one to re-run.
+2. **`grep -c` counts lines, not occurrences, and the inlined critical CSS
+   contains the class you are looking for.** The corrected check still showed
+   `text-blue-600` three times per page. That is not stale markup: it is
+   `.text-blue-600{--tw-text-opacity:1;…}`, a Tailwind utility *definition*
+   inside the ~26KB of inlined CSS, and local `dist/` carries the identical
+   count (7 occurrences both sides). The only way to answer the real question
+   was to grep the `rel="internal"` anchors themselves.
+
+   Corollary for the next run: **grep the markup, not the page**, whenever a
+   class name is also a CSS selector on that page.
+
+3. **A string missing from `index-*.js` is not a string missing from the
+   build.** `Open sections` returned nothing from the main bundle and briefly
+   looked like a failed deploy. `FloatingCaseStudyNavigation` is in a
+   lazy-loaded case-study chunk. **Resolve which chunk owns a symbol before
+   concluding it did not ship**, and compare md5 against local rather than
+   searching for a substring in the wrong file.
+
+**The gate is unchanged and still gates.** The push was Hiram's, run by hand.
+Changing the scheduled task's permission mode, adding the repo to
+`autoMode.allow`, and pointing the task's folder at the repo were all
+requested this morning and **none were done by this run**: the first two are
+the deploy approval itself, and the folder is a user-only field
+(`update_scheduled_task` cannot set it). Tonight's evening run will reach the
+same gate with whatever it commits.
