@@ -946,3 +946,69 @@ on the task itself and reused by every future run.
   the component read as absent. Real wheel events through the browser's own
   scroll action put it on screen immediately. **Drive scroll with input events,
   not `window.scrollTo`, on any route with scroll-restoration or anchor logic.**
+
+## Set in stone 2026-12-08 — "succeeded" is not terminal, and a long run is mostly idle
+
+Investigated after two sessions logged the same deploy one minute apart.
+**The first hypothesis was wrong and is recorded because it was wrong:** the
+runs list showed the 2026-12-07 evening run spanning 02:11→19:33, and both
+this run and `feedback_scheduled_runs_never_terminate` read that as a
+seventeen-hour runaway. It was not.
+
+### What the process table actually says
+
+```
+97324  ppid 97323  started Tue Dec  8 14:29:39
+97650  ppid 97649  started Tue Dec  8 14:29:50
+97955  ppid 97954  started Tue Dec  8 14:29:55
+```
+
+Three Claude Code processes for three **previously idle** scheduled-run
+sessions, spawned within sixteen seconds of each other, each parented by
+`Claude.app/Contents/Helpers/disclaimer`. The only process that had been up
+for days was `/Applications/Claude.app` itself (3d23h), which is just the
+desktop app.
+
+Three minutes later, at 14:32:09, one of them committed `c1d37736`.
+
+So the span in `list_task_runs` is **wall-clock from start to last activity,
+and it is mostly idle**. The evening run did roughly twenty minutes of work at
+02:11, went quiet, and was **respawned and resumed** at 14:29. There was no
+seventeen hours of anything.
+
+### The three real defects, none of which is a runaway
+
+1. **`status: "succeeded"` is not terminal.** A succeeded run can be given a
+   fresh process hours later, receive input, and commit and push to this repo.
+   Nothing closes a scheduled run. Treat "succeeded" as "idle and resumable".
+2. **A resumed run carries stale reconciliation.** This is the whole cause of
+   today's collision. The evening run reconciled the queue at 02:11 and pushed
+   at 14:32, so it shipped four commits the morning run had made in between —
+   its own entry in `growth-log.md` draws the right lesson ("the range a push
+   carries is decided when the push runs"). The generalisation: **anything a
+   resumed run concluded before it went idle may be hours out of date — the
+   git state, the queue, the live HTML, and whether another run has already
+   done the work.**
+3. **One session has been stuck in `needs_input` since 2026-12-07 17:50.**
+   `isRunning: false`, `state: "needs_input"`, `live: true` — it asked a
+   question, nobody answered, and the task history still reports that run as
+   **succeeded**. That is a scheduled run which never completed its mandate
+   and never reported a failure, and it is a *different* silent failure from
+   the 2026-11-13/15 permission-mode class. Its transcript could not be read:
+   the session id comes back redacted from the tooling and is not rehydrated,
+   so `list_events` answers "not found". **What it is waiting for is unknown
+   and worth Hiram opening the app to see.**
+
+### Two things that follow for every future run
+
+- **Re-read state immediately before acting on it, not at the start of the
+  run.** Specifically: `git log origin/main..HEAD` right before a push, and
+  the tail of any log file right before appending a run-closing entry. A run
+  that has been idle has no idea what happened while it was.
+- **`isRunning: false` is not proof of termination, and `live: true` with a
+  pid is not proof of work.** Both were misread today. The honest check is the
+  process start time, not the session's span.
+
+Every session listed also has `cwd: /Users/hirambarsky/Documents` while the
+repo is `/Users/hirambarsky/dev/barsky-design-canvas` — the folder is a
+user-only field on the task's page and `update_scheduled_task` cannot set it.
