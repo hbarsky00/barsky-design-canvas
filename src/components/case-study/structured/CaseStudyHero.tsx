@@ -2,6 +2,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import ProjectActionsCompact from "@/components/project/ProjectActionsCompact";
+import { useImageMaximizer } from "@/context/ImageMaximizerContext";
 import { imgDims } from "@/utils/imageDims";
 import { srcSetFor } from "@/utils/responsiveImage";
 import { StructuredCaseStudyData } from "@/data/structuredCaseStudies";
@@ -62,6 +63,33 @@ const HeroImage: React.FC<HeroImageProps> = ({
   const large = imgDims(media.src);
   const small = mobileMedia ?? media;
   const smallDims = imgDims(small.src);
+
+  /* Every figure BELOW the hero on a case study opens the lightbox: `role
+     ="button"`, `tabIndex={0}`, `aria-label="View ... full size"`. The hero
+     was the one image on the page that did not, measured 2026-12-08 across
+     all five studies -- and it is the first and largest piece of evidence
+     there, painted at 335px on a 375px phone from a board several times that
+     wide. Tapping it did nothing while tapping the research board below it
+     opened full screen.
+
+     Same context, same component, so the modal, its focus handling, its
+     Escape and its prev/next are identical to the figures'.
+
+     NOT on a `wideScroll` board: that one already answers "show me this
+     bigger" with a swipe rail, and a tap target over a horizontal scroller
+     turns every swipe into a possible click. */
+  const { maximizeImage } = useImageMaximizer();
+  /* Mirrors the <source media> below exactly: at 768 and up the <source>
+     paints `media`, under it the <img> paints `small`. Opening the other one
+     would hand the viewer an image they are not looking at. */
+  const openFullSize = React.useCallback(() => {
+    const desktop =
+      typeof window !== "undefined" &&
+      !!mobileMedia &&
+      window.matchMedia("(min-width: 768px)").matches;
+    const shown = desktop ? media : small;
+    maximizeImage(shown.src, shown.alt);
+  }, [maximizeImage, media, small, mobileMedia]);
   const portrait =
     !!smallDims.width &&
     !!smallDims.height &&
@@ -175,7 +203,26 @@ const HeroImage: React.FC<HeroImageProps> = ({
         loading="eager"
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
+        /* No `cursor-zoom-in` here: `[role="button"] { cursor: pointer }` is
+           emitted three times in index.css after the Tailwind utilities and
+           wins at equal specificity, so the class measured as dead (computed
+           `pointer`) on the built page. Pointer is also what every figure
+           below the hero already shows, so the two match. */
         className={`block ${sizing} ${chrome} ${className}`}
+        {...(wideScroll
+          ? {}
+          : {
+              role: "button" as const,
+              tabIndex: 0,
+              "aria-label": `View ${small.alt} full size`,
+              onClick: openFullSize,
+              onKeyDown: (e: React.KeyboardEvent<HTMLImageElement>) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openFullSize();
+                }
+              },
+            })}
         /* Cap at the source's own pixel width so nothing is ever blown up past
            native. Skipped when a class already owns max-width. */
         style={
