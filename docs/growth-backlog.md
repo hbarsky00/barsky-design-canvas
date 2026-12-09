@@ -2622,3 +2622,128 @@ Options, none taken this run because each needs a decision rather than a fix:
 3. Build authority for the services page. Real work, no quick version.
 
 Recommendation if asked: option 2, scoped to this one post.
+
+
+---
+
+## Added / corrected 2026-12-08 (evening)
+
+## 52 — CORRECTED. The post it names is not isolated, and no post on this site is
+
+Item 52 says `designing-ai-native-interfaces` "carries `AI UX` (1) and
+`Patterns` (1), both unique to itself" and is therefore "isolated in the
+relatedness graph in both directions."
+
+**Both halves are wrong, measured 2026-12-08** by bundling `src/data/blogData.ts`
+with esbuild and reading `blogPosts` directly rather than regexing the file:
+
+```
+designing-ai-native-interfaces
+  AI UX (1 post)  Interface Design (2)  Patterns (1)  AI (25)
+```
+
+It carries **four** tags, not two, and one of them is `AI`, **the most common
+tag on the site — 25 of 50 posts**. Its `RelatedPosts` neighbourhood is 24
+posts, its best overlap is 2 shared tags, and **exactly one** candidate holds
+that top score. Its related block is decided, not arbitrary.
+
+And the general claim no longer holds either: **zero posts on this site have
+all-unique tags.** Whatever produced the isolated case in item 52 has already
+been fixed; the item's framing has outlived it.
+
+**What this closes.** The "cheap version" in item 52 — give the top search
+page tags that connect it to the AI cluster — is **not warranted**. It is
+already connected, by the site's strongest tag. Do not do it.
+
+**What survives.** The taxonomy *is* fragmented (34 of 59 tags used once) and
+consolidating it is still an editorial pass and still Hiram's call. That half
+of item 52 stands. Only the worked example was wrong.
+
+## 53 — now has a number. 19 of 50 related blocks are decided by recency alone
+
+Item 53 flagged that `RelatedPosts` breaks ties on shared-tag count by
+recency, "a design decision nobody has made", and said changing it restyles
+all 50 posts. It had no measure of how much of the site that decision actually
+governs. Measured 2026-12-08:
+
+**19 of 50 posts have more than three candidates tied at their top overlap
+score**, so the three shown are picked by publication date and nothing else.
+Nine of those have an **eight-way tie**:
+
+```
+8 tied @ overlap 1 -> design-systems-that-get-used, design-for-the-approval-gates,
+                      two-bugs-ai-wrote-that-i-had-to-find, why-enterprise-tools-lose-to-excel,
+                      ai-powered-prototype-weekend
+8 tied @ overlap 2 -> what-one-person-can-ship-now, designer-who-codes-argument-is-over,
+                      what-ai-changed-and-what-it-didnt, designing-trust-into-ai
+7 tied @ overlap 2 -> when-trust-is-the-product, if-you-make-people-do-math
+5 tied @ overlap 1 -> one-person-or-a-team
+```
+
+The mechanism is the `AI` mega-tag: on 25 of 50 posts, an overlap of 1 is just
+"both are about AI", which is true of half the corpus.
+
+**Still not done, still his call** — the risk the item names (restyles the
+block on all 50 posts) has not changed. What has changed is that the decision
+now has a size: it governs **38% of the blog**, and for 18% of it the tie is
+eight deep. `one-person-or-a-team` — the post with the deepest measured
+engagement on the site, 344.9s — is in the list.
+
+## 68. Blog body images do not open; case-study figures do. Site-wide, so flagged
+
+Found while fixing the case-study hero (design log, 2026-12-08), where the
+same inconsistency *within* one page was shipped as a fix.
+
+Across the blog, **no image is zoomable**: checked on
+`/blog/designing-ai-native-interfaces`, the cover (1400px source, cropped into
+a fixed `h-96` box) and the inline figure (1280px source) both render with no
+`role`, no `tabindex` and no click handler. Case-study figures all do the
+opposite. There are **58 blog body images across 49 posts**.
+
+**Why this is flagged and not fixed.** Three reasons, and the third is the
+real one:
+
+1. The two image sets are doing different jobs. A case-study figure is
+   *evidence* — a research board, a flow, an annotated screen — and a reader
+   leans in to read it. A blog cover is editorial furniture.
+2. It is 49 posts of settled content, which is the class the standing rules
+   put behind a decision rather than behind a run.
+3. **Some blog figures genuinely are evidence** — the inline figure on the top
+   search page is a UI screenshot of inline AI suggestions, 1280px wide,
+   painted at roughly a quarter of that on a phone. Those would benefit.
+   Telling them apart is an editorial judgement across 58 images, not a
+   predicate.
+
+**The narrow version, if it is ever wanted:** zoom only the *inline body*
+figures (`figure.my-8`), never the covers. That is a smaller set and it is the
+set where the job matches the case studies'. The component is already built
+and already accessible — `useImageMaximizer()` plus `role="button"`,
+`tabIndex={0}`, `aria-label` — so the work is wiring, not design.
+
+## 69. The search channel and the AI-assistant channel enter through different doors
+
+Measured 2026-12-08 (see growth log G1 and G4), stated here because it is a
+strategy input rather than a log line.
+
+- **Organic search** reaches this site **only** through blog posts. All 38
+  named queries in 30 days land on one of seven `/blog/*` URLs. Not one
+  reaches `/`, `/services`, `/about` or a case study.
+- **ChatGPT** reaches it **only** through `/` and `/about` — 5 and 1 sessions
+  over 90 days, no blog post at all.
+
+So the two discovery systems have each picked a different half of the site and
+neither crosses over. The AEO work (entity markup, `llms.txt`, the "For AI
+assistants" block) lives on exactly the pages ChatGPT uses; the search surface
+lives on pages it never touches.
+
+**What follows, and what does not.** It does **not** follow that the blog
+should carry entity markup or that `llms.txt` should push posts — both are
+guesses about ranking systems nobody here can see. What does follow is a
+cheap, testable question for a later run: **do the seven pages that hold the
+entire search surface say who runs this site and what he sells?** If a reader
+arrives from Google on `/blog/designing-ai-native-interfaces` — 46% of the
+footprint — the identity work on `/` is not in front of them. That is a
+measurable gap, and item 54's buyer/practice split already decides half of it.
+
+Do not act on this without reading item 54 and item 67 first: 72% of the
+search surface lands on pages built not to ask, and that was ruled correct.

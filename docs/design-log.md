@@ -1,5 +1,113 @@
 # Design log — barskydesign.pro
 
+# 2026-12-08 — evening run (once-daily cadence)
+
+**Two UI/UX improvements shipped, against a target of ten, and the eight that
+are missing were not found rather than skipped.** The run opened by re-running
+every existing gate — internal links, contrast at 375 and 1440 across ten
+routes, captions, content dates, prose integrity — and every one came back
+clean. A fresh hydrated sweep of six routes for heading hierarchy, duplicate
+ids, unnamed interactive elements, ambiguous link names, missing image
+dimensions, horizontal overflow and per-route metadata produced **three
+candidates and zero defects**; all three died on re-measurement and are
+recorded below rather than converted into work.
+
+What survived was found by looking at one journey end to end, not by a sweep:
+a visitor on a phone opening a case study and trying to read its evidence.
+
+## 1. The case-study hero was the one image on the page that would not open
+
+`src/components/case-study/structured/CaseStudyHero.tsx` — skill lens:
+ux-review, then craft.
+
+**Problem.** Every figure in a case-study body is a real control:
+`role="button"`, `tabIndex={0}`, `aria-label="View … full size"`, opening a
+modal with `aria-modal="true"`, focus moved to Close, Escape to dismiss and
+prev/next across the set. Measured on `/project/dae-search`, six figures do
+this. The hero — first on the page, largest, and the piece of evidence a
+visitor actually came for — did none of it. `cursor: auto`, no role, no tab
+stop, nothing on click. The same held on all five studies.
+
+**Before.** `/project/dae-search` hero: a 1213px-wide enterprise dashboard,
+painted at **335px** on a 375px phone and **634px** at 1440.
+`/project/catchbuddy`: a phone screenshot capped at **216px** on a phone.
+Tapping either did nothing while tapping the research board one scroll below
+opened full screen — the inconsistency a thumb finds in about four seconds.
+
+**After.** The hero calls the same `useImageMaximizer()` context the figures
+use, so there is one lightbox implementation on the site, not two. Measured on
+the built output: `/project/dae-search` at 1440 goes **634px → 1176px**
+(1.85x, against a 1213px source); `/project/catchbuddy` at 375 goes
+**216px → 331px** plus the caption. Enter opens it, focus lands on "Close full
+screen image", Escape closes it, and all four affected studies carry the
+attributes in their **prerendered** bodies, not only after hydration.
+
+**Which image opens** mirrors the `<source media="(min-width: 768px)">`
+exactly — the desktop board at 768 and up, the phone asset below — so the
+viewer is never handed an image they are not looking at.
+
+**Deliberately not applied to the `wideScroll` hero.** ManuscriptRx's 3:1
+board already answers "show me this bigger" with a swipe rail, and a click
+target laid over a horizontal scroller turns every swipe into a possible tap.
+`prerendered-bodies/project__email-creation-ai.html` is unmodified in this
+commit, which is the check that the exclusion held.
+
+**A dead utility caught before it shipped.** The first version carried
+`cursor-zoom-in`. On the built page it measured `cursor: pointer`:
+`[role="button"] { cursor: pointer }` is emitted **three times** in
+`index.css` after the Tailwind utilities and wins at equal specificity by
+source order. Removed rather than fought — pointer is also what the figures
+below already show, so the two now match. This is the fourth dead-utility
+finding on this site and the first caught in the same run that wrote it.
+
+Commit `29bbb6e6`. Verified on the built site at 375 and 1440.
+
+## 2. Every lightbox open printed three lines to the visitor's console
+
+`src/context/ImageMaximizerContext.tsx` — skill lens: craft.
+
+`maximizeImage()` logged the image path, its caption and the gallery length on
+every call. In production, for every visitor who tapped a case-study figure.
+Debug residue, not instrumentation: nothing reads it, and what this site does
+measure goes through GA4. Removed. Commit `3bf346d0`.
+
+## Three candidates that were not defects — the eleventh, twelfth and
+## thirteenth entries in the "check the checker" family
+
+1. **Three "unnamed links" on `/`.** The sweep counted an anchor as unnamed
+   when it had no text, no `aria-label` and no `title`. All three were the
+   `<a aria-hidden="true" tabindex="-1">` image wrapper of a blog card, paired
+   with a properly named `Read More: <post title>` link in the same card.
+   Deliberate and correct. **An accessible-name check must skip
+   `aria-hidden` and `tabindex="-1"` before it reports anything.**
+
+2. **Two full viewports of blank page on `/services/` at 375.** Screenshotted
+   immediately after a ten-tick wheel scroll; the page was still
+   smooth-scrolling. Re-measured 2.5s later at the same position: 49 elements
+   in view, one at `opacity: 0`, and that one is the avatar video, which is
+   meant to be. The settle rule from 2026-12-06 again, in a new place — **a
+   screenshot taken during a scroll animation is a photograph of the
+   animation, not of the page.**
+
+3. **"The mobile menu does not trap focus."** `.focus()` moved focus to a link
+   2152px down the page while the menu was open and scroll was locked, which
+   reads as a WCAG failure. It is not: the trap was shipped on 2026-11-30 and
+   is implemented as a **Tab-key handler**, which `.focus()` walks straight
+   past. Nine real `Tab` presses through the open menu never left the panel —
+   the ninth landed on "Services", in the viewport. **A focus trap is
+   invisible to programmatic focus. Test one with key events or not at all.**
+   The menu also moves focus to Close on open, returns it to the toggle on
+   Escape, and locks scroll on `documentElement` (verified: scrollY 2956
+   before and after a 400px `scrollBy`). Nothing to fix.
+
+## One thing measured and left alone
+
+The hero's focus ring renders as Chrome's adaptive default
+(`3px rgb(17,19,23)`), not the site's 2px blue — exactly backlog item **65**,
+which is open with the root cause undetermined and an explicit instruction not
+to fix it by raising specificity. The new tab stop joins the 39% that fall
+back; it does not change the item.
+
 # 2026-11-30 — evening run
 
 Five UI/UX improvements, and the honest count is five, not ten. The run opened

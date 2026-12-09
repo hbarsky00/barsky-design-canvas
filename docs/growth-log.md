@@ -1,5 +1,141 @@
 # Growth log — barskydesign.pro
 
+## 2026-12-08 — evening run (once-daily cadence)
+
+Five growth initiatives, all of them measurement. **None is a growth result.**
+Four are readings taken today from Search Console and GA4; the fifth is a
+verification of a claim this site makes about itself. No prospect research was
+done — see the null result at the end, which is recorded rather than padded.
+
+### G1. The entire named search surface is AI-design practitioner demand — 38 queries, 0 clicks
+
+**Measured 2026-12-08, GSC `sc-domain:barskydesign.pro`, last 30 days,
+query × landing page.** 38 named queries, ~200 impressions between them, plus
+an anonymised `(unknown)` bucket of 248 impressions at position 34.3 carrying
+**all 3 of the site's clicks**. Every single named query is about AI and
+design. Not one is about hiring anyone.
+
+Landing pages, by impressions:
+
+| page | impressions | queries |
+|---|---|---|
+| `/blog/designing-ai-native-interfaces` | ~113 | 20 |
+| `/blog/what-is-an-ai-first-product-designer` | ~50 | 10 |
+| `/blog/prompt-engineering-for-designers` | 24 | 2 |
+| `/blog/chatgpt-vs-claude-vs-gemini-for-ux` | 2 | 2 |
+| `/blog/figma-to-production-with-ai` | 5 | 1 |
+| `/blog/what-ai-changed-and-what-it-didnt` | 6 | 1 |
+| `/blog/trust-is-a-design-material` | 1 | 1 |
+
+**Zero clicks on every named query.** The reason is position, not copy: the
+two highest-volume queries, "ai interface design" (47) and "ai interfaces"
+(32), sit at **74.7** and **59.3**. That is page 6 to page 8. Backlog item 56
+already said a description cannot move a ranking, and this is the evidence
+behind it: nothing at position 74 gets clicked whatever it says.
+
+**The queries that ARE on page 1 are all questions**, which confirms item 64
+on fresh data: "ai first designer" **9.4**, "has design become more uniform
+since ai tools and templates took over?" **7.5**, "which ai solution offers
+the smoothest workflow from figma to production?" **8.4**, "beautiful ui for
+ai-native interfaces" **8**, "gemini?" **4**, "gpt vs claude vs gemini" **10**.
+
+### G2. The first services-intent query ever recorded — one impression, so a candidate, not a reversal
+
+`prompt design services` → `/blog/prompt-engineering-for-designers`,
+**position 13, 1 impression, 0 clicks**, in the 30 days to 2026-12-08.
+
+Backlog item 62 states flatly that no hiring-intent query reaches this site
+and that item 54's criterion returns zero candidates. **This does not overturn
+that.** It is one impression on a query that wants a *service* rather than a
+*person*, and one impression is noise. It is logged so that the next run has
+something to check against rather than re-deriving item 62 from scratch: if
+services-shaped queries reach two figures in a later window, item 62 is due a
+re-read. Until then it stands.
+
+### G3. Organic search is 4% of sessions and the most engaged traffic the site has
+
+**Measured 2026-12-08, GA4 property 486168940, last 30 days, by channel:**
+
+| channel | sessions | users | engagement rate |
+|---|---|---|---|
+| Direct | 283 | 229 | **29.0%** |
+| Organic Search | 26 | 9 | **61.5%** |
+| Organic Social | 15 | 8 | 40.0% |
+| AI Assistant | 5 | 3 | 40.0% |
+| Referral | 3 | 3 | 33.3% |
+| Unassigned | 1 | 1 | 0% |
+
+**0 conversions on every channel.**
+
+The reading that matters is not "organic is small" — that was already the
+baseline. It is that **organic's engagement rate is more than double
+Direct's**. Direct is 85% of sessions and is substantially this loop's own
+verification traffic plus Hiram; the 2026-12-05 note on measuring a site you
+also edit applies to every Direct number here. The 26 organic sessions are
+the only segment that is unambiguously strangers, and they are the segment
+that stays.
+
+**Do not read this as "do more SEO".** It is one month, 9 users, and an
+engagement rate over a sample that small has a wide interval. What it does
+rule out is the opposite claim — that search traffic arrives and bounces.
+
+### G4. ChatGPT sends real people, and it sends them to the homepage
+
+**Measured 2026-12-08, GA4, last 90 days, source × landing page, filtered to
+the AI Assistant and Referral channels:**
+
+| source | landing page | sessions | engagement | avg duration |
+|---|---|---|---|---|
+| chatgpt.com | `/` | 5 | 20% | 27.8s |
+| chatgpt.com | `/about` | 1 | 100% | 7.6s |
+
+**Six sessions in 90 days, all from ChatGPT, and five of six land on `/`.**
+
+This is the first measured evidence that the AEO work produces *visits* rather
+than only hypothesised citations. It is also diagnostic: ChatGPT is sending
+people to the **homepage and `/about`**, which is where this site's identity
+claims live (`llms.txt`'s "For AI assistants" block, the entity markup), and
+**not** to the blog posts that hold the entire organic search surface. The two
+channels are reaching this site through different doors. No other assistant —
+Perplexity, Copilot, Claude, Gemini — appears at all.
+
+**Treat six sessions as an observation, not a trend.** Re-read in 90 days.
+
+### G5. The Referral channel is referrer spam, and should not be counted
+
+The same query's other three rows: `gipkd.com` → `/`, `serpcraft.online` →
+`/`, `webgrity.net` → `/contact`. The first two show 0 engagement and 0s
+duration; the third is a bot on the contact page. All three are the known
+fake-referral pattern. **Referral traffic to this site over 90 days is
+effectively zero**, and nobody should report "3 referrals" as distribution.
+
+### Verified, not changed: all five live products answer
+
+Section 27 of the operating instructions says to verify availability before
+making new claims, and `llms.txt` lists five products "anyone can open right
+now". Checked 2026-12-08, each with a 25s timeout, following redirects:
+
+| product | status | title served |
+|---|---|---|
+| ringrival.today | 200 | Ring Rival — Free Mobile Boxing Game \| Punch, Dodge, KO |
+| catchbuddy.fit | 200 | CatchBuddy — Find a Pickup Game Near You |
+| firelion.me | 200 | Fire Lion — Free Flying Word Game \| No Download, Any Browser |
+| herbalink.live | 200 | HerbaLink — Certified Herbalists & Medicinal Herb Library |
+| stips.bet | 200 | Stips — Prediction markets you can play with friends |
+
+The claim is true as of today. No edit needed — recorded so the next run can
+see when it was last true rather than re-checking blind.
+
+### Null result: no prospect research this run
+
+The target is up to five qualified prospects. **Zero were researched**, and
+the reason is a choice rather than a failure: the run's evidence-gathering
+and the hero-lightbox fix consumed it. Prospect discovery under section 20
+requires finding *publicly observable buying signals*, and the discipline
+there is to produce none rather than to produce five weak ones. The private
+store at `~/barsky-growth-private` is unchanged. Flagged as the first thing
+for the next run.
+
 ## 2026-11-30 — evening run
 
 Four growth initiatives, all of them accuracy repairs to what this site tells

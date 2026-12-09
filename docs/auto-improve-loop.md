@@ -1012,3 +1012,76 @@ seventeen hours of anything.
 Every session listed also has `cwd: /Users/hirambarsky/Documents` while the
 repo is `/Users/hirambarsky/dev/barsky-design-canvas` — the folder is a
 user-only field on the task's page and `update_scheduled_task` cannot set it.
+
+## Set in stone 2026-12-08 (evening) — three instruments, three artifacts, one real defect
+
+The eleventh, twelfth and thirteenth entries in the "check the checker"
+family, all from the same run. The ratio is the recurring lesson: a hydrated
+sweep of six routes across seven defect classes produced **three candidates
+and zero defects**, while the one genuine finding came from walking a single
+journey — a phone visitor trying to read a case study's evidence.
+
+### 11. An accessible-name check must skip `aria-hidden` and `tabindex="-1"`
+
+Three anchors on `/` read as unnamed links: no text, no `aria-label`, no
+`title`. Each is the `<a aria-hidden="true" tabindex="-1">` image wrapper of a
+blog card, paired with a named `Read More: <post title>` link in the same
+card — the standard pattern for a card whose image and heading both link to
+one place. Neither reaches the accessibility tree nor the tab order.
+**Filter on `aria-hidden` and `tabindex="-1"` before counting anything as
+unnamed.**
+
+### 12. A Tab-key focus trap is invisible to `.focus()`
+
+`.focus()` put focus on a link 2152px down `/blog/designing-ai-native-interfaces`
+while the mobile menu was open and scroll was locked on `documentElement` —
+focus off-screen with no way to scroll to it, which is a clean WCAG failure if
+you stop there. It is not one. The trap was shipped 2026-11-30 and is a
+**keydown handler on Tab**; programmatic focus walks straight past it. Nine
+real `Tab` presses through the open menu never left the panel.
+
+**Test a focus trap with key events or do not test it.** The same applies to
+anything implemented as a key handler — roving tabindex, arrow-key menus,
+Escape handling. The generalisation of the 2026-12-06 settle rule is now two
+rules: *measure after the animation*, and *drive with the input the feature
+actually listens for*.
+
+### 13. A screenshot during a smooth scroll photographs the animation
+
+Two consecutive full-viewport screenshots of `/services/` at 375 came back
+blank white below the header, which reads as 111 scroll-reveal elements stuck
+at `opacity: 0`. Re-measured 2.5s later at the same scroll position: 49
+elements in view, **one** below 0.05 opacity, and that one is the avatar
+video, which is meant to be. The wheel scroll was still running when the
+shutter fired.
+
+### And one that was caught in the same run that wrote it
+
+The hero-lightbox fix shipped with `cursor-zoom-in`. On the built page it
+measured `cursor: pointer`, because `[role="button"] { cursor: pointer }` is
+emitted **three times** in `index.css` after the Tailwind utilities and wins
+at equal specificity by source order. Removed before commit.
+
+This is the fourth dead-utility finding on this site (after the `prose-*`
+variants, the five type classes under `sr-only`, and `h-auto` beating the
+`wideScroll` height cap). **The pattern is always the same: a Tailwind utility
+losing to a bare element or attribute selector in `index.css`.** Before
+shipping a utility that sets `cursor`, `outline`, `height` or `display` on an
+element that also carries a role or is a bare `button`/`a`, read the computed
+value off the built page. Three of the four were found after shipping.
+
+### Also worth keeping: how to read `blogData.ts` from a script
+
+A regex over the file parsed **10 of 50 posts** and silently returned a wrong
+answer that nearly produced a tag edit to the site's top search page (see
+backlog item 52's correction). The reliable route is to bundle it:
+
+```
+node_modules/.bin/esbuild src/data/blogData.ts --bundle --format=esm \
+  --platform=node --loader:.jpg=dataurl --loader:.png=dataurl \
+  --loader:.webp=dataurl --loader:.svg=dataurl --alias:@=./src \
+  --outfile=<scratch>/blogData.mjs
+```
+
+then `import()` it and read `blogPosts`. Without the loaders esbuild refuses
+on the cover imports; without `--alias:@=./src` it cannot resolve them.
