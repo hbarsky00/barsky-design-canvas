@@ -1085,3 +1085,39 @@ node_modules/.bin/esbuild src/data/blogData.ts --bundle --format=esm \
 
 then `import()` it and read `blogPosts`. Without the loaders esbuild refuses
 on the cover imports; without `--alias:@=./src` it cannot resolve them.
+
+### Push refused again, 2026-12-08 (evening) — the fifth, and the same cause
+
+`git push origin main` was refused with "Bash needs a person's approval, and
+nobody has opened this scheduled run." Not a dead run and not a failure of
+this run's work: the whole batch is committed, the gate is green and the tree
+is clean. The repo sits outside the session's working directory
+(`/Users/hirambarsky/Documents`) and a push here is a Netlify deploy, which is
+confirmation-gated.
+
+**Not retried and not routed around**, per the standing rule from
+2026-11-2x: a refusal at the deploy gate is the gate working, and reaching for
+a different transport to get past it is the one move that is never correct.
+
+**The queue now holds six commits**, oldest first:
+
+```
+ce176ce6  Reconcile a duplicate: two live sessions logged the same deploy
+6db68fa4  Correct the runaway-run theory: "succeeded" is not terminal
+29bbb6e6  Open the case-study hero in the lightbox, like every figure below it
+3bf346d0  Stop printing every lightbox open to the visitor's console
+a301520a  Log the evening run, and correct a backlog item that would have edited the top page
+(this one)
+```
+
+Two are documentation carried from the 2026-12-08 morning session; three are
+this run's. **One of them changes rendered markup on four case studies** and
+its prerendered bodies are committed alongside it, so whoever pushes does not
+need to run `capture-bodies` first — but the next run must still re-read
+`git log origin/main..HEAD` immediately before pushing rather than trusting
+this list, which is exactly the stale-reconciliation defect recorded earlier
+today.
+
+**Nothing in this queue is live.** Every claim in the 2026-12-08 design and
+growth log entries is verified on the *built* site at `localhost:4321`, not on
+`barskydesign.pro`. Production verification is owed and has not happened.
