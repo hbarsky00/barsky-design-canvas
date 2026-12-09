@@ -1121,3 +1121,40 @@ today.
 **Nothing in this queue is live.** Every claim in the 2026-12-08 design and
 growth log entries is verified on the *built* site at `localhost:4321`, not on
 `barskydesign.pro`. Production verification is owed and has not happened.
+
+### Queue drained 2026-12-08 — Hiram approved the push live, and production is verified
+
+The refusal above was resolved the ordinary way: Hiram was at the keyboard and
+said to push. **The paragraph above that says "nothing in this queue is live"
+and that production verification "is owed" was true when written and is no
+longer true.** Left in place rather than edited, because the point of that
+entry is what a refused run looks like from the inside.
+
+`git push origin main` → `f44994c2..271a381c`, six commits. Netlify served the
+new build **~30 seconds** after the push — measured by polling
+`/project/dae-search` for the hero's new `aria-label`, which was provably
+absent beforehand, so it is a test of *this* build being served rather than of
+a deploy merely finishing.
+
+**Verified on `https://barskydesign.pro`, not on the built output:**
+
+| check | result |
+|---|---|
+| Hero carries `role`/`tabindex`/`aria-label` | 5 heroes across 4 studies ✔ |
+| `wideScroll` hero still excluded | `/project/email-creation-ai` — no role, no tab stop ✔ |
+| …and still has its swipe rail | `role="group"` with its scroll-sideways label intact ✔ |
+| Hero is keyboard focusable | `document.activeElement === hero` ✔ |
+| Click opens the modal | `role="dialog"`, `aria-modal="true"` ✔ |
+| Focus moves into it | lands on "Close full screen image" ✔ |
+| Escape closes it | ✔ |
+| Full-size image served | `hero-dashboard.webp`, 493px → **903px (1.83x)** ✔ |
+| `console.log` gone | 0 occurrences of "Maximizing image" across 5 prod bundles, and 0 console output on a real open ✔ |
+| Changed routes | all four 200 ✔ |
+
+The in-page width at the pane's own viewport is 493px against 634px measured
+at 1440 earlier, so the 1.83x here and the 1.85x in the design log are the
+same ratio read at two widths, not a discrepancy.
+
+**This commit is deliberately not pushed.** It is documentation only, and a
+redeploy that changes nothing a visitor sees is not worth a build. The next
+run reads the working tree, so it sees this correction without it.
