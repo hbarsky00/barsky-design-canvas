@@ -28,10 +28,11 @@ export const ImageMaximizerProvider: React.FC<ImageMaximizerProviderProps> = ({ 
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const maximizeImage = useCallback((image: string, title: string, images?: string[], index?: number) => {
-    console.log("Maximizing image:", image);
-    console.log("With title:", title);
-    if (images) console.log("Image list length:", images.length);
-    
+    /* Three console.log calls fired here on every lightbox open in
+       production -- the image path, its caption and the gallery length,
+       printed to the console of every visitor who tapped a case-study figure.
+       Debug residue, not instrumentation: nothing reads them, and the
+       analytics this site does keep goes through GA4, not the console. */
     setMaximizedImage(image);
     setMaximizedTitle(title);
     
