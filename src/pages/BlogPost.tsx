@@ -144,9 +144,16 @@ const BlogPostPage: React.FC = () => {
                       return author === 'Hiram Barsky' ? (
                         <span>
                           By{' '}
+                          {/* `min-h-[44px] -my-3` is the pattern BlogBreadcrumbs
+                              already uses two elements up this page, and it is
+                              here for the reason recorded in the design log:
+                              shipped bare, this link measured **84x18** and
+                              put 48 posts under the site's 44px touch-target
+                              standard. The negative margin absorbs the added
+                              height so the byline row does not move. */}
                           <Link
                             to="/about"
-                            className="underline underline-offset-2 hover:text-primary focus-visible:text-primary transition-colors duration-200"
+                            className="inline-flex items-center min-h-[44px] -my-3 underline underline-offset-2 hover:text-primary focus-visible:text-primary transition-colors duration-200"
                           >
                             {author}
                           </Link>
