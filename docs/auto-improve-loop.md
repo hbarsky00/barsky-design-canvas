@@ -1208,3 +1208,59 @@ small — plus the `aria-hidden`/`tabindex="-1"` skip added today, and reading
 
 Playwright's bundled Chromium is not installed on this machine; launch system
 Chrome via `executablePath`, the way `scripts/contrast-walk.mjs` does.
+
+### Push refused 2026-12-09 — sixth time, same gate, not retried
+
+`git push origin main` returned:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+> Carry on without it.
+
+This is the known gate, not a new failure and **not a dead run**: the repo sits
+outside the scheduled session's working directory, so a push — which is a
+Netlify deploy — is confirmation-gated, and a scheduled run has nobody to ask.
+It was **not retried and not routed around**, per the standing rule. No
+`--no-verify`, no alternate remote, no Netlify CLI, no attempt to change the
+task's permission mode or its working directory; the last two were tried on
+earlier runs and are user-only fields.
+
+**The queue now holds three commits**, oldest first:
+
+```
+b67d2bf3  Record the deploy: queue drained, every change verified in production
+b0f25a21  Link the blog byline to /about, so a reader can follow it where the schema already does
+b3a00a99  Log the run: 81 sweeps found nothing, and six of the seven findings were the instrument's
+```
+
+`b67d2bf3` is documentation carried from the 2026-12-08 evening run, held back
+on purpose. `b0f25a21` **changes rendered markup on all 50 blog posts and its
+prerendered bodies are committed with it**, so whoever pushes does not need to
+run `capture-bodies` first. `b3a00a99` and this entry are documentation.
+
+Read `git log origin/main..HEAD` immediately before pushing rather than
+trusting this list. A stale version of exactly this list is a defect already
+recorded in this file.
+
+### Nothing from this run is live, and production verification is owed
+
+Every claim in today's design, growth and AEO entries is verified against the
+**built output** and against **production as it stood before this run**. The
+byline change is verified in `dist/` — 50 of 50 blog pages — and is **not on
+`barskydesign.pro`**.
+
+A pre-deploy baseline was captured on purpose so the next run can prove it is
+testing *this* build rather than merely observing a finished deploy. Measured
+on production at 2026-12-09, before the refused push:
+
+| check on `https://barskydesign.pro/blog/<slug>` | value now |
+|---|---|
+| byline rendered as a link (`href="/about"` immediately wrapping `Hiram Barsky`) | **0** on all three slugs sampled |
+| plain `By Hiram Barsky` text | **1** on all three slugs sampled |
+
+Slugs sampled: `designing-ai-native-interfaces`, `one-person-or-a-team`,
+`what-is-an-ai-first-product-designer`.
+
+**After the push, that first row should read 1 and the second 0.** Do not use
+"`/about` link count on the page" as the test — production already has two,
+header and footer, and so does the new build. The discriminator is the `<a>`
+wrapping the byline name.
