@@ -1264,3 +1264,66 @@ Slugs sampled: `designing-ai-native-interfaces`, `one-person-or-a-team`,
 "`/about` link count on the page" as the test — production already has two,
 header and footer, and so does the new build. The discriminator is the `<a>`
 wrapping the byline name.
+
+## 2026-12-10 — Hiram at the keyboard; two asks done, push still held
+
+Not a scheduled run. He asked what was needed, was told the push, and answered
+with two *other* things: show the two outreach drafts, and wire zoom onto the
+inline blog figures while skipping covers.
+
+**Both done. The push was not among them and was not performed.** The queue
+therefore grew from four commits to six rather than draining. Nothing from
+either day is on `barskydesign.pro`.
+
+### The re-sweep found a defect in the previous run's own shipped change
+
+Worth putting in this file and not only in the design log, because it is a
+process defect rather than a site defect.
+
+Yesterday's run reported "81 route/viewport sweeps, zero defects" and shipped
+the byline link. **Those sweeps ran against the build that predated the byline
+link.** Re-run today against the build that contains it, the same 50-route
+375px pass returned **48 findings — all of them the new link, at 84x18px,
+under this site's 44px touch-target standard.**
+
+The change had been checked four ways: markup on all 50 pages, colour
+unchanged, keyboard focus, and body diffs touching no prose. None of the four
+was its size.
+
+**Rule, for every future run: the sweep is evidence about the build it ran
+against. Run it again after the last edit, not before.** A clean sweep taken
+before the day's change is not a clean sweep.
+
+Fixed with `inline-flex items-center min-h-[44px] -my-3`, the pattern
+`BlogBreadcrumbs` already uses on the same page. 84x44 at 375 and 1440, text
+midline still aligned with the date beside it, 16px gap under the `h1`
+unchanged. Re-sweep: 50 routes at 375, 0 findings; 16 at 1440, 0 findings.
+
+### The queue, read fresh
+
+```
+b67d2bf3  Record the deploy: queue drained, every change verified in production
+b0f25a21  Link the blog byline to /about  — CONTAINS THE 18px TAP TARGET
+b3a00a99  Log the run: 81 sweeps found nothing...
+20c2e876  Record the sixth push refusal, and the pre-deploy baseline
+          + the byline tap-target fix
+          + item 68's narrow version, with its prerendered bodies
+```
+
+**`b0f25a21` must not be pushed without the tap-target fix that follows it.**
+They are separate commits on purpose — each is independently revertable, and
+hiding the defect by amending would have removed the only record that it
+happened — but the fix is not optional. If anything in this queue is ever
+pushed selectively, those two go together.
+
+Read `git log origin/main..HEAD` immediately before pushing rather than
+trusting this block.
+
+### The pre-deploy baseline still stands, with one row added
+
+The byline rows recorded in the previous entry are unchanged — production still
+has 0 byline links and 1 plain `By Hiram Barsky`. Add one more discriminator
+for the figure change, measured on production today **before** any deploy:
+`/blog/designing-ai-native-interfaces`'s inline figure carries **no `role`,
+no `tabindex`** live. After a deploy it should carry both, and the cover should
+still carry neither.

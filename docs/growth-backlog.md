@@ -2689,7 +2689,7 @@ now has a size: it governs **38% of the blog**, and for 18% of it the tie is
 eight deep. `one-person-or-a-team` — the post with the deepest measured
 engagement on the site, 344.9s — is in the list.
 
-## 68. Blog body images do not open; case-study figures do. Site-wide, so flagged
+## 68. Blog body images do not open; case-study figures do. Site-wide, so flagged  [RESOLVED 2026-12-10 — the narrow version shipped; see the end of this file]
 
 Found while fixing the case-study hero (design log, 2026-12-08), where the
 same inconsistency *within* one page was shipped as a fix.
@@ -2817,3 +2817,53 @@ the answer to be "no detectable change" — 3 impressions cannot move
 measurably, and a 50-link internal change on a site with 466 monthly
 impressions is below this instrument's resolution. Record it as inconclusive
 rather than reaching for a story.
+
+---
+
+## Resolution of item 68 (2026-12-10) — the narrow version, and only that
+
+Hiram asked for it directly: "Wire zoom onto inline blog figures, skip covers."
+That is item 68's own narrow version, which the item had left as his call
+because it governs 49 posts of settled content.
+
+### What shipped
+
+`src/components/blog/InternalLinkEnhancer.tsx`, one file. The inline body
+figures open in the same lightbox the case studies use. **The covers do not,
+and cannot.**
+
+The item's three reasons for flagging it are all still true, and the narrow
+version is the version that survives them:
+
+1. *"The two image sets are doing different jobs."* Still true — and this
+   change acts only on the set whose job matches the case studies'. A cover
+   stays editorial furniture.
+2. *"49 posts of settled content."* No post body was edited. Not one character
+   of `blogData.ts` changed; the attributes are attached at runtime, for the
+   reason recorded at the top of the file this shipped in.
+3. *"Telling them apart is an editorial judgement across 58 images, not a
+   predicate."* **This is the one the implementation dissolves rather than
+   answers.** No image is classified. The cover is rendered in `BlogPost.tsx`,
+   outside the container this component owns, so scoping a listener to that
+   container excludes it structurally. There is no judgement to get wrong and
+   no list to maintain.
+
+The item's own example is now served: the inline figure on
+`/blog/designing-ai-native-interfaces` — the 46%-of-search-footprint page — is
+a 1280px UI screenshot painted at 509px in the column and at a quarter of its
+size on a phone. It opens at its full 1280px.
+
+### Verified, not assumed
+
+Cover: no `role`, no `tabindex`, no `aria-label`, and clicking it opens
+nothing — 0 dialogs. Body figure: `role="button"`, `tabindex="0"`, an
+accessible name, keyboard focusable, `Enter` and click both open the modal,
+focus moves to "Close full screen image", `Escape` closes. The lightbox serves
+`naturalWidth` 1280 against 509 on screen. No console output. Full table in
+`docs/design-log.md`.
+
+### What this does not open
+
+**It is not a precedent for covers**, and it is not a precedent for editing
+post bodies. If a future run wants covers zoomable, that is a separate decision
+and item 68's first reason argues against it.

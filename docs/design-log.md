@@ -6465,3 +6465,161 @@ not a form.
 the author is `Hiram Barsky` — all 50 posts in `blogData.ts` are, and a future
 guest byline falls back to plain text rather than being pointed at his about
 page.
+
+## 2026-12-10 — item 68's narrow version, and the defect yesterday's byline shipped
+
+Hiram was at the keyboard and asked for two things: the drafts, and item 68
+narrowed to the inline figures. Both done. **The push is still held** — he did
+not ask for it, so the queue grew rather than draining.
+
+### First, the defect the re-sweep found in yesterday's own change
+
+Re-running the 375px sweep over all 50 posts — the same sweep that returned
+zero findings yesterday — returned **48 findings, every one of them the byline
+link shipped in `b0f25a21`**:
+
+```
+tap target 84x18: <a> "Hiram Barsky"
+```
+
+**18px tall, on 48 of 50 posts, against this site's established 44px
+touch-target standard.** It was committed, it is in the unpushed queue, and
+yesterday's verification missed it completely: the link was checked for the
+markup landing on all 50 pages, for the colour being unchanged, for keyboard
+focus and for the body diffs touching no prose — and never for its size. Four
+correct checks and the one that mattered on a phone was not among them.
+
+48 and not 50 because the sweep skips controls whose centre is outside the
+viewport; two posts' bylines sat below the fold at that height. The defect was
+on all 50.
+
+**Fixed with the pattern already on the page.** `BlogBreadcrumbs` renders two
+elements above the byline using
+`inline-flex items-center min-h-[44px] -my-3`; the byline link now uses the
+same thing. The negative margin absorbs the added height, so nothing moves:
+
+| | 375px | 1440px |
+|---|---|---|
+| link box | **84x44** | **84x44** |
+| link text midline vs the date beside it | 858 / 858 | 773 / 773 |
+| gap below `h1` (expected 16px from `mb-4`) | 16 | 16 |
+
+Re-sweep after the fix: **50 routes at 375px, 0 findings. 16 routes at 1440px,
+0 findings.**
+
+**The lesson is not "measure tap targets".** It is that yesterday's run shipped
+a change and then re-ran the sweep *before* the change rather than after it —
+the clean 81-sweep result was taken on the build that predated the byline link.
+A sweep is evidence about the build it ran against. Re-run it after the last
+edit, not before.
+
+### Item 68, narrowed exactly as the item specified
+
+Backlog item 68 described a narrow version and left it as Hiram's call: "zoom
+only the *inline body* figures (`figure.my-8`), never the covers… the component
+is already built and already accessible, so the work is wiring, not design."
+That is what shipped, in **one file** —
+`src/components/blog/InternalLinkEnhancer.tsx`.
+
+**Scoping does the excluding, so there is no cover predicate to get wrong.**
+The cover is rendered in `BlogPost.tsx`, outside the container this component
+owns, so a listener bound to that container cannot reach it. A future layout
+change cannot quietly pull the cover into scope without moving it inside this
+component.
+
+Attributes are attached in an effect rather than written into `blogData.ts`,
+for the reason already recorded at the top of that file: an automated edit
+inside 50 published post bodies is the move that produced the linker bug. This
+one touches no body copy — it sets attributes on `<img>` elements and binds two
+listeners.
+
+**One delegated `click` and one delegated `keydown` on the container**, not 58
+pairs. `Space` is `preventDefault`ed so it opens the figure instead of
+scrolling the article.
+
+**`src`, not `currentSrc`, is handed to the lightbox** — deliberately. By the
+time this runs, `withResponsiveImages` has added a `srcset`, so `currentSrc`
+is whichever *smaller* copy the browser picked for a 509px column. `src` is
+still the full-size original. Opening the lightbox on the small copy is the bug
+that would have made the whole change pointless.
+
+### Verified in a real browser, not in the markup
+
+`/blog/designing-ai-native-interfaces` at 1440px:
+
+| check | result |
+|---|---|
+| **Cover** has no `role`, no `tabindex`, no `aria-label`, no `zoom-in` cursor | ✔ all null |
+| **Clicking the cover opens nothing** | ✔ 0 dialogs |
+| Body figure carries `role="button"`, `tabindex="0"` | ✔ |
+| …and an accessible name | ✔ "View Inline AI suggestions inside a document editor interface full size" |
+| Body figure is keyboard focusable | ✔ `document.activeElement === img` |
+| `Enter` opens the modal | ✔ `role="dialog"`, `aria-modal="true"` |
+| Focus moves into it | ✔ lands on "Close full screen image" |
+| `Escape` closes it | ✔ |
+| Mouse click opens it | ✔ |
+| **Full-size image served** | on screen **509px** → in the lightbox **1200px**, `naturalWidth` **1280** — the original, not the 700px copy |
+| Console output across the whole run | **none** |
+
+### Gates
+
+`typecheck` exit 0. `build` exit 0 with all nine postbuild gates green —
+including `prose integrity: 50 post bodies match their source text`, which is
+the gate that would catch this change if it had touched a word of body copy,
+and `image captions: 58 blog body images — all captioned`, which is why every
+one of the 58 has a `figcaption` for the lightbox to use as its title.
+
+### The figures browse as a set, and the index is right
+
+Not asked for and not an accident — the lightbox already takes a list and a
+starting index, so passing them was one line. Tested because an off-by-one
+here is the kind of thing that looks fine on a post with one figure and is
+wrong on every post with more.
+
+`/blog/when-trust-is-the-product` has three inline figures. **Clicking the
+second one opens at "2 / 3"**, not 1 / 3, with the controls labelled
+"Previous image (1 of 3)" and "Next image (3 of 3)", and `ArrowRight` advances
+to the third. So the three CatchBuddy screens on that post — find players,
+the minor signup gate, choose a park — now read as the sequence they are,
+which is how the case-study figures already behave.
+
+Posts with more than one inline figure: `when-trust-is-the-product` (3),
+`i-just-wanted-to-send-someone-a-video` (3), `finding-the-data-is-half-the-job`
+(3), `you-dont-replace-excel-by-being-better` (2),
+`why-enterprise-tools-lose-to-excel` (2).
+
+### Open question, recorded rather than guessed: 58 source figures render as 64
+
+Found while reconciling the change and **not resolved.** Written down with the
+exact numbers so a later run can settle it instead of re-deriving it.
+
+- `src/data/blogData.ts` contains **58** `<figure` tags, **58** `<figcaption>`
+  and **58** `<img>` — counted with a tolerant `<figure\b` regex, and it is
+  the only file in `src/` containing `figure class="my-8"`.
+- The built pages render **64** inline figures across **38** posts, 1–3 per
+  post, every count plausible and none anomalous.
+- 62 distinct image sources; two appear on two posts each
+  (`markets-board.webp`, `herbalist-directory.webp`), which accounts for 2 of
+  the 6 and not the rest.
+- Every one of the 64 traces back to a string in `blogData.ts`. The one that
+  first appeared not to — `ai-claude-starter-inline` — was my hash-stripping
+  regex failing on a Vite hash containing a hyphen (`BRK-U_lr`), not a missing
+  image. `grep -c` finds it in `blogData.ts`.
+- `blogData.ts` also holds **51** slugs and 51 `content` fields against **50**
+  routed posts, which is consistent with the two orphan keys the blog-SEO gate
+  reports on every build and is probably unrelated.
+
+**It does not block anything, and here is why it is safe to ship without the
+answer:** the property this change depends on is not the count. It is that
+every figure the browser renders inside the article body is captioned
+evidence, and that is gate-enforced — `check-image-captions` fails the build
+if any `<figure>` containing an `<img>` lacks a non-empty `<figcaption>`, and
+it passes. All 64 rendered figures got `role="button"` and `tabindex="0"`; 0 of
+the 50 covers did. Whatever produces the extra 6, they are captioned body
+figures in post bodies, which is exactly item 68's narrow set.
+
+The guess worth *not* making is that the linker or `withResponsiveImages`
+creates figures. Neither emits a `<figure>` — the linker only wraps text in
+`<a>`, and `withResponsiveImages` only inserts two attributes inside an `<img>`
+start tag. Both are documented as such in the file they live in. So the
+explanation is somewhere else, and nobody has found it yet.
