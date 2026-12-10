@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useImageMaximizer } from '@/context/ImageMaximizerContext';
 import { blogPosts } from '@/data/blogData';
 import { sanitizeHtml } from '@/utils/htmlSanitizer';
 import { withResponsiveImages } from '@/utils/responsiveImage';
@@ -229,8 +230,91 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
   // Sanitize HTML to prevent XSS attacks
   const sanitizedContent = sanitizeHtml(withImages);
   
+  /* Opens the inline body figures in the same lightbox the case studies use.
+     Backlog item 68's narrow version, and only that version: the figures
+     inside this container, never the cover.
+
+     Scoping does the excluding. The cover is rendered in BlogPost.tsx,
+     outside this div, so a listener bound to `ref.current` cannot reach it —
+     there is no cover predicate to get wrong, and a future layout change
+     cannot accidentally bring it into scope without moving it inside this
+     component.
+
+     Why the figures and not the covers, per item 68: a cover is editorial
+     furniture and a body figure is evidence — on the top search page it is a
+     1280px screenshot of inline AI suggestions painted at roughly a quarter
+     of that on a phone. A reader leans in to read that one.
+
+     Attributes are attached in an effect rather than written into blogData.ts
+     because an automated edit inside 50 published post bodies is the move
+     that produced the linker bug documented at the top of this file. This
+     never touches a character of body copy: it sets attributes on <img>
+     elements and binds two listeners.
+
+     One delegated click and one delegated keydown on the container, not 58
+     sets — and `src` rather than `currentSrc` is passed to the lightbox on
+     purpose, because `src` is still the full-size original here while
+     `currentSrc` is whichever smaller copy `withResponsiveImages` picked for
+     the column. Opening the lightbox on the small copy is the bug that would
+     make this change pointless. */
+  const { maximizeImage } = useImageMaximizer();
+  const bodyRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const root = bodyRef.current;
+    if (!root) return;
+
+    const figureImages = () =>
+      Array.from(root.querySelectorAll<HTMLImageElement>('figure img'));
+
+    for (const img of figureImages()) {
+      img.setAttribute('role', 'button');
+      img.setAttribute('tabindex', '0');
+      const alt = img.getAttribute('alt')?.trim();
+      img.setAttribute('aria-label', alt ? `View ${alt} full size` : 'View image full size');
+      img.style.cursor = 'zoom-in';
+    }
+
+    const open = (img: HTMLImageElement) => {
+      // The full-size original, not the responsive copy on screen.
+      const full = img.getAttribute('src');
+      if (!full) return;
+      const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+      const list = figureImages()
+        .map((i) => i.getAttribute('src'))
+        .filter((srcValue): srcValue is string => !!srcValue);
+      maximizeImage(full, caption || img.getAttribute('alt') || '', list, list.indexOf(full));
+    };
+
+    const asFigureImage = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLImageElement)) return null;
+      return target.closest('figure') ? target : null;
+    };
+
+    const onClick = (event: MouseEvent) => {
+      const img = asFigureImage(event.target);
+      if (img) open(img);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const img = asFigureImage(event.target);
+      if (!img) return;
+      event.preventDefault(); // Space would scroll the article instead.
+      open(img);
+    };
+
+    root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKeyDown);
+    return () => {
+      root.removeEventListener('click', onClick);
+      root.removeEventListener('keydown', onKeyDown);
+    };
+  }, [sanitizedContent, maximizeImage]);
+
   return (
     <div 
+      ref={bodyRef}
       className="prose max-w-none"
       dangerouslySetInnerHTML={{ __html: sanitizedContent }}
     />
