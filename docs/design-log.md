@@ -6367,3 +6367,101 @@ defects were found. One code change shipped this run and it is a comment
 correction, not an improvement to the interface — logged in `aeo-log.md`
 because its content is an SEO decision. Manufacturing nine restyles of stable
 components to reach a number would be the thing this log exists to prevent.
+
+## 2026-12-09 (evening run — the only run; cadence is once daily)
+
+### Diagnosed, and clean — 81 route/viewport sweeps, zero defects
+
+The sweep this run covered the surface the last three runs had not: **every
+blog post**, which is also where 100% of the search surface lands.
+
+| pass | routes | findings |
+|---|---|---|
+| 375px — all 50 blog posts | 50 | 0 |
+| 375px — `/blog` + the 6 search-landing posts | 7 | 0 |
+| 1440px — every non-blog route in the sitemap | 18 | 0 |
+| 768px — key routes across all three page types | 13 | 0 |
+
+Eight predicates per route: horizontal overflow, heading-level skips, multiple
+or missing `h1`, `img` without `alt`, `img` without `width`/`height`,
+duplicate `id`, control with no accessible name, tap target under 24px.
+
+**The 1440 pass was a real 1440 this time.** The 2026-12-08 run recorded that
+`resize_window` silently gave it 1024 — the browser pane's own width winning
+over the request. This sweep drives Chrome through Playwright with an explicit
+viewport and **reads `innerWidth` back, refusing to record a route whose
+viewport does not match the request**. That refusal never fired, so the number
+above is the width it claims to be.
+
+### Beyond the predicates — four things checked by hand, all correct
+
+- **Skip link works.** First tab stop on a blog post is "Skip to main content"
+  → `#main-content`, then the six nav items in source order.
+- **Reduced motion is respected.** Under `prefers-reduced-motion: reduce`,
+  **zero** elements on `/` still carry an animation or a transition over 0.3s.
+- **Every scroll reveal fires.** 45 text blocks on `/` start at opacity 0 —
+  the state `check-visible-content` says it cannot measure. After scrolling the
+  full page, **0 remain at opacity 0, in both motion modes.** The reveals are
+  not a trap for a reader who scrolls, and the prerendered body ships them
+  visible, so they are not a trap for a crawler either.
+- **Fonts are preloaded correctly.** Six woff2 files, 289KB, and exactly the
+  two that paint first — `Fraunces-700` and `IBMPlexSans-400` — carry
+  `rel="preload"`. The other four are left to `fonts.css`. Nothing to fix.
+
+### Instrument correction: `aria-hidden` is not an unnamed control
+
+The 1440 pass first reported **six findings** — three unnamed links on `/` and
+three on `/contact`, all `a.aspect-video`. They are the blog cards, and the
+component already resolved this on purpose:
+
+```
+<Link to={`/blog/${post.slug}`} aria-hidden="true" tabIndex={-1} …>
+```
+
+A redundant image link beside a named text link to the same post, taken out of
+the accessibility tree and out of the tab order — with a comment in
+`BlogPreview.tsx` recording exactly that reasoning. An element removed from the
+accessibility tree needs no accessible name, and one removed from the tab order
+is not a keyboard stop. **The defect was in the instrument.** It now skips any
+element inside `[aria-hidden="true"]`, and does not call a `tabindex="-1"`
+element unnamed. Re-run: 0 findings.
+
+Six of the seven findings this run produced were fiction, and all six failed in
+the direction of "there is a bug here". That is the third run in a row where
+the instrument needed more scepticism than the site did.
+
+### Shipped: the blog byline now links to `/about` (1 file, 50 posts)
+
+`src/pages/BlogPost.tsx` — the one justified interface change this run, and it
+came out of the growth half.
+
+**The measurement.** Every search-landing post already *states* who wrote it:
+`By Hiram Barsky • <date> • <n> min read`. And the page's own structured data
+already resolves that author — the `Person` node at
+`https://barskydesign.pro/#hiram-barsky` carries
+`"url": "https://barskydesign.pro/about"`, and `BlogPosting.author` is an
+`@id` reference to it. Verified by parsing the `ld+json` graph on production,
+not the built output.
+
+**The gap.** Inside `<main>`, on the practice-track posts that hold 72% of the
+search surface, there are **0 links to `/about`, 0 to `/contact`, 0 to
+`/services`**. The two `/about` links on the page are header and footer chrome.
+So a machine can follow the author to his about page and a reader cannot.
+
+The change makes the rendered page agree with what the page already declares:
+the name in the byline becomes a link to `/about`, underlined at
+`underline-offset-2`, moving to `text-primary` on hover and `focus-visible`.
+Colour is unchanged, so the contrast gate's reading of the byline still holds,
+and the underline means the affordance does not rely on colour alone.
+
+**Why this is not the thing item 67 forbids.** Item 67 rules out putting a
+hire-me block on the practice track, because that demand is practitioner
+demand and a conversion block is aimed at the wrong reader. This is
+attribution, not an ask — "who is this" is a question a practitioner has as
+much reason to ask as a buyer, and the answer is a page about his background,
+not a form.
+
+**Guarded.** `metadata` comes from a remote hook, so the link renders only when
+the author is `Hiram Barsky` — all 50 posts in `blogData.ts` are, and a future
+guest byline falls back to plain text rather than being pointed at his about
+page.

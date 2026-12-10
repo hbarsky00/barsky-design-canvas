@@ -2985,3 +2985,175 @@ and adding the repo to `autoMode.allow` were both requested today and neither
 was done; pointing the task's folder at the repo is a user-only field that
 `update_scheduled_task` cannot set. A second session refused the same change
 independently.
+
+## 2026-12-09 (evening run)
+
+### G1. The 30-day search surface is flat, and that is the finding
+
+Measured today, GSC `sc-domain:barskydesign.pro`, last 30 days, against the
+same window measured on 2026-12-08.
+
+| | 2026-12-08 | 2026-12-09 |
+|---|---|---|
+| impressions | 467 | **466** |
+| clicks | 3 | **3** |
+| landing pages with ≥1 impression | — | 24 |
+
+One impression apart over a rolling 30-day window. **Nothing measured this run
+moved**, and that is worth a line rather than a shrug: the site's search
+surface is stable, not growing, and no change shipped in the last eight days
+has shown up in it. The window is also far too short for anything shipped this
+week to appear, so this is a baseline reading, not a verdict on any change.
+
+### G2. The biggest search asset ranks on page 6
+
+`/blog/designing-ai-native-interfaces` — **257 impressions, 55% of the whole
+surface — sits at average position 55.7.** It collects impressions because the
+query volume behind it is large, not because it ranks. Its own queries:
+
+| query | impressions | position |
+|---|---|---|
+| ai interface design | 47 | 74.7 |
+| ai interfaces | 33 | 60.1 |
+| ai native ui | 3 | 83.7 |
+| ai ui patterns | 1 | 79.0 |
+| design patterns for ai interfaces | 2 | 40.5 |
+| beautiful ui for ai native interfaces | 6 | 17.7 |
+
+This sharpens item 64 rather than contradicting it: the head terms are at
+60–85, and the only position that is anywhere near page 1 on this page is the
+long, specific phrasing. **Do not read "55% of impressions" as "this page is
+working."** One click in 30 days from 257 impressions is a 0.4% CTR, which is
+what position 56 pays.
+
+### G3. Hiring-intent demand exists, and it is already on the right page
+
+Item 62 recorded that no hiring-intent query reaches this site. **That is now
+out of date and should not be quoted.** This window:
+
+| query | impressions | position |
+|---|---|---|
+| ai product designer | 25 | 54.6 |
+| ai first designer | 7 | **9.4** |
+| ai product designers | 3 | 60.3 |
+| product designer ai | 3 | 47.0 |
+| ai native designer | 1 | 44.0 |
+| **total** | **39** | |
+
+39 impressions of role/hiring-shaped demand, 8.4% of the surface. **No action
+follows, and that is the point of recording it.** Item 67's criterion for
+moving a post onto the buyer track is a measured hiring-intent query on that
+page — and these already land on
+`/blog/what-is-an-ai-first-product-designer`, which was moved onto the buyer
+track on 2026-12-04 for exactly this reason. The criterion fired, the
+placement already matches it, and there is nothing left to move.
+
+`ai first designer` at **position 9.4** is one of only four page-1 positions
+the site holds. The other three are questions —
+"has design become more uniform since ai tools and templates took over?" (7.5),
+"which ai solution offers the smoothest workflow from figma to production?"
+(8.4), "beautiful ui for ai-native interfaces" (8.0). Item 64's reading holds:
+this site reaches page 1 on questions, not on head terms.
+
+### G4. `/contact` is collecting impressions at position 15
+
+New in this window and not in any previous reading: **`/contact` has 12
+impressions at average position 15.1** — more than any `/services*` route has
+ever had, and more than `/` (6 impressions, position 19). `/about` has 3 at
+position **4.0**, the best average position on the site.
+
+Not yet actionable. 12 impressions is noise-adjacent, and the queries behind it
+are in the `(unknown)` bucket (251 of 466 impressions are anonymised by
+Google), so there is no way from here to say what those searches were. Recorded
+so a later run can see whether it persists.
+
+### G5. The AI-assistant channel tripled its rate, and still enters by two doors
+
+GA4 property 486168940.
+
+| channel | sessions (30d) | users | engagement |
+|---|---|---|---|
+| Direct | 292 | 236 | 29.8% |
+| Organic Search | 24 | 9 | 62.5% |
+| Organic Social | 15 | 8 | 40.0% |
+| **AI Assistant** | **5** | 3 | 40.0% |
+| Referral | 3 | 3 | 33.3% |
+
+Over **90** days the AI Assistant channel is 6 sessions, all `chatgpt.com`:
+`/` ×5 and `/about` ×1. Five of those six fall inside the last 30 days — so
+days 31–90 produced one session and the last 30 produced five.
+
+**Read this as an observation, not a trend.** Six sessions cannot carry a rate
+claim, and the task's own rule is that AI search results are variable
+observations. What it does confirm is item 69, now at 90 days: ChatGPT reaches
+this site **only** through `/` and `/about`, and never through a blog post —
+while organic search reaches it **only** through blog posts. The two discovery
+systems still have no overlap.
+
+Two cautions on the table above, both already on record: **Direct at 86% of
+sessions includes this loop's own verification reloads** (item 59), so it is
+not a measurement of visitors; and **Organic Search shows 24 sessions against
+GSC's 3 clicks**, an 8x gap that is partly non-Google engines and partly the
+`landingPage`-vs-`pagePath` divergence already recorded. Neither number is
+clean enough to build on.
+
+### G6. Acted on: the search surface now links to the AI channel's entry page
+
+The one change shipped this run came out of item 69's open question — *do the
+pages that hold the entire search surface say who runs this site?* Measured
+answer: they **state** it (byline, and a `Person` node whose `url` is
+`/about`) and they do not **link** it — 0 `/about` links inside `<main>` on the
+practice track.
+
+Linking the byline closes that, and it happens to join the two channels this
+item says never meet: **50 blog posts — which are the only pages organic search
+reaches — now each carry an internal link to `/about`, which is one of the only
+two pages ChatGPT reaches.** `check-internal-links` passes with no dead links
+and the 19 conversion blocks still carrying only their own two links, so no
+conversion surface changed.
+
+Expected impact, stated as a hypothesis and not a result: a reader arriving from
+search has a one-click path to the identity page, and `/about` gains 50 inbound
+internal links from the site's highest-impression pages. **Measurement:** whether
+`/about`'s impressions (3 this window) and position (4.0) move over the next
+28 days, and whether `/blog/*` → `/about` shows up as internal navigation in
+GA4. Neither can be read before the next monthly review.
+
+### G7. Business development — source #1 opened, two prospects qualified
+
+Records are in the private store outside this repo
+(`~/barsky-growth-private/prospects.md`, `outreach-queue.md`); nothing about a
+named company or a contact belongs in a deploying repository. Summary only:
+
+- The ordered next-run list left by the previous run had
+  `uiuxjobsboard.com/design-jobs/design-engineer` as item 1, unopened. **It was
+  opened and adopted.** Its category description is the positioning verbatim —
+  front-end plus prototypes — and React/TypeScript appears as a hard
+  requirement in several of its 17 postings. This is the signal the generic
+  freelance feeds were measured to *lack*.
+- **Two prospects qualified** (scores 91 and 89 on the §21 rubric), **two
+  outreach drafts written, nothing sent.** Both are blocked on the same thing:
+  a verified public contact channel. Neither company's contact route has been
+  opened.
+- **One candidate rejected and one near-miss recorded as method**, because both
+  would have produced a false record:
+  1. A posting whose index card read `REMOTE · ANYWHERE` has a body reading
+     "On-site in Palo Alto… or willing to relocate", on a native-mobile stack.
+     **Open the posting; never score from the card.**
+  2. The obvious domain for one company is a **boat-thruster manufacturer**.
+     **Verify a domain; never infer it from the company name.**
+- Both qualified prospects are **full-time job postings, not requests for
+  proposals.** That is the standing reasoning in the private file for scoring
+  job-board companies — an open role is a budgeted need for this exact
+  capability — and it is not evidence that either wants to buy a service.
+  Status is Qualified; neither is an inbound lead.
+
+### Targets, honestly
+
+Ten growth initiatives were targeted; **seven** are recorded above (G1–G7) and
+every one rests on a measurement taken this run. Five qualified prospects were
+targeted; **two** cleared the rubric out of 17 postings read, and no third was
+invented to reach the number. Ten UI/UX improvements were targeted; **one** was
+justified — see `docs/design-log.md`, where 81 route/viewport sweeps returned
+zero defects and the only findings the instruments produced were six false
+positives.

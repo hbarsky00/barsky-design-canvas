@@ -1502,3 +1502,53 @@ against production, or a dated source URL. **No before-and-after traffic or
 conversion measurement exists here and none is claimed.** The one
 before-and-after in this run is a *geometry* measurement — pixel offsets on
 production — not a growth result.
+
+## 2026-12-09 (evening run)
+
+### Researched this run
+
+| what | method | classification |
+|---|---|---|
+| 30-day search surface, landing pages and queries | GSC `sc-domain:barskydesign.pro`, last 30 days, read 2026-12-09 | **Confirmed** |
+| Channel mix and the AI-assistant channel at 30 and 90 days | GA4 property 486168940, read 2026-12-09 | **Confirmed** |
+| Whether the search-landing pages carry identity signals | fetched 5 production URLs, counted inside `<main>` | **Confirmed** |
+| Whether `BlogPosting.author` resolves to a real `Person` node | parsed the route-level `ld+json` graph on production | **Confirmed** |
+| Site defect sweep, 81 route/viewport pairs | Playwright over system Chrome against the built output | **Confirmed** (zero defects) |
+| `uiuxjobsboard.com/design-jobs/design-engineer` as a prospect source | opened the feed, opened 3 of its 17 postings | **Confirmed** — adopted |
+| Two prospect companies' identity and domain | company sites fetched; one domain confirmed by web search | **Confirmed** |
+| Investor claim in one prospect's own job posting | web search | **not confirmed** — recorded as a company claim only |
+
+### Not researched this run, stated so it isn't assumed
+
+- **No competitor research.** Section 25 asks for it every run and it did not
+  happen; the run's time went to the blog-wide defect sweep, the identity
+  measurement and the prospect source. The competitive backlog is unchanged
+  and no competitor claim in this repo was re-verified today. **This is a gap,
+  not a finding of "nothing changed".**
+- **No platform discovery queries run** against ChatGPT, Perplexity or Copilot.
+  What is recorded in `aeo-log.md` instead is GA4 *referral* evidence — 6
+  ChatGPT sessions over 90 days, landing on `/` and `/about`. That is stronger
+  evidence than a self-run prompt because it is a real user arriving, but it
+  is **not** a substitute for the query log section 17 asks for, and it cannot
+  say what query produced it.
+- **Keyword demand volumes** for any of the §16 hypotheses. GSC gives
+  impressions on queries this site already appears for; it says nothing about
+  demand for terms it does not rank for at all. No volume figure is recorded
+  anywhere from this run.
+
+### One methodological correction worth carrying
+
+Parsing beat grepping twice today, in the same direction — both times the
+cheap check returned a confident answer that happened to be wrong:
+
+1. `<script type="application/ld+json">` **missed the route-level graph
+   entirely**, because that block ships as
+   `<script data-rh="true" type="application/ld+json">`. The first reading was
+   "three blocks, no `Person` node, the author reference is dangling" — a
+   defect that did not exist. Match on the tag, then parse; do not anchor a
+   regex on attribute order.
+2. Counting `href="/about"` across the whole page said "2 on every post" and
+   looked like the identity link already existed. It is header and footer
+   chrome. **Count inside the region whose question you are asking** — here,
+   `<main>` — which is the same lesson already recorded about grepping a class
+   name that is also a CSS selector on the page.

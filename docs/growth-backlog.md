@@ -2720,7 +2720,7 @@ set where the job matches the case studies'. The component is already built
 and already accessible — `useImageMaximizer()` plus `role="button"`,
 `tabIndex={0}`, `aria-label` — so the work is wiring, not design.
 
-## 69. The search channel and the AI-assistant channel enter through different doors
+## 69. The search channel and the AI-assistant channel enter through different doors  [its open question is ANSWERED — see the resolution at the end of this file]
 
 Measured 2026-12-08 (see growth log G1 and G4), stated here because it is a
 strategy input rather than a log line.
@@ -2747,3 +2747,73 @@ measurable gap, and item 54's buyer/practice split already decides half of it.
 
 Do not act on this without reading item 54 and item 67 first: 72% of the
 search surface lands on pages built not to ask, and that was ruled correct.
+
+---
+
+## Resolution of item 69's open question (2026-12-09) — measured, and acted on
+
+Item 69 left one cheap, testable question for a later run:
+
+> **do the seven pages that hold the entire search surface say who runs this
+> site and what he sells?**
+
+Measured today on production, not on the built output.
+
+### The answer is "they say it, and they don't link it"
+
+Fetched `/blog/designing-ai-native-interfaces`,
+`/blog/prompt-engineering-for-designers`,
+`/blog/chatgpt-vs-claude-vs-gemini-for-ux`, `/blog/figma-to-production-with-ai`
+and `/blog/what-is-an-ai-first-product-designer` and counted inside `<main>`,
+not across the whole page — the distinction matters, because the whole page
+shows two `/about` links on every post and **both of them are header and footer
+chrome**.
+
+| | stated in `<main>` | linked from `<main>` |
+|---|---|---|
+| who runs the site | **yes** — `By Hiram Barsky` byline on all five | **no** — 0 `/about` links |
+| what he sells | no | **no** — 0 `/services` links, 0 `/contact`, on the four practice-track posts |
+
+The buyer-track post is the exception, as designed: 1 `/contact` and 2
+`/services` links, which is `WorkWithMe`.
+
+And the identity was already *machine*-navigable the whole time. The
+route-level `ld+json` graph carries a `Person` node,
+`https://barskydesign.pro/#hiram-barsky`, whose `url` is
+`https://barskydesign.pro/about`, and `BlogPosting.author` is an `@id`
+reference to it. **A crawler could follow the byline to the about page; a
+reader could not.**
+
+### What was done, and what was deliberately not done
+
+**Done:** the byline name now links to `/about`
+(`src/pages/BlogPost.tsx`, 50 posts). That is the whole change. It makes the
+rendered page agree with the structured data it already ships.
+
+**Not done, and not to be done on the strength of this item:** nothing about
+"what he sells". Item 69 itself warned that half this question is already
+decided by item 54, and item 67 ruled — with the queries to back it — that the
+practice-track demand is practitioner demand and a conversion block there is
+aimed at the wrong reader. **Linking the byline is attribution, not an ask.**
+If a future run reads this resolution as a precedent for putting `/services`
+or `/contact` into practice-track bodies, it is misreading it: that was
+considered and rejected here, again.
+
+### The one genuinely new thing this measurement produced
+
+Item 69's finding was that the two discovery channels never cross. Re-measured
+at 90 days, it holds exactly: ChatGPT reaches this site only through `/` and
+`/about` (6 sessions, 5 and 1), organic search only through `/blog/*`.
+
+The byline link is the **first** connection between them — the 50 pages that
+are the only ones search reaches now each link to one of the only two pages
+ChatGPT reaches. That is a side effect, not the reason it shipped, and it is a
+hypothesis about internal-link value, not a result.
+
+**How to tell whether it did anything,** and the earliest honest date to look:
+`/about` is at 3 impressions and position 4.0 today. Check impressions and
+position at the next monthly review, no sooner than **2026-01-06**, and expect
+the answer to be "no detectable change" — 3 impressions cannot move
+measurably, and a 50-link internal change on a site with 466 monthly
+impressions is below this instrument's resolution. Record it as inconclusive
+rather than reaching for a story.

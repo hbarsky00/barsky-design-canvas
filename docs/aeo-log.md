@@ -1718,3 +1718,65 @@ through the Supermetrics connector, and this run pulled a 30-day Search
 Console query→page report (see `docs/growth-metrics.md`). The same stale claim
 was already corrected in `growth-metrics.md`; it survived here, which is how a
 run reading only this file would still conclude it had no numbers.
+
+## 2026-12-09 — the author entity resolves, and the rendered page now agrees with it
+
+### Checked: `BlogPosting.author` is not a dangling reference
+
+Worth recording because the first reading of it looked like a defect and was
+not. On a blog post, `BlogPosting.author` is an `@id` reference:
+
+```json
+"author": { "@id": "https://barskydesign.pro/#hiram-barsky" }
+```
+
+A first pass over the page's `ld+json` found three blocks — `LocalBusiness`,
+`WebSite`, `BreadcrumbList` — and **no `Person` node**, which would make the
+author unresolvable. That was a parsing failure, not a site defect: the
+route-level graph ships in a fourth block carrying `data-rh="true"` before its
+`type` attribute, and a regex anchored on `<script type=` skips it.
+
+Parsed properly, the block is a four-node graph — `WebPage`, `Person`,
+`Organization`, `BlogPosting` — and the `Person` node is complete:
+
+| field | value |
+|---|---|
+| `@id` | `https://barskydesign.pro/#hiram-barsky` |
+| `name` | Hiram Barsky |
+| `url` | `https://barskydesign.pro/about` |
+| `jobTitle` | Product Designer & Front-End Developer |
+| `knowsAbout` | 9 entries |
+| `hasOccupation` | `Occupation`, SOC `15-1255.00` |
+
+**The entity graph is correct and needs no change.** Match the attribute order
+you expect before concluding a node is missing — and parse the JSON rather
+than grepping for a type string, which is how the three-block answer survived
+long enough to look real.
+
+### Acted on: the rendered byline now points where the graph already pointed
+
+The `Person` node has said `url: /about` for as long as it has existed, while
+the visible byline on all 50 posts was plain text. A machine could follow the
+author to his about page; a reader could not. `src/pages/BlogPost.tsx` now
+links the byline name to `/about`.
+
+This is an entity-consistency improvement as much as a usability one: the
+visible attribution and the structured attribution now resolve to the same URL,
+which is the thing cross-web entity consistency is measured on. It is **not** a
+claim that this will produce citations — no schema change guarantees one, and
+this is not even a schema change.
+
+### `llms.txt` — read, current, no change
+
+119 lines. Covers all 13 top-level pages, 5 case studies and the blog index,
+each with a one-line description, and the summary line carries the established
+positioning verbatim. Nothing stale, nothing missing, nothing to add.
+
+### Discovery-query observation (GA4, not a platform query)
+
+ChatGPT referrals over 90 days: **6 sessions, `chatgpt.com` only, landing on
+`/` ×5 and `/about` ×1** — no blog post, ever. This is referral evidence that
+the site is being surfaced in ChatGPT, which is stronger than a self-run
+prompt, and it names the two pages that channel actually uses. Both are the
+pages the entity work lives on. See growth log G5 for the caution on reading a
+rate into six sessions.

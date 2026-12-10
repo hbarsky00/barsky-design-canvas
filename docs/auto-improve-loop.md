@@ -1158,3 +1158,53 @@ same ratio read at two widths, not a discrepancy.
 **This commit is deliberately not pushed.** It is documentation only, and a
 redeploy that changes nothing a visitor sees is not worth a build. The next
 run reads the working tree, so it sees this correction without it.
+
+## 2026-12-09 evening run — once daily, and the queue started clean
+
+Reconciliation first, per section 4.
+
+`list_task_runs` for `barskydesign-auto-improve`: **57 total runs. No dead run
+to report.** The four completed runs before this one all show `succeeded`, and
+the most recent — `2026-12-09T02:11Z`, i.e. the 2026-12-08 evening run in
+Eastern time — is the one that drained the six-commit queue and verified
+production. Its claims were re-checked against `git log` rather than taken from
+its own summary: `f44994c2..271a381c` is in `origin/main`, and the doc-only
+commit it deliberately held back (`b67d2bf3`) was the single entry in
+`git log origin/main..HEAD` at the start of this run.
+
+So for the first time in several runs there was **no backlog to inherit** —
+one documentation commit, held back on purpose with its reasoning recorded, and
+nothing unverified.
+
+The cadence is confirmed once daily. There was no morning run, none was
+expected, and this run executed the Evening procedure end to end without
+waiting for a morning batch.
+
+### What this run shipped
+
+**One interface change**, `src/pages/BlogPost.tsx`: the blog byline's author
+name now links to `/about`. It came out of the growth half — growth-backlog
+item 69 asked whether the pages holding the entire search surface say who runs
+the site, and the measured answer was that they *state* it and do not *link*
+it. One file, 50 posts, and the prerendered bodies are committed alongside it.
+
+**Nine of the ten targeted improvements were not made, because no defect
+justified them.** 81 route/viewport sweeps — all 50 blog posts at 375, every
+non-blog sitemap route at 1440, 13 routes at 768 — returned zero findings
+across eight predicates. The sweep's only six findings were false positives it
+produced by not knowing that `aria-hidden="true"` removes an element from the
+accessibility tree; the instrument was corrected and re-run. Details in
+`docs/design-log.md`.
+
+### Instrument note for the next run
+
+The sweep used this run is **not saved into `scripts/`**, deliberately — it
+lives in the session scratchpad and is rebuilt each time with the corrections
+from the design log. If a future run wants it permanent, the three corrections
+it must carry are: a 500ms settle, label-aware accessible naming before calling
+a control unnamed, and `elementFromPoint` hit-testing before calling a target
+small — plus the `aria-hidden`/`tabindex="-1"` skip added today, and reading
+`innerWidth` back so a narrowed viewport can't be recorded as a wide one.
+
+Playwright's bundled Chromium is not installed on this machine; launch system
+Chrome via `executablePath`, the way `scripts/contrast-walk.mjs` does.

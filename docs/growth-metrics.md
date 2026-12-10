@@ -262,3 +262,71 @@ and `/services` inside `<main>`; `check-internal-links` reports "19 conversion
 blocks carry only their own two links" on every build. The missing step the
 baseline describes was closed for the buyer track. It is still open on the
 practice track, and that is a deliberate decision, not a gap — see item 67.
+
+## Re-read 2026-12-09 — the window is stable, and two rows above are now stale
+
+Same measurement, same 30-day rolling window, one day later. **466 impressions
+and 3 clicks against 467 and 3.** The surface did not move.
+
+### Numbers to carry forward instead of the ones above
+
+| metric | 2026-12-08 | **2026-12-09** |
+|---|---|---|
+| impressions (30d) | 467 | **466** |
+| clicks (30d) | 3 | **3** |
+| CTR | 0.64% | **0.64%** |
+| landing pages with ≥1 impression | — | **24** |
+| `(unknown)` share of impressions | — | **251 / 466 = 54%** |
+| top page share | — | **257 / 466 = 55%** |
+| top page average position | — | **55.7** |
+| commercial (`/services*`) share | 0.6% | **3 / 466 = 0.6%** |
+
+### Two rows above are superseded — do not quote them
+
+1. **"ai product designer (24 impressions, position 56.4)"** → now **25
+   impressions, position 54.6**. Immaterial movement, corrected only so the
+   next run doesn't read a 1-impression difference as a change.
+2. **"no hiring-intent query reaches this site" (item 62)** → **out of date.**
+   Role/hiring-shaped queries total **39 impressions, 8.4% of the surface**:
+   `ai product designer` 25 @54.6, `ai first designer` 7 **@9.4**,
+   `ai product designers` 3 @60.3, `product designer ai` 3 @47.0,
+   `ai native designer` 1 @44.0. They already land on
+   `/blog/what-is-an-ai-first-product-designer`, which is already on the buyer
+   track, so this changes no decision — see growth log G3.
+
+### New rows, first measured this run
+
+- **`/contact`: 12 impressions, average position 15.1.** More impressions than
+  all eight `/services*` routes combined, and more than `/` (6 @19.0). The
+  queries behind it are inside the 54% `(unknown)` bucket, so there is no way
+  from here to say what they were.
+- **`/about`: 3 impressions, average position 4.0** — the best average
+  position on the site, on almost no volume.
+- **Page-1 positions, all four of them:** `ai first designer` (9.4), "has
+  design become more uniform since ai tools and templates took over?" (7.5),
+  "which ai solution offers the smoothest workflow from figma to production?"
+  (8.4), `beautiful ui for ai-native interfaces` (8.0). Three of the four are
+  questions. Item 64's reading is unchanged.
+
+### GA4 channel mix, 30 days (property 486168940)
+
+| channel | sessions | users | engagement |
+|---|---|---|---|
+| Direct | 292 | 236 | 29.8% |
+| Organic Search | 24 | 9 | 62.5% |
+| Organic Social | 15 | 8 | 40.0% |
+| AI Assistant | 5 | 3 | 40.0% |
+| Referral | 3 | 3 | 33.3% |
+| Unassigned | 1 | 1 | 0% |
+
+**Neither of the top two rows is clean enough to build on**, and both reasons
+are already on record. Direct is 86% of sessions and **includes this loop's own
+verification reloads** (item 59) — it is not a count of visitors. Organic
+Search shows **24 sessions against Search Console's 3 clicks**, an 8x gap that
+is some mix of non-Google engines and the `landingPage`-vs-`pagePath`
+divergence. Use GSC for search, not this row.
+
+The AI Assistant row is the only one that looks like it moved: 6 sessions over
+**90** days, 5 of them inside the last 30. All `chatgpt.com`, landing on `/`
+(×5) and `/about` (×1). Six sessions cannot carry a rate claim — recorded as an
+observation, per the standing rule on AI search results.
