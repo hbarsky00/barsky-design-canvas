@@ -2,7 +2,7 @@
 import React from 'react';
 import { imgDims } from "@/utils/imageDims";
 import { srcSetFor } from "@/utils/responsiveImage";
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -120,7 +120,41 @@ const BlogPostPage: React.FC = () => {
                   </h1>
                   
                   <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-6">
-                    <span>By {metadata?.author || staticPost?.author}</span>
+                    {/* The byline is the only place a reader arriving from
+                        search learns who wrote this, and 72% of the search
+                        surface lands on practice-track posts that render no
+                        WorkWithMe block (growth-backlog items 67 and 69) — so
+                        for most arrivals the identity work on `/` and `/about`
+                        is never in front of them. The page's own structured
+                        data already resolves this author to
+                        `https://barskydesign.pro/about` via the Person node's
+                        `url`; this makes the rendered page agree with it.
+
+                        Not a conversion block. Item 67 rules out putting a
+                        hire-me CTA on the practice track, and this is
+                        attribution, not an ask: it answers "who is this",
+                        which a practitioner reader has as much reason to ask
+                        as a buyer.
+
+                        Linked only when the name is his. `metadata` comes from
+                        a remote hook, so a future guest byline must not be
+                        pointed at his about page. */}
+                    {(() => {
+                      const author = metadata?.author || staticPost?.author;
+                      return author === 'Hiram Barsky' ? (
+                        <span>
+                          By{' '}
+                          <Link
+                            to="/about"
+                            className="underline underline-offset-2 hover:text-primary focus-visible:text-primary transition-colors duration-200"
+                          >
+                            {author}
+                          </Link>
+                        </span>
+                      ) : (
+                        <span>By {author}</span>
+                      );
+                    })()}
                     <span>•</span>
                     <time dateTime={metadata?.publishedDate || staticPost?.date}>
                       {metadata?.publishedDate || staticPost?.date}
