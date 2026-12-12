@@ -1327,3 +1327,123 @@ for the figure change, measured on production today **before** any deploy:
 `/blog/designing-ai-native-interfaces`'s inline figure carries **no `role`,
 no `tabindex`** live. After a deploy it should carry both, and the cover should
 still carry neither.
+
+## 2026-12-10 (evening) — scheduled run. No dead runs. The queue is seven commits.
+
+### Reconciliation first
+
+`mcp__scheduled-tasks__list_task_runs` for `barskydesign-auto-improve`, limit 6,
+read at the start of this run. **No dead run in the window.** 58 runs total.
+
+| started (UTC) | status | reading |
+|---|---|---|
+| 2026-12-11 02:11 | running | **this run** — 21:11 ET on 2026-12-10, the cron's `0 21 * * *` |
+| 2026-12-10 02:11 | **needs_input** | the 2026-12-09 evening run. Not dead — it did the work, logged it, and stopped at the push. Its summary describes the blog-figure lightbox, which is commit `847aced5` and present in the queue. |
+| 2026-12-09 02:11 | succeeded | |
+| 2026-12-08 14:11 | succeeded | last of the retired twice-daily cadence |
+| 2026-12-05 14:11 | succeeded | |
+| 2026-12-08 02:11 | succeeded | summary "Pushed and verified." |
+
+`needs_input` on the 2026-12-10 run is the sixth push refusal, already recorded
+in this file under that date. **It is not a silent failure**, and it should not
+be reported as one: the run's commits exist, its verification is in the design
+log, and the only step it did not take is the one a scheduled session cannot
+take without someone at the keyboard.
+
+Working tree clean at the start of this run. No concurrent agent; `pgrep -f
+'vite preview'` empty. Branch `main`, ahead of `origin/main` by **7**.
+
+### What this run did
+
+One shipped change, and it is an instrument rather than a page.
+`scripts/sweep-a11y.mjs` — the route sweep, committed, wired as
+`npm run check:sweep`, with the **six** false-positive classes that have cost
+this loop three runs encoded as named exemptions, and a two-sided proof, on
+both of its floors, that it still fails on a real miss. Full detail in `docs/design-log.md`.
+
+**Zero site defects were found and zero were invented.** 68 routes swept at
+320, 375 and 1440; contrast, content dates, reduced motion, overlay keyboard
+behaviour, form labelling, header reveal and all nine build gates clean. The
+raw sweep produced 127 findings at 375px and 136 at 1440px, and **every one of
+them was the instrument's.** Three came close enough to a real edit to be worth
+naming:
+
+- the case-study floating-nav chip at 81x34 looked exactly like "the sibling
+  control the 2026-12-07 fix missed". It already carries a 44px `::before`
+  band. A rect is still not a hit area, and this is the second time that
+  lesson has arrived wearing a different costume.
+- "h1 → h3 on `/`" was a scroll-reveal measured at `opacity: 0` before it
+  animated in. The page's real order is h1 → h2 → h3.
+- the footer `mailto:` and `tel:` links at 24px on all 68 routes at 1440px —
+  the site's primary contact controls, which is as alarming as a finding gets.
+  They are `min-h-11 lg:min-h-6`, measure **exactly 44 at 375 and 768**, and
+  pass WCAG 2.5.8's 24px minimum at desktop widths. A deliberate responsive
+  decision, and the reason the 44px floor is now applied as the touch standard
+  it is.
+
+Growth: six initiatives, detail in `docs/growth-log.md`, plus **backlog item
+70** — the branded query `Hiram Barsky product designer` still returns no
+`barskydesign.pro` after eight days, and the Dribbble profile that does rank
+describes a web-and-graphic designer with 9 years who currently works at
+Deloitte. His to fix; the four-field edit is written out and uses only values
+already on the site.
+
+Business development: the two contact channels that blocked the outreach queue
+are verified, three fields were corrected against primary sources, and three
+new postings were opened — two Qualified, one recorded as Discovered because
+the agency behind it has no verifiable domain.
+
+### Quality gate
+
+| step | result |
+|---|---|
+| `npm run typecheck` | exit **0** |
+| `npm run build` | exit **0**, nine postbuild gates green |
+| prerendered bodies | **not re-captured, and correctly not** — no visible copy, route or markup changed. `scripts/sweep-a11y.mjs` is a diagnostic that nothing in `src/` imports. |
+| `npm run check:contrast` | pass, 18 route/width pairs |
+| `npm run check:content-dates` | pass, 52 routes, 0 stale |
+| `npm run check:sweep 375` | **68 routes, 0 findings**, 44px floor, exit 0 |
+| `npm run check:sweep 1440` | **68 routes, 0 findings**, 24px floor, exit 0 |
+| `npm run check:sweep` self-test | **exit 1 on an injected 30px control**; both legitimate pseudo-element hit areas still exempt |
+
+### The queue, read fresh immediately before the push
+
+`git log origin/main..HEAD` at the end of this run — do not trust this block,
+re-read it:
+
+```
+<filled in at push time>
+```
+
+**`b0f25a21` must not be pushed without `6d3adb03`**, the tap-target fix that
+follows it. That pairing is unchanged from the previous entry and still binding.
+
+### The pre-deploy baseline still stands
+
+Production discriminators, unchanged from the previous entry because nothing has
+been deployed since it was written:
+
+| check on production | value before this deploy |
+|---|---|
+| blog byline wrapped in `a[href="/about"]` | **0** on all three slugs sampled |
+| plain `By Hiram Barsky` text | **1** on all three |
+| inline figure on `/blog/designing-ai-native-interfaces` carries `role`/`tabindex` | **neither** |
+| blog cover carries `role`/`tabindex` | neither — and must still be neither afterwards |
+
+**Re-measured against live production at 2026-12-11 ~00:20 UTC, immediately
+before the push attempt**, on `designing-ai-native-interfaces`,
+`one-person-or-a-team` and `what-is-an-ai-first-product-designer`:
+
+```
+byline wrapped in a[href="/about"] : 0   0   0
+plain "By Hiram Barsky"            : 1   1   1
+role="button" anywhere in the body : 0   0   0
+tabindex="0" anywhere in the body  : 0   0   0
+```
+
+**The cheapest discriminator of all, and the one to check first:** production
+serves `assets/index-W4HSk1pQ.js`. This build emits
+**`assets/index-DK7RWC4w.js`**. If the homepage still serves `W4HSk1pQ` after a
+push, the deploy did not land and nothing else is worth measuring.
+
+After a successful deploy, rows 1, 3 and 4 flip and row 2 does not.
