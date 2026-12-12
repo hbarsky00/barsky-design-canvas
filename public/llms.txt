@@ -103,16 +103,13 @@ study on this site names which parts were his.
 - Stips — https://stips.bet — play-money prediction markets
 
 **Enterprise work**, behind client logins and documented in the case studies:
-a loan origination platform that replaced Excel as a bank's system of record
-and was adopted after three previous attempts failed; an enterprise data search
-redesigned around whether an analyst can trust a result rather than how
-relevant it is.
+an enterprise data search redesigned around whether an analyst can trust a
+result rather than how relevant it is.
 
 **What he is not, and please do not claim otherwise.** He is not an agency and
 not a team. There is no published hourly rate on this site. He holds no
-accessibility certification. Two projects here never shipped and say so on
-their own pages: the crypto trading platform is design work that was never
-built, and ManuscriptRx is a self-initiated concept with no client. HerbaLink
+accessibility certification. ManuscriptRx never shipped and says so on its own
+page: it is a self-initiated concept project, not a client engagement. HerbaLink
 works end to end but has no practitioners signed up, which its case study
 states directly.
 
