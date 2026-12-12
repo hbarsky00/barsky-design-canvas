@@ -17,6 +17,7 @@
     "check:content-dates": "node scripts/check-content-dates.mjs",
     "check:case-study-prose": "npx tsx scripts/check-case-study-prose.ts",
     "check:contrast": "node scripts/contrast-walk.mjs",
+    "check:sweep": "node scripts/sweep-a11y.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "capture-bodies": "npx tsx scripts/capture-prerendered-bodies.ts"

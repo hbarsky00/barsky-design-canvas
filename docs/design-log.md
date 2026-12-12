@@ -6623,3 +6623,132 @@ creates figures. Neither emits a `<figure>` — the linker only wraps text in
 `<a>`, and `withResponsiveImages` only inserts two attributes inside an `<img>`
 start tag. Both are documented as such in the file they live in. So the
 explanation is somewhere else, and nobody has found it yet.
+
+---
+
+# 2026-12-10 (evening) — the sweep is now a committed gate, and it can fail
+
+**Zero site defects shipped. One instrument shipped.** Every diagnostic this
+run ran came back clean, and the only thing worth fixing was the thing doing
+the measuring.
+
+## What was measured, and what it found
+
+| instrument | scope | result |
+|---|---|---|
+| `npm run build` | 68 routes | exit 0, all nine postbuild gates green |
+| `npm run typecheck` | both tsconfigs | exit 0 |
+| `npm run check:contrast` | 18 route/width pairs | "No text box fails AA against its real painted background" |
+| `npm run check:content-dates` | 52 routes | 0 where git is newer than declared |
+| WCAG 1.4.10 reflow @320px | **68 routes** | **0 overflow.** Not previously measured at this width; 320px is the reflow floor (1280px at 400% zoom) |
+| `prefers-reduced-motion: reduce` | 5 routes, full scroll | 0 blocks left invisible |
+| mobile nav, 375px | open / tab / Escape | `aria-expanded` flips, panel renders, `Escape` closes |
+| forms on `/contact` + 5 case studies | every field | all four labelled via `label[for]`; nothing relying on a placeholder |
+| header reveal | 3 widths x 6 scroll positions | behaves exactly as `Header.tsx` documents |
+| a11y sweep @375 | 68 routes | 127 findings → **0 real**, after five instrument faults were removed |
+| a11y sweep @1440 | 68 routes | 136 findings → **0 real**; a sixth fault, and the one that made the floor width-aware |
+
+## The six instrument faults, because they are the run's actual finding
+
+A sweep without them reported **127 findings at 375px and 136 at 1440px, on a
+build that had none**. Each
+was traced to a specific element and each is now a named, documented exemption
+in `scripts/sweep-a11y.mjs`. They are written out in that file's header; in
+short:
+
+1. **`aria-hidden` / `tabindex="-1"`.** `BlogPreview.tsx:108` — the homepage
+   blog cover link is a *deliberately* redundant link to the post its "Read
+   More" neighbour already names, so it carries `aria-hidden="true"
+   tabIndex={-1}` and has no accessible name on purpose. Three "nameless
+   links" on `/` and `/contact` were that fix, counted as the bug.
+2. **`.sr-only`.** The skip link is 1x1 until it takes focus. 13 findings.
+3. **Inline links in a sentence.** WCAG 2.5.8 exempts a target constrained by
+   the line-height of surrounding text. 27 findings across 14 posts: the
+   Unsplash photo credits (`50x15` inside `span.text-xs`), the
+   InternalLinkEnhancer links inside `<p>`, inside `<figcaption>`, and inside
+   `<h2>` — the last of those read as `113x32` because it is two wrapped lines
+   of a heading, not a 32px control.
+4. **Pseudo-element hit areas.** Two live patterns, both flagged, both correct:
+   the blog card title link (`245x25` with `after:absolute after:inset-0`,
+   clickable across the whole card) and the case-study floating-nav chip
+   (`81x34` with `before:absolute before:h-11 before:top-1/2`, the 44px band
+   added on 2026-12-07). **This one nearly produced a real edit** — the chip
+   sits in the same `div.fixed.bottom-6` as the button that was fixed on
+   2026-12-07, so "sibling control, same component, missed last time" was a
+   very plausible story. It was wrong. The band is already there.
+5. **Scroll reveals at opacity 0.** Half the homepage starts at `opacity: 0`
+   and animates in over ~800ms on entering the viewport. Measured at load, the
+   `<h2>` "Designing complex products into simpler experiences" is invisible
+   and drops out of the heading sequence — which is how **"h1 → h3 on `/`"**
+   was reported for a page whose real order is h1 → h2 → h3. The sweep now
+   scrolls the page through, dwells, and returns before measuring.
+
+6. **The 44px floor is a *touch* standard, and 1440px is not a touch width.**
+   Found last, by running the finished sweep at 1440 — where it returned
+   **136 findings**: the footer's `mailto:` and `tel:` links at `165x24` and
+   `117x24`, on all 68 routes. They measure **exactly 44** at 375 and 768. The
+   class is `min-h-11 items-center lg:min-h-6`: 44px up to `lg`, deliberately
+   24px above it. That is an authored responsive decision — a touch target
+   where touch is plausible, a tight text link where it is not — and it passes
+   WCAG 2.5.8's 24x24 minimum exactly. So the floor is now width-aware: **44px
+   below 1024px, 24px at or above it.** Both are enforced; neither is waived.
+
+Fault 4's first implementation used `document.elementFromPoint` and was wrong
+in a way worth recording: **it only answers for coordinates inside the
+viewport**, so after scrolling back to the top every card below the fold read
+as having no overlay. It is replaced by `getComputedStyle(el, '::before')` /
+`'::after'`, which answers anywhere on the page.
+
+## Proving the gate can fail — both directions
+
+A gate that cannot fail is a no-op, and this repo has shipped two of those.
+Three probe controls were injected into the running page and swept:
+
+| probe | width | expected | result |
+|---|---|---|---|
+| `button` 112x30, no pseudo-element | 375 | **caught** | caught — exit **1** |
+| `button` 30px with a 44px absolute `::before` band | 375 | exempt | exempt |
+| `a` 25px with `::after` inset to 0 in a 120px positioned card | 375 | exempt | exempt |
+| `button` 83x30 | 375 (44px floor) | **caught** | caught |
+| `button` 83x30 | 1440 (24px floor) | exempt | exempt |
+| `button` 83x20 | 375 **and** 1440 | **caught at both** | caught at both |
+
+Two-sided on purpose, and on both floors. A one-sided test would have passed an
+exemption that swallowed everything, and testing only the 44px floor would have
+left the 1440px pass unable to fail at all — which is how this repo has shipped
+a no-op gate twice before.
+
+**Incidental finding from building that test, worth keeping:** editing
+`dist/<route>/index.html` directly has **no effect on what the sweep sees** —
+React replaces the prerendered body on hydration, so the injected markup was
+gone before the first measurement. The probe had to be a `<script>` that runs
+after hydration. The inverse of the lesson in
+`feedback_served_html_is_not_the_rendered_page`: the served HTML is not the
+rendered page, in both directions.
+
+## Runtime, stated so nobody wires it into the build
+
+**~15 minutes for 68 routes** at one width. The cost is the reveal-scroll in
+fault 5 — ~450ms of dwell per viewport-height of page — and it is not
+optional, because without it the instrument invents heading-order findings.
+
+`npm run check:sweep` is therefore **not** in `prebuild` or `postbuild`. It
+takes an optional width and route filter:
+
+```
+node scripts/_srv.mjs &
+npm run check:sweep              # 375px, 44px floor, every route
+npm run check:sweep 1440         # 1440px, 24px floor
+npm run check:sweep 375 blog     # 51 routes, ~11 min
+```
+
+It prints the floor it is enforcing in its own first line, so a result can
+never be read against the wrong standard.
+
+## The rule it exists to enforce
+
+From 2026-12-10's reconciliation: **the sweep is evidence about the build it
+ran against.** On 2026-12-09 a run reported "81 sweeps, zero defects" from a
+sweep taken *before* its own change, and shipped an 84x18px link to 48 live
+posts. That rule is now the first paragraph of the script's own header, where
+the next run will read it before it runs anything.

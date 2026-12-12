@@ -1,0 +1,247 @@
+/**
+ * Route sweep: touch targets, reflow, heading order, accessible names, alt text.
+ *
+ * Run it AFTER the last edit of a run, never before. The sweep is evidence
+ * about the build it ran against, and on 2026-12-09 a run reported "81 sweeps,
+ * zero defects" from a sweep taken before its own change — which shipped an
+ * 84x18px link to 48 live posts. See docs/auto-improve-loop.md, 2026-12-10.
+ *
+ *   node scripts/_srv.mjs &                  # serves dist/ on :4197
+ *   node scripts/sweep-a11y.mjs              # 375px, 44px floor, every route
+ *   node scripts/sweep-a11y.mjs 1440         # 1440px, 24px floor
+ *   node scripts/sweep-a11y.mjs 375 blog     # only routes containing "blog"
+ *
+ * Exit 1 on any finding, so it can gate. It prints the floor it is enforcing
+ * in its first line (see exemption 6), so a result is never read against the
+ * wrong standard. Takes ~15 min for 68 routes — the reveal dwell in exemption
+ * 5 is the cost, and it is why this is NOT wired into prebuild/postbuild.
+ *
+ * ---------------------------------------------------------------------------
+ * THE SIX EXEMPTIONS, and why each one is here
+ *
+ * Every one of these was measured as a "defect" on 2026-12-10 by a sweep
+ * without them, on a build that had none. They are encoded so no later run
+ * re-derives them, and so a real finding is not buried under two dozen that
+ * are the instrument's.
+ *
+ * 1. aria-hidden / tabindex="-1" subtrees. The homepage blog cover link
+ *    (BlogPreview.tsx:108) is a deliberately redundant link to the same post
+ *    as the "Read More" beside it, so it carries aria-hidden="true"
+ *    tabIndex={-1} and has no accessible name on purpose. Counting it as a
+ *    nameless link is counting the fix as the bug.
+ *
+ * 2. .sr-only. The skip link measures 1x1 until it takes focus. That is what
+ *    visually-hidden means.
+ *
+ * 3. Inline links in a sentence. WCAG 2.5.8 exempts a target whose size is
+ *    "constrained by the line-height of non-target text" — the Unsplash photo
+ *    credits ("Photo by X on Unsplash", 50x15 in a text-xs span), the
+ *    InternalLinkEnhancer links inside <p>, the links inside <figcaption>, and
+ *    the ones the same linker puts inside an <h2> ("The Demo", 113x32, where
+ *    the 32px is two wrapped lines of heading, not a control). The old
+ *    predicate exempted only <p> and <li>, so the span, figcaption and heading
+ *    cases read as 27 findings across 14 posts of settled content.
+ *
+ * 4. Pseudo-element hit areas. A rect is not a hit area, and two live patterns
+ *    on this site prove it:
+ *      - the blog card title link is 245x25 and carries
+ *        `after:absolute after:inset-0`, so it is clickable across the whole
+ *        card (the same false finding was recorded on 2026-12-07);
+ *      - the case-study floating nav chip is 81x34 and carries
+ *        `before:absolute before:h-11 before:top-1/2 before:-translate-y-1/2`,
+ *        a deliberate 44px band added on 2026-12-07.
+ *    Both are measured through getComputedStyle(el, '::before' | '::after'):
+ *    an absolutely-positioned pseudo-element contributes either its own
+ *    computed height or, when it is inset to 0, the height of the positioned
+ *    ancestor it stretches to. elementFromPoint was tried first and is wrong
+ *    for this — it only answers for coordinates inside the viewport, so every
+ *    card below the fold read as having no overlay at all.
+ *
+ * 5. Scroll reveals at opacity 0. Half the homepage starts at opacity 0 and
+ *    animates in over ~800ms when it enters the viewport. Measured at load, a
+ *    section reads as invisible and its <h2> drops out of the heading
+ *    sequence — which is how "h1 -> h3 on /" was reported for a page whose
+ *    real order is h1 -> h2 -> h3. The sweep reveals the page first (scroll
+ *    through, dwell, return) and treats opacity only as a hit-testing input.
+ *
+ * 6. The 44px floor is a TOUCH-target standard, so it applies at touch widths.
+ *    The footer's mailto: and tel: links carry `min-h-11 lg:min-h-6` — 44px up
+ *    to `lg`, deliberately 24px above it, which is an authored responsive
+ *    decision and not an oversight. A flat 44px floor reported them as 136
+ *    findings at 1440px (two links x 68 routes) while the same sweep at 375px
+ *    and 768px measured them at exactly 44. Above `lg` (1024px) the floor is
+ *    therefore WCAG 2.5.8's 24px, which still catches anything genuinely
+ *    small; below it, 44.
+ *
+ * Width is only checked below 24px either way, because a short label on a tall
+ * control is not a miss.
+ */
+import { chromium } from 'playwright';
+import { readFileSync, existsSync } from 'fs';
+
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const BASE = process.env.SWEEP_BASE || 'http://127.0.0.1:4197';
+const WIDTH = Number(process.argv[2] || 375);
+const FILTER = process.argv[3] || '';
+// exemption 6: a touch standard at touch widths, WCAG 2.5.8's floor above `lg`
+const LG = 1024;
+const MIN_TARGET = WIDTH >= LG ? 24 : 44;
+
+if (!existsSync(CHROME)) {
+  console.error(`✗ sweep: no Chrome at ${CHROME}. The bundled Chromium is not installed in this repo.`);
+  process.exit(1);
+}
+if (!existsSync('dist/sitemap.xml')) {
+  console.error('✗ sweep: dist/sitemap.xml missing — run npm run build first.');
+  process.exit(1);
+}
+
+const routes = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => m[1].replace(/^https:\/\/barskydesign\.pro/, '') || '/')
+  .filter((r) => r.includes(FILTER));
+
+const probe = (MIN_TARGET) => {
+  const findings = [];
+  const cs = (el) => getComputedStyle(el);
+
+  // exemption 1 + 2
+  const outOfTabOrder = (el) =>
+    !!el.closest('[aria-hidden="true"]') ||
+    el.getAttribute('tabindex') === '-1' ||
+    /\bsr-only\b/.test(String(el.className)) ||
+    !!el.closest('.sr-only');
+
+  // exemption 5: opacity is a hit-testing input, not a visibility test
+  const laidOut = (el) => {
+    const s = cs(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+
+  // exemption 3
+  const inlineInSentence = (el) => {
+    if (el.tagName !== 'A') return false;
+    if (!cs(el).display.startsWith('inline')) return false;
+    return !!el.closest('p, li, span, figcaption, blockquote, td, dd, h1, h2, h3, h4, h5, h6');
+  };
+
+  // exemption 4: the tallest hit area this control actually has, in px.
+  // Asks the document for the pseudo-elements; never reads the class list.
+  const hitHeight = (el) => {
+    let h = el.getBoundingClientRect().height;
+    for (const pseudo of ['::before', '::after']) {
+      const ps = getComputedStyle(el, pseudo);
+      if (ps.content === 'none' || ps.position !== 'absolute') continue;
+      const own = parseFloat(ps.height);
+      if (Number.isFinite(own)) h = Math.max(h, own);
+      // inset to 0 on every side: it stretches to the positioned ancestor
+      if ([ps.top, ps.bottom].every((v) => parseFloat(v) === 0)) {
+        let anc = el.parentElement;
+        while (anc && getComputedStyle(anc).position === 'static') anc = anc.parentElement;
+        if (anc) h = Math.max(h, anc.getBoundingClientRect().height);
+      }
+    }
+    return h;
+  };
+
+  const label = (el) =>
+    (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 44);
+  const add = (kind, detail) => findings.push({ kind, detail });
+
+  // --- touch targets ---
+  document
+    .querySelectorAll('a[href], button:not([disabled]), [role="button"], input:not([type="hidden"]), select, textarea')
+    .forEach((el) => {
+      if (!laidOut(el) || outOfTabOrder(el) || inlineInSentence(el)) return;
+      const r = el.getBoundingClientRect();
+      const h = hitHeight(el);
+      // 0.5px of slack: a 43.8px control is a rounding artefact, not a miss
+      if (h < MIN_TARGET - 0.5 || r.width < 24)
+        add(
+          'touch',
+          `${el.tagName.toLowerCase()} "${label(el)}" ${Math.round(r.width)}x${Math.round(r.height)}` +
+            (h > r.height ? ` (hit area ${Math.round(h)}px)` : ''),
+        );
+    });
+
+  // --- WCAG 1.4.10 reflow ---
+  if (document.documentElement.scrollWidth > innerWidth + 1) {
+    add('reflow', `page scrollWidth ${document.documentElement.scrollWidth} > ${innerWidth}`);
+    document.querySelectorAll('body *').forEach((el) => {
+      if (!laidOut(el)) return;
+      const r = el.getBoundingClientRect();
+      if (r.right > innerWidth + 2 && r.width <= innerWidth)
+        add('reflow', `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${Math.round(r.right)}`);
+    });
+  }
+
+  // --- heading order ---
+  const hs = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')].filter(laidOut);
+  let prev = 0;
+  hs.forEach((h) => {
+    const lv = Number(h.tagName[1]);
+    if (prev && lv > prev + 1) add('heading-skip', `h${prev} -> h${lv} "${label(h)}"`);
+    prev = lv;
+  });
+  const h1s = [...document.querySelectorAll('h1')].filter(laidOut).length;
+  if (h1s !== 1) add('h1-count', String(h1s));
+
+  // --- accessible names ---
+  document.querySelectorAll('a[href], button:not([disabled])').forEach((el) => {
+    if (!laidOut(el) || outOfTabOrder(el)) return;
+    const named =
+      (el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || '').trim() ||
+      el.querySelector('img[alt]:not([alt=""])') ||
+      el.querySelector('svg title');
+    if (!named) add('no-name', `${el.tagName.toLowerCase()} ${(el.getAttribute('href') || '').slice(0, 44)}`);
+  });
+
+  // --- alt text ---
+  document.querySelectorAll('img:not([alt])').forEach((el) => {
+    if (laidOut(el)) add('img-no-alt', String(el.currentSrc || el.src).slice(-52));
+  });
+
+  return findings;
+};
+
+const browser = await chromium.launch({ executablePath: CHROME });
+const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 } });
+const all = [];
+
+for (const route of routes) {
+  const url = BASE + (route === '/' ? '/' : route.replace(/\/?$/, '/'));
+  const resp = await page.goto(url, { waitUntil: 'load' });
+  if (!resp || resp.status() !== 200) {
+    all.push({ route, kind: 'status', detail: String(resp && resp.status()) });
+    continue;
+  }
+  // exemption 5: let every scroll reveal fire before measuring
+  await page.evaluate(async () => {
+    const step = Math.round(innerHeight * 0.75);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 450));
+    }
+    scrollTo(0, 0);
+    await new Promise((r) => setTimeout(r, 600));
+  });
+  (await page.evaluate(probe, MIN_TARGET)).forEach((f) => all.push({ route, ...f }));
+}
+await browser.close();
+
+const byKind = {};
+all.forEach((f) => (byKind[f.kind] ||= []).push(f));
+const order = ['status', 'no-name', 'img-no-alt', 'reflow', 'h1-count', 'heading-skip', 'touch'];
+const kinds = Object.keys(byKind).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+
+if (!all.length) {
+  console.log(`♿ sweep @${WIDTH}px (${MIN_TARGET}px floor): ${routes.length} routes, 0 findings.`);
+  process.exit(0);
+}
+console.log(`♿ sweep @${WIDTH}px (${MIN_TARGET}px floor): ${routes.length} routes, ${all.length} finding(s).`);
+for (const k of kinds) {
+  console.log(`\n  ${k} (${byKind[k].length})`);
+  byKind[k].forEach((f) => console.log(`    ${f.route}  ${f.detail}`));
+}
+process.exit(1);
