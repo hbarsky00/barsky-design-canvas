@@ -21,7 +21,7 @@ If a row already exists, improve that page instead of adding one.
 | `/services/ai-product-design` | team shipping a model-backed feature | "design how the AI behaves" | title 33 chars — **unused SERP width** |
 | `/services/design-systems` | growing product team | "tokens and components that hold" | title 30 chars — **unused SERP width** |
 | `/services/ux-strategy-research` | team that cannot decide | "research that ends in a decision" | title 42 chars |
-| `/projects` | evaluating buyer | "show me you have done this" | settled |
+| `/#case-studies` | evaluating buyer | "show me you have done this" | **corrected 2026-12-11** — this row said `/projects`, and there is no such route: not in `dist/sitemap.xml`, no `dist/projects/`, and `href="/projects"` appears in **0** built pages. The portfolio is a homepage section reached from the nav as `/#case-studies`, with the five studies at `/project/<slug>`. A future run must not read the old row as "a portfolio index exists and is settled" |
 | `/about` | evaluating buyer | "who am I hiring" | settled |
 | `/contact` | decided buyer | "start" | settled, do not touch |
 
