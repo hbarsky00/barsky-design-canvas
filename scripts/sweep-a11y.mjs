@@ -1,6 +1,11 @@
 /**
  * Route sweep: touch targets, reflow, heading order, accessible names, alt text.
  *
+ * NOTE on reflow (fixed 2026-12-11): the reflow check reads element geometry,
+ * not documentElement.scrollWidth. html/body both carry overflow-x:hidden, which
+ * clamps scrollWidth, so the old scrollWidth comparison was a no-op and its
+ * "0 overflow" results proved nothing. See the block itself for the exemptions.
+ *
  * Run it AFTER the last edit of a run, never before. The sweep is evidence
  * about the build it ran against, and on 2026-12-09 a run reported "81 sweeps,
  * zero defects" from a sweep taken before its own change — which shipped an
@@ -166,14 +171,47 @@ const probe = (MIN_TARGET) => {
     });
 
   // --- WCAG 1.4.10 reflow ---
-  if (document.documentElement.scrollWidth > innerWidth + 1) {
-    add('reflow', `page scrollWidth ${document.documentElement.scrollWidth} > ${innerWidth}`);
+  // Measured by element geometry, NOT by documentElement.scrollWidth.
+  //
+  // This check used to read `documentElement.scrollWidth > innerWidth`, and on
+  // THIS site that condition can never be true: src/index.css sets
+  // `html { overflow-x: hidden }` AND `body { overflow-x: hidden }`, which clamp
+  // scrollWidth to the viewport. The gate reported "68 routes, 0 overflow at
+  // 320px" on 2026-12-10 and could not have reported anything else. Third no-op
+  // gate found in this repo, after `tsc --noEmit` and check-image-captions.
+  //
+  // Clipping is paint-time, not layout-time: getBoundingClientRect still returns
+  // true geometry through an overflow:hidden ancestor, so the right edge of an
+  // in-flow box is the measurement that survives the clip.
+  //
+  // Two exemptions, both authored rather than accidental:
+  //   - position:fixed, which is positioned against the viewport by design;
+  //   - anything inside an ancestor whose computed overflow-x is auto|scroll,
+  //     i.e. a deliberate horizontal scroller (index.css:532 is one).
+  // Only the OUTERMOST offender is reported, so one wide container does not
+  // produce a finding for each of its descendants.
+  {
+    const inAuthoredScroller = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const ox = getComputedStyle(p).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+      return false;
+    };
+    const overflowing = (el) => el.getBoundingClientRect().right - innerWidth > 1;
+    const worst = new Map();
     document.querySelectorAll('body *').forEach((el) => {
       if (!laidOut(el)) return;
-      const r = el.getBoundingClientRect();
-      if (r.right > innerWidth + 2 && r.width <= innerWidth)
-        add('reflow', `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} right=${Math.round(r.right)}`);
+      if (getComputedStyle(el).position === 'fixed') return;
+      if (!overflowing(el)) return;
+      if (inAuthoredScroller(el)) return;
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement)
+        if (overflowing(p)) return; // an ancestor already carries this finding
+      const key = `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`;
+      const over = Math.round(el.getBoundingClientRect().right - innerWidth);
+      if (over > (worst.get(key) || 0)) worst.set(key, over);
     });
+    for (const [key, over] of worst) add('reflow', `${key} overflows by ${over}px past ${innerWidth}`);
   }
 
   // --- heading order ---
@@ -226,6 +264,17 @@ for (const route of routes) {
     scrollTo(0, 0);
     await new Promise((r) => setTimeout(r, 600));
   });
+  // REFLOW_PROBE=<px> injects one in-flow box that overflows the viewport by
+  // that much, after hydration, so the reflow gate can be shown to fail. A gate
+  // that cannot fail is a no-op, and the reflow gate was one until 2026-12-11.
+  if (process.env.REFLOW_PROBE) {
+    await page.evaluate((px) => {
+      const d = document.createElement('div');
+      d.style.cssText = `width:${window.innerWidth + Number(px)}px;height:8px;background:red`;
+      d.className = '__reflow_probe';
+      document.body.appendChild(d);
+    }, process.env.REFLOW_PROBE);
+  }
   (await page.evaluate(probe, MIN_TARGET)).forEach((f) => all.push({ route, ...f }));
 }
 await browser.close();
