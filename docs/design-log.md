@@ -6913,3 +6913,48 @@ that found it. The site itself came back clean on every measurement taken —
 including two widths and six classes never measured here before. Nothing was
 manufactured to reach ten, and one plausible defect was investigated for real
 and found not to exist.
+
+## The push was refused again — and yesterday's exit 0 is now the outlier
+
+`git push origin main` was refused from inside the scheduled run:
+
+> *Bash needs a person's approval, and nobody has opened this scheduled run.*
+
+**Not retried and not routed around**, per the standing rule: this is the
+deploy-gated refusal, not a dead run. The run did its work, verified it, and
+committed it; only the publish step needs a human.
+
+What makes today worth recording rather than filing as routine: **2026-12-11
+pushed successfully, unattended, for the first time in seven runs**, and that
+commit explicitly logged the cause as *not established*. Today it is gated
+again, with nothing changed in between — same repo path, same task, same
+policy text. So yesterday's success was not a fix taking effect. It was a
+one-off, and the gate is the normal state.
+
+**Six commits are queued and every one is verified locally:**
+
+```
+00c67af5  Log the run
+1d42539d  Correct the keyword map
+31fcf1fb  Stop llms.txt citing two case studies that do not exist
+8aee604a  Add a six-class DOM sweep
+bf06bfc1  Fix the reflow gate
+94d33ff8  Record the deploy (carried from 2026-12-11)
+```
+
+### The baseline for whoever pushes it
+
+Taken from production **before** the push, so the deploy can be verified rather
+than assumed. The usual asset-hash discriminator is **useless this time** — no
+`src/` file changed, so the bundle hash will not move. Read `llms.txt` instead:
+
+| discriminator | live now | after deploy |
+|---|---|---|
+| `curl -s https://barskydesign.pro/llms.txt \| grep -c "loan origination"` | **1** | **0** |
+| `… grep -c "crypto trading"` | **1** | **0** |
+| `… grep -c "Two projects here"` | **1** | **0** |
+| `… grep -c "ManuscriptRx never shipped"` | **0** | **1** |
+| byte count | **17414** | **17215** |
+
+All five move together or the deploy did not land. A `200` on `/llms.txt`
+proves nothing on its own — it already returns 200 with the wrong body.
