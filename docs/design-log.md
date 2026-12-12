@@ -6752,3 +6752,164 @@ ran against.** On 2026-12-09 a run reported "81 sweeps, zero defects" from a
 sweep taken *before* its own change, and shipped an 84x18px link to 48 live
 posts. That rule is now the first paragraph of the script's own header, where
 the next run will read it before it runs anything.
+
+---
+
+# 2026-12-11 (evening) — the reflow gate could not fail, and llms.txt was citing two pages that do not exist
+
+**Reconciliation first: no dead runs.** `list_task_runs` returned five; the
+2026-12-11 run succeeded and pushed (its own summary, confirmed against
+`git log`: ten commits live). The 2026-12-10 run sits at `needs_input` —
+it stopped to ask rather than dying, and shipped its work first. One unpushed
+commit was waiting from yesterday (`94d33ff8`, the deploy record) and is
+included in today's batch.
+
+## The finding: a third no-op gate
+
+`scripts/sweep-a11y.mjs:169` tested WCAG 1.4.10 reflow as:
+
+```js
+if (document.documentElement.scrollWidth > innerWidth + 1) { … }
+```
+
+`src/index.css` sets **`html { overflow-x: hidden }` and
+`body { overflow-x: hidden }`** — both present in `dist/assets/*.css`, verified
+by grep. Those clamp `scrollWidth` to the viewport, so on this site that
+condition can never be true. The gate reported **"68 routes, 0 overflow at
+320px"** on 2026-12-10 and could not have reported anything else.
+
+That is the **third** gate in this repo found incapable of failing, after
+`tsc --noEmit` (months) and `check-image-captions` (never wired into
+`package.json`). The class is now unmistakable: *a gate's green is worth
+nothing until the gate has been shown to go red.*
+
+**How it was found:** not by reading the code. A new sweep was written with six
+classes and a probe mode, and the probe injected a 3000px-wide div that the
+overflow check did not catch. The instrument failing its own probe is what
+pointed at the CSS.
+
+### The fix, and why it is geometry and not a flag
+
+Clipping is **paint-time, not layout-time**: `getBoundingClientRect()` still
+returns true geometry through an `overflow:hidden` ancestor. So the reflow check
+now reads element right edges instead of `scrollWidth`, with two exemptions that
+are authored rather than accidental — `position: fixed`, and any element inside
+an ancestor whose computed `overflow-x` is `auto|scroll` (a deliberate
+horizontal scroller; `index.css:532` is one). Only the outermost offender is
+reported, so one wide container does not emit a finding per descendant.
+
+A first attempt tried to lift the clip at runtime with
+`overflow-x: visible !important`. **It does not work, and the reason is worth
+keeping:** when one axis is not `visible`, `visible` computes to `auto`. `body`
+carries `overflow-y: auto`, so the override produced a *new scroll container*
+rather than an unclipped page, and `scrollWidth` stayed clamped. Geometry
+sidesteps the whole question.
+
+### Proved two-sided, on the gate itself
+
+`REFLOW_PROBE=<px>` is now a permanent hook in `sweep-a11y.mjs`: it injects one
+in-flow box overflowing the viewport by that much, after hydration.
+
+| probe | expected | result |
+|---|---|---|
+| `REFLOW_PROBE=300`, `/contact` @320 | **caught** | `div.__reflow_probe overflows by 300px past 320` — exit **1** |
+| no probe, `/contact` @320 | clean | 0 findings — exit 0 |
+
+**And then the real measurement, which the old gate never took:**
+
+| sweep | scope | result |
+|---|---|---|
+| `sweep-a11y` @320 (fixed reflow) | 68 routes | **0 findings** |
+| `sweep-a11y` @375 (final build) | 68 routes | **0 findings** |
+
+So the site genuinely has no reflow overflow at the 320px floor. The old answer
+was right by accident; this one is measured.
+
+## The new instrument: `scripts/sweep-dom.mjs`
+
+Six classes no existing checker in this repo covers. Each exists because it
+fails silently and no gate would catch it:
+
+1. **duplicate `id`** — breaks `label[for]`, every `aria-labelledby` reference
+   and in-page anchors; the browser resolves the first match only
+2. **`<img>` with no reserved box** — no `width`+`height`, no CSS
+   `aspect-ratio`, in flow ⇒ layout shift on decode
+3. **positive `tabindex`** — jumps ahead of the whole document order
+4. **horizontal overflow**, by geometry (the class above)
+5. **`target="_blank"` without `rel=noopener`**
+6. **`alt` identical to its `<figcaption>`** — the same sentence read twice
+
+Proved two-sided before being trusted: `PROBE=1` injects one synthetic violation
+of each class after hydration and **all six were caught**; the same route without
+the probe returned clean.
+
+| sweep | scope | result |
+|---|---|---|
+| `sweep-dom` @320 | 68 routes | **0 findings, all six classes** |
+| `sweep-dom` @768 (never measured at any width before) | 68 routes | **0 findings** |
+
+## A defect investigated and found NOT to exist
+
+Worth recording so the next run does not re-derive it. Clicking **Case Studies**
+in the mobile menu from a blog post once left the page at `scrollY: 0` on a
+17,498px homepage — which read exactly like a broken primary portfolio entry
+point.
+
+Reading the code first stopped a wrong fix twice over:
+
+- The URL losing `#case-studies` is **authored**, not a bug.
+  `useHeaderNavigation.scrollToSection` deliberately calls
+  `navigate('/', { state: { scrollTo: sectionId } })` on cross-route anchors —
+  state, not a fragment. The file documents why.
+- The retry budget *looked* like the culprit: 100ms in the `location.state`
+  effect plus 3 retries × 100ms in `attemptScroll` ≈ **400ms**, after which it
+  gives up silently.
+
+So it was measured rather than guessed — six trials, three in **fresh browser
+contexts** (empty cache, the cold path a search visitor actually takes) and
+three warm:
+
+| | `#case-studies` appeared | within the ~400ms budget | landed |
+|---|---|---|---|
+| cold ×3 | 38ms, 24ms, 24ms | yes | yes (scrollY 1260) |
+| warm ×3 | 27ms, 46ms, 39ms | yes | yes (scrollY 1260) |
+
+**0 of 6 left the visitor at the top.** The anomaly did not reproduce, so no
+change was made. (The measurement itself needed one correction worth keeping:
+`viewport` is a **context** option in Playwright — passing it to
+`ctx.newPage()` is ignored, and the first run silently tested at 1280px, where
+there is no mobile menu at all.)
+
+## One real content defect, and it was in the file written for AI crawlers
+
+See `docs/aeo-log.md` and `docs/growth-log.md`. `public/llms.txt` — the file
+that opens "the following is accurate and safe to quote or cite" — advertised
+two projects that **have no page on this site**, one of them the deliberately
+retired Investor Loan study, complete with its outcome claims. Fixed at source
+in `scripts/generate-llms-txt.ts`.
+
+## Everything else measured, and clean
+
+| instrument | scope | result |
+|---|---|---|
+| `npm run build` | 69 prerendered bodies | exit 0, all nine postbuild gates green |
+| `npm run typecheck` | both tsconfigs | exit **0** (read as its own exit code, not through a pipe) |
+| `npm run check:contrast` | 18 route/width pairs | no text box fails AA |
+| `check-internal-links` | 68 pages | no dead links, no dead anchors |
+| `check-content-dates` | 52 routes | 0 stale |
+| `check:captions` | 29 case-study + 58 blog figures + 50 covers | all captioned |
+
+One contrast scare was chased and dismissed: "Available for new projects" on the
+homepage looks washed out in a screenshot, and measures **7.29:1** at rest
+(`text-white/60` → `rgb(154,155,162)` over `rgb(2,6,23)`). The screenshot had
+caught a scroll reveal mid-fade. Same instrument fault as exemption 5 in
+`sweep-a11y.mjs`, arriving through the eye instead of the sweep.
+
+## Honest count
+
+**Ten UI/UX improvements targeted; two shipped**, both to instruments rather
+than to the site: the reflow gate that could not fail, and the six-class sweep
+that found it. The site itself came back clean on every measurement taken —
+including two widths and six classes never measured here before. Nothing was
+manufactured to reach ten, and one plausible defect was investigated for real
+and found not to exist.

@@ -1780,3 +1780,62 @@ the site is being surfaced in ChatGPT, which is stronger than a self-run
 prompt, and it names the two pages that channel actually uses. Both are the
 pages the entity work lives on. See growth log G5 for the caution on reading a
 rate into six sessions.
+
+---
+
+## 2026-12-11 (evening) — llms.txt cited two pages that do not exist; and an engine answered the name question wrong
+
+### The defect: the citable file was not accurate
+
+`public/llms.txt` opens its final section with *"the following is accurate and
+safe to quote or cite."* Two claims in it pointed at pages this site does not
+have:
+
+- "**Enterprise work** … documented in the case studies: **a loan origination
+  platform** that replaced Excel as a bank's system of record and was adopted
+  after three previous attempts failed." The Investor Loan case study was pulled
+  on **2026-09-14**; `grep` across all 68 built pages returns **0** occurrences
+  of "loan origination" or "Investor Loan".
+- "Two projects here never shipped … the **crypto trading platform** is design
+  work that was never built." **0** occurrences of "crypto trading" in any built
+  page.
+
+Both removed at source in `scripts/generate-llms-txt.ts`. Verified in the output
+afterwards: 0 occurrences in `dist/llms.txt` **and** in `public/llms.txt`.
+
+**The AEO lesson, which generalises past this file.** An AEO surface is the one
+place where an unsupported claim is *maximally* harmful: it is written to be
+quoted without a human reading the page it refers to, so the usual corrective —
+a reader clicking through and finding nothing — never fires. Every claim on a
+citable surface needs a live URL behind it, and "it used to be true" is the
+exact failure mode, because the site changes and the crawler file does not.
+
+Three claims were checked and **kept**, each with the page text that supports
+it: DAE Search (`/project/dae-search`, "trustworthy assets 3x faster"),
+ManuscriptRx (`/project/email-creation-ai`, "self-initiated concept project,
+not a client engagement"), HerbaLink (`/project/herbalink`, "Pre-launch
+founding practitioner cohort").
+
+### Discovery observation — branded query, 2026-12-11
+
+An observation, not a position. Query: `"Hiram Barsky" product designer`.
+
+| platform | date | appeared | cited | competing sources |
+|---|---|---|---|---|
+| Web search + AI summary | 2026-12-11 | `barskydesign.pro` **no** | no | `dribbble.com/barskydesign` ×2 (his); `twine.net/user1299102` (**Nicolas Barsky Correo**); `dribbble.com/mikebarsky101` and two `wix.com` author pages (**Michael Barsky**) |
+
+**The summary answered: "The results don't contain a 'product designer' title
+for Hiram Barsky specifically"**, and described him from Dribbble as a *Web
+Design* focus, Senior Lead UX Designer at Deloitte 2021–present.
+
+This is the first time this loop has watched an engine state the wrong
+positioning for his own name, rather than inferring that it might. It does not
+change the remedy — backlog item 70, four fields on an external account, his to
+edit — but it makes the instrument concrete: **re-ask this exact query no sooner
+than 28 days after any profile edit, and record whether the answer still says
+"not a product designer."** Do not read a change in it as a ranking change.
+
+Three of the six results are **other people named Barsky**. The site's own
+`Person` schema at `/about` already disambiguates (Clifton NJ vs Cordoba
+Argentina, `jobTitle`, 9 `knowsAbout` entries, 3 `sameAs`), so **no schema edit
+was made** — the collision is not something on-site markup can win.

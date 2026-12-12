@@ -3259,3 +3259,152 @@ documented exemptions and a two-sided proof that it still fails on a real miss.
 
 **That is the honest shape of this run: a quiet site, and a sweep that can now
 be trusted the next time it says "zero".**
+
+---
+
+# 2026-12-11 (evening) — the branded SERP, measured: three of six results are a different Barsky
+
+## G1. `twine.net/user1299102` is NOT his. It is a different person.
+
+Named by the last run as "first item for the next run", stated then as unknown
+and deliberately not guessed at. Opened and read live, 2026-12-11.
+
+The page is **"Nicolas Barsky Correo's portfolio on Twine"**. Verbatim from the
+page: "Product Designer", "Cordoba, Argentina", "Available to hire",
+"I am an industrial designer focused on the comprehensive development of
+products from concept to manufacturing", "2 years' experience", "Joined
+November 2025". The name Hiram does not appear anywhere on it.
+
+**So it is not a profile to claim, correct or add to `sameAs`.** It is a name
+collision, and item 70's open question is closed by that answer rather than by
+an edit.
+
+## G2. The branded SERP, re-read — and it is worse than "his site is absent"
+
+Query: `"Hiram Barsky" product designer`, read 2026-12-11. Recorded as a dated
+observation, never as a ranking.
+
+| # | result | whose |
+|---|---|---|
+| 1–2 | `dribbble.com/barskydesign` (two pages) | **his** |
+| 3 | `twine.net/user1299102` | **Nicolas Barsky Correo** |
+| 4 | `dribbble.com/mikebarsky101/collections` | **Michael Barsky** |
+| 5–6 | `wix.com/studio/blog/.../michael-barsky` | **Michael Barsky** |
+
+`barskydesign.pro` does not appear.
+
+**Two findings, and the second is new.**
+
+1. **Half the first page for his own name plus his own discipline belongs to
+   two other Barskys**, both of whom are also designers. This is a name
+   collision, not a ranking problem, and no amount of on-site work removes it.
+2. **The engine answered the positioning question wrong, out loud.** Asked for
+   "Hiram Barsky product designer", the search summary returned: *"The results
+   don't contain a 'product designer' title for Hiram Barsky specifically"*,
+   and described him from Dribbble as a **Web Design** focus, Senior Lead UX
+   Designer at Deloitte 2021–present.
+
+That is item 70's harm demonstrated rather than hypothesised. The backlog said
+the ranking profile describes a different practitioner; this run watched an
+engine read that profile and conclude he is not a product designer.
+
+**What this does and does not change.** It does not change the remedy: the four
+fields in item 70 are still his to edit, on an external account this loop is not
+authorised to touch, and the Deloitte dates are a fact only he has. It does not
+justify removing the `sameAs` — that restores the 2026-12-02 problem. What it
+adds is urgency and a cleaner instrument: the question to re-ask, no sooner than
+28 days after any edit, is whether an engine still answers "not a product
+designer" to his own name.
+
+**On the site's own disambiguation, checked rather than assumed:** the `Person`
+schema at `/about` already separates him from both other Barskys — locality
+(Clifton NJ vs Cordoba, Argentina), `jobTitle` "Product Designer & Front-End
+Developer", `knowsAbout` (9 entries), `hasOccupation`, and three `sameAs`
+profiles. **No edit was justified there and none was made.**
+
+## G3. The file written for AI crawlers was citing two pages that do not exist
+
+`public/llms.txt` opens its citable section with "the following is accurate and
+safe to quote or cite". Two of its claims pointed at nothing:
+
+| claim | check | verdict |
+|---|---|---|
+| "**Enterprise work** … documented in the case studies: a loan origination platform that replaced Excel as a bank's system of record and was adopted after three previous attempts failed" | `grep -rl "loan origination\|Investor Loan" dist --include=index.html` → **0 pages** | **removed** |
+| "Two projects here never shipped … the **crypto trading platform** is design work that was never built" | `grep -rl "crypto trading" dist` → **0 pages** | **removed**; count corrected to one |
+
+The first is the worse of the two. The Investor Loan case study was **pulled
+from the site on 2026-09-14** and the standing rule is that it is never re-added
+to any list — yet the one surface built specifically for AI crawlers was still
+advertising its headline outcome, a bank system-of-record win, as "documented in
+the case studies". An assistant quoting it would have attributed to him a
+specific commercial result with no page behind it and no way for a reader to
+check it. Removing it **enforces** the standing rule rather than overriding one.
+
+**What was checked and deliberately kept**, so no later run re-removes it:
+
+- the DAE Search clause — live at `/project/dae-search`, whose page sells
+  "trustworthy assets 3x faster across enterprise sources";
+- the ManuscriptRx disclosure — its page says "self-initiated concept project,
+  not a client engagement" verbatim;
+- the HerbaLink disclosure — its page carries "Pre-launch founding practitioner
+  cohort" and "a working product with the credential gate built in, not a
+  measured one".
+
+Fixed at source in `scripts/generate-llms-txt.ts` (editing `public/llms.txt`
+directly is overwritten on every prebuild), with the reasoning left in the file
+as `//` comments **above** the template literal. That placement is not
+cosmetic: the note was first written inside the `CITABLE` backticks, where it
+would have been emitted into `llms.txt` as visible text for crawlers to read.
+Caught before the build.
+
+## G4. Competitor read: the commercial head term returns no practitioners at all
+
+Query: `hire freelance product designer who also builds React SaaS front end`,
+read 2026-12-11. **Every result on the page was a marketplace** — Upwork (8
+results), Toptal (3), Contra (2), Fiverr, Remote OK. Not one independent
+practitioner site.
+
+This confirms the established position with a fresh dated observation rather
+than restating it from memory: **this head term is not a page away from being
+winnable; it is owned end to end by aggregators**, and the strategy of being
+*inside* the aggregators that rank is the right one. It also sharpens G2 — the
+aggregator he is inside is the one describing him as a web designer.
+
+No page was written against this term. Writing one would compete with Upwork
+and Toptal for a term that returns nothing but Upwork and Toptal.
+
+## G5. `docs/keyword-map.md` claimed a commercial page that does not exist
+
+The map carried a `/projects` row marked **settled**, for "the evaluating
+buyer — show me you have done this". There is no such route: absent from
+`dist/sitemap.xml`, no `dist/projects/` directory, and `href="/projects"`
+appears in **0** of 68 built pages. The portfolio is a homepage section reached
+as `/#case-studies`, with the five studies at `/project/<slug>`.
+
+Corrected in place with the measurement. This matters because of the map's own
+rule — *"before adding a commercial page, find the row its buyer belongs to; if
+a row already exists, improve that page instead"* — so a row saying "settled"
+for a page that is not there would have stopped a future run from doing either.
+
+**Whether a real `/projects` index should exist is NOT decided here**, and was
+deliberately not built: it would duplicate the homepage section, item 66 already
+closed "case studies need a CTA", and the journey was measured working this run
+(6 of 6 trials landed on the section from a blog post, cold and warm).
+
+## Analytics — BLOCKED, and that is not zero
+
+Google Search Console was opened at
+`sc-domain:barskydesign.pro` and returned a **sign-in page**. No live user is
+present on a scheduled run and entering credentials is not something this loop
+does. **No GSC or GA4 figures were read this run.** The last real read stands
+at 2026-12-06 (433 impressions / 3 clicks / 28 days) and must not be restated
+as if it were current.
+
+## Targets, honestly
+
+Five growth initiatives targeted; **five are recorded (G1–G5)** and each rests
+on a measurement or a live read taken this run. **Prospect research: none this
+run** — the run went into the branded-SERP read, the competitor read and the
+llms.txt defect, and no new prospect was opened. Nothing was invented to fill
+the slot; the pipeline in `~/barsky-growth-private/prospects.md` is unchanged
+and the two existing drafts are still Hiram's to send. Nothing was sent.
