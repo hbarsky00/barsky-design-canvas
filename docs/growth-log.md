@@ -3157,3 +3157,105 @@ invented to reach the number. Ten UI/UX improvements were targeted; **one** was
 justified — see `docs/design-log.md`, where 81 route/viewport sweeps returned
 zero defects and the only findings the instruments produced were six false
 positives.
+
+---
+
+# 2026-12-10 (evening) — the branded query re-measured, and the page that owns it reads wrong
+
+Six initiatives, every one resting on a measurement taken this run. Nothing was
+sent, nothing was published externally, no account was touched.
+
+## G1. The standing branded query, re-run — still no own site, and now three aggregators
+
+The four-query set from 2026-12-02 is this loop's standing instrument. Query 1,
+`Hiram Barsky product designer`, re-run **2026-12-10**:
+
+| | 2026-12-02 | 2026-12-10 |
+|---|---|---|
+| `barskydesign.pro` returned | no | **no** |
+| aggregator URLs returned | 1 (`dribbble.com/barskydesign`) | **3** (`/barskydesign?page=2`, `/barskydesign/about`, `twine.net/user1299102`) |
+
+A dated observation, not a ranking. **The direction is the wrong one** — the
+aggregator share of his own name got larger over eight days, not smaller. No
+causal claim: eight days is nothing, the `sameAs` work in between is below this
+instrument's resolution, and web search results are variable by nature.
+
+## G2. The finding behind it: the ranking page describes a different practitioner
+
+Filed as **backlog item 70** with every field quoted verbatim.
+`dribbble.com/barskydesign/about`, read live 2026-12-10, says "web and
+**graphic** design services", **9+ years** three times over, and "Senior Lead
+UX Designer at Deloitte — **2021–Present**". It names no SaaS, no product
+design, no React, no TypeScript, no front end, no mobile apps, no internal
+tools, no AI, and none of the five live products.
+
+The site says: "I design and develop SaaS, web apps, mobile apps and internal
+tools", 15+ years.
+
+**Why this is a growth finding and not a trivia note.** On 2026-12-02 this loop
+added `sameAs: dribbble.com/barskydesign` to all three entity nodes,
+deliberately, on the recorded reasoning that the SERP for this positioning
+belongs to aggregators and being inside the ranking one beats competing with
+it. That reasoning holds. But `sameAs` is an **assertion of identity**, so the
+site now tells every engine that the authoritative other-profile for this
+entity is one that undersells it by six years and reads as currently employed
+full-time. The engine has two answers and the profile's is the one that ranks.
+
+**Do not remove the `sameAs`** — that restores the old problem without fixing
+this one. Item 70 carries the four-field edit, built only from values already
+on the site, and it is **his to make**: an external account is outside standing
+authorization, and the Deloitte dates are a fact only he has.
+
+**Expected impact: unmeasurable as a ranking.** `/about` is at 3 impressions.
+The instrument is what an assistant answers to "who is Hiram Barsky", sampled
+no sooner than 28 days after any edit, recorded in `docs/aeo-log.md` as an
+observation.
+
+## G3. `twine.net/user1299102` — third on the branded query, and NOT opened
+
+Stated as a gap rather than filled. It is now one of the three results for his
+own name, this site does not claim it in `sameAs`, and whether it is his and
+what it says is **unknown**. First item for the next run on this track. Not
+guessed at, not scored, not described.
+
+## G4–G6. Business development — the two blocked channels are open, and three postings opened
+
+Records are in the private store (`~/barsky-growth-private/prospects.md`);
+nothing about a named company or a contact belongs in a deploying repo. Summary:
+
+- **The gap the last run named is closed.** P18 and P19 sat at Qualified with
+  no verified way to reach them. Both channels were opened live and read:
+  P18 has a sales contact route with a booking and a message form plus a
+  careers page; P19's own site footer leads to its job board, and it has a
+  discovery-call route. **Both contact-channel scores take the full 10.**
+- **Verification changed three recorded fields, all because the primary source
+  disagreed with the aggregator card.** Third consecutive run in which this
+  happened; it is the method now, not an anomaly. One prospect's location was
+  the board's word and not the company's; one "first of role" claim does not
+  survive the company's own staff page; and one prospect is **on-site**, a
+  field the card dropped entirely. **One score went up, one went down six
+  points.** Re-scoring downward on better evidence is the point of the rubric.
+- **Three new postings opened as postings, never as cards.** Two Qualified at
+  92 and 90 — one of them the closest match to the positioning this pipeline
+  has produced, down to a nice-to-have naming the exact artefacts this repo
+  contains. One **not** qualified and recorded as Discovered only: the
+  "employer" is a recruiting agency, the end client is unnamed, and a web
+  search returned no verifiable domain for the agency. Under the rule written
+  after the `sideshift.com` boat-thruster near-miss, **no domain was inferred.**
+- **Five prospects were targeted; two cleared the rubric out of three opened,
+  and no third was invented.** Nothing was sent. No draft was written this run —
+  the two that exist are unchanged and still Hiram's to send.
+
+## Targets, honestly
+
+Ten growth initiatives targeted; **six** are recorded (G1–G6) and every one
+rests on a measurement taken this run. Ten UI/UX improvements targeted;
+**zero** were justified — see `docs/design-log.md`, where 68-route sweeps at
+320, 375 and 1440, contrast, content dates, reduced motion, overlay keyboard
+behaviour and nine build gates all came back clean, and the 127 findings at
+375px plus 136 at 1440px were **all six of them the instrument's**. What shipped instead
+is the instrument: `scripts/sweep-a11y.mjs`, with those five faults encoded as
+documented exemptions and a two-sided proof that it still fails on a real miss.
+
+**That is the honest shape of this run: a quiet site, and a sweep that can now
+be trusted the next time it says "zero".**

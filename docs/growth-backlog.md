@@ -2867,3 +2867,114 @@ focus moves to "Close full screen image", `Escape` closes. The lightbox serves
 **It is not a precedent for covers**, and it is not a precedent for editing
 post bodies. If a future run wants covers zoomable, that is a separate decision
 and item 68's first reason argues against it.
+
+---
+
+## 70. The only page that ranks for his own name describes a different practitioner — HIS to fix, four fields
+
+**Status: open. Two of the three edits are on a property this loop cannot
+touch, which is why it is filed rather than fixed.** Same shape as item 58
+(the Google Business Profile): measured here, stated exactly, his to action.
+
+### The measurement, re-run on purpose
+
+The query set from 2026-12-02 is the standing one. Query 1 of 4 —
+**`Hiram Barsky product designer`** — re-run **2026-12-10**, eight days later
+and after the `sameAs` work shipped:
+
+| | 2026-12-02 | 2026-12-10 |
+|---|---|---|
+| `barskydesign.pro` appeared | **no** | **no** |
+| what ranked instead | `dribbble.com/barskydesign` | `dribbble.com/barskydesign?page=2`, `dribbble.com/barskydesign/about`, `twine.net/user1299102` |
+
+**A branded search on the site owner's own name still does not return his own
+site, and the aggregator's share of that result got larger, not smaller** —
+three aggregator URLs where there was one. Recorded as a dated observation and
+not as a ranking; see `docs/growth-metrics.md`.
+
+### The new finding, and it is not the ranking
+
+The ranking was already known. What is new is **what the ranking page says.**
+`dribbble.com/barskydesign/about`, read live 2026-12-10, verbatim:
+
+| field | what it says |
+|---|---|
+| Biography | "welcome to my **web and graphic design** services… Whether you need a website that is easy to navigate or a **graphic design that tells your brand's story**" |
+| Top Specialties | UI / Visual Design **9+ years** · UX Design / Research **9+ years** · Web Design **9+ years** |
+| Work History | "**Senior Lead UX Designer at Deloitte — 2021–Present**" |
+| Seeking | Freelance or contract opportunities; Full-time opportunities |
+| Location | Clifton, NJ · member since Oct 2018 · 103 followers |
+
+Against the established positioning, which this file is required to preserve:
+
+> "I design and develop SaaS, web apps, mobile apps and internal tools."
+
+**Four contradictions, each on the one page an engine reads first for his
+name:**
+
+1. **"web and graphic design services"** — the positioning is product design
+   *and development*. Graphic design is not on the site at all, and "website
+   that is easy to navigate" is the smallest claim available.
+2. **9+ years, three times over** — the site says 15+. The number a searcher
+   sees is the smaller one, on the page that ranks.
+3. **Deloitte "2021–Present"** — reads as currently employed full-time. For a
+   prospective client weighing availability, that is the single most
+   consequential field on the page.
+4. **Nothing names SaaS, product design, React, TypeScript, front end, mobile
+   apps, internal tools or AI.** The five live products are absent. Every
+   differentiator the site is built on is missing from the page that
+   represents him.
+
+### Why this matters more now than it did last week
+
+The site's `ld+json` gained `sameAs: dribbble.com/barskydesign` on 2026-12-02,
+deliberately, on the reasoning recorded in `docs/aeo-log.md` that the SERP for
+this positioning belongs to aggregators and that being *inside* the ones that
+already rank beats competing with them.
+
+That reasoning still holds. **But `sameAs` is an assertion of identity**, and
+the site is now telling every engine that the authoritative other-profile for
+this entity is one describing a web-and-graphic designer with 9 years who
+currently works at Deloitte. An engine resolving "who is Hiram Barsky" has the
+site's answer and the profile's answer, and the profile's is the one that ranks.
+
+**The fix is the profile text, not the claim. Do not remove the `sameAs`** —
+that would restore the 2026-12-02 problem (a ranking profile the site neither
+links nor claims) without fixing this one.
+
+### What this loop can and cannot do
+
+- **Cannot:** edit the Dribbble profile. It is an external account; standing
+  authorization excludes modifying third-party accounts and publishing external
+  content. Nothing was changed there, and nothing was signed into.
+- **Cannot:** verify `twine.net/user1299102`, now third on the branded query.
+  **Not opened this run.** Whether it is his, and what it says, is unknown —
+  and it is a profile this site does not claim in `sameAs`. First item for the
+  next run on this.
+- **Can and did:** measure it, quote it, and write down the edit.
+
+### The edit, if he wants it — four fields, no new claims
+
+Every value below already exists on `barskydesign.pro`; none is invented here.
+
+1. **Biography** → the positioning sentence, verbatim: "I design and develop
+   SaaS, web apps, mobile apps and internal tools." Plus the thing no
+   aggregator profile can say — five products anyone can open:
+   herbalink.live, catchbuddy.fit, stips.bet, firelion.me, ringrival.today.
+2. **Top Specialties** → 9+ → **15+**, and swap "Web Design" for **Product
+   Design** or **Front-End Development**.
+3. **Work History** → close the Deloitte dates if the role has ended, or add
+   the current independent practice above it. **Only he knows which**, and
+   this loop must not guess at an employment date.
+4. **Website** → confirm `barskydesign.pro` is the profile's link field. The
+   about page's text does not show one, and whether Dribbble renders it
+   elsewhere was not established.
+
+### How to tell whether it did anything, honestly
+
+It cannot be read as a ranking change. `/about` sits at 3 impressions. The
+instrument is **what an AI assistant answers to "who is Hiram Barsky"** — a
+dated observation, sampled no sooner than 28 days after any edit, recorded in
+`docs/aeo-log.md` as an observation and never as a position. If the branded
+query still returns no `barskydesign.pro` after it, say that, and do not reach
+for a story about the edit.
