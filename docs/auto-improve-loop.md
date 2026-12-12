@@ -1447,3 +1447,65 @@ serves `assets/index-W4HSk1pQ.js`. This build emits
 push, the deploy did not land and nothing else is worth measuring.
 
 After a successful deploy, rows 1, 3 and 4 flip and row 2 does not.
+
+### THE PUSH SUCCEEDED — 2026-12-11, unattended, and production is verified
+
+**`git push origin main` exited 0 from inside the scheduled run:
+`271a381c..ef1cbc8c`, ten commits, no prompt and nobody at the keyboard.**
+Seven consecutive runs had reached the push; this is the first to clear it, and
+the six-refusal streak recorded above is over.
+
+**The cause is not established and must not be guessed.** Checked from inside
+the run after the push: the task's folder is still `/Users/hirambarsky/Documents`
+(still not a git repo), `permissions.allow` and `autoMode.allow` contain nothing
+matching `push`/`git`/`barsky`/`dev/`, and `autoMode.environment` still states
+this working directory has no configured remote. The task's permission mode is
+not visible to a run — `list_scheduled_tasks` does not return it — and a change
+there is the likeliest explanation, which is exactly the edit the earlier
+entries asked for. **Recorded as unexplained rather than attributed.**
+
+### Deploy verified against the baseline, in the order the baseline prescribes
+
+| discriminator | before | after | |
+|---|---|---|---|
+| homepage asset | `index-W4HSk1pQ.js` | **`index-DK7RWC4w.js`** | ✅ moved on the 3rd poll, ~40s |
+| byline wrapped in `a[href="/about"]` | 0 / 0 / 0 | **1 / 1 / 1** | ✅ all three slugs |
+| plain `By Hiram Barsky` | 1 / 1 / 1 | **0 / 0 / 0** | ✅ |
+| byline link box | — | **84x44** at 375 **and** 1440 | ✅ the 2026-12-10 tap-target fix is live |
+| inline body figure | no `role`, no `tabindex` | **`role="button"`, `tabindex="0"`**, named | ✅ 1 on `designing-ai-native-interfaces`, 3 on `when-trust-is-the-product` |
+| cover figure | neither | **still neither** | ✅ covers stay inert, as item 68's narrow version requires |
+
+Keyboard path walked on production, not inferred: the inline figure takes focus,
+`Enter` opens one `[role="dialog"]`, focus moves to **"Close full screen
+image"**, `Escape` closes it (0 dialogs). The lightbox serves the full image —
+`naturalWidth` **1280** and **1946** against 1200 on screen, which is the whole
+point of item 68.
+
+### A false regression I produced, and the selector that caused it
+
+Worth recording because it was one report away from being filed as a shipped
+bug. The first production check queried **`figure[role="button"]`** and returned
+**0 on every page** — and the identical local build returned 0 too, with no
+console errors, which made "the feature does not work in this build" look
+confirmed from two directions.
+
+It was the selector. `InternalLinkEnhancer.tsx:271` sets the attributes on
+**`figure img`**, not on the `<figure>`. Re-queried as `figure img[role="button"]`
+and everything above holds.
+
+Two things to carry forward:
+
+1. **Reading the component beat re-measuring.** Two independent environments
+   agreeing on 0 is normally strong evidence; here both were answering a
+   question about an element that was never meant to carry the attribute.
+   When a change "has not shipped" but the build is right, check what the code
+   actually sets before checking where it went.
+2. **The previous run's own log contributed to it.** Its verification table
+   reads "Body figure: `role="button"`, `tabindex="0"`" with no mention that the
+   subject is the `img`. That is accurate about behaviour and ambiguous about
+   markup, and the ambiguity cost this run two extra measurement rounds. State
+   the element the attribute lands on.
+
+**Queue drained: `git log origin/main..HEAD` is empty but for this entry**,
+which records the deploy and therefore necessarily lands after it — the same
+one-run lag every deploy record in this file has.
