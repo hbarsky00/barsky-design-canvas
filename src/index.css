@@ -1777,3 +1777,48 @@ button, a, .interactive, [role="button"], input[type="submit"], input[type="butt
     width: 100%;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Windows High Contrast / forced-colors mode. Added 2026-12-12, after the
+   first measurement this site has ever taken in that mode.
+
+   THE DEFECT, measured at 1440px with Chrome emulating
+   `forced-colors: active` + `prefers-color-scheme: light`: 8 of the 194 inline
+   SVG icons across seven routes rendered under 3:1 against the forced Canvas.
+   All 8 are on `/` — the four capability-strip icons (layers, monitor,
+   sparkles, users), the two CTA arrows and the status dot. `/services`,
+   `/contact`, `/about`, `/blog`, `/project/herbalink` and `/store` returned 0,
+   because `/` is the only route with a dark hero. The icons are white
+   (`text-white/70`) over a near-black band that forced-colors replaces with
+   white: white on white.
+
+   THE CAUSE, and it is not the alpha. Four synthetic spans were injected under
+   forced colors — `rgb(255,255,255)`, `rgba(255,255,255,0.7)`,
+   `rgb(255 255 255 / 0.7)` and `rgba(2,6,23,0.6)` — and ALL FOUR were forced to
+   `rgb(0,0,0)`. So semi-transparent author colours are forced normally. The
+   icons are not, because an `<svg>` computes
+   `forced-color-adjust: preserve-parent-color` from the UA sheet while its
+   parent `<div>` computes `auto`. Under that value the element's own `color`
+   is left alone, and `stroke: currentColor` then resolves to the author's
+   white rather than to the forced CanvasText. An icon that INHERITS its colour
+   is fine; an icon that sets its own (`text-white/70`, `text-slate-400`) keeps
+   it. That is why one `lucide-calendar` on the same page flipped correctly to
+   black and the capability icons did not.
+
+   THE FIX is to put those icons back on the inherited colour, which forced
+   colors has already corrected on the parent. It cannot affect normal
+   rendering: the whole block is inside the media query. Hard-coded `fill="#…"`
+   attributes on brand marks are untouched, since this sets `color`, not `fill`.
+--------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* `svg { color: inherit }` was written first and DID NOTHING — verified, not
+     assumed: after a rebuild the icon still computed
+     `color: rgba(255,255,255,0.7)` while its parent computed the forced
+     `rgb(0,0,0)`. An element selector is specificity (0,0,1) and Tailwind's
+     `.text-white\/70` is (0,1,0), so the author rule lost. `svg[class]` is
+     (0,1,1) and wins, which is enough — no `!important` needed, and every icon
+     that carries a Tailwind colour carries a class by definition. */
+  svg[class] {
+    color: inherit;
+  }
+}
