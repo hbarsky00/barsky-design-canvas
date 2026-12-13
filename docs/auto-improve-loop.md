@@ -1582,7 +1582,61 @@ real initial paint. No source edit touched body markup. Filed as backlog item 71
 with the rule that reconciles it against `feedback_commit_the_prerendered_bodies`:
 **read the capture diff before committing it.**
 
-## THE PUSH — attempt eight
+## THE PUSH — attempt eight, REFUSED
+
+`git push origin main` was refused from inside the scheduled run:
+
+> *Bash needs a person's approval, and nobody has opened this scheduled run.*
+
+**Not retried and not routed around**, per the standing rule: this is the
+deploy-gated refusal, not a dead run. The run did its work, verified it against
+the build that contains it, and committed it; only the publish step needs a
+human.
+
+### The tally, which is now the thing worth reading
+
+| run | push |
+|---|---|
+| 2026-12-05 … 2026-12-10 | refused ×6 |
+| **2026-12-11** | **succeeded, unattended** |
+| 2026-12-12 | refused (7th) |
+| **2026-12-12 evening (this run)** | **refused (8th)** |
+
+**One success in eight attempts, and nothing changed between the success and
+the two refusals that bracket it** — same repo path, same task, same policy
+text, verified each time. The 2026-12-11 commit logged its cause as *not
+established*; two refusals later, that reading holds. The gate is the normal
+state and the success was the anomaly. Do not spend another run trying to
+explain it from inside the run; the task's permission mode is not visible to a
+run (`list_scheduled_tasks` does not return it), and that is the one place the
+answer would be.
+
+### Eleven commits are queued, and every one is verified locally
+
+```
+fe9a664b  Log the run (this entry)
+d16f9edd  Tell /about what it is about
+7a88897c  Stop four homepage icons vanishing in Windows High Contrast
+00f5ed60  Add a WCAG 1.4.12 text-spacing sweep
+6323245a  Record the seventh push refusal                  (carried, 2026-12-12)
+00c67af5  Log the run                                      (carried)
+1d42539d  Correct the keyword map                          (carried)
+31fcf1fb  Stop llms.txt citing two case studies that do not exist  (carried)
+8aee604a  Add a six-class DOM sweep                        (carried)
+bf06bfc1  Fix the reflow gate                              (carried)
+94d33ff8  Record the deploy                                (carried, 2026-12-11)
+```
+
+**The oldest of these has now been queued for two days, and one of them matters
+more than the rest**: `31fcf1fb` stops `public/llms.txt` — the file that opens
+*"the following is accurate and safe to quote or cite"* — from advertising two
+projects that have no page on this site, one of them the deliberately retired
+Investor Loan study with its outcome claims. Confirmed still live today by all
+five of its discriminators. A crawler file has no reader to click through and
+catch it.
+
+**To publish:** `git -C ~/dev/barsky-design-canvas push origin main`, then check
+the eight-row baseline above.
 
 ### The pre-deploy baseline, taken from production BEFORE the push
 
