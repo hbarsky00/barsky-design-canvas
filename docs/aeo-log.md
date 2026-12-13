@@ -1839,3 +1839,64 @@ Three of the six results are **other people named Barsky**. The site's own
 `Person` schema at `/about` already disambiguates (Clifton NJ vs Cordoba
 Argentina, `jobTitle`, 9 `knowsAbout` entries, 3 `sameAs`), so **no schema edit
 was made** — the collision is not something on-site markup can win.
+
+---
+
+## 2026-12-12 (evening) — the entity page now declares its entity
+
+### What changed
+
+`/about` emitted a bare `WebPage` with **no `mainEntity`**. The
+`Person#hiram-barsky` node — name, jobTitle, description, `knowsAbout` ×9,
+`hasOccupation` with the O*NET code, address, `sameAs` ×3 — was in the same
+graph with nothing pointing at it. The page that exists to anchor the entity
+never said it was about the entity.
+
+Now `["WebPage","ProfilePage"]` with `mainEntity: {"@id": PERSON_ID}`.
+`mainEntity` is the single required property of `ProfilePage` per Google Search
+Central (read 2026-12-12). Scoped to `/about` by canonical; verified that `/`,
+`/contact` and `/blog` still emit a plain `WebPage`.
+
+### What it does not do, said plainly
+
+A branded search for **"Hiram Barsky product designer"**, run the same day,
+still does **not** return barskydesign.pro on page one. The result that owns the
+name is the Dribbble profile, which describes "Web Design 9+ years", a
+Deloitte / TCS / KPMG employment history, and two visual concept pieces (a beer
+purchase website, a luxury car sales concept).
+
+So: naming a page's subject is a correctness fix that removes an inference. It
+is **not** evidence of a ranking or citation change, and must not be logged as
+one. Google's `ProfilePage` rich result is aimed at sites where creators publish
+first-hand perspectives; a one-person portfolio is unlikely to draw that
+treatment, and no such result is claimed here.
+
+### Crawler access, verified today
+
+Production `robots.txt` allows **OAI-SearchBot**, **ClaudeBot**, **Claude-User**,
+**anthropic-ai**, **Claude-Web**, **PerplexityBot**, **GPTBot**,
+**ChatGPT-User**, **Google-Extended**, Googlebot and Bingbot, and points at a
+sitemap that returns 68 `<loc>` entries — matching the build exactly. No access
+problem exists at the crawler layer.
+
+### The citable surface is still wrong on production
+
+`public/llms.txt` — the file that opens "the following is accurate and safe to
+quote or cite" — **still advertises two projects with no page on this site**, one
+of them the retired Investor Loan study with its outcome claims. The generator
+fix is commit `31fcf1fb` and has been queued since 2026-12-11. Confirmed live
+today by all five discriminators (byte count still 17414, "loan origination"
+still present, "ManuscriptRx never shipped" still absent).
+
+`feedback_citable_surfaces_go_stale` applies: a crawler file has no reader to
+click through and catch it. **Every day this sits unpushed is another day the
+file invites AI assistants to cite work that is not there.**
+
+### Representative discovery queries — this run
+
+| platform | query | date | site appeared | cited | what ranked instead |
+|---|---|---|---|---|---|
+| Web search | `Hiram Barsky product designer` | 2026-12-12 | **no** | no | Dribbble `/barskydesign`; all other hits are different Barskys |
+| Web search | `freelance product designer who also builds the React front end and ships the app` | 2026-12-12 | **no** | no | Contra ×4, Toptal ×6, Fiverr ×2, freelancermap ×2, Guru, Twine |
+
+Treat these as variable observations, not rankings.

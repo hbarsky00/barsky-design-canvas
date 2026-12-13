@@ -3408,3 +3408,157 @@ run** — the run went into the branded-SERP read, the competitor read and the
 llms.txt defect, and no new prospect was opened. Nothing was invented to fill
 the slot; the pipeline in `~/barsky-growth-private/prospects.md` is unchanged
 and the two existing drafts are still Hiram's to send. Nothing was sent.
+
+---
+
+# 2026-12-12 (evening) — five initiatives, and the branded SERP re-read
+
+## G1. The five live products are up — verified, not assumed
+
+`docs/auto-improve-loop.md` and several case studies lean on these as evidence of
+shipped work, and `feedback_casestudy_claims_go_stale` says a study linking to a
+live product can become false with nobody editing it. Checked today, following
+redirects, reading the served `<title>`:
+
+| product | HTTP | served title |
+|---|---|---|
+| firelion.me | 200 | Fire Lion — Free Flying Word Game \| No Download, Any Browser |
+| catchbuddy.fit | 200 | CatchBuddy — Find a Pickup Game Near You |
+| herbalink.live | 200 | HerbaLink — Certified Herbalists & Medicinal Herb Library |
+| stips.bet | 200 | Stips — Prediction markets you can play with friends |
+| ringrival.today | 200 | Ring Rival — Free Mobile Boxing Game \| Punch, Dodge, KO |
+
+All five answer and all five describe themselves as the case studies describe
+them. **No claim on this site needs softening today.** HerbaLink serves a 2.5 kB
+shell, which is its SPA entry and not an outage — the title is correct and the
+route resolves.
+
+## G2. Production head and graph verified intact
+
+`/` serves: `<title>`, `meta description`, `link rel=canonical` →
+`https://barskydesign.pro/`, the full `og:` set (type, site_name, title,
+description, url, image + width/height), the `twitter:` set, and **three**
+`application/ld+json` blocks — `LocalBusiness#organization`, `WebSite#website`,
+and a route block carrying `Person#hiram-barsky`. `Organization.founder`
+references `#hiram-barsky` and that node **is** defined. No dangling `@id`.
+
+**A false finding this nearly produced, recorded so it is not re-derived.** The
+first parse matched `<script type="application/ld+json">` exactly and found two
+blocks, not three — so `founder` looked like a reference to an entity that does
+not exist on the page, which is a real and serious defect shape. The third block
+is emitted as `<script data-rh="true" type="application/ld+json" data-seo-route="/about">`.
+**The attribute order, not the content, hid it.** Match `<script[^>]*application/ld\+json`.
+
+## G3. "Hiram Barsky product designer" still does not return this site
+
+Re-run today, same query as 2026-12-02. The site is **absent from the first page
+of results**. What ranks for his own name is the **Dribbble profile**, and what
+it says about him is:
+
+- "Web Design 9+ years"
+- Senior Lead UX Designer at Deloitte 2021–Present; Senior UX Designer at TCS
+  2020–2021; Senior UX/UI Designer at KPMG 2014–2020
+- Showcased work: "Design Concept for Beer Purchase Website", "Luxury Car Sales
+  Design Concept"
+
+Every other "Barsky" result is a different person (Michael Barsky at Wix Studio,
+Nicolas Barsky Correo).
+
+This is **backlog item 70 confirmed from a fresh angle and a fresh date**. The
+earlier filing was about a ranking; what today's read adds is that the profile
+which owns the name presents a *UX designer with agency employment history and
+two visual concept pieces* — not an independent product designer who ships
+working software. An answer engine asked "who is Hiram Barsky" gets that.
+
+**Still his to fix, and still four fields.** This loop does not edit his Dribbble
+profile. What it can do, it did — see G5.
+
+## G4. The commercial head term is owned by aggregators, re-confirmed
+
+Query: *"freelance product designer who also builds the React front end and ships
+the app"* — a long-tail phrasing of the exact positioning, chosen because head
+terms were already measured as unwinnable.
+
+**Every result on page one is a marketplace profile**: Contra (×4), Toptal (×6),
+Fiverr (×2), freelancermap (×2), Guru, Twine, Dribbble. Not one independent
+practitioner site. One Contra listing is a near-verbatim match for the
+positioning — *"mvp design build one person figma to deployed react"*.
+
+This is the third window in which the same shape holds, and it sharpens the
+established strategy rather than changing it: **the competitor for this phrasing
+is not another portfolio, it is the marketplaces' own category pages.** Writing a
+page against this term would compete with Contra and Toptal for a query that
+returns nothing but Contra and Toptal. **No page was written.**
+
+## G5. `/about` shipped a WebPage that never said what it was about
+
+Found while verifying G2. `/about` — the one page on this site whose subject is a
+person — emitted:
+
+```json
+{"@type":"WebPage","@id":"https://barskydesign.pro/about#webpage","name":"About Hiram Barsky — 15+ Years Product Design", …}
+```
+
+with **no `mainEntity`**, while the fully-populated `Person#hiram-barsky` node
+(name, jobTitle, description, knowsAbout ×9, hasOccupation with O*NET code,
+address, sameAs ×3) sat in the same graph with nothing pointing at it.
+
+`mainEntity` is the property that names a page's subject, and it is the single
+**required** property of `ProfilePage`
+(developers.google.com/search/docs/appearance/structured-data/profile-page, read
+2026-12-12). `/about` now types as `["WebPage","ProfilePage"]` and names the
+Person. Scoped by canonical, because `kind` has no `'about'` member.
+
+**Stated honestly: this is an entity fix, not a ranking fix.** G3 was run the
+same day and the site still does not rank for his name. Declaring a page's
+subject does not outrank an aggregator. What it removes is an inference — any
+engine reading `/about` previously had to conclude from prose that the page is
+about the Person node rather than being told.
+
+Verified in `dist`: `/about` carries both types and the `mainEntity`; `/`,
+`/contact` and `/blog` are unchanged bare `WebPage`s.
+
+## Crawler access — checked, and it is in good shape
+
+`robots.txt` on production explicitly allows **OAI-SearchBot** (the crawler
+behind ChatGPT citations), **ClaudeBot**, **Claude-User**, **anthropic-ai**,
+**PerplexityBot**, **GPTBot**, **ChatGPT-User** and **Google-Extended**, plus
+Googlebot and Bingbot, and points at the sitemap. The sitemap returns **68**
+`<loc>` entries, matching the 68 routes the build produces. Nothing to do.
+
+## Analytics — BLOCKED again, and that is not zero
+
+Google Search Console was opened at
+`sc-domain:barskydesign.pro` and **redirected to the signed-out marketing page**
+with a "Start now" sign-in link. No live user is present on a scheduled run and
+entering credentials is not something this loop does. **No GSC or GA4 figures
+were read this run.** The last real read stands at **2026-12-06** (433
+impressions / 3 clicks / 28 days) and must not be restated as current.
+
+That is now two consecutive runs blocked at the same point.
+
+## The deploy queue has NOT shipped — re-confirmed from production
+
+The previous run left a five-row discriminator for `llms.txt`. Read today:
+
+| discriminator | expected after deploy | live now |
+|---|---|---|
+| `grep -c "loan origination"` | 0 | **1** |
+| `grep -c "crypto trading"` | 0 | **1** |
+| `grep -c "Two projects here"` | 0 | **1** |
+| `grep -c "ManuscriptRx never shipped"` | 1 | **0** |
+| byte count | 17215 | **17414** |
+
+All five still read pre-deploy. **The file written for AI crawlers still
+advertises two projects that have no page on this site**, one of them the
+deliberately retired Investor Loan study. That fix is commit `31fcf1fb`, queued
+since 2026-12-11.
+
+## Targets, honestly
+
+Five growth initiatives targeted; **five are recorded (G1–G5)**, each resting on
+a measurement or live read taken this run. **Prospect research: none this run** —
+the run went into two new design measurement grounds, the branded SERP re-read
+and the `/about` graph defect. Nothing was invented to fill the slot. The
+pipeline in `~/barsky-growth-private/prospects.md` is unchanged and the two
+existing drafts are still Hiram's to send. **Nothing was sent.**

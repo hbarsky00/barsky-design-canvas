@@ -1509,3 +1509,98 @@ Two things to carry forward:
 **Queue drained: `git log origin/main..HEAD` is empty but for this entry**,
 which records the deploy and therefore necessarily lands after it — the same
 one-run lag every deploy record in this file has.
+
+---
+
+# 2026-12-12 (evening) — two new grounds, one real defect, and the eighth push attempt
+
+**No dead runs.** `list_task_runs` (limit 5): 2026-12-11 `succeeded` and pushed;
+2026-12-12 `needs_input`, summary *"Standing by for you to push the seven
+commits"*. That is the deploy gate, not a dead run — the work was done, verified
+and committed, and only `git push` needed a human. Seven commits were already
+queued when this run started.
+
+## What shipped this run
+
+| commit | what |
+|---|---|
+| `00f5ed60` | New WCAG 1.4.12 text-spacing sweep (differential, self-calibrating probe) |
+| `7a88897c` | Four homepage icons were invisible in Windows High Contrast — fixed |
+| `d16f9edd` | `/about` declares its `mainEntity`; types as ProfilePage |
+
+Plus this entry and the four log entries that accompany it.
+
+## The two lessons worth carrying, both about instruments
+
+**1. A hand-sized probe cannot prove an overflow gate.** The 1.4.12 probe failed
+twice before it fired. On an `overflow:hidden` element whose content fits,
+Chrome reports `scrollHeight` as the client box — so a box sized by eye reads
+identically before and after, and the differential sees nothing. Self-calibrate:
+measure the natural height, pin the box to it, then clip.
+
+**2. Two modes disagreeing by 194 is a broken instrument, not a broken build.**
+The forced-colors re-sweep first reported *194 of 194 icons failing in the dark
+theme* — a total regression apparently caused by the fix that had just been
+verified working. The probe read Canvas from `documentElement.backgroundColor`
+and **fell back to hardcoded white** when that computed transparent, which in a
+dark theme scores every correctly-white icon against an imaginary white page.
+Read Canvas by **painting** it (`background-color: Canvas` on a throwaway div).
+Real answer: 0 in both themes.
+
+That is the third instrument fault in four runs (`naturalWidth` on lazy images,
+`figure[role="button"]`, this one). The pattern is constant: **the instrument
+answers a slightly different question than the one asked, and its answer looks
+exactly like a shipped bug.**
+
+## Analytics: blocked, two runs running
+
+Search Console redirected to the signed-out marketing page. Last real read
+stands at 2026-12-06 and must not be restated as current.
+
+## The gate, run AFTER the last source edit
+
+The rule exists because 2026-12-09 reported "81 sweeps, zero defects" from a
+sweep taken *before* its own change, and shipped an 18px tap target to 48 posts.
+So every sweep below ran against the build that contains this run's edits:
+
+| instrument | scope | result |
+|---|---|---|
+| `npm run typecheck` | both tsconfigs | exit **0** |
+| `npm run build` | 68 routes, nine postbuild gates | exit **0** |
+| `npm run capture-bodies` | 68/68 routes captured | exit 0 — see backlog 71 |
+| `sweep-a11y` @375 | 68 routes, 44px floor | **0 findings** |
+| `sweep-dom` @768 | 68 routes, six classes | **0 findings** |
+| `sweep-text-spacing` @375 | 68 routes, 6,225 pairs | **0 findings** |
+| `sweep-text-spacing` @1440 | 68 routes, 6,678 pairs | **0 findings** |
+| `check:contrast` | 18 route/width pairs | no AA failure |
+| `check:content-dates` | 52 routes | 0 stale |
+| forced-colors icon sweep | 194 icons × 2 themes | **0 under 3:1** (was 8) |
+
+`capture-bodies` produced one diff and it was **reverted** — the only change was
+a scroll-to-top button that exists in the capture's scroll state and not in the
+real initial paint. No source edit touched body markup. Filed as backlog item 71
+with the rule that reconciles it against `feedback_commit_the_prerendered_bodies`:
+**read the capture diff before committing it.**
+
+## THE PUSH — attempt eight
+
+### The pre-deploy baseline, taken from production BEFORE the push
+
+So the deploy can be verified rather than assumed. Unlike 2026-12-11, `src/`
+**did** change this time, so the asset hashes move and are usable:
+
+| discriminator | live now | after deploy |
+|---|---|---|
+| homepage JS | `assets/index-DK7RWC4w.js` | **`assets/index-BrN1fLBY.js`** |
+| homepage CSS | `assets/index-DS50FsQn.css` | **`assets/index-BrF7zSUM.css`** |
+| `curl /about \| grep -c mainEntity` | **0** | **≥1** |
+| `curl /llms.txt \| grep -c "loan origination"` | **1** | **0** |
+| `curl /llms.txt \| grep -c "crypto trading"` | **1** | **0** |
+| `curl /llms.txt \| grep -c "ManuscriptRx never shipped"` | **0** | **1** |
+| `/llms.txt` byte count | **17414** | **17215** |
+| `grep -c "forced-colors" assets/*.css` | **0** | **≥1** |
+
+The cheapest check first: if the homepage still serves `index-DK7RWC4w.js`, the
+deploy did not land and nothing else is worth measuring. All eight move together
+or it did not land.
+

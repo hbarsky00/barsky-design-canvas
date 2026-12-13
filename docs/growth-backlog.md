@@ -2978,3 +2978,70 @@ dated observation, sampled no sooner than 28 days after any edit, recorded in
 `docs/aeo-log.md` as an observation and never as a position. If the branded
 query still returns no `barskydesign.pro` after it, say that, and do not reach
 for a story about the edit.
+
+---
+
+## 70 — RE-CONFIRMED 2026-12-12, and the profile says more than "wrong title"
+
+The branded query was re-run today. The site is still absent from page one for
+**"Hiram Barsky product designer"**, and the Dribbble profile still owns the
+name. What this read adds to the original filing is the *content* of what ranks:
+
+- "Web Design 9+ years"
+- Senior Lead UX Designer, Deloitte, 2021–Present
+- Senior UX Designer, TCS, 2020–2021
+- Senior UX/UI Designer, KPMG, 2014–2020
+- Showcased work: "Design Concept for Beer Purchase Website", "Luxury Car Sales
+  Design Concept"
+
+So the single page an answer engine finds for his name presents **a UX designer
+in agency employment with two visual concept pieces** — not an independent
+product designer who ships working software, which is the positioning the whole
+site is built on, and which the five live products in `docs/growth-log.md` G1
+actually evidence.
+
+**Unchanged: his to fix, four fields.** This loop does not edit his profiles.
+What the site could do, it did — `/about` now declares its `mainEntity` (G5).
+That is a correctness fix and explicitly **not** a ranking fix.
+
+---
+
+## 71. `capture-prerendered-bodies` output depends on scroll state — NOT a defect, but a trap
+
+**Status: open as a caution, no change made.**
+
+Running `npm run capture-bodies` on 2026-12-12 against a build whose only source
+changes were CSS (inside a `forced-colors` media query) and a head-level
+JSON-LD property produced **one** modified file:
+`prerendered-bodies/index.html`, one line, and the difference was the
+**"Scroll to top" button**.
+
+Old capture: `<div class="fixed bottom-6 right-6 z-50 …"></div>` — empty.
+New capture: the same div containing the scroll-to-top `<button>`.
+
+The capture harness scrolls the page, the button mounts on scroll, and the
+capture then records a button that **does not exist in the real initial paint**.
+Committing it would put a scroll-to-top control into the pre-hydration markup of
+the homepage, visible to a no-JS visitor and to a crawler, at the top of a page
+nobody has scrolled.
+
+**It was reverted this run.** The source edits did not touch body markup, so the
+committed capture was already correct.
+
+### Why this is filed rather than fixed
+
+Two rules in this repo point in opposite directions and both are right:
+
+- `feedback_commit_the_prerendered_bodies` — Netlify never runs `capture-bodies`,
+  so a genuine markup change that is not committed ships new JS over old markup.
+- This entry — a capture diff is **not** proof of a markup change; it can be the
+  harness's own scroll state.
+
+**The rule that reconciles them: read the diff before committing a capture.** If
+the only change is scroll-dependent chrome and no source file touched body
+markup, revert it. If body markup genuinely changed, commit it.
+
+Fixing the harness (capture before scrolling, or unmount scroll chrome before
+serialising) is the real resolution and was deliberately not attempted here —
+it touches the prerender path that feeds all 68 routes, and this run had no way
+to verify 68 captures against a change to how they are taken.

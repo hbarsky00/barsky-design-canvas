@@ -6958,3 +6958,121 @@ than assumed. The usual asset-hash discriminator is **useless this time** — no
 
 All five move together or the deploy did not land. A `200` on `/llms.txt`
 proves nothing on its own — it already returns 200 with the wrong body.
+
+---
+
+# 2026-12-12 (evening) — two new measurement grounds, one real defect
+
+**No dead runs.** `list_task_runs` returns the 2026-12-11 run `succeeded` (it
+pushed) and the 2026-12-12 run `needs_input` with the summary *"Standing by for
+you to push the seven commits"*. That is the deploy gate, not a dead run: the
+work was done, verified and committed, and only `git push` was refused. Seven
+commits were already queued when this run started.
+
+## Everything that already had an instrument came back clean
+
+Run against this build, before any edit of this run:
+
+| instrument | scope | result |
+|---|---|---|
+| `npm run build` | 68 routes, nine postbuild gates | exit 0 |
+| `npm run typecheck` | both tsconfigs | exit 0 |
+| `check:contrast` | 18 route/width pairs | no text box fails AA |
+| `check:content-dates` | 52 routes | 0 stale |
+| `sweep-dom` @768 | 68 routes, six classes | 0 findings |
+| `sweep-a11y` @375 | 68 routes, 44px floor | 0 findings |
+
+So the run went looking for ground no instrument here has ever covered.
+
+## D1. WCAG 1.4.12 text spacing — never measured on this site until today
+
+New: `scripts/sweep-text-spacing.mjs`. It is a **differential**, and that is the
+whole design. An absolute "is this text clipped" pass over this site returns
+dozens of non-defects, because every blog card excerpt is a deliberate
+`line-clamp`; encoding those as exemptions is a list that rots. So every text
+element is measured twice — once at the site's own spacing, once with
+line-height 1.5 / letter-spacing .12em / word-spacing .16em / paragraph gap 2em
+— and only an element that **had room before and is clipped after** is a
+finding. Clamped elements are reported as INFO by line count, never as findings.
+
+**Result: clean.** 68 routes, **6,225 element pairs at 375px** and **6,678 at
+1440px**. Nothing newly clipped, nothing newly overflowing. 249 and 285
+line-clamp elements respectively hid more text, which is the author's decision
+and not content loss.
+
+### The probe failed twice, and that is the part worth keeping
+
+A gate that cannot fail is a no-op and this repo has shipped two of those, so
+the probe ran first. **It did not fire.** The box was sized by hand to fit one
+tight line and overflow at 1.5 — and before and after read *identically*,
+because **on an `overflow:hidden` element whose content fits, Chrome reports
+`scrollHeight` as the client box**. A hand-sized probe can therefore never show
+growth. The second attempt also failed for the same reason at a different size.
+
+The fix is self-calibration: append the probe at `height:auto`, read its natural
+`offsetHeight`, pin the box to exactly that, then clip. Line-height 1.5 is then
+guaranteed to overflow it. Measured on `/contact`: **36/35 before, 72/35 after**,
+and the gate exits 1. Note the 1px before-gap — it is why the threshold is +2
+and not >0.
+
+## D2. Four homepage icons vanish in Windows High Contrast — fixed
+
+**First measurement this site has taken under `forced-colors: active`.** At
+1440px with Chrome emulating forced colors + light, **8 of 194 inline SVG icons
+across seven routes** rendered under 3:1 against the forced Canvas. All 8 on
+`/`: the four capability-strip icons (layers, monitor, sparkles, users), two CTA
+arrows and the status dot. `/services`, `/contact`, `/about`, `/blog`,
+`/project/herbalink` and `/store` returned 0 — `/` is the only route with a dark
+hero, and the icons are `text-white/70` over a band that forced colors replaces
+with white. White on white.
+
+### It is not the alpha, and that was tested rather than assumed
+
+Four synthetic spans were injected under forced colors — `rgb(255,255,255)`,
+`rgba(255,255,255,0.7)`, `rgb(255 255 255 / 0.7)` and `rgba(2,6,23,0.6)` — and
+**all four were forced to `rgb(0,0,0)`**. Semi-transparent author colours are
+forced normally.
+
+The cause is that an `<svg>` computes **`forced-color-adjust: preserve-parent-color`**
+from the UA sheet while its parent `<div>` computes `auto`. Under that value the
+element's own `color` is left alone, and `stroke: currentColor` resolves to the
+author's white rather than the forced CanvasText. **An icon that inherits its
+colour is fine; an icon that sets its own keeps it.** That is exactly why one
+`lucide-calendar` on the same page flipped correctly to black while the
+capability icons did not — a split that looked inexplicable until the computed
+`forced-color-adjust` was read.
+
+### The first fix did nothing, and it was caught by re-measuring
+
+`svg { color: inherit }` inside the media query shipped, built, and **changed
+nothing** — the icon still computed `rgba(255,255,255,0.7)` while its parent
+computed the forced `rgb(0,0,0)`. An element selector is (0,0,1); Tailwind's
+`.text-white\/70` is (0,1,0). `svg[class]` is (0,1,1) and wins, with no
+`!important`.
+
+**Verified after rebuild, all three modes:** FC-light stroke `rgb(0,0,0)`,
+FC-dark `rgb(255,255,255)`, normal rendering **unchanged** at
+`rgba(255,255,255,0.7)`. Re-swept: **194 icons, 0 under 3:1, in both forced-colors
+schemes.**
+
+### One instrument fault, caught before it was reported
+
+The re-sweep first returned **194 of 194 failing in FC-dark** — a total
+regression, apparently caused by the fix. It was the probe. It read Canvas from
+`getComputedStyle(documentElement).backgroundColor` and **fell back to white**
+whenever that computed transparent, which in a dark forced-colors theme scores
+every correctly-white icon against an imaginary white page. Reading Canvas by
+*painting* it (`background-color: Canvas` on a throwaway div) returns
+`rgb(0,0,0)` and the real answer is 0.
+
+Same family as the `figure[role="button"]` false regression of 2026-12-11: a
+number that looks like a shipped bug, produced by asking the wrong question.
+**Two modes disagreeing by 194 is a reason to doubt the instrument, not the
+build.**
+
+## Honest count
+
+**Ten UI/UX improvements targeted; two shipped** — one site fix (the forced-colors
+icons) and one new instrument (1.4.12). Everything the site already measures came
+back clean, and two grounds it had never measured were opened: one found a real
+defect, the other found nothing. Nothing was manufactured to reach ten.
