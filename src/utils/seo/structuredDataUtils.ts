@@ -47,10 +47,30 @@ export const generateStructuredData = (seoData: SEOData) => {
   // whenever type === 'article', and carried `name` instead of `headline` — so 43
   // pages shipped an Article missing the one property Google requires, sitting
   // next to a perfectly good BlogPosting. The article entity is emitted below.
+  // `/about` is the one page on this site whose subject IS a person, and until
+  // 2026-12-12 it never said so: it shipped a bare WebPage with no `mainEntity`,
+  // while the fully-populated Person node sat in the same graph with nothing
+  // pointing at it. `mainEntity` is the property that names a page's subject,
+  // and it is the ONE required property of ProfilePage
+  // (developers.google.com/search/docs/appearance/structured-data/profile-page,
+  // read 2026-12-12).
+  //
+  // Stated honestly, because this is an entity fix and not a ranking fix: a
+  // branded search for "Hiram Barsky product designer" on 2026-12-12 still
+  // returned the Dribbble profile and NOT this site, and declaring the subject
+  // of a page does not outrank an aggregator. What it does is remove an
+  // ambiguity — any engine reading /about had to infer from prose that the
+  // page is about the Person node rather than being told.
+  //
+  // Scoped by canonical, not by `kind`, because `kind` has no 'about' member
+  // and adding one would touch every call site for one page.
+  const isAboutPage = canonicalUrl === `${SITE}/about`;
+
   const baseStructuredData: any = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": isAboutPage ? ["WebPage", "ProfilePage"] : "WebPage",
     "@id": canonicalUrl ? `${canonicalUrl}#webpage` : undefined,
+    ...(isAboutPage && { mainEntity: { "@id": PERSON_ID } }),
     name: seoData.title,
     description: seoData.description,
     url: canonicalUrl,
