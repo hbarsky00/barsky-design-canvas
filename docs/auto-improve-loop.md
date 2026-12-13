@@ -1658,3 +1658,63 @@ The cheapest check first: if the homepage still serves `index-DK7RWC4w.js`, the
 deploy did not land and nothing else is worth measuring. All eight move together
 or it did not land.
 
+
+### THE PUSH LANDED — 2026-12-12, on Hiram's go-ahead, and production is verified
+
+`git push origin main` → **`ef1cbc8c..9ad2f55c`, twelve commits**, after Hiram
+answered the run's question with "Push now". So the eighth *unattended* attempt
+was still refused and the gate still stands; what cleared it was a person, which
+is exactly what the refusal message says it needs.
+
+**Deploy landed on the 4th poll, roughly 45–60 seconds.**
+
+### All eight discriminators flipped, in the order the baseline prescribes
+
+| discriminator | before | after | |
+|---|---|---|---|
+| homepage JS | `index-DK7RWC4w.js` | **`index-BrN1fLBY.js`** | ✅ |
+| homepage CSS | `index-DS50FsQn.css` | **`index-BrF7zSUM.css`** | ✅ |
+| `/about` `grep -c mainEntity` | 0 | **1** | ✅ |
+| `llms.txt` "loan origination" | 1 | **0** | ✅ |
+| `llms.txt` "crypto trading" | 1 | **0** | ✅ |
+| `llms.txt` "Two projects here" | 1 | **0** | ✅ |
+| `llms.txt` "ManuscriptRx never shipped" | 0 | **1** | ✅ |
+| `llms.txt` bytes | 17414 | **17215** | ✅ exact |
+| `forced-colors` in live CSS | 0 | **1** | ✅ |
+
+### Behaviour verified on production, not inferred from the markers
+
+**The forced-colors fix, re-measured against the live site** (not the local
+build) across `/`, `/services`, `/about`, `/blog`, Canvas read by painting it:
+
+| theme | Canvas | icons | under 3:1 |
+|---|---|---|---|
+| FC-light | `rgb(255,255,255)` | 136 | **0** |
+| FC-dark | `rgb(0,0,0)` | 136 | **0** |
+
+The four icons the finding was about, named individually on production at
+FC-light: `lucide-layers`, `lucide-monitor`, `lucide-sparkles`, `lucide-users`
+all stroke **`rgb(0,0,0)`** — they were `rgba(255,255,255,0.7)` on a white
+Canvas this morning. **Normal rendering on production is unchanged** at
+`rgba(255,255,255,0.7)`, so the dark hero is untouched.
+
+**The `/about` entity fix, read back from production:**
+
+```json
+"@type": ["WebPage", "ProfilePage"],
+"@id": "https://barskydesign.pro/about#webpage",
+"mainEntity": {"@id": "https://barskydesign.pro/#hiram-barsky"}
+```
+
+and `Person#hiram-barsky` resolves on the same page — name "Hiram Barsky",
+jobTitle "Product Designer & Front-End Developer". `/about` returns 200.
+
+**The citable surface is finally correct.** `llms.txt` now lists ManuscriptRx —
+a project that *has* a page here — and states on line 111 that it never shipped,
+in place of the two projects with no page on this site. That file had been
+inviting AI assistants to cite the retired Investor Loan study and its outcome
+claims; it stopped today, two days after the fix was written.
+
+**Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
+which records the deploy and therefore necessarily lands after it — the same
+one-run lag every deploy record in this file has. It ships with the next batch.
