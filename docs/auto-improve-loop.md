@@ -65,6 +65,19 @@ Deploy: `git push origin main` → Netlify `incredible-griffin-66e664` auto-buil
      It carries its own Chromium, so it can measure Core Web Vitals for real
      rather than inferring them. Use it and `amazing-seo-skill` together and
      reconcile where they disagree; neither is automatically right
+   - `node scripts/sweep-occlusion.mjs [width] [filter]` — added 2026-12-13.
+     Asks whether a control is REACHABLE, which is a different question from
+     `sweep-a11y`'s "is it big enough". Hit-tests every link/button on a 3x3
+     grid against `elementFromPoint` at every scroll position it appears at,
+     and reports one only when a `fixed`/`sticky` layer blocks 5 of 9 points
+     EVERYWHERE it can stand. Run it AFTER the last edit of a run, like the
+     other sweeps. `SELFTEST=1` injects a blocker and must produce findings.
+     **Two traps are encoded in it and must not be undone:** `html` sets
+     `scroll-behavior: smooth`, so scrolling must use `behavior: 'instant'`
+     and read `scrollY` BACK — the first version tested 13,698px case-study
+     pages at scrollY 0 every time and produced two false findings; and it
+     exits 1 rather than printing "clean" when the route filter matches
+     nothing.
    - for a scripted DOM sweep, `node_modules/playwright` is installed but
      **its browsers are not** — `chromium.launch()` fails with "Executable
      doesn't exist". Launch with `chromium.launch({ channel: 'chrome' })` to

@@ -7076,3 +7076,110 @@ build.**
 icons) and one new instrument (1.4.12). Everything the site already measures came
 back clean, and two grounds it had never measured were opened: one found a real
 defect, the other found nothing. Nothing was manufactured to reach ten.
+
+---
+
+# 2026-12-13 — evening run
+
+## A new measurement ground: can you actually reach the controls?
+
+Everything this site already measures came back clean before any change:
+`npm run typecheck` 0, `npm run build` 0, `check-content-dates` 52 routes with
+0 stale, `sweep-dom` 68 routes clean in all six classes. So the run went into
+ground nothing here had measured.
+
+`sweep-a11y.mjs` asks whether a control is **big enough**. Nothing asked
+whether a control is **reachable** — whether one of the four `position: fixed`
+layers on this site is sitting on top of it. Those four (the header, the "Book
+a free consultation" pill, the scroll-to-top button, the toast region) move
+with the viewport rather than with the page, so the answer is a function of
+scroll position and a single-position check proves nothing about the rest of a
+13,698px page.
+
+`scripts/sweep-occlusion.mjs` hit-tests every `a[href]`, `button` and
+`[role="button"]` on a 3x3 grid of points inside its own box, at every scroll
+position where it is on screen, with `elementFromPoint`.
+
+### What sent this run looking was wrong, and the gate is why I know
+
+A screenshot at 375px showed the consultation pill apparently sitting across
+"View case study" and "View live" on the homepage case-study cards. Measured:
+the links occupy **top 709 / bottom 753** and the pill occupies **752–796**. A
+**one-pixel** graze. **0 of 9 grid points blocked.** The eye read a collision
+that is not there.
+
+That is why the threshold is a **majority — 5 of 9 — and not "any overlap"**. A
+sweep that fired on any overlap would have reported it, and this run would have
+"fixed" a page that is correct.
+
+## The gate's own first finding was the gate's fault
+
+The first version reported "Send message" on `/project/herbalink` as covered by
+the fixed header at every scroll position, and a second finding on
+`/project/business-management`. Checked before either was believed:
+
+```
+window.scrollTo(0, 4000)  ->  scrollY 0
+window.scrollTo(0, 12000) ->  scrollY 0
+```
+
+**`src/index.css` sets `html { scroll-behavior: smooth }`.** Under it a bare
+`window.scrollTo(0, y)` animates, so reading geometry 140ms later reads a
+viewport somewhere between where it was and where it was asked to go — and on
+the 13,698px case-study pages it had not moved at all. Every "position" the
+sweep tested on those routes was scrollY 0. The verdict "blocked at every
+scroll position" was true of a set with one member in it.
+
+Fixed: scroll with `behavior: 'instant'`, then **read `scrollY` back** and use
+the value achieved rather than the value asked for; a step that did not move is
+not counted as a new position. The route-level output now also marks `?` for a
+tall page that reached only one position, so that case can never again read as
+a clean sweep.
+
+**Re-measured after the fix: `/project/herbalink` is clean, and the self-test
+still fires.** This is the third instrument fault in this repo in three days —
+the 194-icon forced-colors false regression (2026-12-12) and the
+`figure[role="button"]` false regression (2026-12-11) were the same shape. A
+number that looks like a shipped bug is a reason to doubt the question before
+the build.
+
+## And a second instrument fault, after the first was fixed
+
+With instant, verified scrolling the sweep still reported one finding on the
+full 68-route run: **"Send message" on `/project/dae-search`, blocked 9/9 at
+every position.** Measured by hand on the same build, the same button is
+**clear at scrollY 11368 (0/9) and 11571 (0/9)**, and blocked only at 11774,
+where it happens to sit 21px from the top under the 89px header.
+
+Raising the settle from 120ms to 260ms changed nothing — which is the clue.
+The problem is not that the paint had not caught up; it is **where the control
+was**. The scan steps by a fixed half-viewport from 0, and these pages **grow
+while it runs** as images below the fold decode. A control's document offset at
+step 28 is not what it was when the step values were chosen, so the two steps
+that should have seen this button clear saw it off-screen instead, and the one
+verdict that survived was the unlucky one.
+
+Replicating the scan's exact loop in the page — same step size, same 120ms,
+same predicates — produced `{at: 11368, blocked: 0}` and `{at: 11774,
+blocked: 9}` under one identical key, which is the verdict the script should
+have reached and did not.
+
+**Fixed with a confirmation pass.** A control that fails the scan is re-tested
+once at a position derived from its own geometry: scrolled to the middle of the
+viewport, as far from the header and the bottom pill as the page allows. That
+answers "can you ever reach it" directly, independent of where the fixed steps
+landed. Only the few that fail the scan reach it, so it costs nothing.
+
+**Three instrument faults in one gate, in one evening** — the smooth-scroll
+one, the "clean over 0 routes" one, and this. Each was caught by checking a
+finding by hand before believing it, and the gate is worth having only because
+none of the three shipped as a site fix.
+
+### The self-test, and a flaw it caught in its own first run
+
+`SELFTEST=1` injects a fixed div over the lower half of the viewport, which
+must produce findings. Its first run printed **"clean" over 0 routes** — the
+filter matched nothing and the script reported a pass on an empty set, the
+exact shape of the two gates in this repo that were silent no-ops for months.
+The script now exits 1 when no route matches. A sweep over nothing is not a
+clean sweep.
