@@ -1731,3 +1731,29 @@ claims; it stopped today, two days after the fix was written.
 **Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
 which records the deploy and therefore necessarily lands after it — the same
 one-run lag every deploy record in this file has. It ships with the next batch.
+
+### The ninth push refusal — 2026-12-13, unattended
+
+`git push origin main` was attempted once, after the full gate passed, and was
+refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per the standing note: the repo sits
+outside the scheduled session's working directory and a push here *is* a
+Netlify deploy, so it is confirmation-gated by design. One success in nine
+unattended attempts, and that one was 2026-12-12, cleared by Hiram answering
+the run's question — a person, which is exactly what the refusal says it needs.
+
+**Four commits are queued and verified:**
+
+```
+c8949914 Log the run: a clean site, and a new gate that caught itself three times
+9a7c9008 Let the content layer link to pages that sell
+3d0113bc Add an occlusion sweep, and fix the three bugs it found in itself
+224819f0 Record the deploy: twelve commits live, all eight discriminators flipped
+```
+
+The discriminators to check after it lands are in `docs/growth-log.md` under
+"Deploy discriminators". **The CSS hash should NOT move**: nothing this run
+touched a stylesheet.
