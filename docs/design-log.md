@@ -7183,3 +7183,40 @@ filter matched nothing and the script reported a pass on an empty set, the
 exact shape of the two gates in this repo that were silent no-ops for months.
 The script now exits 1 when no route matches. A sweep over nothing is not a
 clean sweep.
+
+## The sweep, run on the build that ships
+
+Run against the final build — the one carrying both of this run's changes, not
+the one it started from, per the 2026-12-10 lesson about sweeping a build taken
+before your own edit.
+
+| sweep | width | scope | result |
+|---|---|---|---|
+| `sweep-occlusion` | 375 | **68 routes, 1,747 controls** | **clean, exit 0** |
+| `sweep-occlusion` | 1440 | 5 case studies, 209 controls | clean |
+| `sweep-occlusion` | 768 | 8 service pages, 163 controls | clean |
+| `sweep-occlusion` SELFTEST | 375 | `/contact` | **9 findings — fires** |
+| `sweep-dom` | 375 / 768 | 68 routes + spot checks | clean, six classes |
+| `sweep-text-spacing` | 375 | 68 routes, 6,234 elements measured twice | clean |
+| `contrast-walk` | 375 / 1440 | every route | no text box fails AA |
+| `check-content-dates` | — | 52 routes | 0 stale |
+
+**Cost, recorded so nobody is surprised into skipping it:** roughly 15-20s a
+route, about 20 minutes for 68 — the same order as `sweep-a11y`, and for the
+same reason (it has to settle at each scroll position). Do not run it
+concurrently with another Chrome-driving sweep; two of them on this machine
+roughly halve each other's rate, which is what made it look like a 90-minute
+job mid-run before the other sweeps finished.
+
+## Honest count
+
+**Ten UI/UX improvements targeted; two shipped** — one new instrument
+(`sweep-occlusion`, with three of its own faults found and fixed before any of
+them could be reported as a site defect) and one site change (the content layer
+can now link to commercial pages; see `docs/growth-backlog.md` item 72).
+
+**No site defect was found by any sweep this run.** Everything the site already
+measures was clean before the run started and clean after it. The two findings
+the new gate produced on the live site were both its own, and both were caught
+by checking them by hand before believing them. Nothing was manufactured to
+reach ten.

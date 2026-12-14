@@ -3562,3 +3562,93 @@ the run went into two new design measurement grounds, the branded SERP re-read
 and the `/about` graph defect. Nothing was invented to fill the slot. The
 pipeline in `~/barsky-growth-private/prospects.md` is unchanged and the two
 existing drafts are still Hiram's to send. **Nothing was sent.**
+
+---
+
+# 2026-12-13 — evening run
+
+## G1. The content layer could not link to anything that sells — fixed
+
+Full measurement and the open half are filed as **backlog item 72**. The short
+version: counted inside `<main>` only, **all seven `/services/*` detail pages
+had zero inbound links from anywhere in the site's content**, and the only
+service link in 50 blog posts was the generic `/services` hub on 19 of them.
+The five case studies linked to zero.
+
+This was structural, not an oversight: `InternalLinkEnhancer`'s `LinkRule` type
+had one destination field, `targetSlug`, resolving to `/blog/<slug>`. A rule
+could not point anywhere but at another post.
+
+**Measured as a link-graph change, not as a growth result.** Before: 0 of 50
+posts linked to a `/services/*` detail page. After: **8 of 50, 9 links, to 2 of
+the 7 pages** — `prototype-to-ship` 0→4 and `web-development` 0→5. The other
+five detail pages still have zero, so this is a partial fix.
+
+Internal links are a discovery and weighting signal, not a ranking. The honest instrument is whether the service
+pages ever appear in Search Console's page report, and that read is blocked —
+see G4.
+
+## G2. Production verified, and yesterday's deploy is holding
+
+Read live this run, cache-busted:
+
+| check | result |
+|---|---|
+| `llms.txt` | 200, **17,215 bytes** — byte-exact to the post-deploy baseline |
+| `llms.txt` "loan origination" | **0** |
+| `llms.txt` "ManuscriptRx never shipped" | **1** |
+| `sitemap.xml` `<loc>` count | **68**, matching the build |
+| `/`, `/about`, `/services`, `/contact`, `/blog`, `/store` | all **200** |
+
+The citable surface stayed correct. No regression from the 2026-12-12 deploy.
+
+## G3. Discovery queries — this run
+
+Treat as variable observations, not rankings.
+
+| platform | query | date | appeared | cited | what ranked instead |
+|---|---|---|---|---|---|
+| Web search | `Hiram Barsky product designer` | 2026-12-13 | **no** | no | Dribbble `/barskydesign`; Twine; all other hits are different Barskys |
+| Web search | `designer who can also build the React front end and ship a working SaaS MVP solo` | 2026-12-13 | **no** | no | Upwork ×9, Fiverr ×5, Contra ×3, Dribbble services |
+
+**Third consecutive run in which the site does not appear on his own name**, and
+the page that does is the Dribbble profile that backlog item 70 describes as
+belonging to a different practitioner. Unchanged, still his four fields to fix.
+
+One thing in the second result is new and worth recording rather than acting on:
+what outranks everything on that query is **productized service pages with an
+explicit named scope** — one Contra listing sells "Figma to deployed React", six
+weeks, a stated price. `/services/prototype-to-ship` is that page, written at
+least as well, with a scope ("six to twelve weeks to a live v1") and a "not for"
+list. **The page is not the problem; nothing reaches it.** That is G1, and it is
+the reason G1 was the thing worth doing.
+
+## G4. Analytics — still blocked, and that is three runs running
+
+No GSC or GA4 figures were read. The last real read stands at **2026-12-06**
+(433 impressions / 3 clicks / 28 days) and must not be restated as current.
+Representing missing data as zero is forbidden; see `docs/growth-metrics.md`.
+
+## G5. Prospect research — one source checked, zero qualified
+
+The private store closed `Ask HN: Freelancer?` as a dead source on 2026-11-28
+and left `Who is hiring?` as what remains. Pulled the **December 2026** thread
+(HN item `50716606`) in full:
+
+- **223 comments**
+- **4** mention product design / UX / UI / design engineering
+- **0** of those four carry any contract, freelance, fractional, part-time or
+  consultant signal
+
+Source: `https://hn.algolia.com/api/v1/items/50716606`, retrieved 2026-12-13.
+**Confirmed.** Zero qualified prospects from this source this month — the thread
+is employment, not engagement, which is what the November read of it also found.
+Nothing was written into `~/barsky-growth-private/prospects.md`, because there
+was nothing to write. **Nothing was sent to anyone.**
+
+## Targets, honestly
+
+Five growth initiatives targeted; **five recorded (G1–G5)**, one of them a
+shipped change and four of them live reads. Up to five prospects targeted;
+**zero found**, from a source checked rather than a source skipped. Nothing was
+invented to fill either slot.

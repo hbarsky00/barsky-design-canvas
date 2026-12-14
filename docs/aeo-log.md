@@ -1900,3 +1900,30 @@ file invites AI assistants to cite work that is not there.**
 | Web search | `freelance product designer who also builds the React front end and ships the app` | 2026-12-12 | **no** | no | Contra ×4, Toptal ×6, Fiverr ×2, freelancermap ×2, Guru, Twine |
 
 Treat these as variable observations, not rankings.
+
+---
+
+# 2026-12-13 — evening run
+
+**Lever this run: the internal link graph, on the commercial side.**
+
+The citable surface was re-read on production and is correct — `llms.txt` is
+byte-exact at 17,215 with "loan origination" at 0 and "ManuscriptRx never
+shipped" at 1, and the sitemap serves 68 `<loc>` entries matching the build.
+Full table in `docs/growth-log.md` G2; not duplicated here.
+
+**What changed for an answer engine.** Until today the seven `/services/*`
+detail pages had **zero inbound links from anywhere in the site's content** —
+reachable only through header nav and the `/services` hub (backlog item 72).
+Nav links are the weakest internal signal there is; they appear on every page
+and say nothing about what any page is about. The pages carrying this site's
+clearest answers to "what does he do and what does it cost to engage him" were
+the least-connected pages on it.
+
+Two body-text links now point at them, from phrases the target pages use about
+themselves. That is a **structural correctness fix, explicitly not a ranking or
+citation claim.** Schema and `llms.txt` do not guarantee citations and neither
+does an internal link.
+
+**Discovery queries for this run are recorded in `docs/growth-log.md` G3** —
+two queries, site absent on both, third consecutive run absent on his own name.
