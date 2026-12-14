@@ -1757,3 +1757,63 @@ c8949914 Log the run: a clean site, and a new gate that caught itself three time
 The discriminators to check after it lands are in `docs/growth-log.md` under
 "Deploy discriminators". **The CSS hash should NOT move**: nothing this run
 touched a stylesheet.
+
+### THE PUSH LANDED — 2026-12-14, on Hiram's go-ahead, and production is verified
+
+`git push origin main` → **`9ad2f55c..c11fa120`, five commits**, after Hiram
+answered the run's question with "Push now". So the ninth *unattended* attempt
+was still refused and the gate still stands; what cleared it was a person,
+which is exactly what the refusal message says it needs. **Two for ten, and
+both were him.**
+
+Deploy landed between the second and third poll — roughly 45-60 seconds.
+
+### Every discriminator flipped, including the one predicted NOT to move
+
+| discriminator | before | after | |
+|---|---|---|---|
+| homepage JS | `index-BrN1fLBY.js` | **`index-BNjGnZE4.js`** | ✅ |
+| homepage CSS | `index-BrF7zSUM.css` | **`index-BrF7zSUM.css`** | ✅ **unchanged, as predicted** |
+| `/blog/one-person-or-a-team` → `/services/prototype-to-ship` | 0 | **1** | ✅ |
+| `/blog/one-person-or-a-team` → `/services/web-development` | 0 | **1** | ✅ |
+| `llms.txt` bytes | 17215 | **17215** | ✅ no regression |
+
+The CSS hash holding still is the **predicted** result, written down before the
+push: nothing this run touched a stylesheet. It was recorded in advance
+precisely so it could not later be read as a failed deploy.
+
+### The link graph, counted on production rather than inferred from the build
+
+All eight changed posts serve their new link, and the total matches the local
+measurement exactly — **9 links across 8 posts, 0 before**:
+
+| post | service links live |
+|---|---|
+| `one-person-or-a-team` | 2 |
+| `ai-enhanced-ux-designer-future` | 1 |
+| `ai-powered-prototype-weekend` | 1 |
+| `chatgpt-vs-claude-vs-gemini-for-ux` | 1 |
+| `demo-works-shipping-is-different` | 1 |
+| `designing-ai-native-interfaces` | 1 |
+| `figma-to-production-with-ai` | 1 |
+| `portfolio-proof-not-pictures` | 1 |
+
+Both targets return **200**.
+
+**Read back from the hydrated DOM on the live host**, not only from the served
+HTML — `feedback_served_html_is_not_the_rendered_page` applies, and two live
+title bugs once passed every dist-reading gate here:
+
+```
+host: barskydesign.pro
+/services/prototype-to-ship  text "Figma file"  title "Prototype to Ship"
+/services/web-development    text "front end"   title "Web Development Services"
+```
+
+Both tooltips resolved, which also confirms the two-source `serviceTitle()`
+lookup works on production: "Prototype to Ship" comes from `servicesDetail` and
+"Web Development Services" from `SERVICE_PAGES`.
+
+**Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
+which records the deploy and therefore necessarily lands after it — the same
+one-run lag every deploy record in this file has.
