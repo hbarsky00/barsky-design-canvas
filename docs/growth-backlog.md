@@ -3045,3 +3045,100 @@ Fixing the harness (capture before scrolling, or unmount scroll chrome before
 serialising) is the real resolution and was deliberately not attempted here —
 it touches the prerender path that feeds all 68 routes, and this run had no way
 to verify 68 captures against a change to how they are taken.
+
+## 72. The content layer could not link to anything that sells — measured, and half-fixed
+
+**Status: the structural half is fixed (2026-12-13). The case-study half is
+open and is deliberately NOT being fixed in the same run.**
+
+Measured on the built site, links counted **inside `<main>` only** — header and
+footer chrome link to `/services` from every page on the site and inflate any
+count taken over the whole document, which is the error already recorded twice
+in `docs/research-log.md`:
+
+| source | links into `/services/*` in `<main>` |
+|---|---|
+| 50 blog posts | **19**, every one of them to the `/services` hub |
+| the 7 service detail pages themselves | — |
+| 5 case studies | **0** |
+| `/about` | **0** |
+| `/store` | **0** |
+| `/blog` index | **0** |
+| homepage | 1 (the hub) |
+
+**All seven service detail pages had zero inbound links from anywhere in the
+site's content.** `/services/prototype-to-ship`, `/services/web-development`,
+`/services/ai-product-design`, `/services/design-systems`,
+`/services/ux-ui-design`, `/services/mobile-app-design`,
+`/services/ux-strategy-research` were reachable only through the header nav and
+the `/services` hub.
+
+For comparison, the case studies — which item 66 established are the bigger
+front door — draw 12 inbound links from blog bodies between them, and 27 of 50
+posts link to neither a service page nor a case study.
+
+### Why it was structural, not an oversight
+
+`InternalLinkEnhancer.tsx` is the only thing that puts links into post bodies,
+and its `LinkRule` type had exactly one destination field: `targetSlug`, which
+resolves to `/blog/<slug>`. **A rule could not point anywhere but at another
+blog post.** The file's own 2026-11-17 note records fixing precisely this
+audience problem one layer up — "every rule pointed at a post written for
+designers" — by re-pointing rules at buyer-facing *posts*, which was as far as
+the type allowed. The link graph still argued this is a site that publishes
+about design rather than one you hire.
+
+### What shipped
+
+`serviceSlug` as an alternative destination, plus two rules using phrases the
+target pages already use about themselves (`Figma file` →
+`/services/prototype-to-ship`, whose first problem bullet is "The last agency
+delivered a beautiful Figma file"; `front end` → `/services/web-development`,
+whose standfirst opens "React front ends"). Nothing was displaced: the cap is
+3 links per post and 24 of 50 posts were receiving zero.
+
+**Measured after the rebuild, from the captured bodies — before vs after:**
+
+| | before | after |
+|---|---|---|
+| posts linking to a `/services/*` detail page | **0 of 50** | **8 of 50** |
+| total inbound links to detail pages from blog bodies | **0** | **9** |
+| `/services/prototype-to-ship` | 0 | **4** |
+| `/services/web-development` | 0 | **5** |
+
+**Five of the seven detail pages still have zero inbound links**
+(`ai-product-design`, `design-systems`, `ux-ui-design`, `mobile-app-design`,
+`ux-strategy-research`). This is a partial fix and should not be read as a
+solved problem. The two that moved are the two whose own language appears in
+post bodies often enough to carry a narrow phrase; adding rules for the other
+five means finding phrases that are equally specific, and inventing a loose one
+to hit a number is exactly what the 2026-11-17 note forbids.
+
+`check-prose-integrity` confirms **50 post bodies still match their source
+text**, and each of the 8 changed captures was diffed tag-stripped: **the
+visible text is byte-identical**. The linker wrapped; it did not rewrite.
+
+**A trap found while writing it, worth stating so it is not rediscovered:** the
+seven `/services/*` routes render from **two** data sources.
+`servicesDetail.services` holds four and `serviceContent.SERVICE_PAGES` holds
+three, keyed by full path. A title lookup against either alone silently returns
+`''` for the other three — a tooltip-less link, not a build error. `serviceTitle()`
+asks both.
+
+### The open half
+
+**The five case studies still link to no service page.** That is the bigger
+gap by item 66's own evidence, and it is left open on purpose: adding a block
+to a case study is a change to case-study presentation, and this run had
+already shipped two changes. The entry condition for taking it is nothing more
+than a run with room — the measurement above is the evidence, and it does not
+expire. It must be **additive**: `feedback_never_remove_casestudy_content` and
+the settled-prose rule both apply.
+
+### What this is NOT
+
+It is not a ranking claim. Internal links are a discovery and weighting signal,
+not a position; this site draws ~2 organic clicks a month and nothing here will
+be visible in that. The honest instrument is whether the service pages start
+appearing in Search Console's page report at all, which requires a GSC read
+this loop currently cannot take (see `docs/growth-metrics.md`).

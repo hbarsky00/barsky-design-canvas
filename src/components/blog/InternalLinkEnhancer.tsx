@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useImageMaximizer } from '@/context/ImageMaximizerContext';
 import { blogPosts } from '@/data/blogData';
+import { services } from '@/data/servicesDetail';
+import { SERVICE_PAGES } from '@/data/serviceContent';
 import { sanitizeHtml } from '@/utils/htmlSanitizer';
 import { withResponsiveImages } from '@/utils/responsiveImage';
 
@@ -13,8 +15,35 @@ interface InternalLinkEnhancerProps {
 interface LinkRule {
   /** Phrases to look for in the post body, matched case-insensitively. */
   phrases: string[];
-  targetSlug: string;
+  /** A blog post slug. The link resolves to `/blog/<targetSlug>`. */
+  targetSlug?: string;
+  /**
+   * A service page slug, for a rule that points at a commercial page rather
+   * than at another post. Resolves to `/services/<serviceSlug>`.
+   *
+   * Added 2026-12-13. Until then every rule in this file could only point at
+   * another blog post, so the content layer was structurally incapable of
+   * linking to anything that sells. Measured that day inside `<main>` across
+   * all 68 prerendered bodies: **all seven service detail pages had zero
+   * inbound links from any of the 50 posts**, and the only service link in
+   * the blog at all was the generic `/services` hub, on 19 of them. 27 of 50
+   * posts linked to neither a service page nor a case study.
+   *
+   * That is the same audience problem the 2026-11-17 note below describes,
+   * one layer further down. It was fixed there by re-pointing rules at
+   * buyer-facing *posts*, which was as far as the type allowed — so the link
+   * graph still argued this is a site that publishes about design rather than
+   * one you hire.
+   */
+  serviceSlug?: string;
 }
+
+/** Exactly one of `targetSlug` / `serviceSlug` decides where a rule points. */
+const hrefFor = (rule: LinkRule): string =>
+  rule.serviceSlug ? `/services/${rule.serviceSlug}` : `/blog/${rule.targetSlug}`;
+
+/** What a rule occupies, for the once-per-post check. */
+const destinationOf = (rule: LinkRule): string => rule.serviceSlug ?? rule.targetSlug ?? '';
 
 /**
  * The tooltip, read from the post the link points at.
@@ -35,8 +64,29 @@ interface LinkRule {
  * than from a curated literal, and one double quote in a post title would
  * otherwise close the attribute early.
  */
-const tooltipFor = (slug: string): string =>
-  (blogPosts.find((p) => p.slug === slug)?.title ?? '').replace(/"/g, '&quot;');
+const tooltipFor = (rule: LinkRule): string => {
+  const title = rule.serviceSlug
+    ? serviceTitle(rule.serviceSlug)
+    : (blogPosts.find((p) => p.slug === rule.targetSlug)?.title ?? '');
+  return title.replace(/"/g, '&quot;');
+};
+
+/**
+ * The <h1> of a service page, asked of the data rather than copied — the same
+ * rule as the posts above, and for the same reason.
+ *
+ * The seven /services/* routes are rendered from TWO sources, which is a trap
+ * worth stating rather than rediscovering: `servicesDetail.services` holds the
+ * four ServiceLongform pages (ai-product-design, design-systems,
+ * ux-strategy-research, prototype-to-ship) and `SERVICE_PAGES` holds the three
+ * ServiceDetail ones (ux-ui-design, mobile-app-design, web-development), keyed
+ * by full path. A lookup against either one alone silently returns '' for the
+ * other three, which is a tooltip-less link rather than a build error.
+ */
+const serviceTitle = (slug: string): string =>
+  services.find((s) => s.slug === slug)?.title ??
+  SERVICE_PAGES[`/services/${slug}`]?.title ??
+  '';
 
 /**
  * Internal linking rules.
@@ -72,6 +122,35 @@ const tooltipFor = (slug: string): string =>
  * carried no meaning even when they did not mangle the sentence.
  */
 const getLinkingRules = (): LinkRule[] => [
+  /* Commercial destinations, added 2026-12-13. See `serviceSlug` above for the
+     measurement that prompted them: seven service pages, zero inbound links
+     from fifty posts.
+
+     Placed first because the file's own ordering principle is buyer-facing
+     first, and a service page is the most buyer-facing destination there is.
+     This does NOT starve the rules below it: `maxLinksPerPost` is 3, and the
+     same measurement found 24 of 50 posts receiving zero links and not one
+     post at the cap, because every phrase here is deliberately narrow. The
+     delta was measured after the change rather than argued — see the run log.
+
+     Each phrase is one the TARGET PAGE already uses about itself, so the link
+     text and the destination say the same thing:
+       - /services/prototype-to-ship opens "I don't hand off a static file"
+         and its first problem bullet is "The last agency delivered a
+         beautiful Figma file".
+       - /services/web-development is the page about building a front end for
+         a product that already exists.
+     "handoff" is deliberately NOT used here: it already belongs to the
+     `one-person-or-a-team` rule below, and a phrase taken by two rules just
+     means the first one wins silently. */
+  {
+    phrases: ['Figma file'],
+    serviceSlug: 'prototype-to-ship'
+  },
+  {
+    phrases: ['front end', 'frontend'],
+    serviceSlug: 'web-development'
+  },
   {
     phrases: ['replace Excel', 'spreadsheet', 'Excel'],
     targetSlug: 'why-enterprise-tools-lose-to-excel'
@@ -169,7 +248,8 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
 }) => {
   const linkingRules = getLinkingRules();
   
-  // Don't link to the current article
+  // Don't link to the current article. A service rule has no targetSlug, so it
+  // can never match currentSlug and is never filtered out here.
   const availableRules = linkingRules.filter(rule => rule.targetSlug !== currentSlug);
   
   const enhanceContentWithLinks = (htmlContent: string): string => {
@@ -181,7 +261,7 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
 
     for (const rule of availableRules) {
       if (linksAdded >= maxLinksPerPost) break;
-      if (usedSlugs.has(rule.targetSlug)) continue;
+      if (usedSlugs.has(destinationOf(rule))) continue;
 
       for (const phrase of rule.phrases) {
         // Match the phrase only in body text: not inside an existing anchor,
@@ -201,10 +281,10 @@ export const InternalLinkEnhancer: React.FC<InternalLinkEnhancerProps> = ({
         // not edit.
         enhancedContent = enhancedContent.replace(
           phraseRegex,
-          `<a href="/blog/${rule.targetSlug}" class="text-primary hover:text-primary/80 underline underline-offset-2 transition-colors duration-200" title="${tooltipFor(rule.targetSlug)}" rel="internal">$1</a>`
+          `<a href="${hrefFor(rule)}" class="text-primary hover:text-primary/80 underline underline-offset-2 transition-colors duration-200" title="${tooltipFor(rule)}" rel="internal">$1</a>`
         );
 
-        usedSlugs.add(rule.targetSlug);
+        usedSlugs.add(destinationOf(rule));
         linksAdded++;
         break;
       }
