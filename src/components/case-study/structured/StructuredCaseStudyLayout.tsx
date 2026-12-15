@@ -60,6 +60,7 @@ import MyThoughtProcessSection from "../MyThoughtProcessSection";
 import WhatDidntWorkSection from "../WhatDidntWorkSection";
 import SprintZeroSection from "../SprintZeroSection";
 import SingleCaseStudyPreview from "../SingleCaseStudyPreview";
+import CaseStudyServiceLinks from "../CaseStudyServiceLinks";
 import AnnotatedImage from "../AnnotatedImage";
 import ProjectImageCarousel from "@/components/project/ProjectImageCarousel";
 import ProjectVideo from "@/components/project/ProjectVideo";
@@ -568,6 +569,12 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               <ClientTestimonialSection testimonial={caseStudyData.clientTestimonial} />
             </div>
           )}
+
+          {/* The engagement behind the work. Additive, measured 2026-12-14:
+              0 of 5 live case studies linked to any /services page, while
+              every service page lists case studies as proof. Renders nothing
+              for a study no service claims as proof. */}
+          <CaseStudyServiceLinks caseStudySlug={caseStudyData.id} />
 
           {/* Related Case Study Section */}
           <section id="more-work" data-section="more-work" aria-labelledby="more-work-heading" className="section-snap mb-12 py-8 scroll-mt-[calc(var(--header-height,64px)+1rem)]">

@@ -280,3 +280,25 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/**
+ * The reverse of `proof`: given a case-study slug, which services does this
+ * site already claim that study is evidence for?
+ *
+ * Measured 2026-12-14 on the build that ships, across all five live case
+ * studies (`/project/{business-management,catchbuddy,dae-search,
+ * email-creation-ai,herbalink}`): **0 of 5 linked to any `/services` page**,
+ * not even the index. Services point at case studies as proof; the case
+ * studies pointed back at nothing. A reader who finished the strongest
+ * evidence on the site was offered one more case study and a contact form,
+ * and no way to see what hiring that work is called.
+ *
+ * This INVERTS data that already exists rather than adding a mapping. Every
+ * pair it returns is a pair `services[].proof` already asserts, so the block
+ * it feeds cannot claim a study proves something this site was not already
+ * claiming on the service page itself. A case study in nobody's `proof` array
+ * gets no block — nothing is substituted in, by the same rule the forward
+ * direction follows in `ServiceLongform.tsx`.
+ */
+export const servicesProvenBy = (caseStudySlug: string): Service[] =>
+  services.filter((s) => s.proof.includes(caseStudySlug));
