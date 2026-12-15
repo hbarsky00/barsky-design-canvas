@@ -7220,3 +7220,62 @@ measures was clean before the run started and clean after it. The two findings
 the new gate produced on the live site were both its own, and both were caught
 by checking them by hand before believing them. Nothing was manufactured to
 reach ten.
+
+## 2026-12-14 (evening) — the end of a case study finally goes somewhere
+
+### The gap, measured before the fix
+
+Across all five live case studies on the build that ships — `/project/`
+`business-management`, `catchbuddy`, `dae-search`, `email-creation-ai`,
+`herbalink` — **0 of 5 contained a link to any `/services` page**, index
+included. A reader who finished the strongest evidence on this site was handed
+one more case study and a contact form, and no name for the work they had just
+read about. The service pages have listed these studies as proof since they
+were ported from barsky.design; the pointer was one-way.
+
+### What shipped
+
+`CaseStudyServiceLinks`, rendered by `StructuredCaseStudyLayout` between the
+closing testimonial and "More work". It reads `servicesProvenBy(slug)` — a
+one-line inversion of the `proof` arrays that already exist in
+`servicesDetail.ts` — so it introduces no new claim about which project proves
+which service, and renders **nothing** for a study no service claims. Two of
+five studies get a block; the other three and the reason are backlog item 73.
+
+| | before | after |
+|---|---|---|
+| case studies linking to a service page | 0 of 5 | **2 of 5** |
+| links to `/services/*` from case-study bodies | 0 | **5** |
+
+### Measured on the final build, not the one it started from
+
+| check | 375 | 1440 |
+|---|---|---|
+| tap target height | **50px** | 50px |
+| horizontal overflow | none | none |
+| `#case-study-services` ids per page | 1 | 1 |
+| heading level | `<h2>` | `<h2>` |
+| `contrast-walk` | no AA failure | no AA failure |
+| `/project/catchbuddy` (no proof entry) | **renders nothing** | renders nothing |
+
+`check-case-study-prose` still matches **116 sentences across 5 case studies**
+and `check-internal-links` reports 68 pages with no dead link — the two
+targets both exist.
+
+### One defect found in the first pass, by looking at it
+
+At 375 the three links rendered at their own content widths — **198, 240 and
+193px inside a 327px card** — a ragged vertical stack of three different pill
+lengths. Fixed with `w-full sm:w-auto`: 277px each on mobile, unchanged inline
+at 1440 (198/240/193). The screenshot is what caught it; the numbers only
+confirmed it afterwards.
+
+### A near-miss worth recording
+
+The first wiring gave the wrapping `<section>` `id="case-study-services"`,
+which is also the id of the `<h2>` the aside's `aria-labelledby` points at —
+two elements, one id, on every case study. That is precisely the bug
+`CaseStudyContactSection`'s own 2026-11-17 note records fixing. Caught before
+the first build; the wrapper is gone entirely, since an empty `<div
+className="mb-12">` would also have left 48px of dead space on the three case
+studies that render no block.

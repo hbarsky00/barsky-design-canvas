@@ -1927,3 +1927,44 @@ does an internal link.
 
 **Discovery queries for this run are recorded in `docs/growth-log.md` G3** —
 two queries, site absent on both, third consecutive run absent on his own name.
+
+---
+
+# 2026-12-14 — evening run
+
+**Lever this run: the same link graph, from the other end.**
+
+Yesterday pointed two blog phrases at service pages. Today the **case
+studies** — the pages a reader reaches when they want evidence — name the
+service that produced them.
+
+**What changed for an answer engine.** An AI assistant reading
+`/project/herbalink` could previously extract what was built and for whom, but
+nothing on that page connected it to a purchasable engagement. It now carries
+three in-body links to `/services/{ai-product-design,ux-strategy-research,
+prototype-to-ship}`, and `/project/dae-search` carries two. Measured inbound
+links from inside `<main>`, excluding service-page cross-links:
+
+| detail page | before | after |
+|---|---|---|
+| `ux-strategy-research` | 0 | **2** |
+| `ai-product-design` | 0 | **1** |
+| `design-systems` | 0 | **1** |
+| `prototype-to-ship` | 4 | **5** |
+
+Three of the five pages that had **no** in-content inbound link now have one.
+`ux-ui-design` and `mobile-app-design` still have none.
+
+**The text is extractable, not just the link.** The block's own sentence —
+"This project is listed as proof on the service pages below" — states the
+relationship in a form a model can lift without inferring it from an anchor.
+It renders in the prerendered body, so it is in the served HTML, not only in
+the hydrated DOM.
+
+**Explicitly not a citation claim.** Internal links do not guarantee an AI
+answer cites anything, and nothing here is evidence that one will. The
+observable instrument remains whether `/services/*` ever appears in Search
+Console's page report; that read was not taken today.
+
+**No discovery queries run this run.** The last are in `docs/growth-log.md` G3
+(2026-12-13) and must not be restated as current.

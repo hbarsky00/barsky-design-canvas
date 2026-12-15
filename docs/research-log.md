@@ -23,6 +23,46 @@ Rules for this lens:
 
 ---
 
+## 2026-12-14 (evening) — a source closed two weeks ago, re-read because the month turned
+
+**Zero prospects. The null result is the finding, and it is now two months
+deep.**
+
+`Ask HN: Freelancer? Seeking freelancer?` was closed as a dead source on
+2026-11-28. It was re-read anyway, for one reason: it is a **monthly** thread,
+so "dead source" and "dead thread" are different claims and only the second
+one was tested in November.
+
+**December 2026 thread, HN item `50716611`, retrieved 2026-12-14**
+(`https://hn.algolia.com/api/v1/items/50716611`):
+
+| | |
+|---|---|
+| comments in the whole thread | **20** |
+| mentioning design / UX / UI | **4** |
+| of those, SEEKING WORK (supply) | **4** |
+| of those, SEEKING FREELANCER with a design need (demand) | **0** |
+
+`Confirmed.` Two months, two threads, the same shape: for this discipline the
+thread is **supply-side**. Designers advertise there; nobody hires one there.
+One of the four is a full-stack engineer listing "Design/UI/UX skills" as a
+secondary line — i.e. competing supply, not a lead.
+
+**Ends in an explicit no change.** Nothing written to the private prospect
+store, nothing sent to anyone, and the source is left open rather than closed
+a second time: a thread that produced 20 comments in a month is small enough
+that one quiet December says less than it would in a busy one. Re-read it in
+January; if the shape holds across a third month, close it for good and spend
+the prospect slot somewhere with observable buying signals.
+
+**Also confirmed this run, from the network rather than the repo:** all five
+live products referenced as proof on the service pages return HTTP 200 —
+`herbalink.live`, `catchbuddy.fit`, `stips.bet`, `ringrival.today`,
+`firelion.me`. `ServiceLongform.tsx` asks in a comment for exactly this
+re-check; the previous one on record was 2026-12-02.
+
+---
+
 ## 2026-11-30 (evening) — prospect sourcing: a null result, and why it is recorded
 
 **No new prospects. Nothing invented to fill the quota.**

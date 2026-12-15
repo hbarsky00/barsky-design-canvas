@@ -3142,3 +3142,117 @@ not a position; this site draws ~2 organic clicks a month and nothing here will
 be visible in that. The honest instrument is whether the service pages start
 appearing in Search Console's page report at all, which requires a GSC read
 this loop currently cannot take (see `docs/growth-metrics.md`).
+
+---
+
+## 73. The open half of item 72, closed on the two studies the data already covers — and the three it does not
+
+**Measured 2026-12-14 on the build that ships**, across all five live case
+studies (`/project/{business-management,catchbuddy,dae-search,email-creation-ai,herbalink}`):
+
+| | before | after |
+|---|---|---|
+| live case studies linking to any `/services` page | **0 of 5** | **2 of 5** |
+| total links from case-study bodies to service detail pages | **0** | **5** |
+
+Item 72 left this open deliberately: "The five case studies still link to no
+service page. That is the bigger gap by item 66's own evidence." The entry
+condition it set was "nothing more than a run with room." This was that run.
+
+### Why it adds no mapping
+
+Every `/services/*` detail page already carries a `proof: string[]` of
+case-study slugs — the site has asserted since the pages were ported which
+studies prove which service. The direction was one-way: services pointed at
+case studies, case studies pointed back at nothing. `servicesProvenBy()` in
+`src/data/servicesDetail.ts` is a one-line inversion of that array, so **every
+pair the new block renders is a pair this site already publishes on the
+service page itself.** Nothing was invented to fill a slot, and a study in no
+`proof` array renders no block — the same fallthrough rule
+`ServiceLongform.tsx` uses in the forward direction.
+
+That is also why it is 2 of 5 and not 5 of 5:
+
+| case study | services claiming it as proof | block |
+|---|---|---|
+| `herbalink` | ai-product-design, ux-strategy-research, prototype-to-ship | **3 links** |
+| `dae-search` | design-systems, ux-strategy-research | **2 links** |
+| `catchbuddy` | — | none |
+| `email-creation-ai` | — | none |
+| `business-management` | — | none |
+
+### The remaining three — a decision, not a defect
+
+Those three studies are in nobody's `proof` array. Making a block appear on
+them means **adding them to a service's `proof`**, which is a claim on the
+*service page* ("this project is evidence I do this work"), not a layout
+change — and it would add a proof card to that service page too. One of the
+three has an obvious-looking candidate and it is still left alone:
+
+- **CatchBuddy → `ai-product-design`.** That service's own `points` list
+  "Trust & safety patterns"; the study is titled "Trust Is the Product, Not a
+  Settings Page" and tagged `AI-Assisted Product`, `Trust & Safety`. The match
+  is in both sides' existing words.
+- **ManuscriptRx (`email-creation-ai`)** is tagged `Concept Project`. A
+  concept is weaker proof than a shipped product and the service pages have
+  not claimed it; that is a positioning call.
+- **`business-management`** is the retired-but-published study. Nothing on a
+  service page claims it.
+
+**Not taken unattended.** Which work Hiram sells a project as is his
+positioning, and the standing rule here is to flag rather than invent. The
+evidence above is the whole input needed to decide; it does not expire.
+
+### Shipped as additive only
+
+`CaseStudyServiceLinks` renders between the closing testimonial and "More
+work". It removes nothing (`feedback_never_remove_casestudy_content`) and
+rewrites nothing — `check-case-study-prose` still matches **116 sentences
+across 5 case studies** after the change.
+
+Measured on the final build at 375 and 1440: tap targets **50px** (over the
+44px rule), no horizontal overflow, one `#case-study-services` id per page,
+`<h2>` in the section outline, and `contrast-walk` reports no text box failing
+AA on either case study. Links render full-width stacked at 375 (277px each)
+and content-width inline at 1440 — the first pass shipped a ragged 198/240/193
+stack inside a 327px card, which is why the width rule is there.
+
+---
+
+## 74. Six of the eight posts carrying a commercial link are on the practice track — recorded, NOT changed
+
+**Measured 2026-12-14** against `BUILDER_SLUGS` (19 buyer-facing posts) and the
+built post pages:
+
+| post | track | service link |
+|---|---|---|
+| `one-person-or-a-team` | **buyer** | prototype-to-ship, web-development |
+| `demo-works-shipping-is-different` | **buyer** | web-development |
+| `ai-enhanced-ux-designer-future` | practice | web-development |
+| `ai-powered-prototype-weekend` | practice | web-development |
+| `chatgpt-vs-claude-vs-gemini-for-ux` | practice | prototype-to-ship |
+| `designing-ai-native-interfaces` | practice | prototype-to-ship |
+| `figma-to-production-with-ai` | practice | prototype-to-ship |
+| `portfolio-proof-not-pictures` | practice | web-development |
+
+**6 of 8.** The cause is structural: `BlogPost.tsx:203` gates `WorkWithMe` on
+`isBuilderPost`, but `InternalLinkEnhancer` at line 195 is ungated — it was
+built for post→post navigation, where audience does not matter, and item 72
+added commercial destinations to it without an audience test. So the site
+enforces its own audience line on a hire-me *block* and not on a hire-me
+*link*.
+
+### Why nothing was changed
+
+Item 67 ruled on a *CTA block*, not an inline contextual link, so this is an
+inconsistency rather than a ruled violation. More to the point, those links
+shipped on **2026-12-13 and went live 2026-12-14** — one day ago. Changing
+them now is exactly what section 29 forbids: modifying an experimental element
+before any evidence has accumulated. The reading here (~2 organic clicks a
+month) could not distinguish the two states for months in any case.
+
+**The decision when it is taken** is one of three, and the measurement above
+is the input to all three: gate `serviceSlug` rules on `isBuilderPost`; leave
+them, on the argument that an inline link is navigation and not an ask; or
+re-point the practice-track phrases at posts instead. Do not take it on the
+same evidence twice — take it when there is a reason, or when Hiram says.

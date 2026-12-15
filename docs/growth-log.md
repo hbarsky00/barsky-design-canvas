@@ -3652,3 +3652,106 @@ Five growth initiatives targeted; **five recorded (G1–G5)**, one of them a
 shipped change and four of them live reads. Up to five prospects targeted;
 **zero found**, from a source checked rather than a source skipped. Nothing was
 invented to fill either slot.
+
+---
+
+# 2026-12-14 (evening run)
+
+## G1. The open half of item 72 is closed on the two studies the data covers
+
+**0 of 5 → 2 of 5** live case studies now link to a service detail page, and
+**0 → 5** links. It adds no mapping: `servicesProvenBy()` inverts the `proof`
+arrays the service pages already publish, so every pair rendered is one this
+site already asserts. Three case studies render nothing because no service
+claims them as proof — the decision that would change that, and why it was
+not taken unattended, is backlog item 73.
+
+Inbound links to each detail page from inside `<main>` on every other page of
+the site, counted on the build that ships (service pages' own cross-links
+excluded):
+
+| detail page | before | after |
+|---|---|---|
+| `/services/prototype-to-ship` | 4 | **5** |
+| `/services/web-development` | 5 | 5 |
+| `/services/ux-strategy-research` | **0** | **2** |
+| `/services/ai-product-design` | **0** | **1** |
+| `/services/design-systems` | **0** | **1** |
+| `/services/ux-ui-design` | **0** | **0** |
+| `/services/mobile-app-design` | **0** | **0** |
+
+Five of seven had zero before this run; three of those five now have one or
+two. **Two still have none**, and no honest phrase or proof entry was invented
+to change that.
+
+**Not a ranking claim.** This site draws ~2 organic clicks a month; nothing
+here will be visible in that. The honest instrument is whether the service
+pages appear in Search Console's page report at all, which needs a GSC read
+this loop could not take today.
+
+## G2. Six of eight commercial blog links are aimed at designers — recorded, not changed
+
+Measured against `BUILDER_SLUGS`: of the 8 posts carrying a `/services/*` link
+after yesterday's deploy, **2 are buyer-track and 6 are practice-track**.
+`BlogPost.tsx` gates the `WorkWithMe` block on `isBuilderPost` and leaves
+`InternalLinkEnhancer` ungated, so the site applies its own audience rule to a
+hire-me block and not to a hire-me link.
+
+**Deliberately not changed this run.** Those links went live yesterday;
+section 29 forbids modifying an experimental element before evidence exists,
+and at ~2 clicks a month no evidence will exist for months. Full measurement
+and the three options are backlog item 74.
+
+## G3. The five live products re-verified — all 200
+
+`ServiceLongform.tsx` asks in a comment for this to be re-checked before the
+proof resolver is trusted to point somewhere real; the last check on record
+was **2026-12-02**. Checked 2026-12-14:
+
+| product | status |
+|---|---|
+| herbalink.live | **200** |
+| catchbuddy.fit | **200** |
+| stips.bet | **200** |
+| ringrival.today | **200** |
+| firelion.me | **200** |
+
+**Confirmed.** No proof item on any service page resolves to a dead product.
+
+## G4. Citable-surface coverage — no defect found
+
+All **seven** `/services/*` detail pages appear in both `sitemap.xml` and
+`llms.txt`. Checked because G1 raises what those pages are worth; nothing to
+fix. Recorded so the next run does not re-check it without a reason.
+
+## G5. Prospect research — a source re-opened, and still zero
+
+`Ask HN: Freelancer? Seeking freelancer?` was closed as a dead source on
+2026-11-28. A **new monthly thread exists** (December 2026, HN item
+`50716611`), so it was re-read rather than assumed dead:
+
+- **20 comments** in the whole thread
+- **4** mention design / UX / UI
+- **4 of 4 are SEEKING WORK** — freelancers offering, not clients hiring
+- **0 SEEKING FREELANCER posts with any design or UX need**
+
+Source: `https://hn.algolia.com/api/v1/items/50716611`, retrieved 2026-12-14.
+**Confirmed: zero qualified prospects.** The source is supply-side for this
+discipline, which is the same conclusion November reached, now on a second
+month's data. Nothing written to `~/barsky-growth-private/prospects.md`;
+**nothing was sent to anyone.**
+
+## Analytics — not read this run
+
+No GSC or GA4 figures were taken. The last real read stands at **2026-12-06**
+and must not be restated as current. A read one day after the previous run's
+would, on this volume, be noise — `docs/growth-metrics.md` warns in its own
+words against reading a 1-impression difference as a change.
+
+## Targets, honestly
+
+Five growth initiatives targeted; **five recorded (G1–G5)** — one shipped
+change, three live verifications, one measurement that deliberately produced a
+backlog item instead of a change. Up to five prospects targeted; **zero
+found**, from a source read rather than skipped. Nothing was invented to fill
+a slot.
