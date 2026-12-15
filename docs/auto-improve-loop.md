@@ -1851,3 +1851,71 @@ are new utilities, and the local build already differs from production's
 Production re-read after the refusal and **unchanged**, as it should be:
 `index-BNjGnZE4.js`, `index-BrF7zSUM.css`, and zero service links on both
 `/project/herbalink` and `/project/dae-search`. Nothing shipped tonight.
+
+### THE PUSH LANDED — 2026-12-14, on Hiram's go-ahead, and production is verified
+
+`git push origin main` → **`c11fa120..7d0a4893`, five commits**, after Hiram
+answered the run's question with "Push now". So the tenth *unattended* attempt
+above was still refused and the gate still stands; what cleared it was a
+person, which is exactly what the refusal message says it needs. **Three for
+eleven, and all three were him.**
+
+Deploy landed between the third and fourth poll — roughly 45 seconds.
+
+### All nine discriminators flipped, including the two that could only fail
+
+| # | discriminator | before | after | |
+|---|---|---|---|---|
+| 1 | homepage JS | `index-BNjGnZE4.js` | **`index-DwzvI181.js`** | ✅ |
+| 2 | homepage CSS | `index-BrF7zSUM.css` | **`index-DbkOFTaK.css`** | ✅ **moved, as predicted** |
+| 3 | `/project/herbalink` → `ai-product-design` | 0 | **1** | ✅ |
+| 4 | `/project/herbalink` → `ux-strategy-research` | 0 | **1** | ✅ |
+| 5 | `/project/herbalink` → `prototype-to-ship` | 0 | **1** | ✅ |
+| 6 | `/project/dae-search` → `design-systems` | 0 | **1** | ✅ |
+| 7 | `/project/dae-search` → `ux-strategy-research` | 0 | **1** | ✅ |
+| 8 | `/project/catchbuddy` → any `/services/*` | 0 | **0** | ✅ **stayed 0** |
+| 9 | `llms.txt` bytes | 17215 | **17215** | ✅ no regression |
+
+Both asset hashes match the local build exactly, so what is live is the build
+that passed the gate and not a rebuild of something else.
+
+**Discriminator 2 is the one written down in advance to stop a false read.**
+The last two deploys predicted the CSS hash would *not* move and it did not;
+this one predicted it *would*, because `w-full`, `sm:w-auto` and
+`hover:border-primary` are new utilities. It moved. The prediction was
+recorded before the push in `docs/growth-log.md`, precisely so a moving hash
+could not be read afterwards as either a surprise or a confirmation invented
+to fit.
+
+**Discriminator 8 is the one that could only fail by the change doing too
+much.** `/project/catchbuddy`, `/project/business-management` and
+`/project/email-creation-ai` all serve **zero** `/services` links on
+production — none of the three is in any service's `proof` array, and the
+resolver substituted nothing in. That is the whole safety property of
+inverting existing data rather than inventing a mapping, confirmed on the
+live host.
+
+### Read back from the hydrated DOM, not only the served HTML
+
+`feedback_served_html_is_not_the_rendered_page` applies — two live title bugs
+once passed every dist-reading gate here. Driven with a real browser against
+`barskydesign.pro`:
+
+| route | width | links | tap height | overflow | duplicate ids |
+|---|---|---|---|---|---|
+| `/project/herbalink` | 375 | 3, all 277px | **50px** | none | 1 |
+| `/project/herbalink` | 1440 | 3, 198/240/193px | **50px** | none | 1 |
+| `/project/dae-search` | 375 | 2, both 277px | **50px** | none | 1 |
+| `/project/dae-search` | 1440 | 2, 182/240px | **50px** | none | 1 |
+| `/project/catchbuddy` | 375 / 1440 | **absent** | — | — | **0** |
+
+Heading reads "The engagements behind this work" and the body sentence
+resolves in full on every page that renders it. The mobile width fix is live:
+277px uniform at 375, content-width inline at 1440 — the ragged 198/240/193
+stack that the first pass shipped locally never reached production.
+
+All four link targets return **200**.
+
+**Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
+which records the deploy and therefore necessarily lands after it — the same
+one-run lag every deploy record in this file has. It ships with the next batch.
