@@ -3755,3 +3755,49 @@ change, three live verifications, one measurement that deliberately produced a
 backlog item instead of a change. Up to five prospects targeted; **zero
 found**, from a source read rather than skipped. Nothing was invented to fill
 a slot.
+
+### Deploy discriminators — written BEFORE the push, 2026-12-14
+
+Production as it stands right now (read from `https://barskydesign.pro/`
+minutes before the push attempt): JS `index-BNjGnZE4.js`, CSS
+`index-BrF7zSUM.css`, and **both** `/project/herbalink` and
+`/project/dae-search` serve **zero** `href="/services/..."` — the "before"
+state measured on production, not inferred from the build.
+
+| # | discriminator | expected after |
+|---|---|---|
+| 1 | homepage JS hash | **moves off** `index-BNjGnZE4.js` |
+| 2 | homepage CSS hash | **moves off** `index-BrF7zSUM.css` — unlike the last two deploys. `w-full`, `sm:w-auto` and `hover:border-primary` are new utilities, so the stylesheet genuinely changes. The local build already differs. |
+| 3 | `/project/herbalink` → `/services/ai-product-design` | 0 → **1** |
+| 4 | `/project/herbalink` → `/services/ux-strategy-research` | 0 → **1** |
+| 5 | `/project/herbalink` → `/services/prototype-to-ship` | 0 → **1** |
+| 6 | `/project/dae-search` → `/services/design-systems` | 0 → **1** |
+| 7 | `/project/dae-search` → `/services/ux-strategy-research` | 0 → **1** |
+| 8 | `/project/catchbuddy` → any `/services/*` | **stays 0** — it is in no proof array, and a block appearing there would mean the resolver is substituting something in |
+| 9 | `llms.txt` bytes | **unchanged at 17215** — nothing this run touched it |
+
+Discriminator 8 is the one that matters most: it is the only one that can fail
+by the change doing *too much*. Written down in advance so neither outcome can
+be read backwards.
+
+### Quality gate, this run
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **pass** |
+| `npm run build` | **exit 0** |
+| `npm run capture-bodies` | **68/68 routes**, no new failures |
+| `check-internal-links` | 68 pages, **no dead link, no dead anchor** |
+| `check-prose-integrity` | 50 post bodies match source |
+| `check-case-study-prose` | **116 sentences across 5 studies** match |
+| `check-content-dates` | 52 routes, **0 stale** |
+| `check-image-captions` | 29 case-study + 58 blog images, all captioned |
+| `contrast-walk` @375/@1440 | **no text box fails AA** |
+| `sweep-dom` @375 | **68 routes, 0 findings**, six classes |
+| `sweep-a11y` @375 (44px floor) | **68 routes, 0 findings** |
+
+**`prerendered-bodies/index.html` was reverted, not committed.** The capture
+rewrote it with React `useId` churn (`:r0:` → `:r4:`) and one scroll-reveal
+button caught at `opacity: 1` — backlog item 71's trap exactly. Nothing this
+run touched the homepage, so any diff there is capture nondeterminism and not
+a change worth shipping. Only the two case-study bodies went in.
