@@ -1817,3 +1817,37 @@ lookup works on production: "Prototype to Ship" comes from `servicesDetail` and
 **Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
 which records the deploy and therefore necessarily lands after it — the same
 one-run lag every deploy record in this file has.
+
+### The tenth push refusal — 2026-12-14, unattended
+
+`git push origin main` was attempted **once**, after the full gate passed, and
+was refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per the standing note: this repo sits
+outside the scheduled session's working directory and a push here *is* a
+Netlify deploy, so it is confirmation-gated by design. The tally is now **two
+successes in eleven unattended attempts, and both were Hiram** — 2026-12-12
+and 2026-12-14, each cleared by him answering the run's own question. The
+refusal message says it needs a person; that is consistently what it takes.
+
+**Four commits are queued and verified:**
+
+```
+8dae4385 Write the discriminators down before the push, not after
+175e5eea Log the run: the open half of item 72, and a link graph aimed at the wrong reader
+1e130a2d Let a case study name the work it came from
+9047811a Record the deploy: five commits live, and the CSS hash correctly did not move
+```
+
+The nine discriminators to check after it lands are in `docs/growth-log.md`
+under "Deploy discriminators — written BEFORE the push, 2026-12-14". **The CSS
+hash SHOULD move this time** — `w-full`, `sm:w-auto` and `hover:border-primary`
+are new utilities, and the local build already differs from production's
+`index-BrF7zSUM.css`. The one that can only fail by doing too much is
+`/project/catchbuddy`, which must still serve **zero** `/services` links.
+
+Production re-read after the refusal and **unchanged**, as it should be:
+`index-BNjGnZE4.js`, `index-BrF7zSUM.css`, and zero service links on both
+`/project/herbalink` and `/project/dae-search`. Nothing shipped tonight.
