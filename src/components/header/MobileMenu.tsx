@@ -150,7 +150,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={toggleMobileMenu}
-                      className="nav-link w-full text-base flex items-center justify-start px-3 py-2 rounded-md hover:bg-blue-50 transition-colors"
+                      className="nav-link w-full min-h-11 text-base flex items-center justify-start px-3 py-2 rounded-md hover:bg-blue-50 transition-colors"
                     >
                       {getIcon(link.name)}
                       {link.name}
@@ -177,7 +177,24 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                        name from the link text now. */
                     aria-current={isLinkActive(link.href) ? 'page' : undefined}
                     className={cn(
-                      "nav-link w-full text-base flex items-center justify-start px-3 py-2 rounded-md transition-colors",
+                      /* `min-h-11` for the same reason the toggle above carries
+                         `h-11`, and measured the same way. `px-3 py-2` over a
+                         24px line box renders these at 359x40 on a phone -- the
+                         six primary mobile nav links, 4px under the 44px floor
+                         this project enforces everywhere else. The toggle that
+                         opens them was grown to 44 on 2026-11-26; the links it
+                         opens were not, and no sweep could say so because
+                         `sweep-a11y.mjs` measures a page at rest and these only
+                         exist while the panel is open.
+
+                         Verified before the change that no exemption covers
+                         them: `getComputedStyle(a, '::before'|'::after')`
+                         returns no content on any of the six, so there is no
+                         pseudo-element hit area standing in for the height
+                         (exemption 4), and they are `display: flex` block nav
+                         links, not text constrained by a sentence's
+                         line-height (exemption 3). */
+                      "nav-link w-full min-h-11 text-base flex items-center justify-start px-3 py-2 rounded-md transition-colors",
                       isLinkActive(link.href)
                         ? "bg-blue-100 text-blue-700"
                         : "hover:bg-blue-50"
