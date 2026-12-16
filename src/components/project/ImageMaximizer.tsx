@@ -218,13 +218,31 @@ const ImageMaximizer: React.FC<ImageMaximizerProps> = ({
             style={{ perspective: "1000px" }}
           >
             {/* ImageControls renders null, so until now the only ways out were
-                Escape or a backdrop click — nothing visible, nothing named. */}
+                Escape or a backdrop click — nothing visible, nothing named.
+
+                44x44, not `p-2`. `p-2` around a 20px icon measured 36x36 at
+                375, 768 and 1440 — 8px under the touch floor on the control
+                that closes a modal, which is the one control a visitor must be
+                able to hit. The "Next image" button beside it was already 44.
+
+                This size is a restoration, not a new opinion: the body that
+                `ImageControls` used to hold specified `w-11 h-11` for exactly
+                this button, and commit 0a428109 ("restore dead lightbox close
+                button") is where it came from. Commit 9723d03d — the
+                "restore the site to May 18" pass already on record for
+                reverting src/ and not scripts/ or public/ — deleted that
+                body, leaving the `return null` above. The replacement button
+                added here afterwards reintroduced the size defect the deleted
+                one had already solved. Verified no pseudo-element stands in
+                for the height: ::before and ::after both return content
+                "none". */}
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close full screen image"
-              className="absolute -top-12 right-0 z-20 rounded-full bg-white/10 p-2
+              className="absolute -top-12 right-0 z-20 inline-flex h-11 w-11 items-center justify-center
+                         rounded-full bg-white/10
                          text-white transition-colors hover:bg-white/20"
             >
               <X className="h-5 w-5" aria-hidden="true" />
