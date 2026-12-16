@@ -1919,3 +1919,110 @@ All four link targets return **200**.
 **Queue drained:** `git log origin/main..HEAD` is empty but for this entry,
 which records the deploy and therefore necessarily lands after it — the same
 one-run lag every deploy record in this file has. It ships with the next batch.
+
+## 2026-12-15, evening run — three defects, all on surfaces no sweep could reach
+
+**No dead runs to report.** `list_task_runs` returned the last five: 12-15,
+12-14 and 12-13 succeeded, 12-12 ended `needs_input`, and this one. Git
+history corroborates all three successes.
+
+### What shipped locally, and why each one was invisible until tonight
+
+The site **at rest is genuinely clean** — the full gate passed on an untouched
+tree, and `sweep-a11y` reported **68 routes, 0 findings at 375** and **68
+routes, 0 findings at 1440** before a single edit. So the run's question became
+what "at rest" and "the sitemap" leave out. The answer was three live defects.
+
+| # | defect | why no sweep saw it |
+|---|---|---|
+| 1 | 404 page: `h1 → h3`, and four recovery cards in an unnamed `<ul>` | routes come from `dist/sitemap.xml`, and a 404 page is correctly not in a sitemap |
+| 2 | open mobile menu: six links at **359×40** against a 44px floor | the panel only exists after a click; the sweep measures a page at rest |
+| 3 | lightbox: close button **36×36** at every width | same — the dialog only exists after a click |
+
+Defect 1 was the site's **only** document-order heading skip: measured across
+all 68 prerendered pages, every other route has exactly one `h1` and no skip.
+
+Defect 3 has a history worth keeping. `0a428109` ("restore dead lightbox close
+button") built it at `w-11 h-11`; `9723d03d` — the "restore the site to May 18"
+commit already on record for reverting `src/` but not `scripts/` or `public/`
+— deleted the component body, leaving the `return null` still present today; a
+later run noticed the null, correctly added a visible close button, and sized
+it `p-2` → 36×36, reintroducing the defect the deleted code had solved.
+**Casualty number two of that unaudited window.**
+
+### Four candidates withdrawn, because each was the instrument
+
+Three real to four false is the honest ratio, and the false ones are recorded
+so they are not re-derived: footer labels 32–43px **wide** on 44px-tall
+controls (a width waiver the sweep documents); the homepage header at
+`translateY(-89px)` with the toggle unclickable (deliberate, and `inert` —
+confirmed on production as `true` at scrollY 0, `false` after scrolling); a
+second `nav aria-label="Site navigation"` that is `display: none` at 375 and
+never reaches the a11y tree; and two orphan `BLOG_SEO_MAP` keys documented as
+deliberate at `seoData.ts:274`.
+
+### The gates, each proven to fail before it was trusted
+
+| gate | broken build | fixed build |
+|---|---|---|
+| 404 route in scope + document-order headings | `heading-skip … h1 -> h3 "Hiram Barsky"` | 0 findings, **exit 0** |
+| open mobile menu | **6 findings**, `359x40 … in open menu`, **exit 1** | 0 findings, **exit 0** |
+| open lightbox | **1 finding**, `36x36 "Close full screen image"`, **exit 1** | 0 findings, **exit 0** |
+
+Every exit code read **directly, not through a pipe** — a pipe has swallowed
+one here before. `grep -rl 'role="dialog"\|aria-modal' src/` returns exactly
+two components, so the overlay surface is now measured rather than sampled.
+
+### One false clean caught mid-run, worth recording
+
+The first full regression sweep reported `[exited with code 0]` as a background
+task and was **not** a clean sweep: the static server had been killed by a
+rebuild underneath it, so it died on `ERR_CONNECTION_REFUSED` at the first
+route. The `0` was the shell wrapper's `echo`, not the sweep.
+`feedback_background_task_completion_can_lie` exactly. Re-run against a live
+server afterwards: **69 routes, 0 findings, `REAL_EXIT:0`** — the widened
+heading scope and the new route added no false positive to any existing page.
+
+### The gate
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run build` | **exit 0** |
+| `npm run capture-bodies` | **68/68 routes**, no new failures, **no body diff to commit** |
+| `check-internal-links` | 68 pages, no dead link, no dead anchor |
+| `check-prose-integrity` | 50 post bodies match source |
+| `check-case-study-prose` | **116 sentences across 5 studies** match |
+| `check-visible-content` | 69 bodies, nothing at opacity 0 |
+| `check-image-captions` | 29 case-study + 58 blog images, all captioned |
+| `check-blog-seo-overrides` | 50 slugs, no undefined, 2 known orphan keys |
+| `check-responsive-images` | 259 `<img>`, 744 paths all resolve |
+| `check:contrast` @375/@1440 | no text box fails AA |
+| `check:content-dates` | 52 routes, **0 stale** |
+| `sweep-a11y` @375 | **69 routes, 0 findings** |
+| `sweep-a11y` @1440 | **68 routes, 0 findings** (pre-edit baseline) |
+
+### The eleventh push refusal
+
+`git push origin main` was attempted **once**, after the full gate passed, and
+was refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per the standing note: this repo sits
+outside the scheduled session's working directory and a push here *is* a
+Netlify deploy, so it is confirmation-gated by design. The tally is now
+**three successes in twelve unattended attempts, and all three were Hiram**
+clearing it by answering the run's own question. The refusal says it needs a
+person; that is consistently what it takes.
+
+**Production re-read after the refusal and unchanged**, as it should be:
+`index-DwzvI181.js`, `index-DbkOFTaK.css`, `llms.txt` 17215 bytes. **Nothing
+shipped tonight.**
+
+**Nine commits are queued and verified.** The nine discriminators to check
+after it lands are in `docs/growth-log.md` under "Deploy discriminators —
+written BEFORE the push, 2026-12-15". **The CSS hash should NOT move this
+time** — every utility the three fixes use is already emitted, and the local
+build agrees at `index-DbkOFTaK.css`. Five of the nine are hydrated-DOM reads
+only; curl cannot confirm them.
