@@ -101,8 +101,21 @@ if (!existsSync('dist/sitemap.xml')) {
   process.exit(1);
 }
 
+// A sitemap lists pages worth indexing, so the 404 page is correctly absent
+// from it -- which left the one page a lost visitor is guaranteed to reach as
+// the one page no sweep ever measured. It shipped the site's only
+// heading-level skip (h1 -> footer h3, with no h2 in main) and nothing here
+// could see it. Appended explicitly; EXPECT_404 stops its status reading as a
+// finding, and the path is deliberately one no real route will ever match.
+// Verified 2026-12-15 that `scripts/_srv.mjs` answers an unmatched path with
+// 404 and the real NotFound shell, the same as production -- so this measures
+// the page a visitor gets, not an SPA fallback standing in for it.
+const NOT_FOUND_PROBE = '/__sweep-404-probe';
+const EXPECT_404 = new Set([NOT_FOUND_PROBE]);
+
 const routes = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((m) => m[1].replace(/^https:\/\/barskydesign\.pro/, '') || '/')
+  .concat(NOT_FOUND_PROBE)
   .filter((r) => r.includes(FILTER));
 
 const probe = (MIN_TARGET) => {
@@ -215,7 +228,15 @@ const probe = (MIN_TARGET) => {
   }
 
   // --- heading order ---
-  const hs = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')].filter(laidOut);
+  // Document order, not `main`-scoped. Scoping to main was the reason the 404
+  // page's h1 -> h3 went unseen even once the route was swept: its only h2-less
+  // main held a single h1, and the next heading on the page was the footer's
+  // h3, outside the selector. axe-core's own heading-order rule reads the whole
+  // document, and so does a screen reader walking headings with `H`.
+  // Measured before widening it: all 68 prerendered pages have zero
+  // document-order skips and exactly one h1, so this adds no false positive to
+  // any existing route -- it only reaches the one page that was never covered.
+  const hs = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(laidOut);
   let prev = 0;
   hs.forEach((h) => {
     const lv = Number(h.tagName[1]);
@@ -250,8 +271,9 @@ const all = [];
 for (const route of routes) {
   const url = BASE + (route === '/' ? '/' : route.replace(/\/?$/, '/'));
   const resp = await page.goto(url, { waitUntil: 'load' });
-  if (!resp || resp.status() !== 200) {
-    all.push({ route, kind: 'status', detail: String(resp && resp.status()) });
+  const want = EXPECT_404.has(route) ? 404 : 200;
+  if (!resp || resp.status() !== want) {
+    all.push({ route, kind: 'status', detail: `${resp && resp.status()} (wanted ${want})` });
     continue;
   }
   // exemption 5: let every scroll reveal fire before measuring
