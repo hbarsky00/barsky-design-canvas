@@ -359,6 +359,62 @@ if (WIDTH < LG) {
     }
   }
   await page2.close();
+
+  /* The lightbox, for the same reason and found the same way. `grep -rl
+     'role="dialog"\|aria-modal' src/` returns exactly two components --
+     `MobileMenu` and `ImageMaximizer` -- so with this second pass the site's
+     whole overlay surface is measured rather than sampled. Its close button
+     shipped at 36x36 on the control that closes a modal. */
+  const LIGHTBOX_ROUTE = '/project/herbalink/';
+  const page3 = await browser.newPage({ viewport: { width: WIDTH, height: 812 } });
+  const r3 = await page3.goto(BASE + LIGHTBOX_ROUTE, { waitUntil: 'load' });
+  if (!r3 || r3.status() !== 200) {
+    all.push({ route: LIGHTBOX_ROUTE, kind: 'status', detail: `lightbox probe got ${r3 && r3.status()}` });
+  } else {
+    // the figures are below the fold and behind scroll reveals
+    await page3.evaluate(async () => {
+      const step = Math.round(innerHeight * 0.75);
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        scrollTo(0, y); await new Promise((r) => setTimeout(r, 200));
+      }
+      scrollTo(0, 0); await new Promise((r) => setTimeout(r, 400));
+    });
+    const fig = page3.locator('figure [role="button"], figure button').first();
+    if (!(await fig.count())) {
+      all.push({ route: LIGHTBOX_ROUTE, kind: 'no-name', detail: 'no figure opener found to open the lightbox' });
+    } else {
+      await fig.scrollIntoViewIfNeeded();
+      await fig.click();
+      await page3.waitForTimeout(700);
+      const found3 = await page3.evaluate((MIN) => {
+        const out = [];
+        const dlg = document.querySelector('[role="dialog"],[aria-modal="true"]');
+        if (!dlg) return [{ kind: 'no-name', detail: 'figure click opened no dialog' }];
+        if (!(dlg.getAttribute('aria-label') || dlg.getAttribute('aria-labelledby'))) {
+          out.push({ kind: 'no-name', detail: 'lightbox dialog has no accessible name' });
+        }
+        dlg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])').forEach((el) => {
+          if (el.closest('[aria-hidden="true"]') || el.classList.contains('sr-only')) return;
+          const b = el.getBoundingClientRect();
+          if (!b.width && !b.height) return;
+          const name = (el.getAttribute('aria-label') || el.textContent || '').trim();
+          if (!name) out.push({ kind: 'no-name', detail: el.outerHTML.slice(0, 70) });
+          const pseudo = ['::before', '::after'].map((q) => {
+            const s = getComputedStyle(el, q);
+            if (!s || s.content === 'none') return 0;
+            if (s.position === 'absolute' && s.top === '0px' && s.bottom === '0px') return b.height;
+            return parseFloat(s.height) || 0;
+          });
+          if (Math.max(b.height, ...pseudo) < MIN || Math.max(b.width, ...pseudo) < MIN) {
+            out.push({ kind: 'touch', detail: `${Math.round(b.width)}x${Math.round(b.height)} "${name.slice(0, 34)}" in open lightbox` });
+          }
+        });
+        return out;
+      }, MIN_TARGET);
+      found3.forEach((f) => all.push({ route: `${LIGHTBOX_ROUTE} [lightbox open]`, ...f }));
+    }
+  }
+  await page3.close();
 }
 
 await browser.close();
