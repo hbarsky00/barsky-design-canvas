@@ -299,6 +299,68 @@ for (const route of routes) {
   }
   (await page.evaluate(probe, MIN_TARGET)).forEach((f) => all.push({ route, ...f }));
 }
+
+/* --- the open mobile menu -------------------------------------------------
+   Everything above measures a page AT REST, so an overlay that only exists
+   once something is clicked is invisible to it -- the standing lesson that an
+   at-rest scan cannot see a popover. It cost six findings: the mobile nav
+   links shipped at 359x40, 4px under this very floor, while the toggle that
+   opens them had been grown to 44x44 in 2026-11-26 for exactly that reason.
+
+   Measured ONCE rather than per route, and deliberately so: `MobileMenu` is
+   one component rendered from one `navLinks` array in `Header`, so all 68
+   routes produce byte-identical panel markup. Opening it 68 times would cost
+   68x the time for no finding the first one cannot produce. If the panel ever
+   becomes route-dependent, this has to become per-route.
+
+   Touch widths only: the panel is `lg:hidden`, so above `lg` there is nothing
+   to open. */
+if (WIDTH < LG) {
+  const page2 = await browser.newPage({ viewport: { width: WIDTH, height: 812 } });
+  // A route whose header shows from scrollY 0. NOT the homepage: there the
+  // header is deliberately off-screen until past the hero and `inert` with it,
+  // so the toggle is correctly unclickable and this would measure the fix.
+  const OVERLAY_ROUTE = '/services/';
+  const r2 = await page2.goto(BASE + OVERLAY_ROUTE, { waitUntil: 'load' });
+  if (!r2 || r2.status() !== 200) {
+    all.push({ route: OVERLAY_ROUTE, kind: 'status', detail: `overlay probe got ${r2 && r2.status()}` });
+  } else {
+    await page2.waitForTimeout(700);
+    const toggle = page2.locator('button[aria-controls="mobile-navigation"]');
+    if (!(await toggle.count())) {
+      all.push({ route: OVERLAY_ROUTE, kind: 'no-name', detail: 'no mobile menu toggle found to open' });
+    } else {
+      await toggle.click();
+      await page2.waitForTimeout(600);
+      const found = await page2.evaluate((MIN) => {
+        const out = [];
+        const panel = document.getElementById('mobile-navigation');
+        if (!panel) return [{ kind: 'no-name', detail: 'toggle opened nothing with id mobile-navigation' }];
+        panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])').forEach((el) => {
+          if (el.closest('[aria-hidden="true"]') || el.classList.contains('sr-only')) return;
+          const b = el.getBoundingClientRect();
+          if (!b.width && !b.height) return;
+          const name = (el.getAttribute('aria-label') || el.textContent || '').trim();
+          if (!name) out.push({ kind: 'no-name', detail: el.outerHTML.slice(0, 70) });
+          // exemption 4 still applies inside the panel: a pseudo-element can be
+          // the real hit area, so credit it before calling a height short.
+          const pseudo = ['::before', '::after'].map((q) => {
+            const s = getComputedStyle(el, q);
+            if (!s || s.content === 'none') return 0;
+            if (s.position === 'absolute' && s.top === '0px' && s.bottom === '0px') return b.height;
+            return parseFloat(s.height) || 0;
+          });
+          const effective = Math.max(b.height, ...pseudo);
+          if (effective < MIN) out.push({ kind: 'touch', detail: `${Math.round(b.width)}x${Math.round(b.height)} "${name.slice(0, 34)}" in open menu` });
+        });
+        return out;
+      }, MIN_TARGET);
+      found.forEach((f) => all.push({ route: `${OVERLAY_ROUTE} [menu open]`, ...f }));
+    }
+  }
+  await page2.close();
+}
+
 await browser.close();
 
 const byKind = {};
