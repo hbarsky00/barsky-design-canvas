@@ -3867,3 +3867,37 @@ about itself, and "inventing a loose one to hit a number is exactly what the
 record — most of those 25 are posts written *to designers*, and a service CTA
 on a designer-audience post does not produce a founder lead. The site's
 problem there is reach, not conversion.
+
+### Deploy discriminators — written BEFORE the push, 2026-12-15
+
+Recorded in advance so a result afterwards cannot be read as either a
+surprise or a confirmation invented to fit.
+
+| # | discriminator | before (production, read now) | prediction |
+|---|---|---|---|
+| 1 | homepage JS | `index-DwzvI181.js` | **moves** → `index-CJ5ZQ5Od.js` |
+| 2 | homepage CSS | `index-DbkOFTaK.css` | **does NOT move** |
+| 3 | 404 page `h2#notfound-exits-heading` | absent | present, `sr-only`, 1×1 |
+| 4 | 404 page heading order | `h1 → h3(f)` | `h1 → h2 → h3(f)` |
+| 5 | `ul[aria-labelledby]` accessible name on 404 | none | "Where to go instead" |
+| 6 | open mobile menu link heights @375 | **40px** ×6 | **44px** ×6 |
+| 7 | lightbox close button @375 | **36×36** | **44×44** |
+| 8 | lightbox "Next image" button @375 | 44×44 | 44×44 (**unchanged**) |
+| 9 | `llms.txt` bytes | 17215 | 17215 (**no regression**) |
+
+**#2 is the one that can only fail.** The three fixes add `min-h-11`,
+`h-11 w-11`, `inline-flex items-center justify-center` and `sr-only` — every
+one of which the stylesheet already emits (the footer and the menu toggle
+already use them). So no new utility is generated and the CSS hash should
+hold at `index-DbkOFTaK.css`. The local build already agrees. If it moves,
+something was generated that this run did not intend.
+
+**#8 is the one that can only fail by the change doing too much** — the
+sibling button in the same dialog was already correct and must stay 44×44,
+not get swept up by an edit aimed at its neighbour.
+
+**#3, #4, #5, #6 and #7 are hydrated-DOM reads only.** None of them appears
+in served HTML: the 404 page is the SPA shell, and both overlays render only
+after a click. `feedback_served_html_is_not_the_rendered_page` applies with
+full force here — a dist-reading or curl-based check cannot confirm any of
+the five.
