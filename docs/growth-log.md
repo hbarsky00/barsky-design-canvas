@@ -3801,3 +3801,69 @@ rewrote it with React `useId` churn (`:r0:` → `:r4:`) and one scroll-reveal
 button caught at `opacity: 1` — backlog item 71's trap exactly. Nothing this
 run touched the homepage, so any diff there is capture nondeterminism and not
 a change worth shipping. Only the two case-study bodies went in.
+
+---
+
+## 2026-12-15, evening run — the citable surfaces verified, and the read that is still blocked
+
+No growth *defect* was found tonight. That is the finding, and it is recorded
+with the measurements behind it so the next run does not re-derive them.
+
+### Measured, all clean
+
+| surface | result |
+|---|---|
+| `llms.txt` | 17,215 bytes; **73 advertised paths, every one returns 200** |
+| `robots.txt` | explicit `Allow` for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, anthropic-ai, PerplexityBot, Google-Extended, Bingbot |
+| `sitemap.xml` | **68 `<loc>`**, matching the 68 routes the build writes |
+| canonicals | **68/68** exactly one, self-referencing, `https://barskydesign.pro` |
+| `og:image` / `twitter:image` | **68/68** present, one each |
+| `robots` meta | no `noindex` on any indexable route, **no page with two robots metas** |
+| JSON-LD | 69 documents parsed: **0 empty values, 0 `undefined`/`null` strings** |
+| 404 handling | `/blog/ai-in-design`, `/project/nonexistent-thing`, `/services/not-a-service`, `/totally-bogus-page` all return a **hard 404**, not a soft 200 |
+| the one live redirect tested | `/blog/portfolio-red-flags-no-interviews` → **301** → `/blog/everyones-portfolio-looks-good-now` |
+| 404 page indexability | exactly **one** robots meta, `noindex, follow` — `follow` is right, it lets the four recovery links pass |
+
+`llms.txt` being clean is worth stating plainly, because this is the surface
+that once advertised the pulled Investor Loan study for roughly three months.
+A crawler file has no reader to click through and notice. It was checked by
+resolving every path it names, not by reading it.
+
+JSON-LD types across the 69 documents: `LocalBusiness` 69, `WebSite` 69,
+`Person` 69, `Organization` 69, `WebPage` 68, `BreadcrumbList` 55,
+`BlogPosting` 50, `Service` 7, `Article` 5, `['WebPage','ProfilePage']` 1.
+
+### Blocked, and not worked around
+
+**No analytics read was taken this run.** The Supermetrics MCP server requires
+an OAuth authorization this session cannot start, and the repo carries no
+local GSC or GA4 script (`ls scripts/ | grep -iE 'gsc|analytics|ga4'` returns
+nothing). So:
+
+- no sessions, organic clicks, impressions, CTR or query data;
+- no before/after for anything shipped on 2026-12-13 or 2026-12-14;
+- **nothing in this file tonight should be read as a traffic result.**
+
+That is the same blocker `docs/growth-metrics.md` already records against item
+72's honest instrument. It needs Hiram to authorize the connector; until then
+the loop is shipping against structure, not measurement.
+
+### One measurement taken, and deliberately not acted on
+
+Blog bodies routing to commercial pages, from the prerendered HTML:
+
+| | count |
+|---|---|
+| posts in `dist/blog/` | 50 |
+| linking to any `/services/*` | **25** |
+| linking to `/contact` | **19** |
+| linking to neither | **25** |
+
+This is item 72's known open half re-measured, not a new finding, and **no
+links were added**. Item 72's own rule is the reason: the only mechanism is
+`InternalLinkEnhancer`, a rule needs a phrase the target page already uses
+about itself, and "inventing a loose one to hit a number is exactly what the
+2026-11-17 note forbids." The deeper reason is the audience read already on
+record — most of those 25 are posts written *to designers*, and a service CTA
+on a designer-audience post does not produce a founder lead. The site's
+problem there is reach, not conversion.

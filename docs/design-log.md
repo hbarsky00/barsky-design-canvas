@@ -7279,3 +7279,132 @@ two elements, one id, on every case study. That is precisely the bug
 the first build; the wrapper is gone entirely, since an empty `<div
 className="mb-12">` would also have left 48px of dead space on the three case
 studies that render no block.
+
+---
+
+## 2026-12-15, evening run — the two surfaces no sweep could reach
+
+Three defects shipped tonight, and the thing they have in common matters more
+than any one of them: **every one was on a surface `sweep-a11y.mjs` is
+structurally unable to measure**, which is why 68 routes at two widths kept
+reporting clean while all three sat live.
+
+The run opened with the full gate on an untouched tree — `typecheck`, `build`,
+`check-internal-links`, `check-prose-integrity`, `check-visible-content`,
+`check-image-captions`, `check-case-study-prose`, `check-blog-seo-overrides`,
+`check-responsive-images`, `check:contrast`, `check:content-dates` — all clean,
+plus `sweep-a11y` at **375 (68 routes, 0 findings)** and **1440 (68 routes, 0
+findings, 24px floor)**. The site at rest is genuinely clean. So the question
+became what "at rest" excludes.
+
+### 1. The 404 page — never swept, and it held the only heading skip
+
+`sweep-a11y.mjs` reads its routes from `dist/sitemap.xml`. A sitemap lists
+pages worth indexing, so a 404 page is correctly absent from it — leaving the
+one page a lost visitor is **guaranteed** to reach as the one page no sweep has
+ever measured.
+
+Measured in a real browser, document order including the footer:
+
+| route | heading sequence | |
+|---|---|---|
+| `/totally-bogus-page` | `h1 h3(f) h4(f) h4(f) h4(f)` | **skip** |
+| `/contact/` | `h1 h2 h2 h2 h3 h3 h3 h3(f) h4(f) h4(f) h4(f)` | ok |
+| `/store/` | `h1 h2 h2 h2 h2 h2 h2 h3(f) …` | ok |
+| `/about/` | `h1 h2 h2 h3 … h2 h3(f) …` | ok |
+| `/services/` | `h1 h2 h3 h3 h3 h3 h2 … h3(f) …` | ok |
+| `/blog/` | `h1 h2 h3 ×19 h2 h3(f) …` | ok |
+| `/` | `h1 h2 h3 … (47 headings) … h3(f) …` | ok |
+
+Then across **all 68 prerendered pages**, parsed from the built HTML with
+`<script>`/`<style>` stripped: **0 document-order skips, exactly one `h1`
+each**. The 404 page was the site's only one.
+
+Its four recovery cards also sat in a bare `<ul>` with no name of any kind.
+One edit fixes both — an `h2` labelling the list, wired with
+`aria-labelledby`. `sr-only` on purpose: the paragraph above already
+introduces the list with a colon, so a visible heading would ship the same
+sentence twice; what was missing was the machine-readable structure.
+
+Verified on the built page: order reads `h1 → h2 → h3(f) → h4(f)`, the list's
+accessible name resolves to **"Where to go instead"**, the `h2` measures
+**1×1 with `clip rect(0,0,0,0)`** so nothing moved visually, and all four
+exits are intact.
+
+### 2. The open mobile menu — six links 4px under this project's own floor
+
+An at-rest scan cannot see a popover. It cost six findings: with
+`#mobile-navigation` open at 375, every link measured **359×40** against a
+44px floor.
+
+The sting is that the **toggle** that opens them was grown to 44×44 on
+2026-11-26 under a comment calling it "the primary mobile nav control, 12px
+under the 44×44 minimum". The six links it opens were never given the same
+treatment. `min-h-11` on both the internal `<Link>` and the external `<a>`;
+the panel is `lg:hidden`, so no responsive variant is needed.
+
+### 3. The lightbox close button — a defect the repo had already fixed once
+
+36×36 at 375, 768 **and** 1440, on the one control a visitor must be able to
+hit to get out of a modal. The "Next image" button beside it was already 44×44.
+
+This one has a history, and it is the interesting part. `git log` on
+`image-maximizer/ImageControls.tsx`:
+
+```
+9723d03d  Restore the site to May 18 2026 11:59 PM …
+0a428109  UX review suite pass: restore dead lightbox close button, …
+299d44ca  Simplify image viewer controls
+```
+
+`0a428109` built that close button at **`w-11 h-11`** — 44×44, explicitly.
+`9723d03d` — the "restore the site to May 18" commit already on record for
+reverting `src/` but not `scripts/` or `public/` — **deleted the component's
+body**, leaving the `return null` that is still there. A later run noticed the
+null, correctly added a visible close button to `ImageMaximizer`, and sized it
+`p-2`: **36×36**, reintroducing the exact defect the deleted code had solved.
+
+So the fix is a restoration rather than a new opinion. `ImageControls` itself
+is left alone: it renders null, `scale` is still consumed by the zoom
+transform, and the null is already documented in `ImageMaximizer`.
+**Casualty number two of the unaudited 9723d03d window.**
+
+### Four candidates withdrawn, because each was the instrument
+
+Worth recording at least as much as the fixes — the night's ratio was three
+real to four false.
+
+1. **Footer nav links at 32–43px wide.** The sweep waives width on a tall
+   control on purpose: "a short label on a tall control is not a miss." All
+   were 44px tall. My probe re-derived a documented false positive.
+2. **The homepage header "hidden at scrollY 0".** Playwright reported the
+   hamburger "visible, enabled and stable" yet "outside of the viewport" on 62
+   retries, at `translateY(-89px)`. It is deliberate — the header hides until
+   past the hero — and `inert` is set while hidden. Confirmed on production:
+   `inert = true` at scrollY 0, `false` after scrolling, button at `y=22`. The
+   probe hit the 2026-12-04 fix, not a bug.
+3. **A duplicate `<nav aria-label="Site navigation">`.** Two do coexist in the
+   DOM while the panel is open, but the desktop one is `display: none` at 375,
+   so it never reaches the accessibility tree.
+4. **Two orphan `BLOG_SEO_MAP` keys.** Documented as deliberate at
+   `seoData.ts:274` and checked on 2026-12-05. Dead data, not a stale claim.
+
+### The gates, each proven to fail before it was trusted
+
+A gate that cannot fail is a no-op. All three ran against the pre-fix build
+first, and the exit codes were **read directly, not through a pipe** — a pipe
+has swallowed one here before.
+
+| gate added | on the broken build | on the fixed build |
+|---|---|---|
+| 404 route in scope + document-order headings | `heading-skip /__sweep-404-probe h1 -> h3 "Hiram Barsky"` | 0 findings, **exit 0** |
+| open mobile menu | **6 findings**, `359x40 … in open menu`, **exit 1** | 0 findings, **exit 0** |
+| open lightbox | **1 finding**, `36x36 "Close full screen image"`, **exit 1** | *(see the run record)* |
+
+`grep -rl 'role="dialog"\|aria-modal' src/` returns exactly two components —
+`MobileMenu` and `ImageMaximizer` — so with both passes in, the site's whole
+overlay surface is now measured rather than sampled. The menu pass runs once
+rather than per route, deliberately: one component, one `navLinks` array,
+identical markup on all 68 routes, so opening it 68 times buys no finding the
+first cannot produce. The comment says to make it per-route if that ever
+changes.
