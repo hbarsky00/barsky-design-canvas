@@ -54,7 +54,28 @@ const NotFound: React.FC = () => (
           where to pick up whatever you came for:
         </p>
 
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+        {/* The exits are a labelled region, not a bare list. Two reasons, and
+            the first is a measured defect: this page carried the site's only
+            heading-level skip. Every other route runs h1 -> h2 -> h3(footer);
+            here main held just the h1, so the footer's h3 followed the h1
+            directly. It survived because `sweep-a11y.mjs` reads its routes
+            from `dist/sitemap.xml` and a 404 page is, correctly, not in a
+            sitemap — so the one page guaranteed to be reached by a lost
+            visitor was the one page no sweep ever measured. The sweep now
+            appends it explicitly.
+
+            The heading is `sr-only` on purpose rather than visible: the
+            paragraph above already introduces the list with a colon and does
+            the visible labelling, so a visible heading would ship the same
+            sentence twice. What was missing was the machine-readable
+            structure, which is what this restores. */}
+        <h2 id="notfound-exits-heading" className="sr-only">
+          Where to go instead
+        </h2>
+        <ul
+          aria-labelledby="notfound-exits-heading"
+          className="mt-8 grid gap-3 sm:grid-cols-2"
+        >
           {EXITS.map((exit) => (
             <li key={exit.to}>
               <Link
