@@ -13,8 +13,19 @@
  *
  *   node scripts/_srv.mjs &                  # serves dist/ on :4197
  *   node scripts/sweep-a11y.mjs              # 375px, 44px floor, every route
- *   node scripts/sweep-a11y.mjs 1440         # 1440px, 24px floor
+ *   node scripts/sweep-a11y.mjs 768          # 768px, 44px floor  (npm run check:sweep:768)
+ *   node scripts/sweep-a11y.mjs 1440         # 1440px, 24px floor (npm run check:sweep:1440)
  *   node scripts/sweep-a11y.mjs 375 blog     # only routes containing "blog"
+ *
+ * ALL THREE VIEWPORTS ARE THE SET, and 768 is the one that kept being skipped.
+ * Until 2026-12-17 it had only ever covered 13 of 68 routes (auto-improve-loop.md,
+ * "81 route/viewport sweeps … 13 routes at 768"), while 375 and 1440 were swept
+ * whole. 768 is a TOUCH width, so exemption 6 puts it on the 44px floor, not the
+ * 24px one — the same standard that caught the 40px menu links at 375. A gap at
+ * the only unswept touch width is exactly where a defect survives. First full
+ * pass: 69 routes, 0 findings. The npm aliases exist so the set is visible in
+ * package.json rather than remembered, because a gate not in package.json is a
+ * gate that does not run.
  *
  * Exit 1 on any finding, so it can gate. It prints the floor it is enforcing
  * in its first line (see exemption 6), so a result is never read against the
