@@ -9,7 +9,7 @@
     "prebuild": "node scripts/check-duplicate-assets.mjs && node scripts/generate-image-dimensions.mjs && node scripts/check-image-captions.mjs && npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts",
     "build": "vite build",
     "rebuild": "SKIP_RESPONSIVE_IMAGE_GATE=1 npm run build && npm run capture-bodies && npm run build",
-    "postbuild": "npx tsx scripts/inject-seo-html.ts && node scripts/inline-critical-css.mjs && node scripts/check-internal-links.mjs && node scripts/check-prose-integrity.mjs && node scripts/check-visible-content.mjs && node scripts/check-image-captions.mjs && npx tsx scripts/check-case-study-prose.ts && npx tsx scripts/check-blog-seo-overrides.ts && npx tsx scripts/check-responsive-images.ts",
+    "postbuild": "npx tsx scripts/inject-seo-html.ts && node scripts/inline-critical-css.mjs && node scripts/check-internal-links.mjs && node scripts/check-prose-integrity.mjs && node scripts/check-visible-content.mjs && node scripts/check-image-captions.mjs && npx tsx scripts/check-case-study-prose.ts && npx tsx scripts/check-blog-seo-overrides.ts && node scripts/check-copy-defects.mjs && npx tsx scripts/check-responsive-images.ts",
     "build:dev": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts && vite build --mode development",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "check:captions": "node scripts/check-image-captions.mjs",
@@ -20,7 +20,8 @@
     "check:sweep": "node scripts/sweep-a11y.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "capture-bodies": "npx tsx scripts/capture-prerendered-bodies.ts"
+    "capture-bodies": "npx tsx scripts/capture-prerendered-bodies.ts",
+    "check:copy": "node scripts/check-copy-defects.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
