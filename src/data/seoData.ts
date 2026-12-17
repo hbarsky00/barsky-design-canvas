@@ -352,7 +352,7 @@ export const BLOG_SEO_MAP: Record<string, { title?: string; description?: string
   },
   "when-trust-is-the-product": {
     title: "When Trust Is the Product, It Can't Be a Feature",
-    description: "Getting two strangers to agree to meet at a park is easy. Getting them to feel fine about it's the entire product \u2014 and it's not something you bolt on\u2026",
+    description: "Getting two strangers to agree to meet at a park is easy. Getting them to feel fine about it is the entire product \u2014 and it's not something you bolt on\u2026",
     published: "2026-08-25",
     modified: "2026-09-13"
   },

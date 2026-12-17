@@ -1089,7 +1089,7 @@ const postsInFileOrder: BlogPost[] = [
   {
     id: "15",
     title: "When Trust Is the Product, It Can't Be a Feature",
-    excerpt: "Getting two strangers to agree to meet at a park is easy. Getting them to feel fine about it's the entire product, and it's not something you bolt on near the end.",
+    excerpt: "Getting two strangers to agree to meet at a park is easy. Getting them to feel fine about it is the entire product, and it's not something you bolt on near the end.",
     author: "Hiram Barsky",
     date: "August 25, 2026",
     readTime: "5 min read",
