@@ -3979,3 +3979,67 @@ changed in `llms.txt` too.
 Unlike the 2026-12-15 set, **#10–#13 are all curl-readable** — they live in
 served HTML and a static text file, not the hydrated DOM. The JS hash moves
 to `index-B4fJbB5B.js`.
+
+---
+
+## 2026-12-19 — one initiative, AEO
+
+### G-llms-faq: the eight buyer answers now reach the crawler file
+
+**Category:** AEO / answer-engine discoverability.
+**Objective:** be quotable when an assistant is asked about hiring a designer
+who also ships the code.
+
+**Evidence that pointed here, stated at its real strength:**
+
+- `seoFaqs.ts` holds the only buyer-facing Q&A prose on the site — its own
+  header says the answers are written "for someone who owns a product and is
+  deciding whether to hire", not for another designer. That makes it the
+  narrow exception to the 49:9 audience problem in backlog item 1.
+- `llms.txt`, the one file written for AI crawlers, contained **none of it**.
+  Checked before changing anything: `grep -c pricing` on the served file
+  returned **0**.
+- The AI Assistant channel is the only row in GA4 that moved — 6 sessions in
+  90 days, **5 of them in the last 30**, all `chatgpt.com`, landing on `/` and
+  `/about`. **Six sessions cannot carry a rate claim** and this is not offered
+  as one; it is the reason the lever was chosen over another with no signal at
+  all.
+
+**Action:** `generate-llms-txt.ts` now emits a
+`## Questions buyers ask` section **derived from `seoFaqs.ts`**, not copied
+from it. 17216 → 21193 bytes, 8 of 8 questions, existing sections unchanged.
+
+**Why derived matters more than the section itself.** The standing failure of
+this file is staleness — it once advertised the pulled Investor Loan study for
+about three months, because a crawler file has no reader to click through and
+catch it. Pasting eight answers in would have rebuilt that trap. Deriving them
+means editing `seoFaqs.ts` updates this on the next build, and the "DO NOT add
+a number unless it traces to something real" rule guarding that file now
+guards this section too.
+
+**Not a FAQPage schema block.** That question is permanently closed: Google
+withdrew the FAQ rich result on 2026-05-07. This is prose in a text file.
+
+**Status: implemented, committed, not deployed, not measured.**
+**Primary metric:** none available. Whether an assistant quotes any of this is
+not observable from here — `docs/growth-metrics.md` is explicit that this loop
+can verify a change is live, not that it worked. Treat as **hypothesis**.
+**Guardrail:** `llms.txt` must stay in sync with `seoFaqs.ts` by construction;
+if a future run ever hand-edits this section, the derivation is broken and the
+staleness trap is back.
+
+### Discriminators to check after the queued batch lands
+
+Curl-readable, no hydrated DOM needed:
+
+```
+curl -s https://barskydesign.pro/llms.txt | wc -c                  # expect 21193
+curl -s https://barskydesign.pro/llms.txt | grep -c '^### '        # expect 8
+curl -s https://barskydesign.pro/llms.txt | grep -c 'How does pricing work'   # expect 1
+```
+
+Needs a browser at 375px:
+
+```
+/contact must load at scrollY 0 with the h1 on screen, focus still on Name.
+```

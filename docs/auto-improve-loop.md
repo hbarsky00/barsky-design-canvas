@@ -2154,3 +2154,91 @@ touched emits a utility class. The JS hash should move to `index-B4fJbB5B.js`.
 
 Both sweep exit codes were read **from the log file, not from the harness
 notification** — which this run already caught lying once.
+
+---
+
+## 2026-12-19 (evening run, fired 12:33 for the 12-18 21:00 slot)
+
+Nineteen commits were queued unpushed when this run started, and the twelfth
+push refusal is the entry immediately above. This run added to that queue.
+
+### The run's own finding about this repo's instruments
+
+**Four sweeps existed and gated nothing.** `sweep-dom.mjs`,
+`sweep-occlusion.mjs` and `sweep-text-spacing.mjs` were each written as a
+one-off by the run that needed them, run once, and wired into no command.
+`package.json` knew about `sweep-a11y` and no other. A checker that nothing
+invokes is not a gate — it agrees with whatever the code did last, forever.
+
+All three were run against the current build and all three are clean, so no
+regression had crept in behind them. That is luck, not process.
+`npm run check:sweeps` now runs the set.
+
+The runner also **owns the server**. There were **two listeners on :4197**
+when this run started, inherited from earlier runs. Every sweep assumed
+something was already answering there and none checked *what build* it served.
+The runner now spawns `_srv.mjs`, compares the bundle hash it serves against
+`dist/index.html`, and refuses to run on a mismatch.
+
+### One live defect, mobile only
+
+**`/contact` loaded 448px scrolled down on a 375px phone.** The h1 "Let's
+build something together" sat **335px above the top of the viewport** — the
+visitor arrived below the page's own opening with the keyboard coming up.
+
+Cause: `autoFocus` on the Name field, which focuses *and scrolls*. Only the
+first half was intended. At 1440px the same page loads at **scrollY 0**,
+because the form is already on screen and the browser has no reason to
+scroll — so every desktop check saw a page that was fine. That is why it
+survived.
+
+Fixed with `focus({ preventScroll: true })`. Verified after the rebuild at all
+three widths: **scrollY 0, h1 on screen, focus still on the Name field.**
+
+### Two instruments added, and both were wrong first
+
+Each was only trusted after its probe was made to fail.
+
+**`sweep-reduced-motion.mjs`** — 43 call sites across 20 files handle
+`prefers-reduced-motion`, and every instrument here loads the page with the
+default preference, so that branch had been read as source and never executed.
+Its first probe added the stylesheet *before* `page.goto`, where the
+navigation discarded it, and the run came back clean on an instrument
+measuring nothing. **68 routes @375, clean.**
+
+**`sweep-focus-visible.mjs`** — WCAG 2.4.7, never measured here. Compares
+pixels in and around each control focused vs unfocused, because reading
+`outline-width` passes a ring drawn by box-shadow, by a border change, by a
+pseudo-element, in a colour matching the background, or one a parent clips
+away. Two bugs in it, both caught by the probe:
+
+1. The probe forced `outline:none;box-shadow:none` site-wide and came back
+   clean. Most of `/contact`'s tab stops are text inputs, and a focused input
+   paints a blinking **caret** whose pixels differ whatever the ring does.
+2. Focus was reset with `document.body.focus()` — a no-op, because body is
+   not focusable — so Tab resumed from wherever focus already sat. On
+   `/contact` that is the auto-focused Name field, three quarters down the
+   order. It measured the **tail** of every page and skipped the header on all
+   six routes. With `body.tabIndex = -1` first, `/contact` went **20 stops to
+   35**.
+
+**6 routes x 2 widths, 464 tab stops, clean.**
+
+### Four things checked and deliberately NOT changed
+
+Recorded so the next run does not spend itself re-finding them.
+
+| checked | verdict |
+|---|---|
+| Header `inert` on the homepage — all 7 nav links unreachable at scroll top | **Correct.** Header is `opacity:0, top:-97` there; `inert` is the right handling, and it is released on scroll — verified at 375 and 1440, tab order picks the nav up. |
+| `/projects` serves a "Page not found" title locally | **Not a defect.** Production returns a real **301** to `/#case-studies`. `_srv.mjs` does not model `public/_redirects`, which line 199 of that file already says. |
+| `/store` appeared to have no `<title>` | **False finding, mine.** The regex assumed `<title>`; react-helmet emits `<title data-rh="true">`. Same false-positive class the AEO log recorded for canonical. |
+| 2 orphan keys in `BLOG_SEO_MAP` | **Deliberate**, and documented at `seoData.ts:274-277` — one retired with a 301, one removed long ago. |
+
+### The five live products, re-verified rather than assumed
+
+`seoFaqs.ts` claims five products "are live and you can use them right now",
+and that sentence is in the prerendered homepage, so an answer engine can
+quote it. All five fetched this run: **200, and every `<title>` matches what
+the FAQ says the product is.** The claim holds today. It is the kind that goes
+false with nobody editing it.

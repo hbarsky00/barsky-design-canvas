@@ -7533,3 +7533,45 @@ and the log's own last line was **`REAL_EXIT:1`**. Re-running that route alone
 gave `1 routes, 0 findings, REAL_EXIT:0`, so the timeout was a cold-load
 transient and not a defect. `feedback_background_task_completion_can_lie`,
 again: the wrapper's exit code is not the program's.
+
+---
+
+## 2026-12-19 (evening)
+
+### /contact loaded below its own headline on a phone
+
+**Files:** `src/components/contact/ContactForm.tsx`
+**Lens:** ux-review / mobile experience. Found by reading `document.activeElement`
+on load, not by any sweep.
+**Problem:** the Name field carried `autoFocus`, which focuses *and* scrolls.
+**Before, measured on the built site:** @375 `scrollY 448`, h1 "Let's build
+something together" at `top: -335` — off screen above. @1440 `scrollY 0`,
+h1 at `top: 121` — fine. Desktop-only checks could not see it.
+**After, measured on the rebuilt site:** @375 / @768 / @1440 all `scrollY 0`,
+h1 at `top: 113 / 121 / 121`, `document.activeElement` still the Name field.
+**Commit:** `bd8bff5c`. **Verification:** local build, all three widths.
+Production: **not deployed** — the queued batch is unpushed.
+
+### Two instruments added; three more given a command that runs them
+
+**Files:** `scripts/sweep-reduced-motion.mjs`, `scripts/sweep-focus-visible.mjs`,
+`scripts/run-sweeps.mjs`, `package.json`
+**Lens:** frontend QA.
+**Problem:** `prefers-reduced-motion` had 43 call sites and no instrument ever
+executed that branch; WCAG 2.4.7 Focus Visible had never been measured; and
+`sweep-dom`, `sweep-occlusion` and `sweep-text-spacing` were wired into no
+command at all.
+**After:** `npm run check:sweeps` runs seven sweeps and exits 1 if any fails.
+Both new instruments were made to fail on a probe before their clean results
+were believed — and both were wrong on the first attempt (see
+`docs/auto-improve-loop.md` for what each got wrong).
+**Results:** reduced-motion 68 routes clean; focus-visible 464 tab stops over
+6 routes x 2 widths, clean.
+**Commits:** `aa53c30b`, `d2a3c4e3`, `51904dab`.
+
+### Not changed, on purpose
+
+The homepage header is `inert` while hidden at scroll top — all seven nav
+links out of the tab order. **This is correct**, not a defect: the header is
+at `opacity 0, top -97` there, and `inert` is released on scroll (verified at
+375 and 1440). Leaving invisible focusable links in the order would be the bug.
