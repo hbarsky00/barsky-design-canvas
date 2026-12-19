@@ -1968,3 +1968,63 @@ Console's page report; that read was not taken today.
 
 **No discovery queries run this run.** The last are in `docs/growth-log.md` G3
 (2026-12-13) and must not be restated as current.
+
+---
+
+## 2026-12-17 — the citable surface carried a sentence that does not parse
+
+### The finding
+
+`llms.txt` is written for crawlers that have **no reader to click through and
+notice** — which is exactly why
+`feedback_citable_surfaces_go_stale` exists. It carried:
+
+> Getting them to feel fine about **it's** the entire product
+
+for `/blog/when-trust-is-the-product`. The same string was the served
+`<meta name="description">` on that post, so both the search snippet and the
+AI-readable surface quoted a sentence whose subject and verb had collapsed.
+
+Fixed at source; `llms.txt` regenerates from `blogData.ts`, **17215 → 17216
+bytes** (one character, which is what the fix is). Verified that the
+regenerated file changed on exactly that one line and nowhere else.
+
+### Entity and crawler access — audited, clean, unchanged
+
+| check | result |
+|---|---|
+| `llms.txt` links | **68/68 paths return 200** |
+| structured data | 68 pages, **259 `ld+json` blocks, 0 invalid**, no page without schema |
+| `robots.txt` AI crawlers | GPTBot, ChatGPT-User, **OAI-SearchBot**, ClaudeBot, Claude-User, Claude-Web, anthropic-ai, PerplexityBot, **Google-Extended** — all `Allow: /` |
+| canonical | present on the homepage |
+| Open Graph | type, site_name, title, description, url, image + width/height, locale |
+| `barsky.design` | still **301** → `https://barskydesign.pro/` |
+| sitemap | 68 `<loc>` |
+
+Nothing was changed here. The crawler-access surface is in good order and the
+commentary already in `robots.txt` is accurate about which token does what.
+
+### `sameAs` — deliberately NOT expanded, and the reasoning is the point
+
+The recurring temptation is to list the five live products
+(firelion.me, catchbuddy.fit, herbalink.live, stips.bet, ringrival.today) in
+`sameAs` as evidence of shipping capability.
+
+**That would be schema misuse.** `sameAs` asserts *the same entity* — another
+profile of the same person or organisation. A product Hiram built is not
+another profile of Hiram; it is a thing he made. Schema.org models that in the
+other direction, with the work pointing back at its creator, and the five
+product sites are properties this loop has no authorization to edit.
+
+Filed so the next run does not re-propose it: **adding them to `sameAs` is not
+a pending task, it is a rejected one.** If the products are ever to be
+machine-linked to Hiram, the correct mechanism lives on those sites, not in
+this one's `sameAs` array.
+
+### A false finding, recorded so the instrument is not trusted blindly
+
+The homepage first read as **having no canonical tag**. It has one. The regex
+assumed `<link rel="canonical"`, and the real markup is
+`<link data-rh="true" rel="canonical" …>` — react-helmet puts its own
+attribute first. The instrument was wrong, not the site. Third false positive
+caught this run by re-reading before writing it down.
