@@ -60,6 +60,27 @@ const STYLE_ONLY = new Set([
   "712fe607:built-product-without-real-data", // excerpt em-dashes -> commas; word sequence identical
   "712fe607:design-systems-that-get-used",
   "712fe607:wireframes-to-wow-visual-hierarchy",
+  //
+  // 2026-12-17 53435c67 corrected a fused contraction in the excerpt and the
+  // meta description: "feel fine about it's the entire product" ->
+  // "...about it is the entire product". The old form does not parse -- "it's"
+  // collapses the subject and the verb of "[Getting them to feel fine about it]
+  // is [the entire product]". structuredCaseStudies.ts:1652 already wrote the
+  // sentence correctly, so the fix restored agreement inside the repo rather
+  // than introducing a wording.
+  //
+  // Scoped and dated as style-only on the rule this set already runs on:
+  // "Same meaning, so same date." A one-character grammar repair carries no new
+  // claim, and bumping dateModified for it would publish a freshness signal to
+  // the sitemap and BlogPosting that nothing in the post earns. The nearest
+  // precedent is the entry two lines up -- 712fe607 on
+  // built-product-without-real-data, also an excerpt-only punctuation change.
+  //
+  // Note this is a WORD-level change, not markup, unlike most of this set. It
+  // belongs here anyway for the reason figma-to-production-with-ai does: the
+  // meaning is untouched. If a later edit changes what that sentence CLAIMS,
+  // that one earns a date.
+  "53435c67:when-trust-is-the-product",
 ]);
 
 const seo = readFileSync("src/data/seoData.ts", "utf8");
