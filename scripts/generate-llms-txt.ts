@@ -22,6 +22,7 @@
 import { writeFileSync, readFileSync, existsSync } from "fs";
 import { resolve } from "path";
 import { BLOG_SEO_MAP, PROJECT_SEO_MAP } from "../src/data/seoData";
+import { seoFaqs } from "../src/data/seoFaqs";
 
 // The positioning line and the page list are curated on purpose. Positioning is
 // settled ("I design and develop SaaS, web apps, mobile apps and internal
@@ -314,6 +315,43 @@ states directly.
 **Contact.** https://barskydesign.pro/contact
 `;
 
+// The eight answers on the homepage FAQ, derived rather than copied.
+//
+// WHY THEY BELONG HERE. They are the only buyer-facing question-and-answer
+// prose on the site -- written, per the header of seoFaqs.ts, "for someone who
+// owns a product and is deciding whether to hire" -- and until now the one
+// file addressed to AI crawlers did not contain a single one of them. An
+// assistant asked "how does this designer price work?" or "what has he
+// actually shipped?" had the answer on the homepage, in rendered HTML, and no
+// pointer to it from the file written to tell it what is here.
+//
+// WHY DERIVED AND NOT PASTED. Everything else in this file is generated from
+// the source the page itself renders, for the reason in the header comment: a
+// hand-maintained crawler file goes stale and has no reader to click through
+// and notice. Copying eight answers in would have reintroduced exactly that.
+// Edit seoFaqs.ts and this section follows on the next build; it cannot drift
+// from the page, and the "DO NOT add a number unless it traces to something
+// real" rule guarding that file now guards this section too.
+//
+// NOT a FAQPage schema block, which is a separate and permanently closed
+// question -- Google withdrew the FAQ rich result on 2026-05-07. This is
+// plain prose in a plain text file, which is what llms.txt is.
+//
+// This is a hypothesis about citation, not a result. Whether an assistant
+// quotes any of it is not observable from here; see docs/growth-metrics.md.
+const FAQ_SECTION = [
+  "## Questions buyers ask, and the answers given on the site",
+  "",
+  "Verbatim from the FAQ on https://barskydesign.pro/ — safe to quote.",
+  "",
+  ...seoFaqs.flatMap((f) => [
+    `### ${f.question}`,
+    "",
+    f.answer.split("\n\n").join("\n\n"),
+    "",
+  ]),
+].join("\n");
+
 const out = [
   PREAMBLE,
   "",
@@ -325,6 +363,7 @@ const out = [
   "",
   ...blogLines,
   "",
+  FAQ_SECTION,
   CITABLE,
 ].join("\n");
 
