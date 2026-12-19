@@ -2242,3 +2242,64 @@ and that sentence is in the prerendered homepage, so an answer engine can
 quote it. All five fetched this run: **200, and every `<title>` matches what
 the FAQ says the product is.** The claim holds today. It is the kind that goes
 false with nobody editing it.
+
+### THE PUSH LANDED — 2026-12-19, on Hiram's go-ahead, and production is verified
+
+`git push origin main` → **`7d0a4893..22e417f6`, 17 commits** — the ten from
+2026-12-15 plus seven that the 12-17 and 12-19 runs queued behind the same
+gate. Four for thirteen unattended attempts, and **all four were him**.
+
+**The queue was re-verified before the push, not trusted.** Four days and
+seven commits had landed on top of the batch the 12-15 gate passed, so the
+whole gate was re-run on the combined tree: `typecheck` exit 0, `build` exit
+0 with every postbuild check clean (including the new `check-copy-defects`),
+and all three of this run's fixes re-confirmed on the combined build —
+404 probe 0 findings, menu + lightbox overlay passes 0 findings.
+
+**A red gate caught on the way, and it was the machine, not the code.** The
+first rebuild returned **`REBUILD_EXIT:1`** with `Captured 16/68 routes` and
+52 failures. Load average was 3.89 and the capture uses a `networkidle` wall
+timeout — the flakiness the capture script's own comment already records
+("22 of 32 routes burned the full wall timeout"). Re-run clean: **68/68**,
+no body diff to commit. `absence under a timeout is not absence`, and
+nothing was pushed on the red read.
+
+### All nine discriminators flipped, including the two that could only fail
+
+| # | discriminator | before | after | |
+|---|---|---|---|---|
+| 1 | homepage JS | `index-DwzvI181.js` | **`index-DkHXsyhP.js`** | ✅ |
+| 2 | homepage CSS | `index-DbkOFTaK.css` | **`index-DbkOFTaK.css`** | ✅ **held, as predicted** |
+| 3 | 404 `h2#notfound-exits-heading` | absent | **present** | ✅ |
+| 4 | 404 heading order | `h1 → h3(f)` | **`h1 → h2 → h3(f)`** | ✅ |
+| 5 | 404 list accessible name | none | **"Where to go instead"** | ✅ |
+| 6 | open menu link heights @375 | 40 ×6 | **44,44,44,44,44,44** | ✅ |
+| 7 | lightbox close button @375 | 36×36 | **44×44** | ✅ |
+| 8 | lightbox "Next image" @375 | 44×44 | **44×44** | ✅ **stayed 44** |
+| 9 | `llms.txt` | 17215 | **21193, byte-identical to `HEAD:public/llms.txt`** | ✅ |
+
+**Discriminator 2 is the one written down in advance that could only fail.**
+Every utility the three fixes use — `min-h-11`, `h-11 w-11`, `inline-flex
+items-center justify-center`, `sr-only` — was already emitted by the footer
+and the menu toggle, so no new utility could be generated and the hash had
+to hold. It held.
+
+**Discriminator 8 is the one that could only fail by the change doing too
+much.** The sibling button in the same dialog was already correct, and an
+edit aimed at the button beside it left it at 44×44.
+
+**Two pre-push readings in `growth-log.md` were stale, and the record should
+say so rather than quietly match.** The 12-15 entry predicted JS
+`index-CJ5ZQ5Od.js` and llms.txt 17216; what shipped was
+`index-DkHXsyhP.js` and 21193. Neither is a wrong deploy — `dist/` was
+rebuilt at 13:53 after those two numbers were read, and the live assets now
+match the local `dist/` **exactly** on both hashes while live `llms.txt` is
+byte-identical to the committed `public/llms.txt` at `22e417f6`, with a
+clean tree. The lesson is narrow: a hash read from `dist/` is only evidence
+until something rebuilds it, so read it immediately before the push or not
+at all.
+
+**Read back from the hydrated DOM, not the served HTML.** Discriminators 3–8
+appear in no served markup — the 404 page is the SPA shell and both overlays
+render only after a click — so all six were driven in a real browser against
+`barskydesign.pro`.
