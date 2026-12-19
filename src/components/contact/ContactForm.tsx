@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -34,6 +34,27 @@ const ContactForm: React.FC<ContactFormProps> = ({ showHeading = true }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const shouldAutoFocus = location.pathname === "/contact";
+  const nameRef = useRef<HTMLInputElement | null>(null);
+
+  /**
+   * Focus the first field on /contact WITHOUT scrolling to it.
+   *
+   * The `autoFocus` attribute this replaces did both, and the second half was
+   * only visible on a phone. Measured 2026-12-19 on the built site: at 375px
+   * /contact loaded at scrollY 448 with the h1 "Let's build something
+   * together" 335px above the top of the viewport, so a phone visitor landed
+   * below the page's own opening with the keyboard coming up. At 1440px the
+   * same page loaded at scrollY 0 — the form is already on screen there, so
+   * the browser had no reason to scroll and every desktop check saw a page
+   * that was fine.
+   *
+   * `preventScroll` keeps the half worth keeping: a keyboard visitor still
+   * starts in the Name field on the page whose whole purpose is the form.
+   */
+  useEffect(() => {
+    if (!shouldAutoFocus) return;
+    nameRef.current?.focus({ preventScroll: true });
+  }, [shouldAutoFocus]);
   // "Start this" on /services arrives with the package name so the sender
   // does not have to retype the thing they just chose.
   const packageName = new URLSearchParams(location.search).get("package");
@@ -165,7 +186,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ showHeading = true }) => {
                   <FormControl>
                     <input
                       {...field}
-                      autoFocus={shouldAutoFocus}
+                      ref={(el) => {
+                        field.ref(el);
+                        nameRef.current = el;
+                      }}
                       autoComplete="name"
                       placeholder="Your name"
                       className={fieldClass}
