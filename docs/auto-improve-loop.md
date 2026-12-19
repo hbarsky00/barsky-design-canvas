@@ -2103,3 +2103,54 @@ Both would have shipped a fiction into this log had either been read once.
 `sweep-a11y` now has **three** viewports, not two, and 768 is on the 44px
 floor like 375. `npm run check:sweep:768` / `check:sweep:1440`. Run all three
 **after** the last edit of a run, never before.
+
+### The twelfth push refusal
+
+`git push origin main` was attempted **once**, after the full gate passed, and
+was refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per the standing note: this repo sits
+outside the scheduled session's working directory and a push here *is* a
+Netlify deploy, so it is confirmation-gated by design
+(`feedback_scheduled_push_is_deploy_gated`). The tally is now **three
+successes in thirteen unattended attempts, and all three were Hiram** clearing
+it by answering the run's own question. The refusal says it needs a person;
+that is consistently what it takes.
+
+**Production re-read after the refusal and unchanged**, as it should be:
+`index-DwzvI181.js`, `index-DbkOFTaK.css`, `llms.txt` **17215** bytes, and the
+broken sentence **still returns 1 match live**. **Nothing shipped.**
+
+### Seventeen commits are queued and verified
+
+The fourteen discriminators to check after it lands are in `docs/growth-log.md`
+— nine under "written BEFORE the push, 2026-12-15" and five under
+"2026-12-17". **The 12-17 five are curl-readable**, unlike the earlier set:
+they live in served HTML and a static text file, not the hydrated DOM. The
+fastest confirmation after a deploy is:
+
+```
+curl -s https://barskydesign.pro/llms.txt | wc -c          # expect 17216
+curl -s https://barskydesign.pro/llms.txt | grep -c "about it's"   # expect 0
+```
+
+**The CSS hash must NOT move** (`index-DbkOFTaK.css`): nothing this run
+touched emits a utility class. The JS hash should move to `index-B4fJbB5B.js`.
+
+### Final gate, post-edit
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run build` | **exit 0** |
+| `npm run capture-bodies` | **68/68**, 9 bodies, 1 line each |
+| `check-copy-defects` *(new)* | clean, **exit 0** — and **exit 1 / 2 findings** on the pre-fix tree |
+| `check:content-dates` | **52 routes, 0 stale, exit 0** |
+| `check:contrast` @375/@1440 | no text box fails AA |
+| `sweep-a11y` @375 **after the last edit** | **69 routes, 0 findings, EXIT375:0** |
+| `sweep-a11y` @768 **after the last edit** | **69 routes, 0 findings, EXIT768:0** |
+
+Both sweep exit codes were read **from the log file, not from the harness
+notification** — which this run already caught lying once.
