@@ -2303,3 +2303,66 @@ at all.
 appear in no served markup — the 404 page is the SPA shell and both overlays
 render only after a click — so all six were driven in a real browser against
 `barskydesign.pro`.
+
+### The thirteenth push refusal — and the batch shipped anyway, by someone else
+
+`git push origin main` was attempted **once**, after the full post-edit gate
+passed, and was refused with the usual line:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per the standing note
+(`feedback_scheduled_push_is_deploy_gated`).
+
+Then production was read, expecting it to be unchanged — and it was not.
+**barskydesign.pro was already serving this run's own build**: JS hash
+`index-DkHXsyhP.js`, `llms.txt` **21193 bytes with 8 heading entries**, which
+is the FAQ section committed at 13:36 today. `git log origin/main..HEAD` had
+dropped from **24 to 1**.
+
+**A different session pushed it.** Commit `00ba8fec` "Record the deploy: 17
+commits live…" sits at HEAD, authored **14:23**, and this run did not write
+it. `mcp__scheduled-tasks__list_task_runs` explains who: a run of this same
+task **started 2026-12-16** whose `last_activity_at` is **today**, and a
+second **started 12-17**, also active today. Both are marked **succeeded**.
+
+So the standing note needs a line it did not have:
+
+> A run of this task marked **succeeded** may still be alive days later and
+> still committing and pushing to this repo. "Succeeded" is not terminal, and
+> a clean `git status` is not evidence that you are alone in the tree.
+
+This is the stacked-agent failure already on record
+(`feedback_scheduled_runs_never_terminate`), observed again — and this time it
+is the thing that shipped the work. Nothing was taken from the other session:
+its commit was left unpushed at HEAD for it to push, and only this file was
+staged here.
+
+**Verified live on production after the deploy**, at 375 and 1440, with a
+cache-busting fragment:
+
+| discriminator | expected | production |
+|---|---|---|
+| JS bundle | `index-DkHXsyhP.js` | **matches** |
+| `llms.txt` bytes | 21193 | **21193** |
+| `llms.txt` heading count | 8 | **8** |
+| `/contact` @375 `scrollY` | 0 (was 448) | **0** |
+| `/contact` @375 h1 top | on screen (was -335) | **113** |
+| `/contact` focus | still the Name field | **name** |
+| `/contact` @1440 | unchanged | **scrollY 0, h1 121, name** |
+
+The mobile defect this run found is **fixed in production**.
+
+### Final gate, post-edit
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run rebuild` (build, capture-bodies, build) | **exit 0** |
+| capture-bodies | **69 bodies**, SEO HTML for 68 routes, 0 head-only |
+| `check:content-dates` | **52 routes, 0 stale** |
+| `check:contrast` | no text box fails AA |
+| `npm run check:sweeps` **after the last edit** | **9 sweeps, all clean, exit 0** |
+
+Both sweep runs' exit codes were read **from the log file**, not from the
+harness notification, which this loop has already caught lying once.
