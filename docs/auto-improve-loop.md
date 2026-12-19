@@ -2026,3 +2026,80 @@ written BEFORE the push, 2026-12-15". **The CSS hash should NOT move this
 time** — every utility the three fixes use is already emitted, and the local
 build agrees at `index-DbkOFTaK.css`. Five of the nine are hydrated-DOM reads
 only; curl cannot confirm them.
+
+---
+
+## Run record — 2026-12-17 evening (session spanned to 2026-12-19)
+
+**Three improvements, not ten.** One live defect on ten surfaces, one
+viewport that had never been fully measured, and one gate built to catch the
+defect class. Everything else examined was already clean, and the loop's rule
+is to record a clean lens as a result rather than manufacture work.
+
+### Reconciliation
+
+| run | status | reading |
+|---|---|---|
+| 2026-12-15 | succeeded | five commits pushed and live |
+| 2026-12-16 | **needs_input** | **not a dead run** — the eleventh push refusal; ten commits verified and queued |
+| 2026-12-17 (this) | running | started 05:03Z, last activity 2026-12-19 16:12Z |
+| **2026-12-18 02:10Z** | **SKIPPED** — `not_recorded` | see below |
+
+**No dead runs.** The 12-16 run reached a full passing gate and was refused
+only at `git push`, which is the documented confirmation gate, not a failure
+(`feedback_scheduled_push_is_deploy_gated`).
+
+**This run consumed the 2026-12-18 slot.** It started 12-17 05:03Z and was
+still the live run on 12-19; the 12-18 firing is recorded as skipped. The
+span is overwhelmingly idle rather than busy, exactly as
+`feedback_scheduled_runs_never_terminate` describes, but the operational
+consequence is concrete and worth stating plainly: **a long-running session
+costs the next day's run.** Git history confirms no second agent touched the
+repo — the only commits on top of 12-16 are this run's four.
+
+### What shipped (queued — 14 commits, push gated)
+
+| # | commit | what |
+|---|---|---|
+| 1 | `53435c67` | the fused `it's` fixed in `blogData.ts` + `seoData.ts` |
+| 2 | `83430f9a` | `check-copy-defects.mjs`, wired into `postbuild` |
+| 3 | `fc412f3b` | 768 added to the sweep set + npm aliases |
+| 4 | *(bodies)* | 9 prerendered bodies + `llms.txt` recaptured |
+
+Ten further commits carried from 2026-12-16 are still queued ahead of these.
+
+### The gate
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run build` | **exit 0** (×3, each read directly) |
+| `npm run capture-bodies` | **68/68 routes**, 9 bodies changed, 1 line each |
+| `check-copy-defects` *(new)* | clean; **proven to fail at 2 findings / exit 1** pre-fix |
+| `check-prose-integrity` | 50 post bodies match source |
+| `check-case-study-prose` | 116 sentences across 5 studies |
+| `check-internal-links` | no dead link, no dead anchor |
+| `check-blog-seo-overrides` | 50 slugs, 2 known orphan keys |
+| `check-responsive-images` | 259 `<img>`, 744 paths resolve |
+| `check-visible-content` | 69 bodies, nothing at opacity 0 |
+| `sweep-a11y` @768 *(first full pass ever)* | **69 routes, 0 findings, exit 0** |
+| structured data | 68 pages, **259 blocks, 0 invalid** |
+| `llms.txt` links | **68/68 paths 200** |
+
+### Two instrument failures caught, neither written up as a defect
+
+1. **A false clean.** The first full 768 sweep was reported by the harness as
+   "completed (exit code 0)". Its own last line was **`REAL_EXIT:1`** — it had
+   crashed on a `page.goto` timeout. Re-run of that route alone: 0 findings,
+   `REAL_EXIT:0`. The wrapper's exit code is not the program's.
+2. **A false absence.** `/project/dae-search` read `000` once in the
+   `llms.txt` check. Read three more times: **200 every time.** A transient,
+   not link rot.
+
+Both would have shipped a fiction into this log had either been read once.
+
+### The standing instrument note, updated
+
+`sweep-a11y` now has **three** viewports, not two, and 768 is on the 44px
+floor like 375. `npm run check:sweep:768` / `check:sweep:1440`. Run all three
+**after** the last edit of a run, never before.

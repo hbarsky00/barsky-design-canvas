@@ -3901,3 +3901,81 @@ in served HTML: the 404 page is the SPA shell, and both overlays render only
 after a click. `feedback_served_html_is_not_the_rendered_page` applies with
 full force here — a dist-reading or curl-based check cannot confirm any of
 the five.
+
+---
+
+## 2026-12-17 — the search snippet and the AI surface both carried a broken sentence
+
+### The growth half of a copy defect
+
+`/blog/when-trust-is-the-product/` is the post that carries the CatchBuddy
+argument, and its `<meta name="description">` — the string Google renders as
+the snippet, and the string an assistant quotes — read:
+
+> Getting them to feel fine about **it's** the entire product — and it's not
+> something you bolt on…
+
+A snippet that does not parse is a credibility cost on exactly the surface
+where there is no second chance to explain. The same sentence was in
+`llms.txt`, which is the file written for crawlers that have **no reader to
+click through and notice** (`feedback_citable_surfaces_go_stale`). Fixed at
+source; `llms.txt` regenerates from it, 17215 → 17216 bytes.
+
+### Commercial SERP research — the head terms are still not winnable
+
+Query run 2026-12-17: **"hire SaaS product designer who also builds React
+front end freelance"** — a high-intent, bottom-of-funnel phrasing, the kind
+item 72 keeps circling.
+
+**Every result on the first page was a marketplace.** Upwork (9 results,
+including category hubs, a Fiverr-style productised listing and two live job
+posts), Toptal (2), Contra (1), RemoteOK (4), Fiverr (1). **Zero independent
+practitioner sites.**
+
+This is fresh evidence for a conclusion already on record rather than a new
+one: `project_barskydesign_findability` has head terms as unwinnable, and the
+mechanism is now visible — these SERPs are owned by marketplaces with domain
+authority and thousands of indexed profile pages. An independent site does not
+out-rank a category hub for "hire a …". Confirmed, not hypothesised.
+
+**What it implies, stated narrowly:** the lever on these queries is *being
+listed where the buyer already is*, not ranking against the listing. That is a
+directory/profile question, and it sits with the open GBP and aggregator items
+— **not** an argument for new commercial landing pages aimed at the same head
+terms. No page was created on the strength of this.
+
+- Sources: upwork.com/hire/saas-freelancers, toptal.com/designers/saas,
+  contra.com/hire/product-designers-for-saas, remoteok.com/hire-remotely/design-systems
+
+### Structured data — audited, clean, nothing shipped
+
+68 pages, **259 `ld+json` blocks, 0 invalid**, no page without schema.
+`sameAs` deliberately left at the three identity profiles; the five live
+products are not the same entity as Hiram and do not belong there.
+
+### Deploy discriminators — written BEFORE the push, 2026-12-17
+
+The ten commits queued from 2026-12-15 keep their own nine discriminators
+(above). These five are this run's, and production was read **immediately
+before** writing them.
+
+| # | discriminator | before (production, read now) | prediction |
+|---|---|---|---|
+| 10 | `llms.txt` bytes | **17215** | **17216** (one char) |
+| 11 | `llms.txt` contains "feel fine about it's" | **1 match** | **0 matches** |
+| 12 | `/blog/` served HTML contains "feel fine about it's" | **1 match** | **0 matches** |
+| 13 | `<meta name="description">` on `/blog/when-trust-is-the-product/` | "about **it's** the entire product" | "about **it is** the entire product" |
+| 14 | homepage CSS | `index-DbkOFTaK.css` | **does NOT move** |
+
+**#14 is the one that can only fail.** Changing a sentence emits no new
+utility class, so the stylesheet must not move. The local build agrees at
+`index-DbkOFTaK.css`. If it moves, something was generated that this run did
+not intend.
+
+**#10 is falsifiable to the byte**, which is the point of using it: "it's" →
+"it is" is exactly one character, so any other number means something else
+changed in `llms.txt` too.
+
+Unlike the 2026-12-15 set, **#10–#13 are all curl-readable** — they live in
+served HTML and a static text file, not the hydrated DOM. The JS hash moves
+to `index-B4fJbB5B.js`.

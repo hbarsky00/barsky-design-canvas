@@ -7408,3 +7408,128 @@ rather than per route, deliberately: one component, one `navLinks` array,
 identical markup on all 68 routes, so opening it 68 times buys no finding the
 first cannot produce. The comment says to make it per-route if that ever
 changes.
+
+---
+
+## 2026-12-17 (evening run; the session ran long and spanned to 12-19)
+
+**One live defect, one unmeasured viewport, and two gates that can fail.**
+Three improvements justified rather than ten — the rest of what was examined
+was already clean, and the loop's own rule is to record that as a result
+instead of manufacturing work.
+
+### 1. The trust post's thesis sentence did not parse — live, on ten surfaces
+
+`blogData.ts:1092` and `seoData.ts:355` both shipped:
+
+> Getting them to feel fine about **it's** the entire product
+
+The sentence is `[Getting them to feel fine about it] is [the entire
+product]`, so `it's` fuses the subject and the verb and the sentence collapses.
+
+The repo already disagreed with itself. `structuredCaseStudies.ts:1652` — the
+CatchBuddy case study, the same claim — writes it correctly:
+
+> Getting them to feel fine about **it is** the entire product.
+
+So this is a restoration, not a new opinion, and no wording was invented.
+`feedback_casestudy_swap_images_not_text` is not engaged: the case-study prose
+is the version that was *right*; the blog excerpt and the meta description
+were the ones that disagreed with it.
+
+**Where it actually was**, measured and not assumed:
+
+| surface | count |
+|---|---|
+| served `<meta name="description">` on `/blog/when-trust-is-the-product/` | 1 |
+| prerendered HTML pages (blog index + 8 posts, via related-post lists) | 9 |
+| `llms.txt` — the AI-readable surface | 1 |
+
+Only one of those nine pages is the post itself; the other eight carry it
+through related-post lists, which is why a per-post check would have missed
+the blast radius.
+
+### 2. 768px had only ever covered 13 of 68 routes
+
+`sweep-a11y` has always been run at 375 and 1440. The one prior 768 result on
+record is "81 route/viewport sweeps — all 50 blog posts at 375, every non-blog
+sitemap route at 1440, **13 routes at 768**".
+
+768 is a **touch** width, so exemption 6 holds it to the **44px floor**, not
+the 24px one — the same standard that found the 40px mobile-menu links at 375
+the night before. The only unswept touch width is precisely where that class
+of defect survives.
+
+**First full pass: 69 routes, 0 findings, exit 0 read directly.** The gap was
+in the coverage, not in the site. `npm run check:sweep:768` and
+`check:sweep:1440` now exist so the three-viewport set is visible in
+`package.json` rather than remembered.
+
+### 3. A gate that reads metadata as prose
+
+No existing gate reads a description as a *sentence*:
+
+- `check-blog-seo-overrides` — the field exists, and fits 70–160 chars. Passed.
+- `check-prose-integrity` — rendered text matches source. A defect in **both**
+  passes clean. Passed.
+- `sweep-a11y` — geometry. Irrelevant to grammar. Passed.
+
+The fused `it's` satisfied all three. `scripts/check-copy-defects.mjs` closes
+that: the fused-contraction pattern, doubled words, double spaces, space
+before punctuation, unbalanced parens, stray leading/trailing space, and
+description length.
+
+**Proven to fail before it was trusted**, exit codes read directly:
+
+| tree | result |
+|---|---|
+| pre-fix | **2 findings**, both occurrences named, **exit 1** |
+| fixed | clean, **exit 0** |
+
+Wired into `postbuild`, and confirmed running in the chain — a gate that is
+not in `package.json` is a gate that does not run.
+
+**Hidden routes are exempt from the length check, deliberately.**
+`PROJECT_SEO_MAP` still carries `splittime` at 169 chars; `/project/splittime`
+is a **301**, absent from the sitemap, never prerendered. Flagging it would be
+flagging a field whose not-rendering is the point
+(`feedback_unrendered_field_may_be_deliberate`). Grammar checks still cover
+it, since a hidden route can be unhidden.
+
+### What was examined and left alone
+
+Recorded because a clean lens is a result, and because re-deriving these
+next run would waste a night.
+
+- **Structured data.** 68 pages, **259 `ld+json` blocks, 0 invalid, 0 pages
+  without schema.** Types: LocalBusiness 68, WebSite 68, Person 68,
+  Organization 68, WebPage 67, BlogPosting 50, BreadcrumbList 55, Article 5,
+  Service 7.
+- **`sameAs`.** LinkedIn, GitHub, Dribbble. The five live products are **not**
+  added: `sameAs` means *the same entity*, and a product Hiram built is not
+  another profile of Hiram. Putting them there would be schema misuse dressed
+  up as an AEO win.
+- **`priceRange: "$$"` and `openingHours`.** Both already documented decisions
+  (`aeo-log.md`; `google-business-profile.md` records the hours as taken from
+  GBP verbatim). Not this run's to reopen.
+- **`prefers-reduced-motion`.** Handled across the codebase and already
+  reviewed, including the `delay` finding at `auto-improve-loop.md:819`.
+- **`llms.txt` link rot.** All **68** paths re-checked against production.
+
+### One false finding, caught by reading twice
+
+The first `llms.txt` pass reported `/project/dae-search` as **`000`**. Read
+again three times: **200, 200, 200**, and 200 with a trailing slash. A
+transient curl failure, not link rot —
+`feedback_absence_under_a_timeout_is_not_absence`. Had it been written up on
+the first read it would have sent the next run hunting a dead route that was
+never dead.
+
+### And one false clean, caught the same way
+
+The first full 768 sweep was reported by the harness as **"completed (exit
+code 0)"**. It had crashed — `page.goto` timeout on `/project/catchbuddy/`,
+and the log's own last line was **`REAL_EXIT:1`**. Re-running that route alone
+gave `1 routes, 0 findings, REAL_EXIT:0`, so the timeout was a cold-load
+transient and not a defect. `feedback_background_task_completion_can_lie`,
+again: the wrapper's exit code is not the program's.
