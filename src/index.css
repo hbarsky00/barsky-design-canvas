@@ -949,6 +949,20 @@ html {
   overflow-x: hidden;
   overflow-y: auto;
   scroll-padding-top: var(--header-height, 72px);
+  /* The bottom edge needs the same reservation the top one has, and until
+     2026-12-19 it had none. Sequential focus navigation scrolls the focused
+     element only JUST into view: tabbing forward parks it against the BOTTOM
+     of the viewport. `FloatingButtonGroup` is fixed there — measured at 375,
+     768 and 1440 as a 44px control with a 24px inset, a 68px band at every
+     width — so without this, controls reached by Tab land underneath it.
+     Measured on the build of 2026-12-19: 12 tab stops across 6 routes sat
+     partly behind it, the worst (the homepage footer's "Contact") with 20 of
+     its 25 sample points covered. That passes WCAG 2.2 AA 2.4.11, which only
+     fails when a control is ENTIRELY hidden, and it is still a keyboard user
+     looking at a sliver of the thing they just focused.
+     80px = the 68px band plus a 12px gap. `scripts/sweep-focus-obscured.mjs`
+     measures this; PROBE=1 proves it can fail. */
+  scroll-padding-bottom: 5rem;
 }
 
 body {
