@@ -4043,3 +4043,85 @@ Needs a browser at 375px:
 ```
 /contact must load at scrollY 0 with the h1 on screen, focus still on Name.
 ```
+
+---
+
+## 2026-12-19 evening — the first Core Web Vitals numbers this repo has ever held
+
+### Nothing here had ever measured performance
+
+`grep` for `lighthouse`, `PerformanceObserver`, `largest-contentful-paint` or
+`layout-shift` across `scripts/` and `src/` returns nothing. The build has
+been printing `Some chunks are larger than 400 kB` for months with no number
+attached to what that costs a visitor. LCP is a ranking input and a bounce
+input, so this is growth ground, not only engineering ground.
+
+### The measurement, and why the first set was thrown away
+
+First pass ran against the local static server on Slow-4G + 4x CPU and
+produced LCP of 6664ms on `/` and 9292ms on `/contact`. **Those numbers were
+discarded, not reported.** `scripts/_srv.mjs` serves no compression, so
+`transferJS` read 1.2MB where production sends Brotli over HTTP/2 from a CDN.
+A local throttled number is not a production number, and publishing it would
+have invented a crisis.
+
+Re-measured against **barskydesign.pro itself**, same emulated throttling,
+which is what Lighthouse does. Lab data, not field data — CrUX would be field
+data and this run had no key for it.
+
+| route | LCP | band | LCP element |
+|---|---|---|---|
+| `/` | **3392ms** | needs-improvement | `/images/catchbuddy/hero-phone.webp` |
+| `/project/herbalink` | **2660ms** | needs-improvement | `/images/herbalink/...` |
+| `/services` | 548ms | good | — |
+| `/contact` | 544ms | good | — |
+
+CLS is **0** on four of five routes and 0.002 on the fifth; total blocking
+time is 12–56ms. So this is not a JavaScript problem despite the 632KB
+bundle — it is an image-delivery problem, on the two routes that carry a
+hero image, and those are the two routes a prospect lands on.
+
+### What was changed, and what was explicitly not claimed
+
+The hero carries two images and only one was marked `fetchPriority="high"` —
+the wrong one at 375 and 768. Details and the painted-area table are in
+`design-log.md`. **No LCP improvement is claimed from it.** Local
+before/after is 6664ms → 6660ms, which measures the local bottleneck and
+nothing else. Production after the deploy is the only valid read.
+
+**Measurement method for next run:** emulate Slow-4G (150ms latency, 1.6Mbps)
+plus 4x CPU, hit production with a cache-busting fragment, read
+`largest-contentful-paint` from a buffered `PerformanceObserver`. Do not read
+LCP off the local server; it answers a different question.
+
+### llms.txt verified against production, then gated
+
+All **68 paths** the crawler file offers return 200 on production, checked
+with curl before any gate existed. The `/UI` that appeared in a first pass
+was a regex artifact from the words "UX/UI" in link text, not a link.
+
+That surface is now gated in `check-internal-links.mjs`, because it is the
+one that already rotted for three months unnoticed. An answer engine reading
+a retired path here gets a wrong answer with no human in the loop to catch
+it.
+
+### Entity signals, checked
+
+`sameAs` on the homepage `LocalBusiness` lists LinkedIn, GitHub and Dribbble.
+GitHub and Dribbble return 200. **LinkedIn returns 999** — that is LinkedIn's
+standard refusal to non-browser clients, not a dead profile, and it is not a
+defect. Recorded so it is not "found" again next run.
+
+The five live products were re-fetched and all return 200, so the homepage
+FAQ sentence an answer engine can quote is still true today.
+
+### Not done this run, and why
+
+- **GSC / GA4 / CrUX.** No credentials reachable from this session; the
+  Supermetrics connector is unauthorized. No traffic numbers were read, and
+  none are stated. The baseline in `growth-metrics.md` is unchanged, not
+  refreshed.
+- **Prospect research.** None this run. The run went to the performance
+  baseline and the two accessibility instruments instead, which is where the
+  evidence pointed. Zero prospects discovered is recorded as zero, not
+  dressed up.
