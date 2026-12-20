@@ -2366,3 +2366,51 @@ The mobile defect this run found is **fixed in production**.
 
 Both sweep runs' exit codes were read **from the log file**, not from the
 harness notification, which this loop has already caught lying once.
+
+---
+
+## 2026-12-19, evening run — reconciliation first
+
+### No dead runs, and one genuinely skipped
+
+`list_task_runs` (limit 5) against `barskydesign-auto-improve`, 66 runs total:
+
+| started | status | reading |
+|---|---|---|
+| 2026-12-20T02:11Z | running | **this run** (21:11 ET) |
+| 2026-12-19T17:33Z | succeeded | summary names a real fix verified on production |
+| 2026-12-16T03:26Z | succeeded | last activity **12-19 19:23** — alive three days |
+| 2026-12-17T05:03Z | succeeded | last activity **12-19 16:28** — alive two days |
+| 2026-12-15T02:11Z | succeeded | summary names five commits live |
+
+Plus one entry under `skipped`: **due 2026-12-18T02:10Z, reason
+`not_recorded`.** That is a run that never started, not a run that started
+and shipped nothing. Recorded as such.
+
+**No `DEAD RUN` line this time.** Every one of the five has work behind it in
+`git log` or a production verification in its summary. The failure mode that
+produced the 11-13 and 11-15 dead runs — permission mode `default` — did not
+recur.
+
+The *other* standing hazard did recur and is confirmed again: **two runs
+marked `succeeded` were still active days after they started.** Both had
+stopped by the time this run began (latest activity 19:35 ET, this run at
+21:11), so this run is alone in the tree — checked, not assumed: clean
+`git status`, no `vite preview`, port 4199 free.
+
+### Two inherited commits, reconciled before being carried
+
+`git log origin/main..HEAD` opened at **2**, both written by the session that
+pushed yesterday's batch and left its own record unpushed:
+
+- `00ba8fec` Record the deploy — `docs/auto-improve-loop.md`, +61
+- `2406a83f` Record the thirteenth refusal — `docs/auto-improve-loop.md`, +63
+
+**Documentation only, both of them — one file, no code, nothing that can
+reach a build.** Verified by `git show --stat` rather than by the commit
+subjects. They are carried in tonight's push.
+
+### Cadence
+
+Once daily at 21:00 ET, per the 2026-12-08 change. There is no morning run;
+the evening run executed in full and did not wait for a morning batch.
