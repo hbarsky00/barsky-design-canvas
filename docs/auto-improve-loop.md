@@ -2414,3 +2414,60 @@ subjects. They are carried in tonight's push.
 
 Once daily at 21:00 ET, per the 2026-12-08 change. There is no morning run;
 the evening run executed in full and did not wait for a morning batch.
+
+### The fourteenth push refusal — and this time nobody else shipped it
+
+`git push origin main` was attempted **once**, after the whole gate passed,
+and was refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+**Not retried and not routed around**, per `feedback_scheduled_push_is_deploy_gated`.
+Five for fourteen unattended attempts, and all five were Hiram.
+
+Production was then read rather than assumed — last run the batch had
+already shipped by the time it looked, pushed by a different live session of
+this same task. **Not this time:** barskydesign.pro still serves
+`index-DkHXsyhP.js` / `index-DbkOFTaK.css`, and `git log origin/main..HEAD`
+stands at **9**. This run is alone in the tree and the batch is waiting.
+
+### The batch waiting, and the discriminators to check after it lands
+
+Read from the live site and from `dist/` **immediately before the push
+attempt**, with a clean tree, because a hash read earlier is only evidence
+until something rebuilds it.
+
+| # | discriminator | now live | expected after |
+|---|---|---|---|
+| 1 | homepage JS | `index-DkHXsyhP.js` | `index-C5FHDAZf.js` |
+| 2 | homepage CSS | `index-DbkOFTaK.css` | `index-D1fdn9Vu.css` |
+| 3 | `scroll-padding-bottom` in the served CSS | **0 occurrences** | 1 |
+| 4 | computed `scroll-padding-bottom` on `html` @375 | `0px` | `80px` |
+| 5 | `fetchpriority="high"` in the served homepage HTML | **1** | **2** |
+| 6 | `llms.txt` bytes | 21193 | **21193 — must HOLD** |
+
+**#6 is the one written down in advance that can only fail.** Nothing this
+run touched `generate-llms-txt.ts` or any content it reads; the only llms.txt
+change was a *gate* that reads the file. If that number moves, something was
+changed that should not have been.
+
+**#5 is the one that proves `capture-bodies` ran.** The attribute lives in
+the prerendered body, not only in the JS, and Netlify never runs the capture.
+A deploy where #1 flips and #5 stays at 1 is new JS over old markup — the
+exact failure already on record.
+
+### Gate, post-edit, all read from log files
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run rebuild` | **exit 0**, `Captured 68/68 routes` |
+| `npm run check:sweeps` | **exit 0**, read from the log — **11 sweeps, all clean** |
+| `check:contrast` | no text box fails AA against its real painted background |
+| `check:content-dates` | 52 routes, 0 stale |
+| `check:captions` | 29 case-study + 58 blog images, all captioned |
+| `check:copy` | metadata prose clean |
+| `check-internal-links` | 68 pages, no dead links or anchors; **llms.txt 68 paths, all servable** |
+
+The sweep set is **11 now, not 9** — `focus-obscured` at 375 and 1440 joined
+it this run.
