@@ -25,6 +25,7 @@
     "check:sweep:text-spacing": "node scripts/sweep-text-spacing.mjs 375",
     "check:sweep:motion": "node scripts/sweep-reduced-motion.mjs 375",
     "check:sweep:focus": "node scripts/sweep-focus-visible.mjs 1440",
+    "check:sweep:obscured": "node scripts/sweep-focus-obscured.mjs 375",
     "check:sweeps": "node scripts/run-sweeps.mjs",
     "lint": "eslint .",
     "preview": "vite preview",

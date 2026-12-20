@@ -39,6 +39,8 @@ const SWEEPS = [
   ['reduced-motion @375', 'sweep-reduced-motion.mjs', ['375']],
   ['focus-visible @1440', 'sweep-focus-visible.mjs', ['1440']],
   ['focus-visible @375', 'sweep-focus-visible.mjs', ['375']],
+  ['focus-obscured @375', 'sweep-focus-obscured.mjs', ['375']],
+  ['focus-obscured @1440', 'sweep-focus-obscured.mjs', ['1440']],
 ];
 
 const only = process.argv[2];
