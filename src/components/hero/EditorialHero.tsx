@@ -261,6 +261,20 @@ const EditorialHero: React.FC = () => {
                   src={CATCHBUDDY}
                   srcSet={srcSetFor(CATCHBUDDY)}
                   alt="CatchBuddy phone app: nearby pickup games at Riverside Park, Maplewood Courts and Lincoln Park, each showing how many players are going"
+                  /* High priority too, because at the widths Google grades this
+                     page on, THIS is the LCP element -- not the HerbaLink
+                     screenshot above it, which was the only one marked.
+                     Painted area measured on the build of 2026-12-19:
+                       375px   phone 49,662px²  vs herbalink 28,758px²  (1.7x)
+                       768px   phone 174,627px² vs herbalink 113,841px² (1.5x)
+                       1440px  phone 151,256px² vs herbalink 171,094px² (0.88x)
+                     A phone mockup is tall where a web screenshot is wide, so
+                     the narrower column still paints the bigger box until the
+                     layout goes side by side. Chrome agreed unprompted: LCP on
+                     production at 375 resolved to hero-phone.webp at 3368ms --
+                     needs-improvement band -- while the image that WAS marked
+                     high got fetched ahead of it. */
+                  fetchPriority="high"
                   decoding="async"
                   sizes="(max-width: 767px) 46vw, (max-width: 1023px) 38vw, 20vw"
                   className="w-full drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)]"
