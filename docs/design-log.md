@@ -7575,3 +7575,121 @@ The homepage header is `inert` while hidden at scroll top — all seven nav
 links out of the tab order. **This is correct**, not a defect: the header is
 at `opacity 0, top -97` there, and `inert` is released on scroll (verified at
 375 and 1440). Leaving invisible focusable links in the order would be the bug.
+
+---
+
+## 2026-12-19 evening — the gap between "can you reach it" and "can you see it"
+
+Four changes, three of them in ground no instrument in this repo had been
+pointed at. The sweeps were clean before this run started, which is the
+condition under which a loop either finds new ground or manufactures work.
+
+### 1. WCAG 2.2 AA 2.4.11 Focus Not Obscured was never measured
+
+The repo had nine sweeps and none of them asked this question. The near miss
+is `sweep-occlusion`, and the difference is its rule 5: it judges a control at
+its **best** scroll position, because a pointer user scrolls past an overlay.
+A keyboard user does not pick the scroll position — Tab does, and it parks the
+focused element against the viewport edge.
+
+`scripts/sweep-focus-obscured.mjs`. Drives real Tab presses (not `.focus()`,
+which scrolls differently and skips the tab order), measures a 5x5 grid of 25
+points inside the focused control's box, and gates only on the AA line:
+**entirely** behind a fixed or sticky layer. Partial coverage is 2.4.12, AAA,
+and is printed without gating — this site claims AA, and a gate that fires on
+a clipped corner is a gate someone switches off.
+
+Wired into `run-sweeps.mjs` and `package.json` in the same commit. Four sweeps
+in this repo spent months as orphans; this one did not get the chance.
+
+**PROBE=1 pins an opaque bar over the bottom 140px** and must produce
+findings. It reports 6 on `/contact` — LinkedIn, GitHub, the message textarea,
+Send message, About and Contact — and correctly files a seventh ("Blog",
+15/25) as partial rather than entire. A gate nobody has watched fail is not
+evidence that anything passed.
+
+### 2. The bottom edge had no focus reservation; the top edge has had one for weeks
+
+`html` carries `scroll-padding-top: var(--header-height)` for the fixed
+header. There was no `scroll-padding-bottom` anywhere in the repo, and four
+fixed layers live down there — `FloatingButtonGroup`,
+`FloatingCaseStudyNavigation`, `ScrollEngagement` (`left-4 right-4`, so it
+spans the full width) and the toast viewport.
+
+Measured at three widths: the occupied band is **68px at all of them** (a 44px
+control with a 24px inset).
+
+| | partial-coverage tab stops |
+|---|---|
+| before, 375px | **12** across 6 routes |
+| after, 375px | **2** |
+| after, 1440px | **0** |
+
+Worst case before was the homepage footer's **"Contact" at 20 of 25 points
+covered** — a keyboard user looking at a fifth of the control they just
+focused. The two survivors at 375 are 219px-tall case-study images, taller
+than any reserve can clear in an 812px viewport.
+
+**This never failed 2.4.11.** Nothing was ever *entirely* hidden, which is
+exactly why no existing gate saw it, and why the fix is one declaration rather
+than a component-by-component patch.
+
+### 3. fetchPriority was on the wrong hero image at the widths Google grades
+
+`fetchPriority="high"` sat on the HerbaLink screenshot alone. Painted area,
+measured on this build:
+
+| width | CatchBuddy phone | HerbaLink web | |
+|---|---|---|---|
+| 375 | **49,662px²** | 28,758px² | phone 1.7x |
+| 768 | **174,627px²** | 113,841px² | phone 1.5x |
+| 1440 | 151,256px² | **171,094px²** | phone 0.88x |
+
+A phone mockup is tall where a web screenshot is wide, so the narrower column
+still paints the bigger box until the layout goes side by side. Chrome agreed
+without being asked: LCP on **production at 375 resolved to `hero-phone.webp`
+at 3368ms** — the needs-improvement band — while the image that *was* marked
+high got fetched ahead of it.
+
+**Not claimed as an improvement.** Locally it changes nothing: 6664ms before,
+6660ms after, because `_srv.mjs` serves 632KB of JS uncompressed and both
+images queue behind it. Production is the only place this is testable.
+
+`prerendered-bodies/index.html` was recommitted with it. Netlify never runs
+`capture-bodies`, so without that the attribute ships in the JS and not in the
+markup a crawler reads — the failure already on record.
+
+### 4. llms.txt was outside every gate in the repo
+
+Every link checker here walks `dist/` HTML. `llms.txt` is not HTML, so the one
+file written for AI crawlers was unguarded — and it has already failed this
+way, advertising the pulled Investor Loan study, and that study's bank
+outcome, for roughly three months.
+
+Extended `check-internal-links.mjs` rather than adding a tenth script: it
+already builds the `pages` and `redirects` sets, so a path dead in a page is
+dead here, and a 301 counts as dead because a redirect is not a page.
+
+Proven able to fail in the same run — appending `/project/investor-loan` to
+`dist/llms.txt` exits 1 and names it. Clean today: **68 paths, all servable**,
+confirmed independently against production with curl before the gate existed.
+
+### Checked and deliberately NOT changed
+
+Recorded so the next run does not spend itself re-finding them.
+
+| checked | verdict |
+|---|---|
+| `sameAs` on the homepage `LocalBusiness` | LinkedIn returns **999**, LinkedIn's anti-bot response to a non-browser client, not a dead profile. GitHub and Dribbble 200. Nothing to fix. |
+| Adding the five live products to `sameAs` | **Wrong property.** `sameAs` asserts the same entity; the products are not Hiram. Not invented. |
+| `hero-phone.webp` has no `-700` variant | 448x937 at 99.8KB, rendered 154x322 CSS px. At 2x DPR that needs 308px of width — barely oversized, and the responsive-images gate already exempts it. Not worth a variant. |
+| 2 orphan keys in `BLOG_SEO_MAP` | **Deliberate**, documented at `seoData.ts:274-277`. Confirmed again. |
+| Duplicate titles / descriptions / canonicals | **0 of each across 68 routes.** |
+
+### The five live products, re-verified rather than assumed
+
+`seoFaqs.ts` tells an answer engine all five are live right now, and that
+sentence is in the prerendered homepage. All five fetched this run:
+firelion.me, catchbuddy.fit, herbalink.live, stips.bet, ringrival.today —
+**200 each**. The claim holds today. It is the kind that goes false with
+nobody editing it.
