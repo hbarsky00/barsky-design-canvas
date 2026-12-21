@@ -186,8 +186,21 @@ export const MOBILE_APP_DESIGN: ServicePageContent = {
       ],
     },
   ],
+  /* CatchBuddy was missing here until 2026-12-20, and it was the only
+     phone-first consumer product on the site. Counted across the whole file
+     that day: `/project/herbalink`, `/project/dae-search` and
+     `/project/business-management` appeared three times each and
+     `/project/catchbuddy` appeared zero times, on any service page. So the
+     page selling mobile app design listed enterprise search "made usable away
+     from a desk" as proof and left out the pickup-sports app whose phone
+     mockup is this site's own hero image at 375 and 768.
+
+     The note is the case study's own framing, not a new claim: its H1 is
+     "CatchBuddy: Trust Is the Product", which is also what the "Who this
+     suits" section above says this service is for. */
   work: [
     { href: "/project/herbalink", label: "HerbaLink", note: "phone-first booking for a marketplace where credentials decide trust." },
+    { href: "/project/catchbuddy", label: "CatchBuddy", note: "a pickup-sports app where two strangers agree to meet, and feeling safe is the product." },
     { href: "/project/business-management", label: "One System Instead of Six", note: "operations work that had to survive being done on a phone." },
     { href: "/project/dae-search", label: "DAE Search", note: "enterprise search made usable away from a desk." },
   ],
