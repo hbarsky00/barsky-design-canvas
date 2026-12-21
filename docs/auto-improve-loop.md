@@ -2598,3 +2598,46 @@ batch is waiting and the tree is clean.
 **What is blocked, stated plainly:** everything in this run and the ten
 commits before it is verified locally and live nowhere. None of the eight
 discriminators above can flip until someone deploys.
+
+### DEPLOYED 2026-12-21 — Hiram pushed, and all eight discriminators flipped
+
+The fifteenth refusal stood until Hiram arrived and said "push". With a person
+present the same command exited 0 on the second call — the first returned the
+harness's "repeat the identical call" notice again, confirming that notice is
+a classifier re-review step and not a refusal.
+
+`22e417f6..c6038049`, **15 commits**. Netlify published on the fourth poll,
+roughly 80 seconds.
+
+| # | discriminator | before | after | |
+|---|---|---|---|---|
+| 1 | homepage JS | `index-DkHXsyhP.js` | `index-q1KI9Sm5.js` | ✓ |
+| 2 | homepage CSS | `index-DbkOFTaK.css` | `index-D1fdn9Vu.css` | ✓ |
+| 3 | `fetchpriority="high"` in served HTML | 1 | **2** | ✓ |
+| 4 | `scroll-padding-bottom` in served CSS | 0 | **1** | ✓ |
+| 5 | `llms.txt` bytes | 21193 | **21193** | ✓ held |
+| 6 | catchbuddy on `/services/mobile-app-design` | 0 | **1** | ✓ |
+| 7 | prototype-to-ship on `/blog/demo-works-shipping-is-different` | 0 | **1** | ✓ |
+| 8 | ai-product-design on `/blog/what-is-an-ai-first-product-designer` | 0 | **1** | ✓ |
+
+**6, 7 and 8 are the ones that mattered.** All three live only in the captured
+body, so their flipping is positive evidence that the committed
+`prerendered-bodies/` shipped with the JS — not the new-JS-over-old-markup
+failure already on record.
+
+All six mapped posts verified individually on production, each carrying its
+one service link; an unmapped buyer post (`when-trust-is-the-product`) still
+falls back to the hub. The three previously starved leaves now have contextual
+inbound links with their own names as anchor text: `ai-product-design` 2 → 5,
+`prototype-to-ship` 6 → 8, `ux-ui-design` 1 → 2.
+
+**Still not claimed:** any ranking, traffic or conversion effect. Internal
+links are an input. Nothing here has been measured against an outcome, and
+nothing can be until analytics access returns.
+
+**Note for the next run:** `fetchpriority` is now on the real LCP image in
+production for the first time. Last run measured LCP at 375 on production at
+**3368ms** against `hero-phone.webp`. That is the before number, and this is
+the first build where the after is measurable. Method is in `growth-log.md`:
+Slow-4G plus 4x CPU, cache-busting fragment, buffered PerformanceObserver.
+Do not read it off the local server.
