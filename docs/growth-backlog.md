@@ -3256,3 +3256,56 @@ is the input to all three: gate `serviceSlug` rules on `isBuilderPost`; leave
 them, on the argument that an inline link is navigation and not an ask; or
 re-point the practice-track phrases at posts instead. Do not take it on the
 same evidence twice — take it when there is a reason, or when Hiram says.
+
+---
+
+## Added 2026-12-20 (evening)
+
+## 37. No service page links to any other service page
+
+**Evidence (2026-12-20):** every `href` in `serviceContent.ts` points at a
+`/project/` or a `/blog/` URL. Across the seven commercial pages there are
+**zero** links from one service to another. A reader on
+`/services/mobile-app-design` who turns out to need the React build has to go
+back to the hub to find `/services/web-development`.
+
+This is the other half of the internal-link finding in `growth-log.md`. The
+`WorkWithMe` change this run fixes the *inbound* side for three of the seven
+leaves. Sibling cross-linking would lift all seven and would cost no new
+prose — the pages' own one-line `standfirst` values already describe each one.
+
+**Not done unattended, and this is a hold with a reason.** It means a new
+section rendered on seven commercial pages plus a seven-way adjacency map.
+Two judgement calls sit inside it that are Hiram's, not a scheduled run's:
+
+1. **Which siblings pair.** The same question as the case-study adjacency in
+   item 22 — by discipline, by buyer, or by what usually follows what in a
+   real engagement. Three different maps, three different reader journeys.
+2. **Whether a seventh section belongs on these pages at all.** They already
+   end with "Related work", "Related reading" and "Start with a call". A
+   fourth list before the CTA risks pushing the one link that matters further
+   down, and these pages are long on a phone.
+
+**The cheap alternative, if the answer to 2 is no:** two or three sibling
+links inline in the existing "Who this suits" section, which is where a reader
+is already deciding whether they are on the right page. Costs no new section.
+
+Measured counts, for whoever picks this up:
+`mobile-app-design` 1, `ux-ui-design` 1, `ai-product-design` 2,
+`design-systems` 2, `ux-strategy-research` 3, `prototype-to-ship` 6,
+`web-development` 6.
+
+## 38. `/project/email-creation-ai` is on no service page
+
+**Evidence (2026-12-20):** counted across `serviceContent.ts` — herbalink,
+dae-search and business-management appear three times each; catchbuddy
+appeared zero times until this run added it to the mobile page;
+email-creation-ai appears **zero** times still.
+
+Left at zero deliberately. It is enterprise pharma approval-workflow work, and
+none of the seven service pages has an obvious slot for it — the nearest is
+`ux-strategy-research`, which is a stretch rather than a match. Forcing it
+onto a page to even out a count is the kind of change this loop is told not to
+make. **Recorded so the next run does not re-find it and treat it as an
+oversight.** If a workflow/internal-tools service page is ever written, this is
+its proof.

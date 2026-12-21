@@ -7693,3 +7693,62 @@ sentence is in the prerendered homepage. All five fetched this run:
 firelion.me, catchbuddy.fit, herbalink.live, stips.bet, ringrival.today —
 **200 each**. The claim holds today. It is the kind that goes false with
 nobody editing it.
+
+---
+
+## 2026-12-20 (evening)
+
+### 1. The mobile service page's proof did not include the mobile product
+
+`/services/mobile-app-design` ends with "Related work": HerbaLink,
+One System Instead of Six, DAE Search — the last one described as
+*"enterprise search made usable away from a desk."*
+
+CatchBuddy is not there. It is the one phone-first consumer product on the
+site, its case study is headed *"CatchBuddy: Trust Is the Product"*, and its
+phone mockup is this site's own hero image — measured last run as the
+**largest painted element at both 375 and 768**, which is why
+`fetchPriority` was moved onto it.
+
+Counted across the whole of `serviceContent.ts`:
+
+| case study | appearances on any service page |
+|---|---|
+| `/project/herbalink` | 3 |
+| `/project/dae-search` | 3 |
+| `/project/business-management` | 3 |
+| **`/project/catchbuddy`** | **0** |
+| **`/project/email-creation-ai`** | **0** |
+
+So a buyer who arrives on the page selling mobile app design is shown three
+proofs, none of them a phone app, while the page's own "Who this suits"
+section says it suits *"work where trust has to be designed rather than
+asserted."* That is CatchBuddy's thesis sentence.
+
+Added as the second entry, after HerbaLink. The note is the case study's own
+framing — **no new claim, no invented outcome, and the case study itself was
+not touched**, per `feedback_never_remove_casestudy_content` and
+`feedback_casestudy_swap_images_not_text`.
+
+`/project/email-creation-ai` is still at zero and is **deliberately left
+there**: it is enterprise pharma workflow, and no service page's work list is
+an obvious home for it. Recorded rather than forced.
+
+### 2. The end-of-post next step now names the service, not the index
+
+Detail and the link-count measurement are in `growth-log.md`. In design terms:
+a reader who just finished a post on getting a demo to a shipped v1 was
+offered *"See how I work"* pointing at a seven-item index. They are now
+offered *"Prototype to shipped v1"* pointing at that page. Six of the
+nineteen buyer-facing posts qualify; the rest keep the index, because sending
+someone to one service when their problem spans several is worse, not better.
+
+### Checked and deliberately NOT changed
+
+| checked | verdict |
+|---|---|
+| Two `banner` landmarks reported on service pages | **False positive from the AX tree reader.** The second `<header>` is a descendant of `<main>`, and HTML-AAM maps that to `generic`, not `banner`. Verified in the DOM: `inMain: true`. Nothing to fix. |
+| `<title>` empty on all 68 pages | **Artefact of my own grep.** The tag is `<title data-rh="true">`, so `<title>` did not match. Every title is present and distinct. Recorded because it looked exactly like the live title bug already on record. |
+| All 7 service pages in `llms.txt` | Present. AEO coverage of the commercial pages is complete. |
+| All 7 service pages linked from the `/services` hub | Yes — four in the card grid, three under "By discipline". The hub is not the problem; the absence of contextual links to it elsewhere was. |
+| `console.log` in production | Already handled: `esbuild.pure` strips `console.log/debug/info` in production builds. Not a live defect. |

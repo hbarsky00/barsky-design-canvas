@@ -4125,3 +4125,113 @@ FAQ sentence an answer engine can quote is still true today.
   baseline and the two accessibility instruments instead, which is where the
   evidence pointed. Zero prospects discovered is recorded as zero, not
   dressed up.
+
+---
+
+## 2026-12-20 (evening) — the commercial pages were the least-linked pages on the site
+
+### How it was measured
+
+All 68 URLs in `sitemap.xml` fetched from production, then, for each route,
+the number of *other* fetched pages whose HTML contains `href="<route>"`.
+Production rather than `dist/` because production is what a crawler has
+actually seen; the ten commits queued behind the push gate touch
+accessibility, performance and docs, not navigation, so the two agree here.
+
+Script kept out of the repo — it is a one-off measurement, not a gate.
+
+### The result, sorted
+
+| route | inbound internal links |
+|---|---|
+| `/`, `/about`, `/blog`, `/contact`, `/services`, `/store` | **67** each (header + footer) |
+| best blog posts (`design-systems-that-get-used`, `demo-works-shipping-is-different`, …) | 15 |
+| `/project/herbalink`, `/project/dae-search` | 14, 12 |
+| **`/services/prototype-to-ship`, `/services/web-development`** | **6** |
+| **`/services/ux-strategy-research`** | **3** |
+| **`/services/ai-product-design`, `/services/design-systems`** | **2** |
+| **`/services/mobile-app-design`, `/services/ux-ui-design`** | **1** |
+
+The seven pages that name what Hiram sells are the seven worst-linked
+non-orphan pages on the site. Two of them have exactly one inbound link: the
+`/services` hub, and nothing else. No contextual link, no descriptive anchor
+text, nowhere.
+
+**Five of the seven get nothing from the blog.** The source pages behind each
+route, listed:
+
+| service page | linked from |
+|---|---|
+| `mobile-app-design` | `/services` only |
+| `ux-ui-design` | `/services` only |
+| `ai-product-design` | `/services`, `/project/herbalink` |
+| `design-systems` | `/services`, `/project/dae-search` |
+| `ux-strategy-research` | `/services`, `/project/dae-search`, `/project/herbalink` |
+| `web-development` | `/services` + **5 blog posts** |
+| `prototype-to-ship` | `/services`, `/project/herbalink` + **4 blog posts** |
+
+**A first pass at this claimed no post linked to any service page. That was
+wrong and is corrected here** — it was read off the five lowest routes and
+generalised. `InternalLinkEnhancer` does link posts to services, by wrapping
+keyword phrases in the prose.
+
+What it does not do is cover the catalogue. It reaches `web-development` and
+`prototype-to-ship` because those two service names occur as natural English
+phrases in writing about building software. "AI product design", "design
+systems" as a service, "UX strategy", "mobile app design" and "product design
+services" do not fall out of the prose the same way, so five of the seven
+commercial pages get nothing from the 49 posts that carry the search
+footprint. **Coverage is an accident of vocabulary, not a decision.**
+
+### Why the hub absorbed everything
+
+`WorkWithMe` — the end-of-post block on the 19 buyer-facing posts — had two
+links, `/contact` and `/services`. So all 19 pointed at the hub, the hub
+pointed at the leaves once each, and the leaves ended at 1–6.
+
+### What changed
+
+`WorkWithMe` now takes the post's slug and, where the post maps onto exactly
+one service, sends the second link to that service page with the service's own
+name as the anchor text. Six of nineteen qualify:
+
+| post | service |
+|---|---|
+| `what-is-an-ai-first-product-designer` | `/services/ai-product-design` |
+| `designing-ai-first-products-that-ship` | `/services/ai-product-design` |
+| `built-product-without-real-data` | `/services/ai-product-design` |
+| `demo-works-shipping-is-different` | `/services/prototype-to-ship` |
+| `scope-discipline-when-building-is-cheap` | `/services/prototype-to-ship` |
+| `one-person-or-a-team` | `/services/ux-ui-design` |
+
+The other thirteen keep the hub link, which is the honest destination when the
+reader still has a choice to make. The mapping is hand-authored and listed in
+the component with a reason per line; it is not generated, and **no post prose
+was touched** — the whole change is in the template, per
+`feedback_no_automated_text_substitution`.
+
+Effect on the three leaves, counted from the mapping: `ai-product-design`
+2 → 5, `prototype-to-ship` 6 → 8, `ux-ui-design` 1 → 2. Two of those three —
+`ai-product-design` and `ux-ui-design` — had **no** link from any blog post
+before this run, which is why they were chosen over topping up the two the
+keyword linker already reaches.
+
+### Not claimed
+
+No ranking, traffic or conversion effect is claimed. Internal links are an
+input, the site is low-traffic, and nothing here has been measured against an
+outcome. What is verified is the link count and the rendered markup.
+
+### Analytics, again unavailable
+
+No GSC, GA4 or CrUX this run. `.env` holds `SITE_URL` and `VITE_SITE_URL` and
+nothing else; no Google credentials in the environment; the Supermetrics
+connector is unauthorized for this session. **No traffic numbers were read and
+none are stated.** The baseline in `growth-metrics.md` is unchanged, not
+refreshed. This is now the third consecutive run blocked the same way — it is
+the standing blocker, not a new finding.
+
+### Prospect research
+
+None this run. Zero recorded as zero. The run went to the internal-link
+measurement and the two fixes it justified.

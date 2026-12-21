@@ -2471,3 +2471,103 @@ exact failure already on record.
 
 The sweep set is **11 now, not 9** — `focus-obscured` at 375 and 1440 joined
 it this run.
+
+### 2026-12-20 (evening) — the commercial pages were starved of internal links
+
+Once daily at 21:00 ET. No morning run; the evening run executed in full.
+
+**Reconciliation first.** `list_task_runs` returned 67 total runs, five most
+recent: one running (this one), four succeeded, and one **skipped**
+(2026-12-18 02:10Z, reason `not_recorded`). No dead runs among them — each
+succeeded run has commits and a report behind it. The 2026-12-18 skip shipped
+nothing and nothing is recoverable from it; it is a scheduler miss, not a
+silent failure of the kind that motivated section 4.
+
+**The queue was real this time.** Ten commits sat unpushed behind the
+fourteenth refusal. Production was read rather than assumed, as last run's
+note insists: barskydesign.pro still served `index-DkHXsyhP.js` /
+`index-DbkOFTaK.css`, `fetchpriority="high"` still appeared once, and
+`llms.txt` was still 21193 bytes. Nobody else had shipped it.
+
+### The finding, and the instrument that produced it
+
+Backlog item 36 said rule-based sweeps at rest had stopped paying and named
+the candidates worth trying instead. None of them was this one: **counting
+inbound internal links per route across all 68 production pages**. It took one
+crawl and produced the sharpest commercial finding in several runs.
+
+The seven `/services/*` pages — the pages that name what Hiram sells — are the
+seven worst-linked non-orphan pages on the site. Two have exactly one inbound
+link, the hub. Full table in `growth-log.md`.
+
+**A first pass at the finding was wrong and is corrected in `growth-log.md`.**
+It claimed no blog post linked to any service page, read off the five lowest
+routes and generalised. `InternalLinkEnhancer` does link posts to services —
+but only to `web-development` and `prototype-to-ship`, because only those two
+service names occur as natural English phrases in the prose. Coverage is an
+accident of vocabulary. The corrected claim is narrower and still damning:
+five of seven get nothing from the 49 posts that carry the search footprint.
+
+### What the gates caught, which is the point of having them
+
+`check-internal-links.mjs` **failed the first build**, exit 1, naming all six
+new links as injected into the end-of-post conversion block. It was right to:
+from inside that checker an authored link and one injected by the phrase
+linker are indistinguishable, and that gate exists because the linker once
+rewrote sentences in 30 live posts. The allow-list gained three hrefs
+explicitly rather than being derived from the mapping, so the next run that
+widens the mapping still has to stop there and say so.
+
+**The background task reported that failing build as exit 0.** The wrapper
+printed `[exited with code 0]` under a log whose own line read
+`REBUILD EXIT:1`. Same shape as `feedback_background_task_completion_can_lie`.
+Read the log, not the wrapper.
+
+Only `postbuild` had failed, after `capture-bodies` and both vite builds had
+completed, so recovery was one `npm run build` rather than another fifteen
+minutes of capture.
+
+### Gate, all read from log files rather than from a wrapper's exit code
+
+| check | result |
+|---|---|
+| `npm run typecheck` | **exit 0** |
+| `npm run build` (full `postbuild` chain) | **exit 0** after the allow-list fix |
+| `capture-bodies` | **68/68 routes** |
+| `npm run check:sweeps` | **exit 0 — 11 sweeps, all clean** (a11y @375/768/1440 at 69 routes, 0 findings each; dom, occlusion, text-spacing, reduced-motion, focus-visible @375/1440, focus-obscured @375/1440) |
+| `check:contrast` | no text box fails AA against its real painted background |
+| `check:content-dates` | 52 routes, 0 where git is newer than declared |
+| `check-internal-links` | 68 pages, no dead links or anchors; **19 conversion blocks carry only their own two links**; llms.txt 68 paths, all servable |
+| `check-prose-integrity` | 50 post bodies match their source text |
+| `check-case-study-prose` | 116 sentences across 5 case studies match their captured bodies |
+| `check:captions` | 29 case-study + 58 blog images, 50 covers — all captioned |
+| `check-service-link-map` *(new)* | 6 post→service links across 3 service pages, all live |
+| `check-responsive-images` | 259 `<img>`, 744 image paths all resolve |
+
+Exactly seven prerendered bodies changed — the six mapped posts and
+`services__mobile-app-design.html`. No collateral, which is the check that
+the capture did what the source change implied and nothing else.
+
+### The batch waiting, and the discriminators to check after it lands
+
+Read from the live site and from `dist/` with a clean tree. **Fourteen
+commits now**, the ten inherited plus this run's four.
+
+| # | discriminator | now live | expected after |
+|---|---|---|---|
+| 1 | homepage JS | `index-DkHXsyhP.js` | `index-q1KI9Sm5.js` |
+| 2 | homepage CSS | `index-DbkOFTaK.css` | `index-D1fdn9Vu.css` |
+| 3 | `fetchpriority="high"` in served homepage HTML | **1** | **2** |
+| 4 | `scroll-padding-bottom` in served CSS | **0** | 1 |
+| 5 | `llms.txt` bytes | 21193 | **21193 — must HOLD** |
+| 6 | `href="/project/catchbuddy"` on `/services/mobile-app-design` | **0** | **1** |
+| 7 | `href="/services/prototype-to-ship"` on `/blog/demo-works-shipping-is-different` | **0** | **1** |
+| 8 | `href="/services/ai-product-design"` on `/blog/what-is-an-ai-first-product-designer` | **0** | **1** |
+
+**6, 7 and 8 are this run's, and they are prerender discriminators.** All
+three live only in the captured body, so a deploy where #1 flips and 6–8 stay
+at 0 is new JS over old markup — the failure already on record, and the reason
+`capture-bodies` output is committed.
+
+**#5 can only fail.** Nothing this run touched `generate-llms-txt.ts` or any
+content it reads.

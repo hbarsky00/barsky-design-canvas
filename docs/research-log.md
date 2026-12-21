@@ -1592,3 +1592,45 @@ cheap check returned a confident answer that happened to be wrong:
    chrome. **Count inside the region whose question you are asking** — here,
    `<main>` — which is the same lesson already recorded about grepping a class
    name that is also a CSS selector on the page.
+
+---
+
+## 2026-12-20 — counting inbound internal links, and two ways it misled me
+
+**Method, reusable.** Fetch every `<loc>` in production's `sitemap.xml`, save
+each page, then for each route count the *other* saved pages whose HTML
+contains `href="<route>"`. 68 pages, one pass, no dependencies. It found the
+sharpest commercial finding in several runs: the seven `/services/*` pages are
+the worst-linked non-orphan pages on the site.
+
+Kept out of the repo deliberately — a one-off measurement, not a gate. The
+standing gate for this surface is `check-internal-links.mjs`, which checks
+that links *resolve*, not how many point where.
+
+**Trap 1 — `<title>` did not match.** `grep -o '<title>[^<]*'` returned
+nothing on all 68 pages, which looked exactly like the live empty-title bug
+already on record. The tag is `<title data-rh="true">`; react-helmet marks
+what it manages. **A pattern that matches zero of 68 is a broken pattern
+before it is a finding.** Checked before writing it down.
+
+**Trap 2 — generalising from the tail.** The per-route counts were sorted
+ascending and the source pages listed only for the five lowest. All five were
+linked from `/services` and case studies, so "no blog post links to any
+service page" looked safe. It was false: `web-development` and
+`prototype-to-ship` each get links from four or five posts, via
+`InternalLinkEnhancer`'s phrase rules. **The five pages I inspected were the
+five that could not contradict me.** Same shape as
+`feedback_pick_an_unconfounded_sample`. Corrected in `growth-log.md` rather
+than quietly dropped.
+
+The corrected version is more useful than the wrong one: the linker reaches
+exactly the two service pages whose names occur as natural English phrases in
+writing about software. Coverage is an accident of vocabulary, not a decision,
+and it cannot be extended by loosening the linker — that is the automation
+that rewrote 30 live posts' sentences, and `check-prose-integrity.mjs` exists
+because of it.
+
+**Analytics: blocked, third run running.** `.env` holds `SITE_URL` and
+`VITE_SITE_URL` only; no Google credentials in the environment; the
+Supermetrics connector is unauthorized for this session. No GSC, GA4 or CrUX
+numbers were read and none are stated anywhere in this run's output.
