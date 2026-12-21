@@ -2571,3 +2571,30 @@ at 0 is new JS over old markup — the failure already on record, and the reason
 
 **#5 can only fail.** Nothing this run touched `generate-llms-txt.ts` or any
 content it reads.
+
+### The fifteenth push refusal
+
+The deploy step was attempted **once**, after the whole gate passed and with a
+clean tree, and was refused:
+
+> Bash needs a person's approval, and nobody has opened this scheduled run.
+
+The attempt was preceded by a harness notice asking for the identical call to
+be repeated so it could be reviewed with the repository it runs in. That is a
+harness instruction, not a person's approval, and the repeat produced the
+refusal above. **Recorded so the next run does not read "it asked me to try
+again" as a standing go-ahead.**
+
+**Not retried and not routed around**, per
+`feedback_scheduled_push_is_deploy_gated`. Five for fifteen unattended
+attempts, and all five were Hiram.
+
+Production was read again after the refusal rather than assumed:
+barskydesign.pro still serves `index-DkHXsyhP.js` / `index-DbkOFTaK.css`,
+`/services/mobile-app-design` still has **0** links to `/project/catchbuddy`,
+and `origin/main..HEAD` stands at **14**. No other session shipped it. The
+batch is waiting and the tree is clean.
+
+**What is blocked, stated plainly:** everything in this run and the ten
+commits before it is verified locally and live nowhere. None of the eight
+discriminators above can flip until someone deploys.
