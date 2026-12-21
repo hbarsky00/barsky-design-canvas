@@ -20,7 +20,51 @@ import { ArrowRight } from 'lucide-react';
  * No popup, no urgency, no social proof. Two links and the settled
  * positioning sentence.
  */
-const WorkWithMe: React.FC = () => (
+/**
+ * The specific service a buyer-facing post leads to.
+ *
+ * Measured 2026-12-20 by crawling all 68 production pages and counting inbound
+ * internal links per route. The seven commercial service pages are the most
+ * under-linked pages on the site:
+ *
+ *   /services/mobile-app-design    1    (the /services hub, and nothing else)
+ *   /services/ux-ui-design         1    (the /services hub, and nothing else)
+ *   /services/ai-product-design    2
+ *   /services/design-systems       2
+ *   /services/ux-strategy-research 3
+ *   /services/prototype-to-ship    6
+ *   /services/web-development      6
+ *
+ * against 15 for the best-linked blog post and 67 for every header/footer
+ * page. Not one of the 49 posts linked to any service page: this block sent
+ * all 19 buyer-facing posts to the /services hub, so the hub absorbed every
+ * link and the pages that name what Hiram sells got none.
+ *
+ * Only unambiguous matches are listed. A post whose subject does not map onto
+ * exactly one service keeps the hub link, which is the honest destination when
+ * the reader still has a choice to make. Six of nineteen qualify; the other
+ * thirteen are deliberately absent, not overlooked.
+ */
+const SERVICE_BY_SLUG: Record<string, { to: string; label: string }> = {
+  /* The post is the definition of the service. */
+  'what-is-an-ai-first-product-designer': { to: '/services/ai-product-design', label: 'AI product design' },
+  /* "Most AI features stall in the demo phase" — the service's own subject. */
+  'designing-ai-first-products-that-ship': { to: '/services/ai-product-design', label: 'AI product design' },
+  /* Cold start of a model-backed feature. */
+  'built-product-without-real-data': { to: '/services/ai-product-design', label: 'AI product design' },
+  /* Demo to shipped is the service, named. */
+  'demo-works-shipping-is-different': { to: '/services/prototype-to-ship', label: 'Prototype to shipped v1' },
+  /* Deciding what not to ship, to get a v1 out. */
+  'scope-discipline-when-building-is-cheap': { to: '/services/prototype-to-ship', label: 'Prototype to shipped v1' },
+  /* One person doing both halves — the page is titled "Research to Code". */
+  'one-person-or-a-team': { to: '/services/ux-ui-design', label: 'Product design, research to code' },
+};
+
+const WorkWithMe: React.FC<{ slug?: string }> = ({ slug }) => {
+  const service = (slug && SERVICE_BY_SLUG[slug]) || null;
+  const secondary = service ?? { to: '/services', label: 'See how I work' };
+
+  return (
   <aside
     aria-labelledby="work-with-me"
     className="not-prose mt-14 rounded-lg border border-gray-200 bg-gray-50 p-6 sm:p-8"
@@ -43,16 +87,17 @@ const WorkWithMe: React.FC = () => (
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
       <Link
-        to="/services"
+        to={secondary.to}
         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-5 py-3
                    font-medium text-primary transition-colors hover:text-primary-glow
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        See how I work
+        {secondary.label}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </div>
-  </aside>
-);
+    </aside>
+  );
+};
 
 export default WorkWithMe;

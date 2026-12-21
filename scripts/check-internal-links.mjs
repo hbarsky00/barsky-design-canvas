@@ -65,7 +65,8 @@ const badFragment = new Map();
  * Nothing may be linked from inside the end-of-post conversion block.
  *
  * `WorkWithMe` authors exactly two links — "Tell me about the project"
- * (/contact) and "See how I work" (/services) — and it renders
+ * (/contact) and a second one that is either the /services hub or, on the six
+ * posts in its `SERVICE_BY_SLUG` map, that post's service page — and it renders
  * `<aside class="not-prose ...">` INSIDE the post's `div.prose`. `not-prose`
  * strips the typography, not the containment, so the CTA paragraph is part of
  * the string `InternalLinkEnhancer` runs its phrase rules over.
@@ -79,8 +80,24 @@ const badFragment = new Map();
  * rewrote 30 live posts' sentences before anything checked.
  *
  * If the block legitimately gains a third link, add its href here.
+ *
+ * The three /services/* entries below arrived 2026-12-20 with the per-post
+ * mapping in `WorkWithMe.tsx`, and this gate caught that change on its first
+ * build — correctly, because from here an authored link and an injected one
+ * look identical. Kept as an explicit list rather than derived from
+ * `SERVICE_BY_SLUG`: a second parser of that object would make the two gates
+ * agree with each other instead of with the markup, and a run that widens the
+ * mapping SHOULD stop here and say so. `check-service-link-map.mjs` owns
+ * whether the mapping's own keys and routes are alive; this owns what is
+ * allowed to appear inside the block.
  */
-const CTA_ALLOWED_HREFS = new Set(["/contact", "/services"]);
+const CTA_ALLOWED_HREFS = new Set([
+  "/contact",
+  "/services",
+  "/services/ai-product-design",
+  "/services/prototype-to-ship",
+  "/services/ux-ui-design",
+]);
 const ctaIntruders = new Map();
 let ctaBlocksSeen = 0;
 

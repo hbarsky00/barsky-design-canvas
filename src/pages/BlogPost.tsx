@@ -200,7 +200,7 @@ const BlogPostPage: React.FC = () => {
                   )}
                   
                   {/* The next step, on the buyer-facing track only. */}
-                  {staticPost && isBuilderPost(staticPost.slug) && <WorkWithMe />}
+                  {staticPost && isBuilderPost(staticPost.slug) && <WorkWithMe slug={staticPost.slug} />}
 
                   {/* Related posts section for additional internal linking */}
                   {staticPost && (
