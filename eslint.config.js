@@ -28,11 +28,11 @@ export default tseslint.config(
       "no-restricted-syntax": [
         "error",
         {
-          selector: "JSXElement[openingElement.name.name='meta'][openingElement.attributes.some(attr => attr.name && (attr.name.name === 'name' || attr.name.name === 'property') && attr.value && /(og:|twitter:|description|robots|article:)/.test(attr.value.value))]",
+          selector: "JSXOpeningElement[name.name='meta'] > JSXAttribute[name.name=/^(name|property)$/][value.value=/(og:|twitter:|description|robots|article:)/]",
           message: "Use UnifiedSEO/seoBuilder for meta tags. Do not hardcode <meta> in components.",
         },
         {
-          selector: "JSXElement[openingElement.name.name='link'][openingElement.attributes.some(attr => attr.name && attr.name.name === 'rel' && attr.value && attr.value.value === 'canonical')]",
+          selector: "JSXOpeningElement[name.name='link'] > JSXAttribute[name.name='rel'][value.value='canonical']",
           message: "Canonical tags must be emitted by UnifiedSEO/seoBuilder.",
         },
         {
