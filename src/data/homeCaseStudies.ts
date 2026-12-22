@@ -69,9 +69,12 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "email-creation-ai",
     tags: ["Pharma", "Gen AI", "Workflow Design"],
-    title: "40% Faster Pharma Campaigns With AI-Powered Email Creation",
-    description: "Designed a 6-step AI-assisted workflow for a global pharma team that reduced campaign production time by 40% while maintaining full MLR compliance and removing multiple manual handoffs.",
-    impact: "40% Faster Campaign Production",
+    // Concept wording confirmed by Hiram 2026-12-22. This card used to claim a
+    // global pharma client and a 40% result; the study it links to is a
+    // self-initiated concept. Description is the study's own, verbatim.
+    title: "ManuscriptRx: Designing an AI-Assisted Email Creation Workflow for Pharma",
+    description: "A self-initiated concept project — a 6-step AI-assisted workflow that replaces the broken handoffs in pharma HCP email production with one platform built around real roles and approval gates.",
+    impact: "Self-initiated concept",
     url: "/project/email-creation-ai",
     images: {
       primary: "/images/email-creation-ai/hifi-flow.webp",
