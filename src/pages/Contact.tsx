@@ -13,7 +13,7 @@ const Contact: React.FC = () => {
         <section className="px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
                 Let's build something together
               </h1>
               <p className="mt-2 text-muted-foreground text-sm md:text-base">

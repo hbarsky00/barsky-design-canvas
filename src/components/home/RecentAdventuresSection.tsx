@@ -44,11 +44,11 @@ const RecentAdventuresSection: React.FC = () => {
                     <h3 className="text-xl font-semibold text-on-surface group-hover:text-primary transition-colors duration-300">
                       {experience.role}
                     </h3>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2">
                       <span className="text-lg font-medium text-primary">
                         {experience.company}
                       </span>
-                      <span className="text-sm text-on-surface-variant">
+                      <span className="whitespace-nowrap text-sm text-on-surface-variant">
                         {experience.duration}
                       </span>
                     </div>

@@ -46,7 +46,7 @@ const HomeContactForm: React.FC = () => (
   <section className="min-h-screen flex flex-col justify-center py-8 md:py-12 bg-muted/30 relative">
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
       <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+        <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
           Let's build something together
         </h2>
         <p className="mt-2 text-muted-foreground text-sm md:text-base">
