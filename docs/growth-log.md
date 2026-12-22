@@ -4289,3 +4289,8 @@ under More Work on One System. Do not restore the 40%.
 **G4. Prospects:** one qualified, one draft ready for review; details private.
 
 Analytics: not read, to leave the small daily allowance for the evening run.
+
+## 2026-12-22 — second daytime run
+
+No new growth initiative. The work was first-load speed on the homepage,
+services and case studies; see the design log. Analytics not read.

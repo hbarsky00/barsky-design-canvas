@@ -7833,3 +7833,38 @@ fail: one changed word in a list item exits 1 and names the study.
 `npx eslint .` runs again (two selectors used `.some()`, which esquery cannot
 parse). It reports 29 errors and 19 warnings that predate this run; not in the
 ship gate, not fixed.
+
+# 2026-12-22 — second daytime run (held for the evening deploy)
+
+One subject: what a visitor on a slow phone sees in the first five seconds.
+Lab conditions: 375px, 3x, Slow 4G, 4x CPU, local HTTP/2 + brotli servers, three
+runs each, middle value. **These are local readings, not production ones.**
+Re-measure after the deploy before calling any of it an improvement.
+
+| largest image or text painted | before | after |
+|---|---|---|
+| `/` | 2.9s | 2.4s |
+| `/services` | 3.5s | 0.4s |
+| `/project/dae-search` | 5.1s | 2.0s |
+| `/project/email-creation-ai` | 7.4s | 4.7s |
+| `/contact` | 0.5s | 3.1s (see below) |
+
+| # | Cause | Fix |
+|---|---|---|
+| 1 | The entry bundle carried every blog post and case study in full (643 KB), because SEO and card lists import the data files | `?list` imports: `scripts/lib/list-only-data.ts` strips the bodies at build time. Entry is 294 KB. It throws if a data file changes shape |
+| 2 | The four IBM Plex Sans weights, and both Fraunces weights, are byte-identical variable fonts under different names, so the same font downloaded again for each weight in use | one `@font-face` per file with a weight range. 6 font downloads become 2 on `/`. Text boxes identical on five routes at 375 and 1440 |
+| 3 | `--header-height` fell back to 64px until React measured the header; it is 89px (97px from 640px up). Each page that pads for the header painted 25 to 33px too high, then dropped | real values in `index.css`. Update them if the header changes size |
+| 4 | Fallback fonts are wider than Plex and Georgia Bold is wider than Fraunces, so text re-wrapped when the fonts arrived | scaled local fallbacks, inline in `index.html`. With a Georgia-width stand-in, layout shift on `/project/email-creation-ai` went from 0.131 to 0.001 |
+| 5 | Two hero images heavier than they needed to be | same pixels, re-encoded: 100 to 53 KB, 370 to 251 KB |
+
+**`/contact` reads worse in the lab and should not on phones.** The heading is
+on screen at 0.5s both before and after. React then draws it again, and the
+browser counts the second draw only if it is larger. This machine has no
+Georgia, so its stand-in heading is narrower than Fraunces and the second draw
+counts. With a Georgia-width stand-in it does not (0.7s). Android has neither
+font and is untested.
+
+**Still open:** every page replays its entrance (a short drop and rise) when
+React takes over, two to three seconds in. `npx vitest run` fails on a missing
+`src/test/setup.ts`; it did before this run. The duplicate font files are
+unused now and can be deleted after this deploy.
