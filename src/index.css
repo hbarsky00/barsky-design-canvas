@@ -1287,8 +1287,12 @@ video:not([class~="rounded-full"]),
      and pads 24-40px — so the two stacked and case-study content rendered at
      1072px on a 1440px screen, visibly narrower than the header's max-w-7xl
      (1280px) sitting right above it. .section-container is the single owner of
-     page width now; this element only clears the fixed header. */
-  padding-top: calc(var(--header-height, 64px) + 12px);
+     page width now; this element only clears the fixed header.
+
+     It cleared it by 12px more than the header until 2026-12-22. That gap was
+     for the breadcrumb trail, which is gone, and it left a white strip between
+     the header and every full-bleed case-study hero. */
+  padding-top: var(--header-height, 64px);
 }
 
 /* Hero sections are handled by their breakout wrapper in the layout */
