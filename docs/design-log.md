@@ -7804,3 +7804,32 @@ Experience?" to "Start with a call", the wording the other pages use.
   `.some(...)`, which esquery does not parse. Not in the ship gate; not fixed.
 - On phones the largest paint is still re-counted when React rebuilds the page
   (see growth-log). Only real hydration removes that.
+
+## 2026-12-22 (extra daytime run) — the case studies as a first page
+
+Read all five case studies as a cold landing at 375, 768 and 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | five case-study heroes | contact form 7,871–12,421px down; DAE Search, ManuscriptRx and One System had **no link in the hero at all** | "Have a project like this? Start a conversation" in the first screen at 375, jumping to that page's own form |
+| 2 | same | 12px white strip between the header and every full-bleed hero, left over from the removed breadcrumb trail | hero meets the header |
+| 3 | HerbaLink, "User Testing" and "The Final Product" | authored `\n• ` lines collapsed into one sentence: "Results: • 92% task completion • 4.8/5…" | real lists, same words |
+| 4 | CatchBuddy, "Gathering insights" | a three-sentence paragraph set as a bold centred `<h3>`, eleven lines deep on a phone | a paragraph |
+| 5 | "Ideation" label, all five | larger outlined badge | the pill every other section uses |
+| 6 | `/contact` and the homepage contact block | page heading in the body sans | Fraunces, per DESIGN_TOKEN_SPEC |
+| 7 | homepage experience cards at 375 | "2019 - / 2021" broken across two lines | dates never break; they drop below a long company name |
+
+**`<base href="/">` breaks bare hash links.** The first version of #1 used
+`href="#contact-section"` and every click left for the homepage. In-page links
+off the homepage need the pathname in front. Clicked and measured on three
+studies at 375 and 1440: the form lands on screen, same URL path.
+
+**Artefact, do not chase:** hero images look blank in a full-page screenshot
+taken after scrolling. In the live page they stay complete at opacity 1.
+
+`check-case-study-prose` now ignores the "•" character. Proven still able to
+fail: one changed word in a list item exits 1 and names the study.
+
+`npx eslint .` runs again (two selectors used `.some()`, which esquery cannot
+parse). It reports 29 errors and 19 warnings that predate this run; not in the
+ship gate, not fixed.

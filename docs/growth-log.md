@@ -4269,3 +4269,23 @@ the two sets.
 28-day baseline: 0 clicks, 188 impressions, 149 of them anonymised. All 16
 named queries land on three AI-design posts. No named query lands on a service
 page. GA4 was not read.
+
+## 2026-12-22 (extra daytime run)
+
+**G1. Every case study now asks for the conversation in its first screen.**
+Three of five had no action there. Intended metric: contact submissions whose
+referring page is `/project/*`. No result is claimed.
+
+**G2. The December 21 deploy re-checked on production:** both high-priority
+images, CatchBuddy on the mobile service page, and the two post-to-service
+links sampled are all still served.
+
+**G3. The homepage ManuscriptRx card now matches its case study.** It claimed "40%
+Faster Pharma Campaigns" for "a global pharma team"; the study says
+self-initiated concept, never shipped. Hiram chose the concept wording on
+2026-12-22. The card uses the study's own title and description. Also shown
+under More Work on One System. Do not restore the 40%.
+
+**G4. Prospects:** one qualified, one draft ready for review; details private.
+
+Analytics: not read, to leave the small daily allowance for the evening run.
