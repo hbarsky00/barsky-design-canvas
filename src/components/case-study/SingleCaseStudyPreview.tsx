@@ -158,22 +158,6 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
       data-section="more-work"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        {/* Eyebrow tags. Colour changed 2026-11-30 (evening): these were
-            `text-primary`, the exact blue this site uses for links, on text
-            prefixed with `#`. Hash-prefixed brand-blue words are the universal
-            shape of a tag link, and these are inert <span>s — measured on the
-            built page at cursor:auto, no href, three in a row. Same class of
-            defect as the hero's four dead rows (c149912e, this morning), one
-            component over. Muted keeps the kicker treatment the house rule
-            asks for and stops promising a tap. */}
-        <div className="flex flex-wrap gap-2 mb-3">
-          {relatedStudy.tags.map((tag) => (
-            <span key={tag} className="text-eyebrow text-muted-foreground">
-              #{tag}
-            </span>
-          ))}
-        </div>
-
         {/* Section header */}
         <div className="mb-4">
           <h2 className="text-section-title text-foreground font-display">
@@ -199,6 +183,24 @@ const SingleCaseStudyPreview: React.FC<SingleCaseStudyPreviewProps> = ({ current
 
             {/* Content Section */}
             <div className="order-1 lg:order-2 space-y-4">
+              {/* Eyebrow tags. Colour changed 2026-11-30 (evening): these were
+                  `text-primary`, the exact blue this site uses for links, on text
+                  prefixed with `#`. Hash-prefixed brand-blue words are the universal
+                  shape of a tag link, and these are inert <span>s — measured on the
+                  built page at cursor:auto, no href, three in a row. Same class of
+                  defect as the hero's four dead rows (c149912e, this morning), one
+                  component over. Muted keeps the kicker treatment the house rule
+                  asks for and stops promising a tap.
+                  Moved inside the card 2026-12-22: above the "More Work" heading they
+                  read as tags for the case study just finished, not for this one. */}
+              <div className="flex flex-wrap gap-2">
+                {relatedStudy.tags.map((tag) => (
+                  <span key={tag} className="text-eyebrow text-muted-foreground">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+
               {/* Title */}
               <h3 className="text-subsection-title text-foreground leading-tight font-display">
                 {relatedStudy.title}
