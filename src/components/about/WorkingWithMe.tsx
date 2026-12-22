@@ -1,8 +1,11 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle, Clock, Users, Zap } from 'lucide-react';
+import { Eye, FileText, MessageCircle, Zap } from 'lucide-react';
 
+/* Three of these four cards were claims any site could make ("Rapid Delivery",
+   "Collaborative Approach", "Results-Driven"). Replaced 2026-12-22 with terms the
+   service pages already state, so a buyer can hold the engagement to them. */
 const WorkingWithMe: React.FC = () => {
   const benefits = [
     {
@@ -11,19 +14,19 @@ const WorkingWithMe: React.FC = () => {
       description: "The person who decides how it should work is the person who writes the code, so nothing is lost in handoff"
     },
     {
-      icon: Clock,
-      title: "Rapid Delivery",
-      description: "Fast turnaround times without compromising on quality or attention to detail"
+      icon: FileText,
+      title: "Scope in writing first",
+      description: "A call, then a written scope with the number in it, before any money changes hands"
     },
     {
-      icon: Users,
-      title: "Collaborative Approach", 
-      description: "Work closely with your team to ensure designs align with business goals"
+      icon: Eye,
+      title: "Something to open every cycle",
+      description: "Work lands in small pieces at a preview URL you can open, rather than in one reveal at the end"
     },
     {
-      icon: CheckCircle,
-      title: "Results-Driven",
-      description: "Focus on measurable outcomes like conversion improvements and user engagement"
+      icon: MessageCircle,
+      title: "A straight answer on fit",
+      description: "If I am not the right person I will say so on the call, and point you at someone better suited if I know one"
     }
   ];
 
