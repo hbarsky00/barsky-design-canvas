@@ -19,9 +19,11 @@ const IdeationSection: React.FC<IdeationSectionProps> = ({ ideationData }) => {
       <div className="section-container">
         {/* Header */}
         <div className="text-center">
-          <Badge variant="outlined" className="mb-4">
+          {/* The same pill as the other section labels on this page. A Badge set
+              it larger, outlined and in a second style. */}
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-eyebrow header-spacing">
             IDEATION
-          </Badge>
+          </div>
           <h2 className="text-section-title font-display content-rail-center">
             Multiple iterations
           </h2>
