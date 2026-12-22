@@ -5,7 +5,7 @@ import { srcSetFor } from "@/utils/responsiveImage";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogPosts, builderPosts } from "@/data/blogData";
+import { blogPosts, builderPosts } from "@/data/blogData?list";
 import SectionHeader from "@/components/shared/SectionHeader";
 
 interface BlogPreviewProps {

@@ -2,6 +2,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { listOnlyData } from "./scripts/lib/list-only-data";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -19,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: Number(process.env.PORT) || 4173,
   },
-  plugins: [react()],
+  plugins: [listOnlyData(), react()],
   // This used to live under `build.esbuild`, which is not a Vite option, so it
   // was parsed and silently ignored — 13 `console.log` calls were measured in
   // the shipped bundle on 2026-11-12, including seven that fire on every

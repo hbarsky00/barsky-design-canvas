@@ -3,7 +3,7 @@ import { imgDims } from "@/utils/imageDims";
 import { srcSetFor } from "@/utils/responsiveImage";
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { builderPosts, practicePosts, type BlogPost } from '@/data/blogData';
+import { builderPosts, practicePosts, type BlogListing } from '@/data/blogData?list';
 import { Calendar, Clock } from 'lucide-react';
 
 /**
@@ -33,7 +33,7 @@ import { Calendar, Clock } from 'lucide-react';
 
 const META = "flex items-center gap-4 text-sm text-gray-600";
 
-const PostCard: React.FC<{ post: BlogPost; index: number; priority: boolean }> = ({
+const PostCard: React.FC<{ post: BlogListing; index: number; priority: boolean }> = ({
   post,
   index,
   priority

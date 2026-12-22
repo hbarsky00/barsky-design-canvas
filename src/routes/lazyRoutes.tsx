@@ -41,6 +41,7 @@ function lazyRoute(load: () => Promise<PageModule>) {
 }
 
 export const Services = lazyRoute(() => import("@/pages/Services"));
+export const ServiceLongformPage = lazyRoute(() => import("@/pages/ServiceLongformPage"));
 export const About = lazyRoute(() => import("@/pages/About"));
 export const Contact = lazyRoute(() => import("@/pages/Contact"));
 export const Blog = lazyRoute(() => import("@/pages/Blog"));
@@ -67,6 +68,7 @@ const PRELOADS: [path: string, page: { preload: () => Promise<void> }][] = [
   ["/services/ux-ui-design", UxUiDesign],
   ["/services/mobile-app-design", MobileAppDesign],
   ["/services/web-development", WebDevelopment],
+  ["/services/:slug", ServiceLongformPage],
   ["/services", Services],
   ["/about", About],
   ["/contact", Contact],

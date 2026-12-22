@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Service } from "@/data/servicesDetail";
-import { getStructuredCaseStudy } from "@/data/structuredCaseStudies";
+import { getStructuredCaseStudy } from "@/data/structuredCaseStudies?list";
 import { getShippedProduct } from "@/data/shippedProducts";
 
 /**

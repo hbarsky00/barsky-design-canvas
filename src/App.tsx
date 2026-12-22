@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
@@ -26,6 +25,7 @@ import {
   ContentExport,
   MobileAppDesign,
   ProjectDetail,
+  ServiceLongformPage,
   Services,
   Store,
   StructuredBusinessManagementCaseStudy,
@@ -35,11 +35,8 @@ import {
 } from "@/routes/lazyRoutes";
 // const StructuredInvestorLoanCaseStudy = React.lazy(() => import("@/pages/StructuredInvestorLoanCaseStudy")); // HIDDEN
 // const StructuredCryptoCaseStudy = React.lazy(() => import("@/pages/StructuredCryptoCaseStudy")); // DRAFT
-import ServiceLongformPage from "@/pages/ServiceLongformPage";
 import NotFound from "@/pages/NotFound";
 
-
-const queryClient = new QueryClient();
 
 function AppContent() {
   return (
@@ -105,37 +102,35 @@ function AppContent() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <HelmetProvider>
-        {/* `prefers-reduced-motion` was honoured in eleven components via
-            `useReducedMotion()` and ignored by the other 86 `initial={{ ... }}`
-            animations on the site, because Framer Motion does not consult the
-            setting unless it is asked to.
+    <HelmetProvider>
+      {/* `prefers-reduced-motion` was honoured in eleven components via
+          `useReducedMotion()` and ignored by the other 86 `initial={{ ... }}`
+          animations on the site, because Framer Motion does not consult the
+          setting unless it is asked to.
 
-            Measured with Chrome emulating `prefers-reduced-motion: reduce`
-            (2026-12-01 evening): on `/` and `/services` whole `<section>`s
-            still mounted at `opacity: 0, translateY(20px)` and animated in,
-            and the header arrived from `translateY(-97px)`. The CSS
-            `@media (prefers-reduced-motion: reduce)` blocks in `index.css`
-            cannot reach these — Motion writes transforms as inline style, so
-            there is no transition for a shortened duration to shorten.
+          Measured with Chrome emulating `prefers-reduced-motion: reduce`
+          (2026-12-01 evening): on `/` and `/services` whole `<section>`s
+          still mounted at `opacity: 0, translateY(20px)` and animated in,
+          and the header arrived from `translateY(-97px)`. The CSS
+          `@media (prefers-reduced-motion: reduce)` blocks in `index.css`
+          cannot reach these — Motion writes transforms as inline style, so
+          there is no transition for a shortened duration to shorten.
 
-            `reducedMotion="user"` is the one-line form of the per-component
-            check: Motion drops transform and layout animations for readers who
-            asked for that, and keeps opacity, so content still fades in rather
-            than snapping or — the failure mode worth naming — staying stuck at
-            the `opacity: 0` it was authored to start from. The eleven explicit
-            `useReducedMotion()` call sites keep working; this is the floor
-            under the ones that never had it. */}
-        <MotionConfig reducedMotion="user">
-          <HeadingHierarchyProvider>
-            <ImageMaximizerProvider>
-              <AppContent />
-            </ImageMaximizerProvider>
-          </HeadingHierarchyProvider>
-        </MotionConfig>
-      </HelmetProvider>
-    </QueryClientProvider>
+          `reducedMotion="user"` is the one-line form of the per-component
+          check: Motion drops transform and layout animations for readers who
+          asked for that, and keeps opacity, so content still fades in rather
+          than snapping or — the failure mode worth naming — staying stuck at
+          the `opacity: 0` it was authored to start from. The eleven explicit
+          `useReducedMotion()` call sites keep working; this is the floor
+          under the ones that never had it. */}
+      <MotionConfig reducedMotion="user">
+        <HeadingHierarchyProvider>
+          <ImageMaximizerProvider>
+            <AppContent />
+          </ImageMaximizerProvider>
+        </HeadingHierarchyProvider>
+      </MotionConfig>
+    </HelmetProvider>
   );
 }
 
