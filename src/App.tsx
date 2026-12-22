@@ -17,26 +17,24 @@ import UnifiedSEO from "@/components/seo/UnifiedSEO";
 // Critical page - load immediately
 import Index from "@/pages/Index";
 
-// Lazy load non-critical pages to reduce initial bundle size
-const Services = React.lazy(() => import("@/pages/Services"));
-const About = React.lazy(() => import("@/pages/About"));
-const Contact = React.lazy(() => import("@/pages/Contact"));
-const Blog = React.lazy(() => import("@/pages/Blog"));
-const BlogPost = React.lazy(() => import("@/pages/BlogPost"));
-const Store = React.lazy(() => import("@/pages/Store"));
-const ProjectDetail = React.lazy(() => import("@/pages/ProjectDetail"));
-
-// Service page imports - lazy loaded
-const UxUiDesign = React.lazy(() => import("@/pages/services/UxUiDesign"));
-const MobileAppDesign = React.lazy(() => import("@/pages/services/MobileAppDesign"));
-const WebDevelopment = React.lazy(() => import("@/pages/services/WebDevelopment"));
-
-// Structured case study imports - lazy loaded
-const StructuredHerbalinkCaseStudy = React.lazy(() => import("@/pages/StructuredHerbalinkCaseStudy"));
-const StructuredBusinessManagementCaseStudy = React.lazy(() => import("@/pages/StructuredBusinessManagementCaseStudy"));
+// Every other page is code-split; see lazyRoutes for why they are preloadable
+import {
+  About,
+  Blog,
+  BlogPost,
+  Contact,
+  ContentExport,
+  MobileAppDesign,
+  ProjectDetail,
+  Services,
+  Store,
+  StructuredBusinessManagementCaseStudy,
+  StructuredHerbalinkCaseStudy,
+  UxUiDesign,
+  WebDevelopment,
+} from "@/routes/lazyRoutes";
 // const StructuredInvestorLoanCaseStudy = React.lazy(() => import("@/pages/StructuredInvestorLoanCaseStudy")); // HIDDEN
 // const StructuredCryptoCaseStudy = React.lazy(() => import("@/pages/StructuredCryptoCaseStudy")); // DRAFT
-const ContentExport = React.lazy(() => import("@/pages/ContentExport"));
 import ServiceLongformPage from "@/pages/ServiceLongformPage";
 import NotFound from "@/pages/NotFound";
 

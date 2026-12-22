@@ -2,8 +2,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { MotionGlobalConfig } from "framer-motion";
 
 import App from "./App.tsx";
+import { preloadRoute } from "./routes/lazyRoutes";
 import "./index.css";
 
 // Only log startup, no aggressive cache clearing
@@ -31,7 +33,22 @@ const app = (
 // errors on top of it. createRoot does the same thing without pretending.
 // Crawlers still get the real HTML, which is the point of prerendering here.
 //
-// To get genuine hydration, the route's lazy chunk has to be imported before
-// this call — a path-to-module map awaited ahead of render. Worth doing; it is
-// not a one-line change, so it isn't smuggled in here.
-createRoot(root).render(app);
+// The page's own chunk is awaited first, so the prerendered page stays on screen
+// (and keeps the visitor's scroll position) until the finished page can replace
+// it. Rendering straight away swapped it for a spinner; numbers in lazyRoutes.
+//
+// This is not hydration: the markup is still rebuilt. Real hydration also needs
+// the captured bodies to match the first client render, which they do not.
+preloadRoute(window.location.pathname).then(() => {
+  // Entrances belong to content the visitor has not seen. On a landing they
+  // have: the prerendered page is on screen, so playing them faded everything
+  // in view to nothing and back for 540-920ms on nine of twelve routes measured
+  // (2026-12-22). Skipped for the takeover only; sections further down and
+  // every later navigation still animate.
+  MotionGlobalConfig.skipAnimations = true;
+  window.setTimeout(() => {
+    MotionGlobalConfig.skipAnimations = false;
+  }, 2000);
+
+  createRoot(root).render(app);
+});
