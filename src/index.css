@@ -943,6 +943,22 @@
 }
 }
 
+/* The fixed header's real height, for the first paint.
+   Header.tsx measures it and writes the same value inline once React runs. Until
+   then every `var(--header-height, 64px)` used its 64px fallback, but the header
+   is 89px below 640px and 97px above (measured 320 to 1920, 2026-12-22). So each
+   page painted 25 to 33px too high and dropped when React took over.
+   Change these if the header's padding, row height or border changes. */
+:root {
+  --header-height: 89px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 97px;
+  }
+}
+
 /* Mobile viewport and safe areas */
 html {
   scroll-behavior: smooth;
