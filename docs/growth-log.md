@@ -4235,3 +4235,37 @@ the standing blocker, not a new finding.
 
 None this run. Zero recorded as zero. The run went to the internal-link
 measurement and the two fixes it justified.
+
+## 2026-12-22 (first cloud run, evening mode)
+
+**G1. Landings no longer blank out.** Every search or referral landing except
+the homepage lost its content and scroll position mid-load on a slow phone.
+Evidence and before/after in `design-log.md`. Intended metric: engaged sessions
+on `/blog/*` and `/services/*`. No result is claimed.
+
+**G2. Three services moved from the foot of `/services` to the first choice.**
+"SaaS, web apps, mobile apps" is the positioning, and web development, mobile
+app design and product design were text links ~5,600px down at 375.
+
+**G3. Commercial pages link to the running product.** `/services` and the three
+`ServiceDetail` pages now offer "Open the live product" beside HerbaLink and
+CatchBuddy. Both opened on 2026-12-22 before linking.
+
+**G4. Production speed baseline, now repeatable.** `scripts/measure-lcp.mjs`,
+median of 3, Slow 4G + 4x CPU, before this deploy:
+
+| route | 375 | 1440 | largest element |
+|---|---|---|---|
+| `/` | 3112ms | 3504ms | `hero-phone.webp` |
+| `/services/mobile-app-design` | **3316ms** | 604ms | a paragraph |
+
+A text page scoring 3.3s was the thread that led to G1. Its first paint is at
+620ms; the later figure is the same paragraph counted again when React rebuilds
+the page. Different machine from the 2026-12-19 readings, so do not compare
+the two sets.
+
+**G5. Search Console, read once.** The free allowance now returns data from
+2026-12-08 only, so this is a partial window and not comparable with the
+28-day baseline: 0 clicks, 188 impressions, 149 of them anonymised. All 16
+named queries land on three AI-design posts. No named query lands on a service
+page. GA4 was not read.

@@ -1634,3 +1634,16 @@ because of it.
 `VITE_SITE_URL` only; no Google credentials in the environment; the
 Supermetrics connector is unauthorized for this session. No GSC, GA4 or CrUX
 numbers were read and none are stated anywhere in this run's output.
+
+## 2026-12-22 — sweeps that wait for the page to settle cannot see the page loading
+
+Every sweep in this repo lets the page settle, then measures. The largest
+defect of the run existed only before that point. **Reusable method:** throttle
+to Slow 4G + 4x CPU, scroll at 1.5s, and log per frame the text length of
+`#root`, the document height and `scrollY`. Then, separately, the share of
+in-viewport text and images whose cumulative opacity is under 0.5.
+
+**Sourcing correction.** "Ask HN: Freelancer? Seeking freelancer?" was recorded
+as dead on 2026-11-28. It ran in December 2026 (item 50716611), posted by a
+different account. It held no hiring-side posts when read, so the source is
+alive but empty.

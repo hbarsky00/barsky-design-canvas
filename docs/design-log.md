@@ -7752,3 +7752,55 @@ someone to one service when their problem spans several is worse, not better.
 | All 7 service pages in `llms.txt` | Present. AEO coverage of the commercial pages is complete. |
 | All 7 service pages linked from the `/services` hub | Yes — four in the card grid, three under "By discipline". The hub is not the problem; the absence of contextual links to it elsewhere was. |
 | `console.log` in production | Already handled: `esbuild.pure` strips `console.log/debug/info` in production builds. Not a live defect. |
+
+## 2026-12-22 (first cloud run, evening mode) — the page a visitor was reading went blank
+
+### 1. Every page but the homepage blanked itself during load
+
+Found by scrolling *while the page was still loading*, which no sweep here did:
+they all wait for the page to settle first. Production, 375px, Slow 4G, 4x CPU,
+visitor scrolled to 1200px at 1.5s:
+
+| route | content replaced by spinner | scroll position after |
+|---|---|---|
+| `/services/mobile-app-design` | 3571–4193ms | 0 |
+| `/blog/one-person-or-a-team` | 3361–4098ms | 0 |
+| `/project/herbalink` | 3636–5688ms | 0 |
+| `/` | never (not a lazy route) | 1200 |
+
+`createRoot().render()` replaced the prerendered body with the Suspense
+fallback while the route's own chunk downloaded. `main.tsx` described the fix
+and deferred it. `src/routes/lazyRoutes.tsx` now fetches that chunk before React
+takes over. A route missing from its `PRELOADS` list still works and only gets
+the spinner back, so **add new lazy pages there**.
+
+### 2. Then everything on screen faded out and back in
+
+With the spinner gone, entrance animations still restarted at `opacity: 0` over
+content already on screen: 540–920ms on nine of twelve routes, homepage
+included. `MotionGlobalConfig.skipAnimations` is on for the first two seconds
+after takeover. After: 0–98ms on the same twelve. Sections below the fold and
+later navigations still animate.
+
+### 3–10. Service pages, /about, case studies
+
+| # | surface | before | after |
+|---|---|---|---|
+| 3 | three `ServiceDetail` pages | first body link to `/contact` was the last element, ~4,700px down at 375 | in the first screen, as on the other four service pages |
+| 4 | same | header centred over a left-aligned column | one left edge |
+| 5 | same, and `/services` | headings in body sans | Fraunces, per DESIGN_TOKEN_SPEC |
+| 6 | same, and `/services` | proof as one-line text links | cards, whole row tappable |
+| 7 | `/services` | web, mobile and product design as text links ~5,600px down at 375 | cards directly under the first four |
+| 8 | `/services` at 1440 | three different left edges down the page | one |
+| 9 | `/about` "Working With Me" | "Rapid Delivery", "Collaborative Approach", "Results-Driven" | three terms the service pages already state |
+| 10 | case-study "More Work" | next study's tags sat above the section heading | inside that study's card |
+
+`/about`'s closing heading also went from "Ready to Transform Your Digital
+Experience?" to "Start with a call", the wording the other pages use.
+
+### Open
+
+- `npx eslint` crashes on any file: a selector in `eslint.config.js` uses
+  `.some(...)`, which esquery does not parse. Not in the ship gate; not fixed.
+- On phones the largest paint is still re-counted when React rebuilds the page
+  (see growth-log). Only real hydration removes that.
