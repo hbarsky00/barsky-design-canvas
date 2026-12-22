@@ -3,10 +3,23 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SERVICES_CTA, SERVICES_HERO } from "@/data/services";
-import { SERVICES_OVERVIEW } from "@/data/serviceContent";
+import { SERVICES_OVERVIEW, type RelatedLink } from "@/data/serviceContent";
 import { services } from "@/data/servicesDetail";
 import { Link } from "react-router-dom";
 import SectionTransition from "@/components/transitions/SectionTransition";
+import RelatedWork from "./RelatedWork";
+
+const DISCIPLINES: RelatedLink[] = [
+  { href: "/services/ux-ui-design", label: "Product design", note: "Research, interface design, design systems, and the front end that ships them." },
+  { href: "/services/mobile-app-design", label: "Mobile app design", note: "Phone-first products, and the states that make one feel finished." },
+  { href: "/services/web-development", label: "Web development", note: "React front ends, the database behind them, and the deploy." },
+];
+
+const SELECTED_WORK: RelatedLink[] = [
+  { href: "/project/herbalink", label: "HerbaLink", note: "designing credential trust into a practitioner marketplace." },
+  { href: "/project/dae-search", label: "DAE Search", note: "enterprise data discovery, where research reframed the problem." },
+  { href: "/project/business-management", label: "One System Instead of Six", note: "one system replacing a stack of disconnected tools." },
+];
 
 /**
  * The /services index.
@@ -26,14 +39,14 @@ const ServicePageLayout: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <SectionTransition variant="fade" className="px-4 pt-16 pb-10 md:pt-24 md:pb-14">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="space-y-6"
           >
-            <h1 className="text-display-small md:text-display-medium lg:text-display-large font-bold tracking-tight text-foreground">
+            <h1 className="font-display text-display-small md:text-display-medium lg:text-display-large font-semibold tracking-tight text-foreground">
               {SERVICES_HERO.title}
             </h1>
             <p className="max-w-2xl text-body-large md:text-title-large leading-relaxed text-muted-foreground">
@@ -54,7 +67,7 @@ const ServicePageLayout: React.FC = () => {
       {/* The citable answer passage — written to stand alone if an answer
           engine lifts it, so it is the first prose on the page. */}
       <SectionTransition variant="fade" delay={0.05} className="px-4 pb-14">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <p className="border-l-4 border-md-sys-primary py-2 pl-6 text-body-large md:text-title-medium leading-relaxed text-foreground max-w-measure">
             {SERVICES_OVERVIEW.answer}
           </p>
@@ -69,7 +82,7 @@ const ServicePageLayout: React.FC = () => {
         className="bg-md-sys-surface-container-low/40 px-4 py-16 md:py-20"
       >
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-headline-medium md:text-headline-large font-bold text-foreground">
+          <h2 className="font-display text-headline-medium md:text-headline-large font-semibold text-foreground">
             Four ways this usually starts
           </h2>
           <p className="mt-3 max-w-2xl text-body-large leading-relaxed text-muted-foreground">
@@ -117,16 +130,45 @@ const ServicePageLayout: React.FC = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* Moved up from the foot of the page on 2026-12-22, where three of the
+              seven services sat as text links 5,600px down at 375. A buyer who
+              wants a web or mobile app should meet that word here. */}
+          <section id="service-detail-pages" className="mt-14">
+            <h2 className="font-display text-headline-small md:text-headline-medium font-semibold text-foreground">
+              By discipline
+            </h2>
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
+              {DISCIPLINES.map((d) => (
+                <li key={d.href}>
+                  <Link
+                    to={d.href}
+                    className="group block h-full rounded-xl border border-md-sys-outline-variant/40 bg-background/70 p-5 transition-colors duration-200 hover:border-md-sys-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-sys-primary"
+                  >
+                    <span className="flex items-center justify-between gap-3 font-semibold text-foreground group-hover:text-md-sys-primary">
+                      {d.label}
+                      <ArrowRight className="h-4 w-4 shrink-0 text-md-sys-primary" aria-hidden="true" />
+                    </span>{" "}
+                    <span className="mt-1.5 block text-body-medium leading-relaxed text-muted-foreground">
+                      {d.note}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </SectionTransition>
 
       {/* Long-form sections. This page was 195 words with "design" at 10.31%
           density — the thinnest commercial page on the site. */}
       <SectionTransition variant="fade" delay={0.15} className="px-4 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-14">
+        <div className="mx-auto max-w-5xl">
+          {/* One left edge down the page: this sat 128px right of the cards at 1440. */}
+          <div className="max-w-3xl space-y-14">
           {SERVICES_OVERVIEW.sections.map((section) => (
             <section key={section.id} id={section.id}>
-              <h2 className="mb-5 text-headline-small md:text-headline-medium font-bold text-foreground">
+              <h2 className="font-display mb-5 text-headline-small md:text-headline-medium font-semibold text-foreground">
                 {section.heading}
               </h2>
               <div className="space-y-4">
@@ -139,45 +181,13 @@ const ServicePageLayout: React.FC = () => {
             </section>
           ))}
 
-          <section id="service-detail-pages">
-            <h2 className="mb-5 text-headline-small md:text-headline-medium font-bold text-foreground">
-              By discipline
-            </h2>
-            <ul className="space-y-3">
-              <li className="leading-relaxed">
-                <Link to="/services/ux-ui-design" className="font-semibold text-md-sys-primary underline underline-offset-2">Product design</Link>
-                <span className="text-muted-foreground"> — research, interface design, design systems, and the front end that ships them.</span>
-              </li>
-              <li className="leading-relaxed">
-                <Link to="/services/mobile-app-design" className="font-semibold text-md-sys-primary underline underline-offset-2">Mobile app design</Link>
-                <span className="text-muted-foreground"> — phone-first products, and the states that make one feel finished.</span>
-              </li>
-              <li className="leading-relaxed">
-                <Link to="/services/web-development" className="font-semibold text-md-sys-primary underline underline-offset-2">Web development</Link>
-                <span className="text-muted-foreground"> — React front ends, the database behind them, and the deploy.</span>
-              </li>
-            </ul>
-          </section>
-
           <section id="selected-work">
-            <h2 className="mb-5 text-headline-small md:text-headline-medium font-bold text-foreground">
+            <h2 className="font-display mb-5 text-headline-small md:text-headline-medium font-semibold text-foreground">
               Selected work
             </h2>
-            <ul className="space-y-3">
-              <li className="leading-relaxed">
-                <Link to="/project/herbalink" className="font-semibold text-md-sys-primary underline underline-offset-2">HerbaLink</Link>
-                <span className="text-muted-foreground"> — designing credential trust into a practitioner marketplace.</span>
-              </li>
-              <li className="leading-relaxed">
-                <Link to="/project/dae-search" className="font-semibold text-md-sys-primary underline underline-offset-2">DAE Search</Link>
-                <span className="text-muted-foreground"> — enterprise data discovery, where research reframed the problem.</span>
-              </li>
-              <li className="leading-relaxed">
-                <Link to="/project/business-management" className="font-semibold text-md-sys-primary underline underline-offset-2">One System Instead of Six</Link>
-                <span className="text-muted-foreground"> — one system replacing a stack of disconnected tools.</span>
-              </li>
-            </ul>
+            <RelatedWork items={SELECTED_WORK} />
           </section>
+          </div>
         </div>
       </SectionTransition>
 
@@ -187,8 +197,8 @@ const ServicePageLayout: React.FC = () => {
         delay={0.2}
         className="bg-gradient-to-br from-md-sys-primary-container/30 via-background to-md-sys-tertiary-container/20 px-4 py-20 md:py-24"
       >
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-headline-large md:text-display-small font-bold text-foreground">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="font-display text-headline-large md:text-display-small font-semibold text-foreground">
             {SERVICES_CTA.title}
           </h2>
           <p className="mt-4 max-w-2xl text-body-large md:text-title-large leading-relaxed text-muted-foreground">

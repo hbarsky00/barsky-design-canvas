@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ServicePageContent } from "@/data/serviceContent";
+import { SERVICES_HERO } from "@/data/services";
+import RelatedWork from "./RelatedWork";
 
 /**
  * Renders a long-form service page.
@@ -15,9 +17,21 @@ import type { ServicePageContent } from "@/data/serviceContent";
  */
 const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) => (
   <div className="container mx-auto px-4 py-8">
-    <header className="max-w-3xl mx-auto text-center mb-12">
-      <h1 className="text-4xl font-bold mb-4 text-foreground">{content.title}</h1>
-      <p className="text-lg text-muted-foreground leading-relaxed">{content.standfirst}</p>
+    {/* Left-aligned with a call to action since 2026-12-22. The header was
+        centred over a left-aligned column, and the first link to /contact in the
+        page body was its last element: about 4,700px down at 375. The other four
+        service pages already open this way. */}
+    <header className="max-w-3xl mx-auto pt-4 mb-12 md:pt-8">
+      <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+        {content.title}
+      </h1>
+      <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-measure">{content.standfirst}</p>
+      <Button asChild variant="brand" size="lg" className="mt-7">
+        <Link to="/contact">
+          {SERVICES_HERO.buttonText}
+          <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+        </Link>
+      </Button>
     </header>
 
     {/* The answer passage. Self-contained on purpose: this is the block an answer
@@ -31,7 +45,7 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
     <div className="max-w-3xl mx-auto space-y-14">
       {content.sections.map((section) => (
         <section key={section.id} id={section.id}>
-          <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">{section.heading}</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-5 text-foreground">{section.heading}</h2>
           <div className="space-y-4 max-w-measure">
             {section.body.map((para, i) => (
               <p key={i} className="text-muted-foreground leading-relaxed">
@@ -55,21 +69,12 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
       ))}
 
       <section id="related-work">
-        <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Related work</h2>
-        <ul className="space-y-3">
-          {content.work.map((l) => (
-            <li key={l.href} className="leading-relaxed">
-              <Link to={l.href} className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80">
-                {l.label}
-              </Link>
-              <span className="text-muted-foreground"> — {l.note}</span>
-            </li>
-          ))}
-        </ul>
+        <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-5 text-foreground">Related work</h2>
+        <RelatedWork items={content.work} />
       </section>
 
       <section id="related-reading">
-        <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Related reading</h2>
+        <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-5 text-foreground">Related reading</h2>
         <ul className="space-y-3">
           {content.reading.map((l) => (
             <li key={l.href} className="leading-relaxed">
@@ -83,7 +88,7 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
       </section>
 
       <section id="next" className="border-t border-border pt-10">
-        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">Start with a call</h2>
+        <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-4 text-foreground">Start with a call</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Tell me what you are building and what is in the way. If it is not a fit I will
           say so on the call, and if I know someone better suited I will point you at them.
