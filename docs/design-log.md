@@ -7927,3 +7927,29 @@ full-page screenshot. In the live page it loads and sits at opacity 1.
 **For the concierge's owner, not changed here:** at 1440x900 the "Ask Barsky
 Design" pill covers part of the fourth fact in the homepage hero, "15+ Years
 Experience". It clears on the first scroll.
+
+# 2026-12-23 — noon run (held for the evening deploy)
+
+Looked at `/services`, `/services/ux-ui-design`, One System, DAE Search and
+ManuscriptRx at 375 and 1440, HerbaLink at 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | every image caption on the five case studies | in the page, never visible. The `<figure>` carried the picture's aspect ratio and `overflow-hidden`, so the caption sat 49 to 108px below its edge and was cut off, at every width | the ratio belongs to a box around the picture; 0 captions clipped at 375, 768 and 1440 |
+| 2 | captions nobody wrote | three ManuscriptRx boards and the DAE style guide carried "Application dashboard interface.", a canned fallback, for screen readers | only authored captions render. Three short ones written for ManuscriptRx from what the boards show; the style guide uses its own |
+| 3 | low-fidelity boards, ManuscriptRx and HerbaLink | cropped by up to 17%: first and last screens cut on phones, top and bottom on desktop | whole board shown |
+| 4 | DAE style guide from 768 up | the height cap showed the middle, opening halfway through a row of illustrations | shows the top, starting at its title. Tap still opens all of it |
+| 5 | ManuscriptRx hero on phones | the swipe cue was a white bar 20px in from the edge of a dark board | fades into the hero's own colour at the page edge |
+| 6 | "Key insights" cards | headings up to 26px out of line across a row | one line |
+
+`check-image-captions.mjs` passed throughout: it reads the HTML, and the text
+was there. It cannot tell that nobody can see it. The canned fallback also hid
+the three missing captions from it.
+
+**Build order when it fails on dist:** that check also runs in `prebuild`
+against the old `dist`, so a fix cannot build its way out. Run `npx vite build`,
+capture the routes, then `npm run build`.
+
+**For Hiram, not changed:** two HerbaLink boards give different counts of
+practitioners interviewed, 8 on one and 6 on the other. The counts are inside
+the pictures.
