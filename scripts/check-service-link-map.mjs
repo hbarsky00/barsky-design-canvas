@@ -32,6 +32,7 @@ const workWithMe = read('src/components/blog/WorkWithMe.tsx');
 const blogData = read('src/data/blogData.ts');
 const serviceContent = read('src/data/serviceContent.ts');
 const servicesDetail = read('src/data/servicesDetail.ts');
+const serviceLinks = read('src/data/serviceLinks.ts');
 
 // The mapping object, keys and `to:` values.
 const mapBlock = workWithMe.match(/const SERVICE_BY_SLUG[^=]*=\s*\{([\s\S]*?)\n\};/);
@@ -73,6 +74,46 @@ for (const { slug, to } of entries) {
   if (!routes.has(to)) problems.push(`"${slug}" points at ${to}, which is not a service route in serviceContent.ts or servicesDetail.ts`);
 }
 
+/* Service → service referrals, and case study → service. Every page needs its
+   two referrals, none may point at itself, and a case study may only name a
+   service whose own page already links to that study: the block's copy says so. */
+const block = (name) => {
+  const m = serviceLinks.match(new RegExp(`export const ${name}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`));
+  if (!m) {
+    console.error(`✗ service link map: ${name} not found in serviceLinks.ts`);
+    process.exit(1);
+  }
+  return m[1];
+};
+const lists = (name) =>
+  [...block(name).matchAll(/"([^"]+)":\s*\[([\s\S]*?)\]/g)].map(([, from, body]) => ({
+    from,
+    to: [...body.matchAll(/"(\/services\/[a-z-]+)"/g)].map((m) => m[1]),
+  }));
+
+const referrals = lists('SERVICE_REFERRALS');
+for (const route of routes) {
+  if (!referrals.some((r) => r.from === route && r.to.length === 2)) problems.push(`${route} does not have two entries in SERVICE_REFERRALS`);
+}
+for (const { from, to } of referrals) {
+  for (const t of to) {
+    if (!routes.has(t)) problems.push(`${from} refers to ${t}, which is not a service route`);
+    if (t === from) problems.push(`${from} refers to itself`);
+  }
+}
+
+const constFor = Object.fromEntries(
+  [...serviceContent.matchAll(/"(\/services\/[a-z-]+)":\s*([A-Z_]+)/g)].map(([, route, name]) => [route, name]),
+);
+const studies = lists('RELATED_SERVICES_BY_STUDY');
+if (studies.length === 0) problems.push('RELATED_SERVICES_BY_STUDY is empty');
+for (const { from, to } of studies) {
+  for (const t of to) {
+    const page = constFor[t] && serviceContent.split(`export const ${constFor[t]}:`)[1]?.split('\nexport const ')[0];
+    if (!page?.includes(`href: "/project/${from}"`)) problems.push(`case study "${from}" names ${t}, but that page does not show it as related work`);
+  }
+}
+
 if (entries.length === 0) problems.push('SERVICE_BY_SLUG is empty — every buyer post falls back to the /services hub');
 
 if (problems.length) {
@@ -82,4 +123,4 @@ if (problems.length) {
 }
 
 const leaves = new Set(entries.map((e) => e.to));
-console.log(`🔗 service link map: ${entries.length} post→service links across ${leaves.size} service pages, all live.`);
+console.log(`🔗 service link map: ${entries.length} post→service links across ${leaves.size} service pages, ${referrals.length * 2} service→service and ${studies.flatMap((s) => s.to).length} case study→service links, all live.`);

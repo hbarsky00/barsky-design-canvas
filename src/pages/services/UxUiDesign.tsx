@@ -10,7 +10,7 @@ const UxUiDesign = () => {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main id="main-content" className="flex-grow pt-24">
-        <ServiceDetail content={UX_UI_DESIGN} />
+        <ServiceDetail content={UX_UI_DESIGN} path="/services/ux-ui-design" />
       </main>
       <Footer />
     </div>

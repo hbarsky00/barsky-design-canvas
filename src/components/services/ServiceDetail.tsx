@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ServicePageContent } from "@/data/serviceContent";
+import type { ServicePath } from "@/data/serviceLinks";
 import { SERVICES_HERO } from "@/data/services";
 import RelatedWork from "./RelatedWork";
+import ServiceReferrals from "./ServiceReferrals";
 
 /**
  * Renders a long-form service page.
@@ -15,7 +17,7 @@ import RelatedWork from "./RelatedWork";
  * commercial landing page. This renders the real content, including the citable
  * answer passage and the internal links those pages never had.
  */
-const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) => (
+const ServiceDetail: React.FC<{ content: ServicePageContent; path: ServicePath }> = ({ content, path }) => (
   <div className="container mx-auto px-4 py-8">
     {/* Left-aligned with a call to action since 2026-12-22. The header was
         centred over a left-aligned column, and the first link to /contact in the
@@ -52,6 +54,9 @@ const ServiceDetail: React.FC<{ content: ServicePageContent }> = ({ content }) =
                 {para}
               </p>
             ))}
+            {section.id === "who-its-for" && (
+              <ServiceReferrals from={path} className="text-muted-foreground leading-relaxed" />
+            )}
           </div>
           {section.bullets && (
             <ul className="mt-6 space-y-3">
