@@ -4323,3 +4323,8 @@ listing pages say when a role has closed. Read it first on the next run.
 private.
 
 No new article: nothing in this window argued for a particular one.
+
+## 2026-12-23 — morning run
+
+No new growth initiative on the site. Prospects: two qualified, two drafts ready
+for review; details private. Analytics not read, left to the evening run.

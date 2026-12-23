@@ -7906,3 +7906,24 @@ The footer also changed for a growth reason; see `growth-log.md`.
 reads it silently falls back to the inherited face. Use `@apply font-display`.
 Tried and dropped: keeping "Front-End" together in the `/about` heading; it
 cost a fifth line at 375.
+
+# 2026-12-23 — morning run (held for the evening deploy)
+
+Looked at the homepage (375, 1440), web development, contact and HerbaLink
+(375), about (768) and CatchBuddy (1440).
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | HerbaLink "Lessons Learned" and "Outcome", One System "Gathering insights" | authored line breaks collapsed, so a quote ran straight into the next thought: "…help me." – Leah, 28, general wellness Fix: Guided discovery…" | one paragraph per authored break; every word kept |
+| 2 | CatchBuddy, testimonial band and the new service card | the card touched the band, 0px apart | 48px, the same as the space below the card |
+
+Both measured at 375, 768 and 1440. Every other `/project`, `/services`,
+`/store`, `/about`, `/contact` and homepage text node was scanned for the same
+collapsed breaks: none left.
+
+**Artefact, do not chase:** the DAE Search image on the homepage is missing in a
+full-page screenshot. In the live page it loads and sits at opacity 1.
+
+**For the concierge's owner, not changed here:** at 1440x900 the "Ask Barsky
+Design" pill covers part of the fourth fact in the homepage hero, "15+ Years
+Experience". It clears on the first scroll.
