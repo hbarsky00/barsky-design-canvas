@@ -42,7 +42,7 @@ const Store: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
                 Digital Products Store
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -90,7 +90,7 @@ const Store: React.FC = () => {
                 dead button — so it gave a buyer nothing to decide on. */}
             <div className="max-w-3xl mx-auto mt-16 space-y-12">
               <section id="why-these">
-                <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Why these exist</h2>
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-5 text-foreground">Why these exist</h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Most portfolio case studies fail the same way. They describe a process
@@ -114,7 +114,7 @@ const Store: React.FC = () => {
               </section>
 
               <section id="who-for">
-                <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Who they suit</h2>
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-5 text-foreground">Who they suit</h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Designers writing up work they have already done and getting stuck on
@@ -131,7 +131,7 @@ const Store: React.FC = () => {
               </section>
 
               <section id="read-first">
-                <h2 className="text-2xl md:text-3xl font-bold mb-5 text-foreground">Read this first — it's free</h2>
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-5 text-foreground">Read this first — it's free</h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed max-w-measure">
                   <p>
                     Before buying anything, read the posts. They cover the same ground and
@@ -183,15 +183,15 @@ const Store: React.FC = () => {
                      a page that otherwise says things like "Most portfolio case
                      studies fail the same way". Replaced with what this
                      actually is: the templates are fixed, the work is not. */}
-              <h2 className="text-2xl font-bold mb-4">Need something custom?</h2>
+              <h2 className="font-display text-2xl font-bold mb-4">Need something custom?</h2>
               <p className="text-lg mb-6 opacity-90">
                 These are fixed structures. If the work you need written up — or
                 built — doesn't fit one, tell me what it is.
               </p>
               <Button asChild variant="on-dark">
                 <Link to="/contact">
-                  <ArrowRight className="w-4 h-4 mr-2" aria-hidden="true" />
                   Request custom work
+                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                 </Link>
               </Button>
             </motion.div>
