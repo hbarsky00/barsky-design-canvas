@@ -20,7 +20,7 @@ const RecentAdventuresSection: React.FC = () => {
           <SectionHeader
             eyebrow="Experience"
             title="Recent adventures"
-            subtitle="A journey through innovative product design and user experience at leading tech companies"
+            subtitle="Product design roles in insurance, banking, consulting and pharmacy benefits since 2013"
           />
         </motion.div>
 
