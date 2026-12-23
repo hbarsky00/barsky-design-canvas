@@ -801,6 +801,12 @@
      and are left alone. (The body paragraphs are grandchildren, not children:
      InternalLinkEnhancer wraps them in a div of its own, so a `>` selector
      silently matches nothing here.) */
+  /* Article headings are plain <h2>s in the stored post HTML, so the display
+     face is set here rather than in fifty post bodies. */
+  .article-body h2 {
+    font-family: var(--font-display);
+  }
+
   .article-body p:not([class]) {
     margin-bottom: 1.5em;
   }
