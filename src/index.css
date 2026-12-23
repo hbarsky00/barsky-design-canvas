@@ -804,7 +804,7 @@
   /* Article headings are plain <h2>s in the stored post HTML, so the display
      face is set here rather than in fifty post bodies. */
   .article-body h2 {
-    font-family: var(--font-display);
+    @apply font-display;
   }
 
   .article-body p:not([class]) {

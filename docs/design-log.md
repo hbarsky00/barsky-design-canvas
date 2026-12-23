@@ -7898,7 +7898,11 @@ below. Read blog posts, services, store, about and the homepage at 375, 768 and
 | 6 | "Not for" on the four long service pages | one block, up to 23 lines on a phone | one paragraph per reason; every word kept. `servicesDetail.ts` splits on a blank line |
 | 7 | homepage experience section | "leading tech companies"; the list is an insurer data firm, two banks, three consultancies and a pharmacy benefits company | "Product design roles in insurance, banking, consulting and pharmacy benefits since 2013" |
 | 8 | `/store` last button | arrow before the label | after it, like the others |
-| 9 | `/about` heading on phones | "Front-" / "End Developer" | the pair stays together |
-| 10 | footer at 375 and 768 | Location row out of rhythm with Email and Phone | same row height |
+| 9 | footer at 375 and 768 | Location row out of rhythm with Email and Phone | same row height |
 
 The footer also changed for a growth reason; see `growth-log.md`.
+
+`--font-display` is used in `index.css` but defined nowhere, so a rule that
+reads it silently falls back to the inherited face. Use `@apply font-display`.
+Tried and dropped: keeping "Front-End" together in the `/about` heading; it
+cost a fifth line at 375.
