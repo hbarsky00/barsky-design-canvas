@@ -2,12 +2,29 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Linkedin, Github, Dribbble } from "lucide-react";
+
+/**
+ * The seven service pages, in the order /services lists them. Named here so
+ * every page on the site links to each one; before 2026-12-22 the footer
+ * offered only the hub and some of these had one inbound link.
+ * check-internal-links fails the build if a path stops resolving.
+ */
+const SERVICE_LINKS = [
+  { to: "/services/ai-product-design", label: "AI product design" },
+  { to: "/services/design-systems", label: "Design systems" },
+  { to: "/services/ux-strategy-research", label: "UX strategy & research" },
+  { to: "/services/prototype-to-ship", label: "Prototype to ship" },
+  { to: "/services/ux-ui-design", label: "Product design" },
+  { to: "/services/mobile-app-design", label: "Mobile app design" },
+  { to: "/services/web-development", label: "Web development" },
+];
+
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   return <footer className="bg-neutral-900 text-neutral-50 py-12" role="contentinfo" aria-label="Site footer">
       <div className="section-container">
-        <div className="grid md:grid-cols-3 gap-10">
-          <div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+          <div className="col-span-2 md:col-span-1">
             <h3 className="heading-card mb-6 text-neutral-50">
               Hiram <span className="text-blue-vibrant">Barsky</span>
             </h3>
@@ -67,8 +84,21 @@ const Footer: React.FC = () => {
               </li>
             </ul>
           </nav>
-          
-          <div>
+
+          <nav aria-label="Services">
+            <h4 className="text-lg heading-medium mb-6 text-neutral-50">Services</h4>
+            <ul className="space-y-3" role="list">
+              {SERVICE_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className="inline-flex min-h-11 items-center lg:min-h-6 text-neutral-50 hover:text-blue-vibrant focus:text-blue-vibrant transition-colors duration-300 underline-offset-4 hover:underline focus:underline focus:outline-none rounded">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-span-2 md:col-span-1">
             <h4 className="text-lg heading-medium mb-6 text-neutral-50">Contact</h4>
             <ul className="space-y-3" role="list">
               <li className="flex items-center gap-2">
@@ -83,7 +113,7 @@ const Footer: React.FC = () => {
                   (201) 668-4754
                 </a>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex min-h-11 items-center gap-2 lg:min-h-6">
                 <span className="text-blue-vibrant font-medium" aria-label="Location">Location:</span>
                 <span className="text-neutral-50">Clifton, NJ · Remote</span>
               </li>
