@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import MaximizableImage from "@/components/project/MaximizableImage";
 import AnnotatedImage from "./AnnotatedImage";
+import CaseStudyProse from "./CaseStudyProse";
 import { ImageAnnotation } from "@/data/structuredCaseStudies";
 
 interface WhatDidntWorkMetric {
@@ -62,9 +63,10 @@ const WhatDidntWorkSection: React.FC<WhatDidntWorkSectionProps> = ({
       
       {/* Description */}
       <div className="content-rail-left mb-8">
-        <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
-          {whatDidntWorkData.content}
-        </p>
+        <CaseStudyProse
+          text={whatDidntWorkData.content}
+          className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+        />
       </div>
 
       {/* Metrics */}

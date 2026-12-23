@@ -494,9 +494,10 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                 </motion.div>
 
                 <div className="max-w-3xl">
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-measure">
-                    {caseStudyData.outcomeSection.description}
-                  </p>
+                  <CaseStudyProse
+                    text={caseStudyData.outcomeSection.description}
+                    className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-measure"
+                  />
 
                   {/* Metrics */}
                   {caseStudyData.outcomeSection.metrics && caseStudyData.outcomeSection.metrics.length > 0 && (

@@ -120,12 +120,12 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
             {researchSection.subhead.split('\n\n').map((section, index) => {
               const lines = section.split('\n');
               const header = lines[0];
-              const content = lines.slice(1).join('\n');
+              const content = lines.slice(1);
 
               /* A block after the first with no second line is a paragraph,
                  not a heading. CatchBuddy's is three sentences long and was
                  set as a bold centred <h3> eleven lines deep on a phone. */
-              if (index > 0 && !content) {
+              if (index > 0 && content.length === 0) {
                 return (
                   <p key={index} className="leading-relaxed">{header}</p>
                 );
@@ -134,7 +134,15 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
               return (
                 <div key={index}>
                   <h3 className="font-bold text-foreground mb-3">{header}</h3>
-                  {content && <p className="leading-relaxed">{content}</p>}
+                  {/* One paragraph per authored line: a quote and the answer
+                      to it used to run together. */}
+                  {content.length > 0 && (
+                    <div className="space-y-3">
+                      {content.map((line) => (
+                        <p key={line} className="leading-relaxed">{line}</p>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}
