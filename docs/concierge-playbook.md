@@ -66,3 +66,9 @@ npm run build && npm run test:concierge   # the full journey in a browser
 ```
 
 The browser test never contacts the live site and cannot send Hiram a message.
+
+## Previews
+
+Netlify's deploy preview runs the function, so the concierge answers there. The
+Cloudflare Pages preview does not. Netlify Forms may store a brief sent from a
+preview, but `notify-contact` refuses to email it.
