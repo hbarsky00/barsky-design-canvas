@@ -7804,3 +7804,105 @@ Experience?" to "Start with a call", the wording the other pages use.
   `.some(...)`, which esquery does not parse. Not in the ship gate; not fixed.
 - On phones the largest paint is still re-counted when React rebuilds the page
   (see growth-log). Only real hydration removes that.
+
+## 2026-12-22 (extra daytime run) — the case studies as a first page
+
+Read all five case studies as a cold landing at 375, 768 and 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | five case-study heroes | contact form 7,871–12,421px down; DAE Search, ManuscriptRx and One System had **no link in the hero at all** | "Have a project like this? Start a conversation" in the first screen at 375, jumping to that page's own form |
+| 2 | same | 12px white strip between the header and every full-bleed hero, left over from the removed breadcrumb trail | hero meets the header |
+| 3 | HerbaLink, "User Testing" and "The Final Product" | authored `\n• ` lines collapsed into one sentence: "Results: • 92% task completion • 4.8/5…" | real lists, same words |
+| 4 | CatchBuddy, "Gathering insights" | a three-sentence paragraph set as a bold centred `<h3>`, eleven lines deep on a phone | a paragraph |
+| 5 | "Ideation" label, all five | larger outlined badge | the pill every other section uses |
+| 6 | `/contact` and the homepage contact block | page heading in the body sans | Fraunces, per DESIGN_TOKEN_SPEC |
+| 7 | homepage experience cards at 375 | "2019 - / 2021" broken across two lines | dates never break; they drop below a long company name |
+
+**`<base href="/">` breaks bare hash links.** The first version of #1 used
+`href="#contact-section"` and every click left for the homepage. In-page links
+off the homepage need the pathname in front. Clicked and measured on three
+studies at 375 and 1440: the form lands on screen, same URL path.
+
+**Artefact, do not chase:** hero images look blank in a full-page screenshot
+taken after scrolling. In the live page they stay complete at opacity 1.
+
+`check-case-study-prose` now ignores the "•" character. Proven still able to
+fail: one changed word in a list item exits 1 and names the study.
+
+`npx eslint .` runs again (two selectors used `.some()`, which esquery cannot
+parse). It reports 29 errors and 19 warnings that predate this run; not in the
+ship gate, not fixed.
+
+# 2026-12-22 — second daytime run (held for the evening deploy)
+
+One subject: what a visitor on a slow phone sees in the first five seconds.
+Lab conditions: 375px, 3x, Slow 4G, 4x CPU, local HTTP/2 + brotli servers, three
+runs each, middle value. **These are local readings, not production ones.**
+Re-measure after the deploy before calling any of it an improvement.
+
+| largest image or text painted | before | after |
+|---|---|---|
+| `/` | 2.9s | 2.4s |
+| `/services` | 3.5s | 0.4s |
+| `/project/dae-search` | 5.1s | 2.0s |
+| `/project/email-creation-ai` | 7.4s | 4.7s |
+| `/contact` | 0.5s | 3.1s (see below) |
+
+| # | Cause | Fix |
+|---|---|---|
+| 1 | The entry bundle carried every blog post and case study in full (643 KB), because SEO and card lists import the data files | `?list` imports: `scripts/lib/list-only-data.ts` strips the bodies at build time. Entry is 294 KB. It throws if a data file changes shape |
+| 2 | The four IBM Plex Sans weights, and both Fraunces weights, are byte-identical variable fonts under different names, so the same font downloaded again for each weight in use | one `@font-face` per file with a weight range. 6 font downloads become 2 on `/`. Text boxes identical on five routes at 375 and 1440 |
+| 3 | `--header-height` fell back to 64px until React measured the header; it is 89px (97px from 640px up). Each page that pads for the header painted 25 to 33px too high, then dropped | real values in `index.css`. Update them if the header changes size |
+| 4 | Fallback fonts are wider than Plex and Georgia Bold is wider than Fraunces, so text re-wrapped when the fonts arrived | scaled local fallbacks, inline in `index.html`. With a Georgia-width stand-in, layout shift on `/project/email-creation-ai` went from 0.131 to 0.001 |
+| 5 | Two hero images heavier than they needed to be | same pixels, re-encoded: 100 to 53 KB, 370 to 251 KB |
+
+**`/contact` reads worse in the lab and should not on phones.** The heading is
+on screen at 0.5s both before and after. React then draws it again, and the
+browser counts the second draw only if it is larger. This machine has no
+Georgia, so its stand-in heading is narrower than Fraunces and the second draw
+counts. With a Georgia-width stand-in it does not (0.7s). Android has neither
+font and is untested.
+
+**Still open:** every page replays its entrance (a short drop and rise) when
+React takes over, two to three seconds in. `npx vitest run` fails on a missing
+`src/test/setup.ts`; it did before this run. The duplicate font files are
+unused now and can be deleted after this deploy.
+
+# 2026-12-22 — third round, before the evening deploy
+
+Same lab conditions as the second round. Both items it left open are closed.
+
+| Problem | Before | After |
+|---|---|---|
+| When React replaced the prerendered page, headings on `/`, `/services`, `/blog`, `/about` and `/project/dae-search` went invisible and sat 18 to 36px low for 20 to 60ms, two to three seconds in. `skipAnimations` jumps to the end of an entrance but still paints its start | one blink and bounce per load | none on the seven routes traced. `main.tsx` sets `.taking-over` on the root for one second; the rule is inline in `index.html` |
+| `/contact` heading counted a second time as the largest paint | 3.2s | 0.4s |
+
+The `/contact` figure is a machine without Georgia: it now has a scaled Times
+stand-in. Phones with Georgia were not affected in the first place.
+Entrances further down the page and on later navigation still play.
+
+# 2026-12-22 — scheduled evening run
+
+Ships the twelve commits held from the three daytime rounds plus the changes
+below. Read blog posts, services, store, about and the homepage at 375, 768 and
+1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | cover on all 50 posts, phones | a 384px tall frame on a 343px column cropped both sides: "The iframe of the AI era." lost its ends, and the title sat below the first screen | the frame is 16:9 below 768px; cover, title, byline and first lines fit one 812px screen |
+| 2 | article text on phones | 279px column inside 32px of padding | 303px |
+| 3 | byline row on phones | separators left hanging at the end of a line | separators hidden below 640px, spacing does the job |
+| 4 | "Related UX Design Articles" on every post | three ~70px text columns inside the reading measure; titles cut to "The take-home test…" | one column, full titles, headed "Related articles" |
+| 5 | post titles and in-article headings, `/store` headings | body sans, beside Fraunces headings on the same page | Fraunces, per DESIGN_TOKEN_SPEC |
+| 6 | "Not for" on the four long service pages | one block, up to 23 lines on a phone | one paragraph per reason; every word kept. `servicesDetail.ts` splits on a blank line |
+| 7 | homepage experience section | "leading tech companies"; the list is an insurer data firm, two banks, three consultancies and a pharmacy benefits company | "Product design roles in insurance, banking, consulting and pharmacy benefits since 2013" |
+| 8 | `/store` last button | arrow before the label | after it, like the others |
+| 9 | footer at 375 and 768 | Location row out of rhythm with Email and Phone | same row height |
+
+The footer also changed for a growth reason; see `growth-log.md`.
+
+`--font-display` is used in `index.css` but defined nowhere, so a rule that
+reads it silently falls back to the inherited face. Use `@apply font-display`.
+Tried and dropped: keeping "Front-End" together in the `/about` heading; it
+cost a fifth line at 375.

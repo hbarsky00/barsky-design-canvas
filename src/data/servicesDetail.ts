@@ -31,6 +31,7 @@ export type Service = {
   shape: string;
   /** Honest disqualification. Saying who this ISN’T for builds more trust than
    *  another paragraph of benefits, and stops bad-fit calls before they book. */
+  /** Reasons not to hire for this, one per paragraph, split on a blank line. */
   notFor: string;
 };
 
@@ -80,7 +81,7 @@ export const services: Service[] = [
     shape:
       "Most AI product design engagements run four to ten weeks, depending on whether I am shaping something new or repairing a product that demos well and stalls with real users. Project-based or retainer. The first thirty-minute call is free and is where scope gets defined \u2014 you leave it with a clear picture of the work whether or not you hire me.",
     notFor:
-      "This is the wrong service if the AI in your product is genuinely incidental \u2014 a smart filter bolted onto a stable core, where the value would survive removing it. That is ordinary product design and you should pay ordinary product design prices for it. It is also wrong if what you actually need is a model that performs better; I design behavior around a model, I do not train one. And if the goal is a demo for a funding round rather than something people will use on a Tuesday, say so up front, because the work is different and cheaper.",
+      "This is the wrong service if the AI in your product is genuinely incidental \u2014 a smart filter bolted onto a stable core, where the value would survive removing it. That is ordinary product design and you should pay ordinary product design prices for it.\n\nIt is also wrong if what you actually need is a model that performs better; I design behavior around a model, I do not train one.\n\nAnd if the goal is a demo for a funding round rather than something people will use on a Tuesday, say so up front, because the work is different and cheaper.",
     faqs: [
       {
         q: "What makes AI product design different from regular UX?",
@@ -141,7 +142,7 @@ export const services: Service[] = [
     shape:
       "Design system work usually runs six to twelve weeks for an initial system, then a lighter retainer while adoption happens \u2014 because the failure mode is not building the system, it is nobody using it. I can also audit an existing system and fix what is broken rather than starting over, which is often the cheaper and better answer.",
     notFor:
-      "You probably do not need this yet if one person builds all your UI, or if the product is still changing shape weekly. A system built on top of an unsettled product locks in decisions you are about to change, and you pay maintenance for consistency you were not going to break anyway. Define your tokens now, because those are cheap early and expensive to retrofit, and come back for the rest when a second person starts building UI and you have had your first argument about which component is correct.",
+      "You probably do not need this yet if one person builds all your UI, or if the product is still changing shape weekly. A system built on top of an unsettled product locks in decisions you are about to change, and you pay maintenance for consistency you were not going to break anyway.\n\nDefine your tokens now, because those are cheap early and expensive to retrofit, and come back for the rest when a second person starts building UI and you have had your first argument about which component is correct.",
     faqs: [
       {
         q: "Do we need a design system yet?",
@@ -202,7 +203,7 @@ export const services: Service[] = [
     shape:
       "Strategy and research engagements are usually two to six weeks \u2014 long enough to talk to real users and read the evidence you already have, short enough that the answer still matters when it arrives. Delivered as flows, findings and a sequenced roadmap, plus the business case if a budget conversation is coming.",
     notFor:
-      "This is not the right service if the decision is already made and what you want is evidence to support it. That work exists, it is just not research, and I am bad at it on purpose. It is also wrong if you need a number by Friday for a deck \u2014 good research on a real question takes longer than that, and a fast answer you cannot defend is worse than no answer. If you have never read your own support tickets in bulk, start there before hiring anyone; it is free and it often reframes the question.",
+      "This is not the right service if the decision is already made and what you want is evidence to support it. That work exists, it is just not research, and I am bad at it on purpose.\n\nIt is also wrong if you need a number by Friday for a deck \u2014 good research on a real question takes longer than that, and a fast answer you cannot defend is worse than no answer.\n\nIf you have never read your own support tickets in bulk, start there before hiring anyone; it is free and it often reframes the question.",
     faqs: [
       {
         q: "How do you make the business case for design work?",
@@ -263,7 +264,7 @@ export const services: Service[] = [
     shape:
       "Prototype-to-ship engagements typically run six to twelve weeks to a live v1, scoped hard around what has to be true for launch. Project-based, or a retainer if you want continued iteration once real users arrive. Agencies use the same arrangement for overflow, under their brand.",
     notFor:
-      "This is the wrong fit if you need deep backend or infrastructure work \u2014 I build production frontend and the design that goes with it, not your data platform. It is also wrong if you want a designer to hand mockups to your existing team, because the whole point here is that the same hands do both and you would be paying for a benefit you are not taking. And if your requirements genuinely cannot be cut to a shippable v1, that is a scoping problem worth solving before anyone writes code. Nor is it the right page if the product already exists \u2014 a design that is finished, something already in the market, or a codebase inherited from a team that has moved on. That work is the web development engagement, which is about building and keeping a system running rather than getting a first version out of the door.",
+      "This is the wrong fit if you need deep backend or infrastructure work \u2014 I build production frontend and the design that goes with it, not your data platform.\n\nIt is also wrong if you want a designer to hand mockups to your existing team, because the whole point here is that the same hands do both and you would be paying for a benefit you are not taking.\n\nAnd if your requirements genuinely cannot be cut to a shippable v1, that is a scoping problem worth solving before anyone writes code.\n\nNor is it the right page if the product already exists \u2014 a design that is finished, something already in the market, or a codebase inherited from a team that has moved on. That work is the web development engagement, which is about building and keeping a system running rather than getting a first version out of the door.",
     faqs: [
       {
         q: "Do we get code we can maintain, or a throwaway prototype?",

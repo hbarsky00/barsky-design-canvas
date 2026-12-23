@@ -431,16 +431,18 @@ export const RelatedPosts: React.FC<RelatedPostsProps> = ({
   return (
     <section className="mt-12 pt-8 border-t border-gray-200">
       <h3 className="heading-subsection text-gray-900 mb-6">
-        Related UX Design Articles
+        Related articles
       </h3>
       
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* One column: this sits inside the reading measure, about 500px wide,
+          where three columns left ~100px of text and cut every title short. */}
+      <div className="grid gap-4">
         {relatedPosts.map((post) => (
           <article 
             key={post.id}
-            className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors duration-200"
+            className="bg-gray-50 rounded-lg p-5 hover:bg-gray-100 transition-colors duration-200"
           >
-            <h4 className="heading-medium text-gray-900 mb-2 line-clamp-2">
+            <h4 className="heading-medium text-lg leading-snug text-gray-900 mb-2">
               {post.title}
             </h4>
             
@@ -448,7 +450,7 @@ export const RelatedPosts: React.FC<RelatedPostsProps> = ({
               {post.excerpt}
             </p>
             
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mb-3">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mb-1">
               {post.tags.slice(0, 2).map((tag) => (
                 <span 
                   key={tag}

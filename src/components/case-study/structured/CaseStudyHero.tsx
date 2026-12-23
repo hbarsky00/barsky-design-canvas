@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import ProjectActionsCompact from "@/components/project/ProjectActionsCompact";
 import { useImageMaximizer } from "@/context/ImageMaximizerContext";
@@ -469,6 +470,29 @@ const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
                 />
               </div>
             )}
+
+            {/* The contact form is 7,900-12,200px down these pages, and the three
+                studies with no live product had no link in the hero at all.
+                Measured 2026-12-22 at 375, 768 and 1440. Same label as the
+                service pages. */}
+            <p
+              className={`mt-5 flex flex-wrap items-center gap-x-2 text-base ${
+                dark ? "text-white/70" : "text-slate-600"
+              }`}
+            >
+              Have a project like this?
+              <a
+                /* Pathname included: index.html sets <base href="/">, so a bare
+                   "#contact-section" leaves for the homepage. */
+                href={`${location.pathname}#contact-section`}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 ${
+                  dark ? "text-white" : "text-primary"
+                }`}
+              >
+                Start a conversation
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </p>
           </motion.div>
 
           {media && (

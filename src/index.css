@@ -801,6 +801,12 @@
      and are left alone. (The body paragraphs are grandchildren, not children:
      InternalLinkEnhancer wraps them in a div of its own, so a `>` selector
      silently matches nothing here.) */
+  /* Article headings are plain <h2>s in the stored post HTML, so the display
+     face is set here rather than in fifty post bodies. */
+  .article-body h2 {
+    @apply font-display;
+  }
+
   .article-body p:not([class]) {
     margin-bottom: 1.5em;
   }
@@ -941,6 +947,22 @@
     }
   }
 }
+}
+
+/* The fixed header's real height, for the first paint.
+   Header.tsx measures it and writes the same value inline once React runs. Until
+   then every `var(--header-height, 64px)` used its 64px fallback, but the header
+   is 89px below 640px and 97px above (measured 320 to 1920, 2026-12-22). So each
+   page painted 25 to 33px too high and dropped when React took over.
+   Change these if the header's padding, row height or border changes. */
+:root {
+  --header-height: 89px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 97px;
+  }
 }
 
 /* Mobile viewport and safe areas */
@@ -1287,8 +1309,12 @@ video:not([class~="rounded-full"]),
      and pads 24-40px — so the two stacked and case-study content rendered at
      1072px on a 1440px screen, visibly narrower than the header's max-w-7xl
      (1280px) sitting right above it. .section-container is the single owner of
-     page width now; this element only clears the fixed header. */
-  padding-top: calc(var(--header-height, 64px) + 12px);
+     page width now; this element only clears the fixed header.
+
+     It cleared it by 12px more than the header until 2026-12-22. That gap was
+     for the breadcrumb trail, which is gone, and it left a white strip between
+     the header and every full-bleed case-study hero. */
+  padding-top: var(--header-height, 64px);
 }
 
 /* Hero sections are handled by their breakout wrapper in the layout */

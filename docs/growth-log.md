@@ -4269,3 +4269,57 @@ the two sets.
 28-day baseline: 0 clicks, 188 impressions, 149 of them anonymised. All 16
 named queries land on three AI-design posts. No named query lands on a service
 page. GA4 was not read.
+
+## 2026-12-22 (extra daytime run)
+
+**G1. Every case study now asks for the conversation in its first screen.**
+Three of five had no action there. Intended metric: contact submissions whose
+referring page is `/project/*`. No result is claimed.
+
+**G2. The December 21 deploy re-checked on production:** both high-priority
+images, CatchBuddy on the mobile service page, and the two post-to-service
+links sampled are all still served.
+
+**G3. The homepage ManuscriptRx card now matches its case study.** It claimed "40%
+Faster Pharma Campaigns" for "a global pharma team"; the study says
+self-initiated concept, never shipped. Hiram chose the concept wording on
+2026-12-22. The card uses the study's own title and description. Also shown
+under More Work on One System. Do not restore the 40%.
+
+**G4. Prospects:** one qualified, one draft ready for review; details private.
+
+Analytics: not read, to leave the small daily allowance for the evening run.
+
+## 2026-12-22 — second daytime run
+
+No new growth initiative. The work was first-load speed on the homepage,
+services and case studies; see the design log. Analytics not read.
+
+## 2026-12-22 — scheduled evening run
+
+**G1. Every page now links to all seven service pages.** The footer had the hub
+only. Counted 2026-12-20, three of the seven had one or two inbound links from
+the rest of the site. Navigation and Services sit side by side on phones, so the
+footer grows by about one line. This closes the reach half of backlog item 37
+without choosing which services pair; the pairing is still Hiram's. Intended
+metric: impressions for `/services/*` in Search Console, which are zero for
+every named query so far. No result is claimed.
+
+**G2. The page search demand lands on reads properly on a phone.** All 17 named
+queries in this window land on three AI-design posts; items 1 to 4 in the design
+log are about those pages.
+
+**G3. Search Console, read once, 2026-12-09 onward (the free allowance returns
+nothing older):** 0 clicks, 202 impressions, 163 of them anonymised at average
+position 9.3. No named query reaches a service page. The nearest to buying
+intent is "ai product designer", 4 impressions at position 29. Partial window,
+not comparable with the 28-day baseline. GA4 not read.
+
+**G4. A better prospect source.** gofractional.com/jobs/design lists contract
+design work with dates and usually rates, seven listings on 2026-12-22, and its
+listing pages say when a role has closed. Read it first on the next run.
+
+**G5. Prospects:** three qualified, three drafts ready for review; details
+private.
+
+No new article: nothing in this window argued for a particular one.

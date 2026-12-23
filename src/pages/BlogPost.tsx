@@ -85,7 +85,10 @@ const BlogPostPage: React.FC = () => {
               {/* Featured Image */}
               {(metadata?.featuredImage || staticPost?.coverImage) && (
                 <figure className="m-0">
-                  <div className="w-full h-96 overflow-hidden">
+                  {/* Below md the frame keeps the covers' own 16:9. A fixed 384px
+                      tall frame on a 343px column cropped both sides, which
+                      cut the ends off every cover that carries words. */}
+                  <div className="w-full aspect-video md:aspect-auto md:h-96 overflow-hidden">
                     <img {...imgDims(metadata?.featuredImage || staticPost?.coverImage)}
                       src={metadata?.featuredImage || staticPost?.coverImage}
                       srcSet={srcSetFor(metadata?.featuredImage || staticPost?.coverImage)}
@@ -99,7 +102,7 @@ const BlogPostPage: React.FC = () => {
                     />
                   </div>
                   {staticPost?.coverCaption && (
-                    <figcaption className="px-8 lg:px-12 pt-4 text-sm leading-relaxed text-muted-foreground">
+                    <figcaption className="px-5 sm:px-8 lg:px-12 pt-4 text-sm leading-relaxed text-muted-foreground">
                       {staticPost.coverCaption}
                     </figcaption>
                   )}
@@ -107,7 +110,7 @@ const BlogPostPage: React.FC = () => {
               )}
               
               {/* Article Content */}
-              <div className="p-8 lg:p-12">
+              <div className="p-5 sm:p-8 lg:p-12">
                 {/* SEO Breadcrumbs */}
                 <BlogBreadcrumbs 
                   currentTitle={post.title} 
@@ -115,11 +118,11 @@ const BlogPostPage: React.FC = () => {
                 />
                 
                 <header className="mb-8">
-                  <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                  <h1 className="font-display text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
                     {post.title}
                   </h1>
                   
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-6">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4 text-sm text-gray-600 mb-6">
                     {/* The byline is the only place a reader arriving from
                         search learns who wrote this, and 72% of the search
                         surface lands on practice-track posts that render no
@@ -162,11 +165,11 @@ const BlogPostPage: React.FC = () => {
                         <span>By {author}</span>
                       );
                     })()}
-                    <span>•</span>
+                    <span className="hidden sm:inline" aria-hidden="true">•</span>
                     <time dateTime={metadata?.publishedDate || staticPost?.date}>
                       {metadata?.publishedDate || staticPost?.date}
                     </time>
-                    <span>•</span>
+                    <span className="hidden sm:inline" aria-hidden="true">•</span>
                     <span>{staticPost?.readTime || '5 min read'}</span>
                   </div>
                   

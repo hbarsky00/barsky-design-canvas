@@ -61,6 +61,7 @@ import WhatDidntWorkSection from "../WhatDidntWorkSection";
 import SprintZeroSection from "../SprintZeroSection";
 import SingleCaseStudyPreview from "../SingleCaseStudyPreview";
 import CaseStudyServiceLinks from "../CaseStudyServiceLinks";
+import CaseStudyProse from "../CaseStudyProse";
 import AnnotatedImage from "../AnnotatedImage";
 import ProjectImageCarousel from "@/components/project/ProjectImageCarousel";
 import ProjectVideo from "@/components/project/ProjectVideo";
@@ -310,9 +311,10 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               )}
 
               <div className="content-rail-left mb-8">
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
-                  {caseStudyData.userTestingSection.description}
-                </p>
+                <CaseStudyProse
+                  text={caseStudyData.userTestingSection.description}
+                  className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+                />
               </div>
 
               {/* Display dynamic metrics */}
@@ -391,9 +393,10 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               </motion.div>
 
               <div className="content-rail-left mb-8">
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-measure">
-                  {caseStudyData.finalProductSection.description}
-                </p>
+                <CaseStudyProse
+                  text={caseStudyData.finalProductSection.description}
+                  className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+                />
               </div>
 
               {/* Video and images, not one or the other. This was a ternary, so a

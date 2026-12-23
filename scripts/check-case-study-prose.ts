@@ -111,6 +111,13 @@ function collectProse(node: unknown, out: string[], key?: string): void {
   }
 }
 
+/**
+ * CaseStudyProse turns "\n• item" lines into real list items, so the bullet
+ * character is in the source and not in the body. Dropped from both sides; the
+ * words are still compared.
+ */
+const comparable = (s: string) => compact(visibleText(s)).replace(/•/g, '');
+
 const failures: { id: string; missing: string[] }[] = [];
 const skipped: string[] = [];
 let checkedStudies = 0;
@@ -134,11 +141,11 @@ for (const id of GATED) {
   const file = join(BODIES, `project__${id}.html`);
   if (!existsSync(file)) { skipped.push(id); continue; }
 
-  const body = compact(visibleText(readFileSync(file, 'utf8')));
+  const body = comparable(readFileSync(file, 'utf8'));
   const strings: string[] = [];
   collectProse(study, strings);
 
-  const missing = strings.filter((s) => !body.includes(compact(visibleText(s))));
+  const missing = strings.filter((s) => !body.includes(comparable(s)));
   checkedStudies += 1;
   checkedStrings += strings.length;
   if (missing.length > 0) failures.push({ id, missing });

@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { listOnlyData } from "./scripts/lib/list-only-data";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [listOnlyData(), react()],
   test: {
     environment: "jsdom",
     globals: true,
