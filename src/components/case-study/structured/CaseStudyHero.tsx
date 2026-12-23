@@ -50,6 +50,8 @@ interface HeroImageProps {
   priority: boolean;
   /** Wide boards get a swipe rail on a phone instead of an unreadable strip. */
   wideScroll?: boolean;
+  /** `from-` colour for the edge fade on that rail. */
+  scrollFade?: string;
   className?: string;
 }
 
@@ -59,6 +61,7 @@ const HeroImage: React.FC<HeroImageProps> = ({
   theme,
   priority,
   wideScroll = false,
+  scrollFade = "from-background",
   className = "",
 }) => {
   const large = imgDims(media.src);
@@ -258,7 +261,9 @@ const HeroImage: React.FC<HeroImageProps> = ({
         scrolling at all, so it can never veil a board that fits.
 
      The fade is `pointer-events-none` so it cannot eat the swipe, and it is
-     painted with the page background rather than a hardcoded colour. */
+     painted with the hero's own surface colour. It sits at the page edge, where
+     the scroller ends: inset by the hero padding and painted white, it was a
+     pale bar down the middle of ManuscriptRx's dark board. */
   return (
     <div className="relative md:static">
       <div
@@ -272,7 +277,7 @@ const HeroImage: React.FC<HeroImageProps> = ({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent md:hidden"
+        className={`pointer-events-none absolute inset-y-0 -right-5 w-10 bg-gradient-to-l to-transparent sm:-right-6 md:hidden ${scrollFade}`}
       />
     </div>
   );
@@ -351,6 +356,7 @@ const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
         mobileMedia={mobileMedia}
         theme={config.theme}
         priority
+        scrollFade={config.scrollFade}
         wideScroll={(stacked || !!primary.scrollOnMobile) && !mobileMedia}
       />
 

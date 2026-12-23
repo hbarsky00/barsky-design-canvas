@@ -62,6 +62,9 @@ export interface CaseStudyHeroConfig {
   accentText: string;
   /** Tailwind background utilities for the section. */
   surface: string;
+  /** Tailwind `from-` colour matching `surface`, for the fade that marks a
+      sideways-scrolling board on phones. Defaults to the page background. */
+  scrollFade?: string;
   /** A CSS gradient, applied inline as the atmospheric wash behind the product. */
   glow: string;
 }
@@ -164,6 +167,7 @@ export const CASE_STUDY_HEROES: Record<string, CaseStudyHeroConfig> = {
     theme: "dark",
     accentText: "text-violet-400",
     surface: "bg-[#0b0618]",
+    scrollFade: "from-[#0b0618]",
     glow:
       "radial-gradient(65% 60% at 68% 30%, rgba(139, 92, 246, 0.28), transparent 72%)",
   },
