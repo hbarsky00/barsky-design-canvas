@@ -50,5 +50,11 @@ preloadRoute(window.location.pathname).then(() => {
     MotionGlobalConfig.skipAnimations = false;
   }, 2000);
 
+  // skipAnimations still paints each entrance's start state for a few frames
+  // (hidden, 16 to 36px low) before jumping to the end. This class covers those
+  // frames; the rule is inline in index.html.
+  root.classList.add("taking-over");
+  window.setTimeout(() => root.classList.remove("taking-over"), 1000);
+
   createRoot(root).render(app);
 });

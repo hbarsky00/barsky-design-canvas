@@ -202,12 +202,12 @@ const config: Config = {
         // resolved to a system fallback. Only the weights in
         // public/fonts/fonts.css exist: Fraunces 600/700, IBM Plex Sans
         // 400/500/600/700. Anything else is synthesised by the browser.
-        // The two "Fallback" names are local fonts scaled to the real ones'
+        // The "Fallback" names are local fonts scaled to the real ones'
         // widths; they are declared inline in index.html and only show until
         // the downloads finish.
         sans: ["IBM Plex Sans", "IBM Plex Sans Fallback", "ui-sans-serif", "system-ui"],
         mono: ["ui-monospace", "SFMono-Regular"],
-        display: ["Fraunces", "Fraunces Fallback", "Georgia", "ui-serif", "serif"],
+        display: ["Fraunces", "Fraunces Fallback", "Georgia", "Fraunces Fallback Times", "ui-serif", "serif"],
         body: ["IBM Plex Sans", "IBM Plex Sans Fallback", "ui-sans-serif", "system-ui"],
       },
       keyframes: {

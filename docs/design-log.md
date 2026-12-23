@@ -7868,3 +7868,16 @@ font and is untested.
 React takes over, two to three seconds in. `npx vitest run` fails on a missing
 `src/test/setup.ts`; it did before this run. The duplicate font files are
 unused now and can be deleted after this deploy.
+
+# 2026-12-22 — third round, before the evening deploy
+
+Same lab conditions as the second round. Both items it left open are closed.
+
+| Problem | Before | After |
+|---|---|---|
+| When React replaced the prerendered page, headings on `/`, `/services`, `/blog`, `/about` and `/project/dae-search` went invisible and sat 18 to 36px low for 20 to 60ms, two to three seconds in. `skipAnimations` jumps to the end of an entrance but still paints its start | one blink and bounce per load | none on the seven routes traced. `main.tsx` sets `.taking-over` on the root for one second; the rule is inline in `index.html` |
+| `/contact` heading counted a second time as the largest paint | 3.2s | 0.4s |
+
+The `/contact` figure is a machine without Georgia: it now has a scaled Times
+stand-in. Phones with Georgia were not affected in the first place.
+Entrances further down the page and on later navigation still play.
