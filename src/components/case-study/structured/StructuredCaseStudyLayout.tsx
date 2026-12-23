@@ -569,7 +569,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               case study was a colleague's opinion rather than the case study.
               It reads as a closing endorsement down here instead. */}
           {caseStudyData.clientTestimonial && (
-            <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
+            <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-12">
               <ClientTestimonialSection testimonial={caseStudyData.clientTestimonial} />
             </div>
           )}
