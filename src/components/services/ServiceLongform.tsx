@@ -238,10 +238,14 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
           <p className="mt-4 leading-relaxed text-slate-600 max-w-measure">{service.shape}</p>
           {/* Saying who this is not for stops bad-fit calls before they book —
               that is the whole reason the field exists, so it is not buried. */}
-          <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700 max-w-measure">
-            <span className="font-medium text-slate-900">Not for: </span>
-            {service.notFor}
-          </p>
+          <div className="mt-5 space-y-3 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700 max-w-measure">
+            {service.notFor.split("\n\n").map((reason, i) => (
+              <p key={reason}>
+                {i === 0 && <span className="font-medium text-slate-900">Not for: </span>}
+                {reason}
+              </p>
+            ))}
+          </div>
         </section>
 
         {service.faqs.length > 0 && (
