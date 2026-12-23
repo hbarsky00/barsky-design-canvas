@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "strict": true, "types": ["node", "@netlify/functions"] },
+  "include": ["netlify/functions/concierge", "src/components/concierge/contract.ts"]
+}

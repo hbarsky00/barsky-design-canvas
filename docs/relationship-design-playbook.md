@@ -32,6 +32,8 @@ Writing these down because the skill is seductive and this is a live portfolio
 that already works:
 
 - ❌ No chatbot, assistant, or "ask my portfolio a question" widget.
+  One exception, authorized by Hiram on 2026-12-22: the visitor concierge in
+  `docs/concierge-playbook.md`. It does not extend to any other assistant.
 - ❌ No fake personalization — "welcome back, founder!" on a stranger's browser.
 - ❌ No invented memory. If we can't observe it, we don't display it.
 - ❌ No dark theme. Never. (See the loop playbook.)

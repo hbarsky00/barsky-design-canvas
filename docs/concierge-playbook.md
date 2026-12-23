@@ -1,0 +1,68 @@
+# Visitor concierge
+
+"Ask Barsky Design", the assistant in the bottom right corner. Hiram authorized it
+on 2026-12-22 as the one exception to the no-chatbot rule. It answers questions
+from published facts, points people to relevant work, and helps them write to Hiram.
+
+## How it answers
+
+| Mode | When | Where answers come from |
+|---|---|---|
+| Guided | Default | Written answers in `knowledge.ts`, chosen by pattern |
+| AI | Only when all four AI settings below exist | A model limited to the same facts and links |
+
+In AI mode every answer is checked by `guard.ts` before anyone sees it. If it names
+a price, a duration, a percentage, a date Hiram is free, a guarantee, or claims
+something was sent or booked, the visitor gets the written answer instead. The same
+happens on a refusal, a timeout or an outage.
+
+The check does not catch every possible false sentence. Try real questions on a
+preview before turning AI mode on.
+
+## Rules
+
+- It never opens itself, and it always says it is not Hiram.
+- It never quotes prices, how projects are billed, project lengths or availability.
+  The service pages print typical project lengths. The concierge does not repeat them
+  until Hiram approves that.
+- Every fact in `knowledge.ts` names the public page it comes from. Change the page,
+  then change the fact.
+- Retired and hidden projects stay out. ManuscriptRx is always called a concept.
+- Nothing goes to Hiram until the visitor has seen the exact text and pressed Send.
+- Questions are not stored or logged. Analytics record that something happened and a
+  category, never what was typed.
+- The AI prompt is private. It lives in a Netlify variable, not in this public repo.
+
+## Files
+
+- `src/components/concierge/`: the button, the panel, the brief form
+- `netlify/functions/concierge/`: the `/api/concierge` function
+  - `knowledge.ts` facts and written answers, `links.ts` every place it may link to
+  - `guided.ts` choosing an answer, `guard.ts` checking the model, `model.ts` calling it
+
+A brief uses the same two steps as the contact form: Netlify Forms, then
+`notify-contact`. If you change the contact form's fields, change `brief.ts` too.
+
+## Settings (Netlify environment variables)
+
+| Name | Effect |
+|---|---|
+| `CONCIERGE_AI_ENABLED` | `true` allows AI mode |
+| `ANTHROPIC_API_KEY` | The provider key. Netlify's AI Gateway can supply it on some plans |
+| `CONCIERGE_MODEL` | The model id. There is no default, because it sets the cost |
+| `CONCIERGE_PROMPT` | The private prompt |
+| `CONCIERGE_DAILY_AI_LIMIT` | AI answers a day for each server instance, 200 if unset |
+| `CONCIERGE_DISABLED` | `true` stops answering. Visitors are shown how to write to Hiram |
+| `VITE_CONCIERGE` | `off` at build time removes the button |
+
+The daily limit resets when Netlify starts a new instance, so also set a spend limit
+with the provider.
+
+## Checks
+
+```
+npx vitest run __tests__/concierge     # answers, refusals, limits, the AI check
+npm run build && npm run test:concierge   # the full journey in a browser
+```
+
+The browser test never contacts the live site and cannot send Hiram a message.
