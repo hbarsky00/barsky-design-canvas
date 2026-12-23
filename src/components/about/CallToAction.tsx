@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Calendar, Mail, Phone } from 'lucide-react';
-import { calendlyUrl, trackBookCall } from '@/lib/analytics';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 
 /**
  * The closing block on /about.
@@ -27,18 +26,10 @@ import { calendlyUrl, trackBookCall } from '@/lib/analytics';
  *   - Both the email and the phone number were plain <span>s, so neither was
  *     clickable and the number was not tappable on a phone.
  *
- * Nothing here is a new offer. "Schedule a free consultation" is the same
- * Calendly action ContactInformation already runs, with the same
- * trackBookCall() event, so the two entry points stay comparable in GA4.
+ * The Calendly button that sat beside "Start a Project" was removed on
+ * 2026-12-23. The concierge is now the one place that offers a booking link.
  */
 const CallToAction: React.FC = () => {
-  const openCalendly = () => {
-    if (typeof window !== 'undefined') {
-      window.open(calendlyUrl('about'), '_blank');
-      trackBookCall('about');
-    }
-  };
-
   return (
     <motion.section
       initial={{ opacity: 0, y: 30 }}
@@ -57,11 +48,6 @@ const CallToAction: React.FC = () => {
               Start a Project
               <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
-          </Button>
-
-          <Button size="lg" variant="on-dark" onClick={openCalendly}>
-            <Calendar className="w-5 h-5 mr-2" />
-            Schedule a free consultation
           </Button>
         </div>
 

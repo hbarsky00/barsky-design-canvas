@@ -183,7 +183,7 @@ const EditorialHero: React.FC = () => {
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white
                            focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
-                Book a Call
+                Contact Me
               </Link>
             </motion.div>
 

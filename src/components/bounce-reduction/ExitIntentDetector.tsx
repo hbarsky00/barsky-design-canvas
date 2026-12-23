@@ -109,7 +109,7 @@ const ExitIntentDetector: React.FC<ExitIntentDetectorProps> = ({
                   className="w-full"
                   size="lg"
                 >
-                  Get Free Consultation
+                  Get in Touch
                 </Button>
               </div>
             </div>

@@ -44,7 +44,7 @@ export const KNOWLEDGE: KnowledgeRecord[] = [
     verified: V,
     status: "verified",
     match:
-      /\b(talk|speak|chat|meet|connect|reach|contact|email|message|call|hire|write)( \w+){0,2} (hiram|him|her|them|you|someone|a (real )?(human|person))\b|\bbook( \w+){0,3} (call|meeting|consultation|time)\b|\b(send|forward|pass)\b.*\b(hiram|him|them|inquiry|enquiry|brief|details)\b|\b(contact (details|info|information|page|form)|phone number|email address|free call|get in touch|let'?s talk)\b|^\W*contact\W*$/i,
+      /\b(talk|speak|chat|meet|connect|reach|contact|email|message|call|hire|write)( \w+){0,2} (hiram|him|her|them|you|someone|a (real )?(human|person))\b|\bbook( \w+){0,3} (call|meeting|consultation|time)\b|\b(send|forward|pass)\b.*\b(hiram|him|them|inquiry|enquiry|brief|details)\b|\b(contact (details|info|information|page|form)|phone number|email address|free call|get in touch|let'?s talk|free consult(ation)?)\b|\b(schedule|set ?up|arrange)( (a|an|the|my|free|quick|short|intro|discovery)){1,3} (call|meeting|consult(ation)?|chat)\b(?! (app|tool|platform|system|schedul\w*|booking))|\b(i|we)(['’]d)?( \w+){0,4} (make|book|schedule|get|set up) an? appointment\b|^\W*(contact|consultation)\W*$/i,
     answer:
       "Of course. You can write Hiram a short brief here and check it before it goes, or book a free 30-minute call. You don't need to have the project worked out first.",
     actions: ["handoff", "book"],

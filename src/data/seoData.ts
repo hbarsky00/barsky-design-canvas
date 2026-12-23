@@ -80,7 +80,7 @@ export const STATIC_PAGE_SEO: Record<string, Partial<SEOInput>> = {
   '/contact': {
     kind: 'page',
     title: 'Contact Barsky Design — Product Design & UX Consulting',
-    description: 'Tell me what you’re working on and where it’s stuck — short messages are fine. Email, phone, or book a call. Remote worldwide, New Jersey, US Eastern.',
+    description: 'Tell me what you’re working on and where it’s stuck — short messages are fine. Email, phone or the contact form. Remote worldwide, New Jersey, US Eastern.',
     image: 'https://barskydesign.pro/images/og/page-contact.png'
   },
   // Was 'UX Design Blog — Product Design Insights'. Both halves address the

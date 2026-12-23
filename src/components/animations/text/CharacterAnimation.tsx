@@ -42,8 +42,7 @@ export const CharacterAnimation: React.FC<CharacterAnimatedTextProps> = ({
      reader who has asked the platform for less motion is the reader least
      served by text that arrives in pieces. Scale 0 collapses every word's
      delay to 0 and the run appears at once. `useReducedMotion` is already
-     the pattern here — FloatingConsultationBubble and
-     VideoCaseStudiesSection both use it. */
+     the pattern here — VideoCaseStudiesSection uses it. */
   const prefersReducedMotion = useReducedMotion();
 
   /**

@@ -64,7 +64,7 @@ const PREAMBLE = `# Barsky Design
 - [Design Services — Design Systems](/services/design-systems): Token architecture and a component library that keeps a growing product consistent, with the governance to keep it that way.
 - [Store](/store): Templates for the two things designers keep rewriting from scratch: case-study structures and the posts that point at them. $10 each, sold by request.
 - [Writing](/blog): Notes from building and shipping products — what goes wrong once a product meets real data, real approval chains and people who already have a way of doing this.
-- [Contact](/contact): Project inquiries and consultation requests.`;
+- [Contact](/contact): Project inquiries.`;
 
 // Hand-written one-liners kept from the previous llms.txt — they read better
 // than the SEO meta descriptions, which are written for SERP snippets. Any

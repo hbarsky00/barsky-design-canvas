@@ -106,8 +106,9 @@ export const trackFormSubmission = (
 };
 
 /**
- * Every "Book a call" on the site goes through here. Before this, five
- * components each held their own copy of the bare Calendly URL, so a booking
+ * Every booking link goes through here. Since 2026-12-23 only the concierge
+ * offers one. Before this, five components each held their own copy of the
+ * bare Calendly URL, so a booking
  * could not be traced to the page that produced it in GA4 or in Calendly.
  * The UTM lands on the Calendly booking record; the event lands in GA4.
  */

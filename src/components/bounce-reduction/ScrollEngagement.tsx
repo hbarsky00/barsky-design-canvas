@@ -83,13 +83,6 @@ const ScrollEngagement: React.FC = () => {
          enough that they have read the work, before the contact form at 71%. */
       if (progress <= 60) return;
 
-      /* This used to stand down whenever the consultation bubble was on
-         screen. Now that the bubble is enabled it is on screen for most of
-         the page, which would have made this prompt unreachable again, so the
-         handoff runs the other way: this fires, and the bubble yields to it
-         via the `engagement-prompt` event below. Still only one floating CTA
-         at a time -- the rarer message wins the moment. */
-
       /* No point interrupting someone who has already reached the form. */
       if (contactInView()) return;
 
@@ -104,8 +97,8 @@ const ScrollEngagement: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname, showEngagementPrompt]);
 
-  /* Tells FloatingConsultationBubble to step aside while this is up. An
-     event rather than lifted state because the bubble is eagerly rendered and
+  /* Tells the concierge button to step aside while this is up. An event
+     rather than lifted state because that button is eagerly rendered and
      this component is lazy-loaded; prop-drilling across that boundary buys
      nothing a one-line listener does not. */
   useEffect(() => {

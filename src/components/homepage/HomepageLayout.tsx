@@ -4,7 +4,6 @@ import EditorialHero from "@/components/hero/EditorialHero";
 import BioSection from "@/components/hero/BioSection";
 import { homepageFaqs } from "@/data/seoFaqs";
 import Footer from "@/components/Footer";
-import FloatingConsultationBubble from "@/components/FloatingConsultationBubble";
 import FloatingButtonGroup from "@/components/shared/FloatingButtonGroup";
 import SectionTransition from "@/components/transitions/SectionTransition";
 
@@ -122,7 +121,6 @@ const HomepageLayout: React.FC = () => {
       </main>
       
       <Footer />
-      <FloatingConsultationBubble />
       <FloatingButtonGroup />
       
       {/* Bounce Reduction Components - Lazy loaded */}

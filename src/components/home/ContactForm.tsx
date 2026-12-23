@@ -25,9 +25,8 @@ import ContactForm from "@/components/contact/ContactForm";
  * second arrangement of the same parts.
  *
  * The side effect is worth more than the styling: the homepage now carries the
- * "Schedule a free consultation" button, the phone number, the email and the
- * profile links, none of which were reachable from this page without a click
- * through to /contact.
+ * phone number, the email and the profile links, none of which were reachable
+ * from this page without a click through to /contact.
  */
 /* No id on the <section> below. HomepageLayout already wraps this component in
    <section id="contact" tabIndex={-1} class="scroll-offset">, and that wrapper

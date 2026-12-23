@@ -309,6 +309,18 @@ const runs = [
 await Promise.all(
   runs.map(([name, run]) => run().catch((e) => failures.push(`${name} stopped: ${e.message.split("\n").slice(0, 3).join(" ")}`))),
 );
+// --- The concierge is the only place on the site that offers a booking link.
+const booking = async (question) => {
+  const { page, seen, context } = await visit("/contact", { width: 375, height: 812 }, { hasTouch: true });
+  await open(page);
+  await ask(page, question);
+  const link = page.locator(`${PANEL} a[href^="https://calendly.com/"]`);
+  check(`"${question}" offers the booking link`, (await link.count()) === 1);
+  check(`"${question}" causes no script errors`, seen.errors.length === 0, seen.errors.join("; "));
+  await context.close();
+};
+await Promise.all(["Can I book a consultation?", "I want to schedule a call", "Can we set up a meeting?"].map(booking));
+
 await browser.close();
 server.close();
 
