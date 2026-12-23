@@ -7881,3 +7881,24 @@ Same lab conditions as the second round. Both items it left open are closed.
 The `/contact` figure is a machine without Georgia: it now has a scaled Times
 stand-in. Phones with Georgia were not affected in the first place.
 Entrances further down the page and on later navigation still play.
+
+# 2026-12-22 — scheduled evening run
+
+Ships the twelve commits held from the three daytime rounds plus the changes
+below. Read blog posts, services, store, about and the homepage at 375, 768 and
+1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | cover on all 50 posts, phones | a 384px tall frame on a 343px column cropped both sides: "The iframe of the AI era." lost its ends, and the title sat below the first screen | the frame is 16:9 below 768px; cover, title, byline and first lines fit one 812px screen |
+| 2 | article text on phones | 279px column inside 32px of padding | 303px |
+| 3 | byline row on phones | separators left hanging at the end of a line | separators hidden below 640px, spacing does the job |
+| 4 | "Related UX Design Articles" on every post | three ~70px text columns inside the reading measure; titles cut to "The take-home test…" | one column, full titles, headed "Related articles" |
+| 5 | post titles and in-article headings, `/store` headings | body sans, beside Fraunces headings on the same page | Fraunces, per DESIGN_TOKEN_SPEC |
+| 6 | "Not for" on the four long service pages | one block, up to 23 lines on a phone | one paragraph per reason; every word kept. `servicesDetail.ts` splits on a blank line |
+| 7 | homepage experience section | "leading tech companies"; the list is an insurer data firm, two banks, three consultancies and a pharmacy benefits company | "Product design roles in insurance, banking, consulting and pharmacy benefits since 2013" |
+| 8 | `/store` last button | arrow before the label | after it, like the others |
+| 9 | `/about` heading on phones | "Front-" / "End Developer" | the pair stays together |
+| 10 | footer at 375 and 768 | Location row out of rhythm with Email and Phone | same row height |
+
+The footer also changed for a growth reason; see `growth-log.md`.

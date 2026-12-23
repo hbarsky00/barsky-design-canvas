@@ -3263,6 +3263,9 @@ same evidence twice — take it when there is a reason, or when Hiram says.
 
 ## 37. No service page links to any other service page
 
+**2026-12-22: the footer now links to all seven from every page, so reach is
+solved. Only the pairing question below is open, and it is Hiram's.**
+
 **Evidence (2026-12-20):** every `href` in `serviceContent.ts` points at a
 `/project/` or a `/blog/` URL. Across the seven commercial pages there are
 **zero** links from one service to another. A reader on
