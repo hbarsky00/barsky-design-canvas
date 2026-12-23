@@ -93,13 +93,9 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
                   <MaximizableImage
                     src={image.src}
                     alt={image.alt}
+                    caption={image.caption}
                     className="w-full h-auto rounded-lg shadow-sm"
                   />
-                  {image.caption && (
-                    <p className="text-sm text-muted-foreground mt-3 text-center content-rail-center">
-                      {image.caption}
-                    </p>
-                  )}
                 </div>
               ))}
             </div>
@@ -137,7 +133,7 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
                 </div>
                 
                 {/* Content */}
-                <div className="flex flex-col flex-1 justify-center">
+                <div className="flex flex-col flex-1">
                   <h3 
                     id={`insight-${insight.number}-title`}
                     className="text-base md:text-lg font-medium text-foreground font-display mb-3 leading-tight tracking-[var(--letter-spacing-normal)]"

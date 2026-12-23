@@ -194,26 +194,31 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
 
   return (
     <figure 
-      className={`relative group overflow-hidden cursor-pointer w-full max-w-full ${className}`} 
+      className={`relative group overflow-hidden w-full max-w-full ${className}`} 
       onMouseEnter={() => setIsHovered(true)} 
       onMouseLeave={() => setIsHovered(false)}
+      /* Cap at the source's own width. Sections render at 1120-1200px, so a
+         small asset was being blown up to fill the slot — soft and giant, which
+         is the one thing Hiram has never wanted. */
+      style={resolvedWidth ? { maxWidth: resolvedWidth, marginInline: 'auto' } : undefined}
+    >
+      {/* The reserved box holds the picture only. It used to be the <figure>
+          itself, which also contains the caption: the image filled the box, the
+          caption landed 49-108px below its edge, and overflow-hidden cut it
+          off. Every case-study caption was in the page and none could be seen.
 
-      /* The 70vh cap has to sit on the box as well as on the <img>, or the two
+         The 70vh cap has to sit on the box as well as on the <img>, or the two
          disagree and the difference ships as dead space. A 2197x4008 sheet at
          1120px wide reserves 2043px of aspect-ratio box while the image inside
          stops at 70vh (630px), leaving 1413px of blank page under it on
          /project/dae-search — plus six more across catchbuddy,
          business-management and herbalink. Capping the figure changes nothing
          about what gets painted; it just stops reserving room for pixels the
-         image was never going to draw. */
-      /* Also cap at the source's own width. Sections render at 1120-1200px, so a
-         small asset was being blown up to fill the slot — soft and giant, which
-         is the one thing Hiram has never wanted. */
-      style={{
-        ...(knownAspectRatio ? { aspectRatio: knownAspectRatio, maxHeight: '70vh' } : {}),
-        ...(resolvedWidth ? { maxWidth: resolvedWidth, marginInline: 'auto' } : {}),
-      }}
-    >
+         image was never going to draw. */}
+      <div
+        className="relative overflow-hidden w-full cursor-pointer"
+        style={knownAspectRatio ? { aspectRatio: knownAspectRatio, maxHeight: '70vh' } : undefined}
+      >
 
       {imageError ? (
         <ImageErrorFallback showEditingControls={showEditingControls} originalSrc={currentSrc} />
@@ -282,7 +287,10 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
             imageRendering: 'crisp-edges',
             filter: 'contrast(1.03) saturate(1.02) brightness(1.01)',
             maxHeight: '70vh',
-            objectFit: resolvedFit
+            objectFit: resolvedFit,
+            /* When the 70vh cap crops a tall sheet, keep its top: centred, the
+               DAE style guide opened halfway through a row of illustrations. */
+            objectPosition: resolvedHeight > resolvedWidth ? 'top' : undefined
           }} 
           className={`w-full max-w-full image-high-quality image-drop-shadow ${resolvedFit === 'contain' ? 'h-auto object-contain' : 'h-full object-cover'} transition-transform duration-300 group-hover:scale-105`} 
         />
@@ -292,15 +300,21 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
         isHovered={isHovered}
         imageError={imageError}
       />
+      </div>
 
-      <EditableCaption 
-        imageSrc={currentSrc} 
-        initialCaption={caption || ''} 
-        projectId={projectId} 
-        variant="default"
-        size="xs"
-        alignment="center"
-      />
+      {/* Authored captions only. Without one, EditableCaption falls back to a
+          canned line ("Application dashboard interface."), which is not true of
+          most of these images. */}
+      {caption && (
+        <EditableCaption 
+          imageSrc={currentSrc} 
+          initialCaption={caption} 
+          projectId={projectId} 
+          variant="default"
+          size="xs"
+          alignment="center"
+        />
+      )}
     </figure>
   );
 };

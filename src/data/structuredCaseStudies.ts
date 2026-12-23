@@ -1993,6 +1993,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/email-creation-ai/process-wide.webp",
           alt: "Process board: enter prompt, refine with AI, review and edit, copy or send — each step on phone and tablet",
+          caption: "From a prompt to a finished email in four steps, with an edit before anything is copied or sent.",
         },
       ],
     },
@@ -2005,6 +2006,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/email-creation-ai/hifi-screens-row.webp",
           alt: "Five high-fidelity screens in sequence: write the brief, pick a template, compose, refine, then connect a mail client",
+          caption: "The mail client comes last: a draft is written and refined before anything is connected.",
         },
       ],
     },
@@ -2017,6 +2019,7 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         {
           src: "/images/email-creation-ai/responsive-flows.webp",
           alt: "The finished flow on mobile and tablet: enter prompt, refine with AI, review and edit, then copy or send",
+          caption: "The same four steps on phone and tablet, in the same order.",
         },
       ],
     },

@@ -45,7 +45,8 @@ const IterationsSection: React.FC<IterationsSectionProps> = ({ iterations }) => 
                 annotations={iteration.annotations}
                 imageList={iterations.map(iter => iter.imageSrc)}
                 currentIndex={index}
-                className="w-full h-full"
+                fit="contain"
+                className="w-full"
               />
             </div>
           ))}
