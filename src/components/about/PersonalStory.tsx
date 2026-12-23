@@ -22,7 +22,7 @@ const PersonalStory: React.FC = () => {
             line on the About page kept the retired wording for 13 days.
             Now byte-identical to SEO_CONSTANTS.SITE_NAME's job title. */}
         <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 font-display">
-          About Hiram Barsky — Product Designer &amp; Front-End Developer
+          About Hiram Barsky — Product Designer &amp; <span className="whitespace-nowrap">Front-End</span> Developer
         </h1>
         <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto">
           Independent product designer and developer. I design and build SaaS, web apps,
