@@ -11,7 +11,7 @@
     "rebuild": "SKIP_RESPONSIVE_IMAGE_GATE=1 npm run build && npm run capture-bodies && npm run build",
     "postbuild": "npx tsx scripts/inject-seo-html.ts && node scripts/inline-critical-css.mjs && node scripts/check-internal-links.mjs && node scripts/check-prose-integrity.mjs && node scripts/check-visible-content.mjs && node scripts/check-image-captions.mjs && npx tsx scripts/check-case-study-prose.ts && npx tsx scripts/check-blog-seo-overrides.ts && node scripts/check-copy-defects.mjs && node scripts/check-service-link-map.mjs && npx tsx scripts/check-responsive-images.ts",
     "build:dev": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/generate-llms-txt.ts && vite build --mode development",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.functions.json --noEmit",
     "check:captions": "node scripts/check-image-captions.mjs",
     "check:duplicate-assets": "node scripts/check-duplicate-assets.mjs",
     "check:content-dates": "node scripts/check-content-dates.mjs",
@@ -30,9 +30,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "capture-bodies": "npx tsx scripts/capture-prerendered-bodies.ts",
+    "test:concierge": "node scripts/test-concierge.mjs",
     "check:copy": "node scripts/check-copy-defects.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -93,6 +95,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",

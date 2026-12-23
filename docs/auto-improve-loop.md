@@ -307,6 +307,10 @@ after one page versus three, what proof arrives in what order, what the site
 remembers. It is **not** a mandate to add an AI assistant, a chatbot or a
 memory feature to a portfolio. Judgement, not features.
 
+The one exception is the visitor concierge Hiram authorized on 2026-12-22. Its
+rules are in `docs/concierge-playbook.md`; run `npm run test:concierge` after any
+change that touches it, the floating buttons, or the contact form.
+
 **That lens is now worked out in full in `docs/relationship-design-playbook.md`
 (2026-11-14) — read it before every FLOW run.** It carries the prioritised
 candidate list, the anti-patterns, and the three facts a run must flag rather

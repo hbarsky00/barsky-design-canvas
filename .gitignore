@@ -28,6 +28,7 @@ dist-ssr
 .claude/settings.local.json
 # Growth agent definition: kept on this Mac, never commit (public repo)
 .claude/agents/barskydesign-growth-agent.md
+.claude/agents/barskydesign-chat-agent.md
 
 # macOS/iCloud conflict copies ("about 2.html") — never real output
 prerendered-bodies/* [0-9]*.html
