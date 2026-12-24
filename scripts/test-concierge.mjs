@@ -183,7 +183,14 @@ const journey = async (label, viewport) => {
   await page.locator("#concierge-question").focus();
   await page.keyboard.press("Escape");
   await page.waitForSelector(PANEL, { state: "detached" });
-  is("Escape closes and focus returns", await focused(page, LAUNCHER));
+  // Radix hands focus back in a timer after the panel leaves the DOM, so reading
+  // it at once is a race. Wait for it, but not for long: it must still arrive.
+  is(
+    "Escape closes and focus returns",
+    await page
+      .waitForFunction((s) => !!document.activeElement?.matches(s), LAUNCHER, { timeout: 1000 })
+      .then(() => true, () => false),
+  );
   await open(page);
   is("conversation is still there", (await page.locator(`${PANEL} ol > li`).count()) === 3);
 
