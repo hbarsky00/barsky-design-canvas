@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Service } from "@/data/servicesDetail";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies?list";
 import { getShippedProduct } from "@/data/shippedProducts";
@@ -179,6 +179,9 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
               {proof.map((item) => {
                 const cardClass =
                   "group flex items-start gap-3 rounded-xl border border-slate-900/10 bg-white p-5 transition-colors hover:border-primary/40";
+                // Live products open in a new tab, so they carry the same arrow as
+                // "Open the live product" on the sibling service pages.
+                const Arrow = item.url ? ArrowUpRight : ArrowRight;
                 const body = (
                   <>
                     <span className="flex-1">
@@ -198,7 +201,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
                         {item.description}
                       </span>
                     </span>
-                    <ArrowRight
+                    <Arrow
                       className="mt-1 h-4 w-4 shrink-0 text-slate-400 group-hover:text-primary"
                       aria-hidden="true"
                     />
@@ -260,7 +263,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
               {service.faqs.map((faq) => (
                 <div key={faq.q}>
                   <dt className="font-medium text-slate-900">{faq.q}</dt>
-                  <dd className="mt-1.5 leading-relaxed text-slate-600">{faq.a}</dd>
+                  <dd className="mt-1.5 leading-relaxed text-slate-600 max-w-measure">{faq.a}</dd>
                 </div>
               ))}
             </dl>
