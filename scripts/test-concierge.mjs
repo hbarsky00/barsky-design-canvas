@@ -300,12 +300,41 @@ const homepageFit = async (viewport) => {
   await page.waitForTimeout(400);
   check(
     `homepage @${viewport.width}: steps aside for the footer`,
-    (await page.locator(LAUNCHER).evaluate((e) => getComputedStyle(e).visibility)) === "hidden",
+    await page.locator(LAUNCHER).evaluate((e) => {
+      const { opacity, pointerEvents } = getComputedStyle(e);
+      return opacity === "0" && pointerEvents === "none";
+    }),
+  );
+  await context.close();
+};
+
+// --- It comes after the footer links, so the footer is on screen by the time a
+// keyboard user reaches it. Hiding it there with `visibility` dropped focus.
+const keyboardOnly = async (viewport) => {
+  const { page, context } = await visit("/about", viewport);
+  const focused = () => page.evaluate((sel) => !!document.activeElement?.matches(sel), LAUNCHER);
+  let reached = false;
+  for (let i = 0; i < 80 && !reached; i++) {
+    await page.keyboard.press("Tab");
+    reached = await focused();
+  }
+  await page.waitForTimeout(1500); // the footer finishes scrolling in
+  check(`keyboard @${viewport.width}: Tab reaches the launcher and stays`, reached && (await focused()));
+  check(
+    `keyboard @${viewport.width}: the launcher shows while focused at the footer`,
+    (await page.locator(LAUNCHER).evaluate((e) => getComputedStyle(e).opacity)) === "1",
+  );
+  await page.keyboard.press("Enter");
+  check(
+    `keyboard @${viewport.width}: Enter opens it`,
+    await page.locator(PANEL).waitFor({ timeout: 5000 }).then(() => true, () => false),
   );
   await context.close();
 };
 
 const runs = [
+  ["keyboard 375", () => keyboardOnly({ width: 375, height: 812 })],
+  ["keyboard 1440", () => keyboardOnly({ width: 1440, height: 900 })],
   ["phone", () => journey("phone", { width: 375, height: 812 })],
   ["tablet", () => journey("tablet", { width: 768, height: 1024 })],
   ["desktop", () => journey("desktop", { width: 1440, height: 900 })],

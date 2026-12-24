@@ -27,7 +27,7 @@ const Concierge: React.FC = () => {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [brief, setBrief] = useState<Brief>(EMPTY_BRIEF);
   const [mode, setMode] = useState<ConciergeMode | null>(null);
-  const covered = useCovered(pathname);
+  const { covered, atFooter } = useCovered(pathname);
   // Focus returns to the button on close, even where it would be out of the way.
   const [holding, setHolding] = useState(false);
 
@@ -65,6 +65,12 @@ const Concierge: React.FC = () => {
         className={cn(
           "fixed z-30 inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-border bg-white px-3.5 text-sm font-medium text-foreground shadow-md transition-colors duration-200 hover:border-primary/40 hover:text-primary sm:px-5",
           open || (covered && !holding) ? "invisible" : "visible",
+          // It is the last stop after the footer links, so at the footer it is
+          // only see-through: `invisible` would take it out of the tab order just
+          // as a keyboard user got to it. Focus brings it back.
+          atFooter &&
+            !holding &&
+            "pointer-events-none opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100",
         )}
         style={{
           // On the homepage the scroll-to-top button already has the corner.
@@ -93,9 +99,9 @@ const Concierge: React.FC = () => {
 };
 
 /**
- * True when the button should step aside: the homepage prompt is up, the footer
- * has reached it, or someone is typing in the page on a phone, where the
- * keyboard leaves no spare room.
+ * When the button should step aside. `covered`: the homepage prompt is up, or
+ * someone is typing in the page on a phone, where the keyboard leaves no spare
+ * room. `atFooter`: the footer has reached it.
  */
 const useCovered = (pathname: string) => {
   const [prompt, setPrompt] = useState(false);
@@ -129,7 +135,7 @@ const useCovered = (pathname: string) => {
     };
   }, [pathname]);
 
-  return prompt || footer || typing;
+  return { covered: prompt || typing, atFooter: footer };
 };
 
 /** Nothing in here is worth losing the page over. */

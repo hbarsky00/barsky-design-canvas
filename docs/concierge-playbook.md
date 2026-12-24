@@ -65,6 +65,13 @@ Calendly link, at Hiram's request. The "Book a free consultation" and "Schedule 
 free consultation" buttons were removed. Turning the concierge off removes online
 booking, so put a booking link back on `/contact` if you do.
 
+## At the footer
+
+The button is the last stop in the tab order, so the footer is on screen by the
+time a keyboard user reaches it. There it is see-through and not clickable, and
+focus brings it back. Do not hide it with `visibility` or `display`: until
+2026-12-24 that dropped focus and left the concierge out of keyboard reach.
+
 ## Checks
 
 ```
