@@ -43,7 +43,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
 
   /* Focus walked straight out of the open panel into the page it covers.
      Measured at 375px: twelve Tabs from the open menu reached "See My Work",
-     "Book a Call" and a case-study link — all behind the panel, none of them
+     the contact link and a case-study link — all behind the panel, none of them
      visible. Keep the loop inside the toggle plus the panel; the toggle is the
      close button while the menu is open, so it belongs in the cycle. */
   React.useEffect(() => {

@@ -1,16 +1,7 @@
 import React from "react";
-import { Mail, MapPin, Phone, Linkedin, Github, Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { calendlyUrl, trackBookCall } from "@/lib/analytics";
+import { Mail, MapPin, Phone, Linkedin, Github } from "lucide-react";
 
 const ContactInformation: React.FC = () => {
-  const openCalendly = () => {
-    if (typeof window !== "undefined") {
-      window.open(calendlyUrl("contact"), "_blank");
-      trackBookCall("contact");
-    }
-  };
-
   return (
     <div className="flex flex-col h-full">
       <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
@@ -19,15 +10,6 @@ const ContactInformation: React.FC = () => {
       <p className="text-sm text-muted-foreground mt-1 mb-5">
         Have a project in mind or want to collaborate? Reach out.
       </p>
-
-      <button
-        onClick={openCalendly}
-        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg border border-primary text-primary text-sm font-semibold bg-white hover:bg-primary hover:text-primary-foreground transition-colors self-start mb-6"
-      >
-        <Calendar className="h-4 w-4" />
-        Schedule a free consultation
-      </button>
-
 
       <div className="space-y-4">
         <a

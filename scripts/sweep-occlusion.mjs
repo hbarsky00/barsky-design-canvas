@@ -4,8 +4,8 @@
  * The ground nothing here measured. `sweep-a11y.mjs` asks whether a control is
  * big enough; this asks whether you can reach it at all. Those are different
  * questions, and this site has four `position: fixed` layers that move with the
- * viewport rather than with the page — the header, the "Book a free
- * consultation" pill, the scroll-to-top button and the toast region — so
+ * viewport rather than with the page — the header, the "Ask Barsky Design"
+ * concierge button, the scroll-to-top button and the toast region — so
  * whether any of them lands on a link is a function of SCROLL POSITION, and a
  * single-position check proves nothing about the other 3,800px of the page.
  *

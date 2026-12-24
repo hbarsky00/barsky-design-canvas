@@ -14,6 +14,13 @@ describe("guided answers", () => {
     ["How does your process work?", "process", "prototype-to-ship", /working screen/],
     ["Show me relevant work", "work", "case-dae-search", /DAE Search/],
     ["Talk to Hiram", "contact", "handoff", /check it before it goes/],
+    // Booking: since 2026-12-23 the concierge is the site's only booking link
+    ["Can I book a consultation?", "contact", "book", /free 30-minute call/],
+    ["I want to schedule a call", "contact", "book", /free 30-minute call/],
+    ["Can we set up a quick meeting?", "contact", "book", /free 30-minute call/],
+    ["I'd like to make an appointment", "contact", "book", /free 30-minute call/],
+    ["free consultation", "contact", "book", /free 30-minute call/],
+    ["I need an app where patients book appointments", "work", "case-herbalink", /HerbaLink/],
     // Services
     ["What services do you offer?", "services", "services", /internal tools/],
     ["Do you do branding?", "services", "ux-ui-design", /isn't something Hiram takes on/],

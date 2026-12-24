@@ -58,6 +58,13 @@ A brief uses the same two steps as the contact form: Netlify Forms, then
 The daily limit resets when Netlify starts a new instance, so also set a spend limit
 with the provider.
 
+## Booking
+
+Since 2026-12-23 the concierge is the only place on the site that offers the
+Calendly link, at Hiram's request. The "Book a free consultation" and "Schedule a
+free consultation" buttons were removed. Turning the concierge off removes online
+booking, so put a booking link back on `/contact` if you do.
+
 ## Checks
 
 ```
