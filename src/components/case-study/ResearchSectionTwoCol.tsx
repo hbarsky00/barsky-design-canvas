@@ -58,6 +58,11 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
   const firstHasOwnCaption = Boolean(allMedia[0]?.caption);
   const leadBlurb = firstHasOwnCaption ? researchSection.blurb : undefined;
 
+  // Centred text is fine for a line or two. These intros run to several
+  // paragraphs, and every other section sets its paragraphs from the left.
+  const isLongIntro = (leadBlurb?.length ?? 0) + researchSection.subhead.length > 160;
+  const introAlign = isLongIntro ? 'max-w-[65ch] mx-auto text-left' : 'content-rail-center';
+
   // Dynamic layout based on media count
   const hasMedia = allMedia.length > 0 || researchSection.researchVideo;
   const isSingleMedia = allMedia.length === 1 && !researchSection.researchVideo;
@@ -83,6 +88,12 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
                    isSingleMedia ? 'lg:col-span-6' : 'lg:col-span-7';
   const mediaCols = wideMedia ? 'lg:col-span-full w-full' :
                     isSingleMedia ? 'lg:col-span-4' : 'lg:col-span-5';
+
+  const hasThemes = researchSection.emergingThemes.length > 0;
+  // Stacked under the intro, the themes take the intro's measure, so both start
+  // on the same edge. `ch` follows font size, hence the matching text size.
+  const isStacked = !hasMedia || wideMedia;
+  const themesRail = isStacked ? 'w-full max-w-[65ch] mx-auto text-lg md:text-xl' : 'content-rail-left';
 
   return (
     <motion.section
@@ -112,11 +123,11 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
             Gathering insights
           </h2>
           {leadBlurb && (
-            <p className="text-lg md:text-xl text-muted-foreground content-rail-center mb-4 leading-relaxed">
+            <p className={`text-lg md:text-xl text-muted-foreground ${introAlign} mb-4 leading-relaxed`}>
               {leadBlurb}
             </p>
           )}
-          <div className="text-lg md:text-xl text-muted-foreground content-spacing content-rail-center space-y-6">
+          <div className={`text-lg md:text-xl text-muted-foreground content-spacing ${introAlign} space-y-6`}>
             {researchSection.subhead.split('\n\n').map((section, index) => {
               const lines = section.split('\n');
               const header = lines[0];
@@ -151,8 +162,10 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
 
         {/* Dynamic Grid */}
         <div className={`grid grid-cols-1 ${gridCols} gap-6 sm:gap-8 lg:gap-10 items-start`}>
-          {/* Left column - Content */}
-          <div className={`${textCols} content-rail-left`}>
+          {/* Left column - Content. ManuscriptRx has no themes, and used to
+              show the heading over an empty space. */}
+          {hasThemes && (
+          <div className={`${textCols} ${themesRail}`}>
             <h3 className="text-subsection-title text-foreground font-display mb-6 sm:mb-8">
               Emerging themes
             </h3>
@@ -187,6 +200,7 @@ const ResearchSectionTwoCol: React.FC<ResearchSectionTwoColProps> = ({
               ))}
             </div>
           </div>
+          )}
 
           {/* Right column - Video or Images */}
           {hasMedia && (
