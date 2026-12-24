@@ -8014,3 +8014,12 @@ the footer reaches it. Tabbing forward therefore scrolls the footer in, the
 button goes invisible, and focus drops to the page. Reproduced on `/about`,
 which this batch does not touch. It shows up as one `focus-visible @1440`
 finding on `/services/prototype-to-ship`, depending on scroll timing.
+
+# 2026-12-24 — 4:40 PM, asked for by Hiram (held for the evening deploy)
+
+- **Concierge button:** reachable by keyboard at the footer. This closes the
+  finding in the noon entry above. See `docs/concierge-playbook.md`.
+- **HerbaLink:** two research boards gave different counts of herbalists
+  interviewed, 8 and 6. Which is right is not recorded anywhere. The count row
+  is painted out of `interviews-and-early-concepts.webp`; the first board, its
+  alt text and its caption still say 12 and 8. The original is in git.
