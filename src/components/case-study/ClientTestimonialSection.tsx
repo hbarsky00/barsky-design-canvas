@@ -34,7 +34,9 @@ const ClientTestimonialSection: React.FC<ClientTestimonialSectionProps> = ({ tes
                 alt={`${testimonial.author} profile`}
                 className="w-12 h-12 rounded-full object-cover" loading="lazy" />
             )}
-            <div className="text-left">
+            {/* Beside a photo the name reads from the left; alone, it centres
+                under the centred quote. */}
+            <div className={testimonial.avatar ? "text-left" : "text-center"}>
               <div className="font-semibold text-foreground">{testimonial.author}</div>
               <div className="text-sm text-muted-foreground">
                 {testimonial.title} at {testimonial.company}
