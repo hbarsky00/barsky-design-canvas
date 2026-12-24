@@ -88,9 +88,12 @@ const PostCard: React.FC<{ post: BlogListing; index: number; priority: boolean }
         </Link>
       </h3>
 
-      <p className="text-gray-700 mb-4 line-clamp-3 flex-1">
-        {post.excerpt}
-      </p>
+      {/* The stretch lives on the wrapper. On the clamped <p> itself, flex-1 made
+          the box taller than three lines in a row of uneven cards, and the
+          text after the ellipsis showed underneath it. */}
+      <div className="mb-4 flex-1">
+        <p className="text-gray-700 line-clamp-3">{post.excerpt}</p>
+      </div>
 
       <div className={META}>
         <div className="flex items-center gap-1">
