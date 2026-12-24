@@ -76,24 +76,26 @@ const WorkWithMe: React.FC<{ slug?: string }> = ({ slug }) => {
       I design and develop SaaS, web apps, mobile apps and internal tools —
       usually as one person doing both halves.
     </p>
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+    {/* Wraps as whole buttons. In one unwrapping row both labels broke in two
+        inside the 508px article column, at every width from 640 up. */}
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
       <Link
         to="/contact"
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-primary
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 sm:whitespace-nowrap rounded-sm bg-primary
                    px-5 py-3 font-medium text-white transition-colors hover:bg-primary-glow
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Tell me about the project
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
       </Link>
       <Link
         to={secondary.to}
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-5 py-3
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 sm:whitespace-nowrap rounded-sm px-5 py-3
                    font-medium text-primary transition-colors hover:text-primary-glow
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {secondary.label}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
       </Link>
     </div>
     </aside>
