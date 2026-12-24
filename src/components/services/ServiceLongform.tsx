@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { Service } from "@/data/servicesDetail";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies?list";
 import { getShippedProduct } from "@/data/shippedProducts";
+import type { ServicePath } from "@/data/serviceLinks";
+import ServiceReferrals from "./ServiceReferrals";
 
 /**
  * The long-form service page carried over from barsky.design.
@@ -245,6 +247,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
                 {reason}
               </p>
             ))}
+            <ServiceReferrals from={`/services/${service.slug}` as ServicePath} />
           </div>
         </section>
 

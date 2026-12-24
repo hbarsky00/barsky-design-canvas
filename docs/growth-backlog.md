@@ -3183,6 +3183,12 @@ That is also why it is 2 of 5 and not 5 of 5:
 
 ### The remaining three — a decision, not a defect
 
+**2026-12-23: DECIDED by Hiram.** CatchBuddy links to mobile app design, and
+business-management links to product design, mobile app design and web
+development. Those service pages already show each study as related work, and the
+block says "related work", not "proof". No `proof` array changed. ManuscriptRx
+stays unlinked because it is a concept.
+
 Those three studies are in nobody's `proof` array. Making a block appear on
 them means **adding them to a service's `proof`**, which is a claim on the
 *service page* ("this project is evidence I do this work"), not a layout
@@ -3265,6 +3271,11 @@ same evidence twice — take it when there is a reason, or when Hiram says.
 
 **2026-12-22: the footer now links to all seven from every page, so reach is
 solved. Only the pairing question below is open, and it is Hiram's.**
+
+**2026-12-23: CLOSED. Hiram approved the pairings.** Each service page now names
+two others inside its existing fit section ("Who this suits" or "Not for"), so no
+page gained a section. The map is `src/data/serviceLinks.ts`, gated by
+`check-service-link-map.mjs`.
 
 **Evidence (2026-12-20):** every `href` in `serviceContent.ts` points at a
 `/project/` or a `/blog/` URL. Across the seven commercial pages there are

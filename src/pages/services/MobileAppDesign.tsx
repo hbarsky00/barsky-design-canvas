@@ -10,7 +10,7 @@ const MobileAppDesign = () => {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main id="main-content" className="flex-grow pt-24">
-        <ServiceDetail content={MOBILE_APP_DESIGN} />
+        <ServiceDetail content={MOBILE_APP_DESIGN} path="/services/mobile-app-design" />
       </main>
       <Footer />
     </div>

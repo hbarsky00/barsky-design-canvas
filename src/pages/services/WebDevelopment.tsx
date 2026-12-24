@@ -10,7 +10,7 @@ const WebDevelopment = () => {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main id="main-content" className="flex-grow pt-24">
-        <ServiceDetail content={WEB_DEVELOPMENT} />
+        <ServiceDetail content={WEB_DEVELOPMENT} path="/services/web-development" />
       </main>
       <Footer />
     </div>
