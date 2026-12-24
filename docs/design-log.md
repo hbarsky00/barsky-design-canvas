@@ -7994,3 +7994,23 @@ Looked at the homepage and contact page (375, 1440) and all five case studies
 | 5 | testimonial, CatchBuddy | name and title set from the left under a centred quote, against the edge on a phone | centred under it. With a photo it still sits beside it |
 
 No visible words changed other than the empty heading.
+
+# 2026-12-24 — noon run (held for the evening deploy)
+
+Looked at `/services`, web development, mobile app design and prototype to ship,
+and two articles (375 and 1440). Measured every article that holds a list.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | bulleted and numbered lists, seven articles | multi-line items ran together with 0px between them, and the next paragraph sat 16px below against 24px everywhere else | 8px between items, 24px after |
+| 2 | "Where this shows up in the work", prototype to ship | Stips and Ring Rival open in a new tab but carried the arrow used for pages on this site | the outward arrow, as on "Open the live product" |
+| 3 | "Questions", four service pages, desktop | answers ran 720px wide, past the measure the rest of the page keeps | the same measure as the other paragraphs |
+
+No visible words changed.
+
+**Found, not changed (belongs to the concierge):** the "Ask Barsky Design"
+button is last in the tab order, after the footer links, and hides itself when
+the footer reaches it. Tabbing forward therefore scrolls the footer in, the
+button goes invisible, and focus drops to the page. Reproduced on `/about`,
+which this batch does not touch. It shows up as one `focus-visible @1440`
+finding on `/services/prototype-to-ship`, depending on scroll timing.
