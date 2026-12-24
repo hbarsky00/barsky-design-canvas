@@ -814,6 +814,18 @@
     margin-bottom: 0;
   }
 
+  /* Body lists: multi-line items ran together at 0px, and the paragraph after
+     a list sat closer than any other. Set here, not in the post HTML, so the
+     posts do not read as edited to check-content-dates. */
+  .article-body ul.list-disc,
+  .article-body ol.list-decimal {
+    margin-bottom: 1.5em;
+  }
+  .article-body .list-disc > li + li,
+  .article-body .list-decimal > li + li {
+    margin-top: 0.5em;
+  }
+
   /* Ensure section titles inside prose keep intended scale */
   .prose h1.text-section-title,
   .prose h2.text-section-title,
