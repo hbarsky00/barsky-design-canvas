@@ -7979,3 +7979,18 @@ decision on quality, not just a `sizes` edit.
 **Method note:** `vite build` alone empties `dist` and leaves no page files, and
 `_srv.mjs` then exits on the first request. Run the whole `npm run build` before
 measuring anything.
+
+# 2026-12-24 — morning run (held for the evening deploy)
+
+Looked at the homepage and contact page (375, 1440) and all five case studies
+(375, 1440; measured at 768 too).
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | contact form, five case studies | a bordered card inside a bordered card, and the inner one tilted with the scroll, which blurred its text | one card, the same as the form on `/contact`; each field 258 → 277px wide at 375 |
+| 2 | "Gathering insights", CatchBuddy, One System, ManuscriptRx | paragraphs centred, up to ten lines deep on a phone | set from the left when the intro runs past 160 characters. HerbaLink and DAE Search are two short lines and stay centred |
+| 3 | the same section, desktop | intro and "Emerging themes" started on different edges (330 and about 450px at 1440) | one edge |
+| 4 | ManuscriptRx | "Emerging themes" with nothing under it | the heading shows only when there are themes |
+| 5 | testimonial, CatchBuddy | name and title set from the left under a centred quote, against the edge on a phone | centred under it. With a photo it still sits beside it |
+
+No visible words changed other than the empty heading.
