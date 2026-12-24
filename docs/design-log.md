@@ -7953,3 +7953,29 @@ capture the routes, then `npm run build`.
 **For Hiram, not changed:** two HerbaLink boards give different counts of
 practitioners interviewed, 8 on one and 6 on the other. The counts are inside
 the pictures.
+
+# 2026-12-23 — scheduled evening run
+
+Published with this run: the morning and noon batches above, the service page
+links (PR 2) and the removal of the consultation buttons (PR 3).
+
+Looked at `/blog`, `/store`, `/about`, `/services/ai-product-design` and two
+articles at 375 and 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | `/blog` cards, 768 and up | five excerpts at 1440, two at 768, ended in an ellipsis and then showed a fourth line under it. The clamped paragraph also carried `flex-1`, so it grew past its own three lines | the stretch is on a wrapper; 0 cards at 375, 768 and 1440 |
+| 2 | "Working on something like this?", 19 buyer-facing articles, 640 and up | both links broke mid-label, "Tell me about the / project", inside the 508px article column | each label stays on one line and the second link drops below when it does not fit |
+| 3 | `.hero-title-mobile`, `.hero-subtitle-mobile` | used by nothing, and the first read `--font-display`, which is not defined | removed. That closes the undefined-variable item |
+
+**Closed, no change needed:** the duplicate font files. `fonts.css` names four
+files and only those are downloaded; the other eight are byte-identical copies
+that nothing requests.
+
+**Still open:** the ManuscriptRx hero on a 3x phone is the full 251 KB file. A
+smaller candidate means a softer picture of small interface text, so it needs a
+decision on quality, not just a `sizes` edit.
+
+**Method note:** `vite build` alone empties `dist` and leaves no page files, and
+`_srv.mjs` then exits on the first request. Run the whole `npm run build` before
+measuring anything.

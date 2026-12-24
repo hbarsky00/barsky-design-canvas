@@ -4333,3 +4333,25 @@ for review; details private. Analytics not read, left to the evening run.
 
 No new growth initiative on the site. Prospects: one qualified, one draft ready
 for review; details private. Analytics not read, left to the evening run.
+
+## 2026-12-23 — scheduled evening run
+
+**G1. The contact step under all 19 buyer-facing articles reads properly on a
+desktop.** Its two links were each broken across two lines from 640px up; see
+the design log. These articles take almost all of the search impressions that
+have a named query. Intended metric: contact submissions whose referring page
+is `/blog/*`. No result is claimed.
+
+**G2. Service pages now link to each other, and two case studies to their
+services** (PR 2, approved 2026-12-23). Intended metric: Search Console
+impressions for `/services/*`.
+
+**G3. One way to book.** The consultation buttons are gone and the concierge
+holds the only booking link (PR 3, asked for 2026-12-23).
+
+**G4. Search Console, read once:** see `growth-metrics.md`. GA4 not read, to
+stay inside the free allowance.
+
+**G5. Prospects:** one qualified, one draft ready for review; details private.
+
+No new article: no named query in this window argued for one.

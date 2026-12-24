@@ -330,3 +330,16 @@ The AI Assistant row is the only one that looks like it moved: 6 sessions over
 **90** days, 5 of them inside the last 30. All `chatgpt.com`, landing on `/`
 (×5) and `/about` (×1). Six sessions cannot carry a rate claim — recorded as an
 observation, per the standing rule on AI search results.
+
+## 2026-12-23 (evening) — Search Console, 2026-12-10 onward
+
+Partial window: the free allowance returns nothing older. Not comparable with
+the 28-day baseline.
+
+- 0 clicks, 215 impressions. 179 of them are anonymised, average position 8.8.
+- 36 impressions carry a query, across 16 queries. All of them land on three AI
+  articles. No named query reaches a service page.
+- Largest: "ai interfaces" 9 at 61.6, "ai interface design" 5 at 77.4,
+  "ai product designer" 4 at 30.0.
+- "claude vs chatgpt vs gemini for website design" showed once at position 1.
+  One impression; not a trend.
