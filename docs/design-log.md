@@ -8042,3 +8042,11 @@ button styles".
 
 **Not a defect:** the DAE Search picture on the homepage looks missing in a
 full-page capture. It loads when scrolled to.
+
+**Contrast check corrected:** it listed the page's text once, at the top, so it
+scored the concierge button at the footer, where the button is now at opacity 0
+(1.04:1 on all 19 routes at 1440, for text nobody can see). It now skips text at
+opacity 0 in the frame being scored. All 19 routes pass at both widths.
+
+**Known, older:** `__tests__/seoBuilder.test.ts` compares against a retired site
+name and fails. The site's own output is right.

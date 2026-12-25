@@ -463,7 +463,18 @@ const SNAP = (y) => `(async () => {
     return box;
   };
 
+  // The list was gathered at the top of the page, but some controls fade with
+  // the scroll: the concierge button is at opacity 0 once the footer arrives.
+  // Text nobody can see in this frame is not scored in it.
+  const unseen = (el) => {
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      if (Number(getComputedStyle(n).opacity) === 0) return true;
+    }
+    return false;
+  };
+
   window.__cw.forEach((e, i) => {
+    if (unseen(e.el)) return;
     const clip = paintedBox(e.el);
     if (clip.width < 1 || clip.height < 1) return;
     const range = document.createRange();
