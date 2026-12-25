@@ -46,7 +46,7 @@ const NotFound: React.FC = () => (
         <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
           404
         </p>
-        <h1 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+        <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground">
           That page isn't here
         </h1>
         <p className="mt-3 text-muted-foreground text-base md:text-lg">
