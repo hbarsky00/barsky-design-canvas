@@ -8064,3 +8064,17 @@ homepage took keyboard focus with no ring, because their cards clip anything
 drawn outside them. The ring is now drawn inside the card and follows its
 corners. Related-work cards on the service pages had the same clipping at the
 corners and get the same ring.
+
+# 2026-12-25 — morning run (held for the evening deploy)
+
+Looked at `/contact` and eight articles (375 and 1440). Measured all 50
+articles at 375, 768 and 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | all 50 articles, desktop | cover caption, trail, title, byline and tags started 114px left of the text they introduce, so the page read down two edges | one left edge from caption to last paragraph; 150 of 150 page and width pairs within 1px. Phones do not change |
+| 2 | `/contact`, desktop | the page title was 36px and the article strip below it 48px, so the lesser heading led | 48px, the size of the other page titles |
+| 3 | `/contact`, end of page | a 48px grey band between the white strip and the footer | the strip meets the footer |
+
+No visible words changed. One article title now takes three lines at 1440
+instead of two; the rest take one or two.

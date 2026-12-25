@@ -4374,3 +4374,8 @@ stay inside the free allowance.
 
 No new article: the named queries are the same AI-article queries as yesterday,
 and the article that draws them already links to its service page.
+
+## 2026-12-25 — morning run
+
+No new growth initiative on the site. Prospect search: nothing new qualified;
+details private. Analytics not read, left to the evening run.
