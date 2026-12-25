@@ -102,8 +102,14 @@ const BlogPostPage: React.FC = () => {
                     />
                   </div>
                   {staticPost?.coverCaption && (
-                    <figcaption className="px-5 sm:px-8 lg:px-12 pt-4 text-sm leading-relaxed text-muted-foreground">
-                      {staticPost.coverCaption}
+                    <figcaption className="px-5 sm:px-8 lg:px-12 pt-4">
+                      {/* The measure is in `ch`, so it has to be set at body
+                          size; at text-sm it would come out narrower. */}
+                      <div className="max-w-measure mx-auto">
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {staticPost.coverCaption}
+                        </p>
+                      </div>
                     </figcaption>
                   )}
                 </figure>
@@ -111,80 +117,85 @@ const BlogPostPage: React.FC = () => {
               
               {/* Article Content */}
               <div className="p-5 sm:p-8 lg:p-12">
-                {/* SEO Breadcrumbs */}
-                <BlogBreadcrumbs 
-                  currentTitle={post.title} 
-                  currentSlug={slug}
-                />
-                
-                <header className="mb-8">
-                  <h1 className="font-display text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                    {post.title}
-                  </h1>
+                {/* Starts the trail, title and byline on the same left edge as
+                    the centred body column below. It only insets the left, so
+                    a long title can still run past the measure. */}
+                <div className="pl-[max(0px,calc((100%-53ch)/2))]">
+                  {/* SEO Breadcrumbs */}
+                  <BlogBreadcrumbs 
+                    currentTitle={post.title} 
+                    currentSlug={slug}
+                  />
                   
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4 text-sm text-gray-600 mb-6">
-                    {/* The byline is the only place a reader arriving from
-                        search learns who wrote this, and 72% of the search
-                        surface lands on practice-track posts that render no
-                        WorkWithMe block (growth-backlog items 67 and 69) — so
-                        for most arrivals the identity work on `/` and `/about`
-                        is never in front of them. The page's own structured
-                        data already resolves this author to
-                        `https://barskydesign.pro/about` via the Person node's
-                        `url`; this makes the rendered page agree with it.
+                  <header className="mb-8">
+                    <h1 className="font-display text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                      {post.title}
+                    </h1>
+                    
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4 text-sm text-gray-600 mb-6">
+                      {/* The byline is the only place a reader arriving from
+                          search learns who wrote this, and 72% of the search
+                          surface lands on practice-track posts that render no
+                          WorkWithMe block (growth-backlog items 67 and 69) — so
+                          for most arrivals the identity work on `/` and `/about`
+                          is never in front of them. The page's own structured
+                          data already resolves this author to
+                          `https://barskydesign.pro/about` via the Person node's
+                          `url`; this makes the rendered page agree with it.
 
-                        Not a conversion block. Item 67 rules out putting a
-                        hire-me CTA on the practice track, and this is
-                        attribution, not an ask: it answers "who is this",
-                        which a practitioner reader has as much reason to ask
-                        as a buyer.
+                          Not a conversion block. Item 67 rules out putting a
+                          hire-me CTA on the practice track, and this is
+                          attribution, not an ask: it answers "who is this",
+                          which a practitioner reader has as much reason to ask
+                          as a buyer.
 
-                        Linked only when the name is his. `metadata` comes from
-                        a remote hook, so a future guest byline must not be
-                        pointed at his about page. */}
-                    {(() => {
-                      const author = metadata?.author || staticPost?.author;
-                      return author === 'Hiram Barsky' ? (
-                        <span>
-                          By{' '}
-                          {/* `min-h-[44px] -my-3` is the pattern BlogBreadcrumbs
-                              already uses two elements up this page, and it is
-                              here for the reason recorded in the design log:
-                              shipped bare, this link measured **84x18** and
-                              put 48 posts under the site's 44px touch-target
-                              standard. The negative margin absorbs the added
-                              height so the byline row does not move. */}
-                          <Link
-                            to="/about"
-                            className="inline-flex items-center min-h-[44px] -my-3 underline underline-offset-2 hover:text-primary focus-visible:text-primary transition-colors duration-200"
-                          >
-                            {author}
-                          </Link>
+                          Linked only when the name is his. `metadata` comes from
+                          a remote hook, so a future guest byline must not be
+                          pointed at his about page. */}
+                      {(() => {
+                        const author = metadata?.author || staticPost?.author;
+                        return author === 'Hiram Barsky' ? (
+                          <span>
+                            By{' '}
+                            {/* `min-h-[44px] -my-3` is the pattern BlogBreadcrumbs
+                                already uses two elements up this page, and it is
+                                here for the reason recorded in the design log:
+                                shipped bare, this link measured **84x18** and
+                                put 48 posts under the site's 44px touch-target
+                                standard. The negative margin absorbs the added
+                                height so the byline row does not move. */}
+                            <Link
+                              to="/about"
+                              className="inline-flex items-center min-h-[44px] -my-3 underline underline-offset-2 hover:text-primary focus-visible:text-primary transition-colors duration-200"
+                            >
+                              {author}
+                            </Link>
+                          </span>
+                        ) : (
+                          <span>By {author}</span>
+                        );
+                      })()}
+                      <span className="hidden sm:inline" aria-hidden="true">•</span>
+                      <time dateTime={metadata?.publishedDate || staticPost?.date}>
+                        {metadata?.publishedDate || staticPost?.date}
+                      </time>
+                      <span className="hidden sm:inline" aria-hidden="true">•</span>
+                      <span>{staticPost?.readTime || '5 min read'}</span>
+                    </div>
+                    
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {(metadata?.tags || staticPost?.tags || []).map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                        >
+                          {tag}
                         </span>
-                      ) : (
-                        <span>By {author}</span>
-                      );
-                    })()}
-                    <span className="hidden sm:inline" aria-hidden="true">•</span>
-                    <time dateTime={metadata?.publishedDate || staticPost?.date}>
-                      {metadata?.publishedDate || staticPost?.date}
-                    </time>
-                    <span className="hidden sm:inline" aria-hidden="true">•</span>
-                    <span>{staticPost?.readTime || '5 min read'}</span>
-                  </div>
-                  
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-x-4 gap-y-1">
-                    {(metadata?.tags || staticPost?.tags || []).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </header>
+                      ))}
+                    </div>
+                  </header>
+                </div>
                 
                 {/* Article Body */}
                 <div className="prose max-w-measure mx-auto">
