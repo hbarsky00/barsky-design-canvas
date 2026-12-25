@@ -8078,3 +8078,25 @@ articles at 375, 768 and 1440.
 
 No visible words changed. One article title now takes three lines at 1440
 instead of two; the rest take one or two.
+
+# 2026-12-25 — noon run (held for the evening deploy)
+
+Looked at the five case studies' tablet layouts (three by eye), `/store`,
+`/about`, `/blog`, the homepage and the 404 page, mostly at 768.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | images inside the case studies, keyboard | the focus outline was drawn outside a box that clips, so 22 images took focus with nothing to show for it (375 and 1440, four studies) | a blue ring with a white line inside the picture's edge; 0 findings |
+| 2 | HerbaLink, "Decision Point", 768 up | no picture sits beside it, but the text still wrapped into half the row (288px at 768) | the same width as the paragraph above |
+| 3 | "Key insights", four studies, 768 to 1023 | two cards and a third alone beside a gap | the third fills its row |
+| 4 | `/store`, 768 | the two dark covers ended 7px apart, because one name takes two lines | same height |
+| 5 | 404 page title | the body face | Fraunces, as on every other page title |
+
+No visible words changed.
+
+**Focus sweep corrected:** a filter that matched no route printed "clean" over
+0 routes and exited 0. It now fails. Its standing list has no case study in it,
+which is how #1 went unseen; this run used a temporary list.
+
+**Left alone:** the last of three article cards sits alone at 768 on the
+homepage. Filling the row would blow its cover up to twice the size.
