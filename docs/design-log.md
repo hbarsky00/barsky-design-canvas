@@ -8050,3 +8050,17 @@ opacity 0 in the frame being scored. All 19 routes pass at both widths.
 
 **Known, older:** `__tests__/seoBuilder.test.ts` compares against a retired site
 name and fails. The site's own output is right.
+
+**Focus sweep corrected:** it photographed the concierge button while the page
+was still gliding to the footer, and reported a missing focus ring in some runs.
+At rest the ring shows and Enter opens the panel, on `/about` and
+`/services/prototype-to-ship`. The sweep now turns smooth scrolling off
+and waits for a ring that fades in. It also needs 40 clearly changed pixels:
+the global rule rounds corners by 2px, and that alone used to count as a
+visible change. With `PROBE=1` it reports a planted control that has no ring.
+
+That stricter sweep found a real fault, now fixed: the eight questions on the
+homepage took keyboard focus with no ring, because their cards clip anything
+drawn outside them. The ring is now drawn inside the card and follows its
+corners. Related-work cards on the service pages had the same clipping at the
+corners and get the same ring.

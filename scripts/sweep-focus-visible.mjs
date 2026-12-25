@@ -81,15 +81,47 @@ if (!existsSync('dist/index.html')) {
   process.exit(1);
 }
 
+/**
+ * Is there a change a person could see? A byte comparison is too kind: the
+ * global :focus-visible rule rounds every corner by 2px, so a control with no
+ * ring at all still "changed" by a few near-white corner pixels.
+ */
+const differs = (a, b) =>
+  judge.evaluate(async (shots) => {
+    const [x, y] = await Promise.all(
+      shots.map(async (b64) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${b64}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0);
+        return g.getImageData(0, 0, c.width, c.height).data;
+      })
+    );
+    let changed = 0;
+    for (let i = 0; i < x.length; i += 4) {
+      if ([0, 1, 2].some((k) => Math.abs(x[i + k] - y[i + k]) > 24)) changed++;
+    }
+    return changed >= 40;
+  }, [a, b].map((png) => png.toString('base64')));
+
 const browser = await chromium.launch({ executablePath: CHROME });
 const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 900 } });
 const page = await ctx.newPage();
+const judge = await browser.newPage();   // blank page that compares the frames
 
 let findings = 0;
 let stopsTotal = 0;
 
 for (const route of ROUTES) {
   await page.goto(BASE + route, { waitUntil: 'networkidle' });
+  // Jump instead of gliding. Tab scrolls the page to the next control, and a
+  // frame taken mid-glide shows a fixed control off its box: the concierge
+  // button's ring was reported missing when it is plainly there at rest.
+  await page.addStyleTag({ content: '*{scroll-behavior:auto!important}' });
   if (PROBE) {
     await page.evaluate(() => {
       const b = document.createElement('button');
@@ -159,6 +191,16 @@ for (const route of ROUTES) {
     };
     if (clip.width <= 0 || clip.height <= 0) continue;
 
+    // A ring that fades in is not there in the first frame. Wait for it.
+    await page.evaluate(async () => {
+      for (let t = 0; t < 20; t++) {
+        const busy = document.getAnimations().some(
+          (x) => x.playState === 'running' && x.effect?.getTiming().iterations !== Infinity
+        );
+        if (!busy) break;
+        await new Promise((r) => setTimeout(r, 25));
+      }
+    });
     const focused = await page.screenshot({ clip });
     await page.evaluate(() => document.activeElement?.blur?.());
     await page.waitForTimeout(90);     // let any transition on the ring settle
@@ -174,7 +216,7 @@ for (const route of ROUTES) {
       }
     }, info.key);
 
-    if (Buffer.compare(focused, blurred) === 0) {
+    if (!(await differs(focused, blurred))) {
       console.log(`  ✗ ${route}  <${info.tag}> "${info.label || '(no name)'}" — no pixel changes when focused`);
       findings++;
       hit++;
