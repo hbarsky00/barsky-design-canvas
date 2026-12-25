@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Headings that wrap split into even lines, so none ends on one stray word. */
+@layer base {
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
 /* Image Quality Enhancement */
 @layer utilities {
   .image-render-crisp-edges {
