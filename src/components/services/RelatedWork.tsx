@@ -23,7 +23,7 @@ const RelatedWork: React.FC<{ items: RelatedLink[] }> = ({ items }) => (
         >
           <Link
             to={item.href}
-            className="group flex items-start gap-3 p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+            className="group flex items-start gap-3 p-5 focus-visible:!rounded-xl focus-visible:!-outline-offset-2"
           >
             <span className="flex-1">
               <span className="block font-semibold text-foreground group-hover:text-primary">
@@ -43,7 +43,7 @@ const RelatedWork: React.FC<{ items: RelatedLink[] }> = ({ items }) => (
               href={product.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] items-center gap-1.5 border-t border-border px-5 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+              className="flex min-h-[44px] items-center gap-1.5 border-t border-border px-5 text-sm font-medium text-primary hover:underline focus-visible:!rounded-xl focus-visible:!-outline-offset-2"
             >
               Open the live product
               <span className="sr-only">: {product.name} (opens in a new tab)</span>

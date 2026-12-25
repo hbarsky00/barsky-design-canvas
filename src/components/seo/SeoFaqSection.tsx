@@ -105,8 +105,7 @@ const SeoFaqSection: React.FC<SeoFaqSectionProps> = ({
               <summary
                 className="flex cursor-pointer list-none items-center justify-between gap-4
                            px-5 py-4 md:px-6 md:py-5 min-h-[56px]
-                           focus-visible:outline-none focus-visible:ring-2
-                           focus-visible:ring-primary focus-visible:ring-offset-2
+                           focus-visible:!rounded-xl focus-visible:!-outline-offset-2
                            [&::-webkit-details-marker]:hidden"
               >
                 <h3 className="text-base md:text-lg font-semibold text-gray-900 text-balance">
