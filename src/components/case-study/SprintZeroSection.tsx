@@ -40,8 +40,13 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
   // (the blog sits at 87, the other three case studies at 81-83) and against
   // the 45-80 a reader can track without losing their place. Capping the text
   // column only, so the stacked board is untouched.
+  //
+  // A row with no image takes the same span: /project/herbalink has no second
+  // board, and at 768 its decision wrapped into 288px beside empty space.
   const rowText = (i: number) =>
-    isWideBoard(images?.[i]?.src) ? "md:col-span-full max-w-[46rem]" : "md:col-span-6";
+    !images?.[i] || isWideBoard(images[i].src)
+      ? "md:col-span-full max-w-[46rem]"
+      : "md:col-span-6";
 
   return (
     <section 

@@ -120,7 +120,9 @@ const KeyInsightsRow: React.FC<KeyInsightsRowProps> = ({ insights, video }) => {
                  role="article" with a name still lets one jump between them.
                  The `focus-within:` ring went with it — nothing inside these
                  cards can take focus, so it could never match. */
-              className="group h-full bg-white border border-border rounded-[20px] p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-200"
+              /* Two columns from md to lg left a third card alone beside a gap.
+                 An odd last card now fills its row there. */
+              className="group h-full md:last:odd:col-span-2 lg:last:odd:col-span-1 bg-white border border-border rounded-[20px] p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-200"
               role="article"
               aria-labelledby={`insight-${insight.number}-title`}
             >
