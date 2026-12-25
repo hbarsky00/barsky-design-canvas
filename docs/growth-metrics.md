@@ -343,3 +343,13 @@ the 28-day baseline.
   "ai product designer" 4 at 30.0.
 - "claude vs chatgpt vs gemini for website design" showed once at position 1.
   One impression; not a trend.
+
+## 2026-12-24 (evening) — Search Console, 2026-12-11 onward
+
+Partial window again; it overlaps yesterday's, so the two are not a trend.
+
+- 0 clicks, 211 impressions. 182 are anonymised, average position 7.7.
+- 29 impressions carry a query, across 14 queries, on three AI articles. No
+  named query reaches a service page.
+- Largest: "ai interfaces" 8 at 59.4, "ai interface design" 4 at 71.3,
+  "ai product designer" 3 at 24.3.

@@ -8023,3 +8023,22 @@ finding on `/services/prototype-to-ship`, depending on scroll timing.
   interviewed, 8 and 6. Which is right is not recorded anywhere. The count row
   is painted out of `interviews-and-early-concepts.webp`; the first board, its
   alt text and its caption still say 12 and 8. The original is in git.
+
+# 2026-12-24 — evening run
+
+Looked at all seven service pages, `/about`, `/store`, `/blog` and the homepage
+(375, 768 and 1440 measured; service pages, about, store and home by eye).
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | first button, four long service pages | a flat blue pill, while `/services` and the other three service pages use the gradient button | the same `brand` button on all of them, per `BUTTON_SPEC.md` |
+| 2 | closing button, the same four | hand-coloured white pill | the `elevated` variant |
+| 3 | definition block, the same four | thin pale rule that touched the header band and sat closer to the next heading than any other section | the rule used on the other service pages, with room above and below |
+| 4 | end of product design, mobile app and web development pages | the last button sat 32px above the footer | 64px on a phone, 80px from 768 up |
+| 5 | headings, whole site | wrapped headings could end on one stray word ("Where this shows up in the / work") | `text-wrap: balance` on h1 to h3; wrapped lines come out even |
+
+No visible words changed. This closes "service pages use two different opening
+button styles".
+
+**Not a defect:** the DAE Search picture on the homepage looks missing in a
+full-page capture. It loads when scrolled to.

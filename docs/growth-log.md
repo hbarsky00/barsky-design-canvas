@@ -4360,3 +4360,17 @@ No new article: no named query in this window argued for one.
 
 No new growth initiative on the site. Prospects: one qualified, one draft ready
 for review; details private. Analytics not read, left to the evening run.
+
+## 2026-12-24 — evening run
+
+**G1. All seven service pages now open with the same contact button**, and none
+ends against the footer; see the design log. Intended metric: contact
+submissions whose referring page is `/services/*`. No result is claimed.
+
+**G2. Search Console, read once:** see `growth-metrics.md`. GA4 not read, to
+stay inside the free allowance.
+
+**G3. Prospect search:** nothing new qualified. Details private.
+
+No new article: the named queries are the same AI-article queries as yesterday,
+and the article that draws them already links to its service page.
