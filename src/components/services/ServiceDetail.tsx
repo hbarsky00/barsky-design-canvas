@@ -18,7 +18,7 @@ import ServiceReferrals from "./ServiceReferrals";
  * answer passage and the internal links those pages never had.
  */
 const ServiceDetail: React.FC<{ content: ServicePageContent; path: ServicePath }> = ({ content, path }) => (
-  <div className="container mx-auto px-4 py-8">
+  <div className="container mx-auto px-4 pb-16 pt-8 md:pb-20">
     {/* Left-aligned with a call to action since 2026-12-22. The header was
         centred over a left-aligned column, and the first link to /contact in the
         page body was its last element: about 4,700px down at 375. The other four

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Service } from "@/data/servicesDetail";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies?list";
 import { getShippedProduct } from "@/data/shippedProducts";
@@ -105,13 +106,12 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
           </ul>
 
           <div className="mt-9">
-            <Link
-              to="/contact"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground shadow-md transition-colors hover:bg-primary/90"
-            >
-              Start a conversation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <Button asChild variant="brand" size="lg">
+              <Link to="/contact">
+                Start a conversation
+                <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
@@ -119,7 +119,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
       <div className="mx-auto max-w-3xl px-5 sm:px-6">
         {/* The definition is written to stand alone if an answer engine lifts
             it, so it is the first prose on the page and is not buried. */}
-        <section className="border-l-2 border-primary/40 py-8 pl-5">
+        <section className="mb-6 mt-10 border-l-4 border-primary py-2 pl-6">
           <p className="text-lg leading-relaxed text-slate-800">{service.definition}</p>
         </section>
 
@@ -278,13 +278,12 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
             Tell me what you are building and where it is stuck. I will tell you
             whether this is the right engagement, or which one is.
           </p>
-          <Link
-            to="/contact"
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 py-3 font-medium text-slate-900 transition-colors hover:bg-white/90"
-          >
-            Get in touch
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="elevated" size="lg" className="mt-6">
+            <Link to="/contact">
+              Get in touch
+              <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
       </div>
     </article>
