@@ -90,7 +90,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:text-xs">
             Services
           </p>
-          <h1 className="mt-4 font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-slate-900 lg:text-5xl">
             {service.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">{service.blurb}</p>
@@ -125,7 +125,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
         </section>
 
         <section className="py-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
             When this is the problem
           </h2>
           <ul className="mt-5 space-y-3">
@@ -139,7 +139,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
         </section>
 
         <section className="py-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
             What it includes
           </h2>
           <dl className="mt-5 space-y-5">
@@ -153,7 +153,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
         </section>
 
         <section className="py-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
             How it runs
           </h2>
           <ol className="mt-5 space-y-5">
@@ -173,7 +173,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
 
         {proof.length > 0 && (
           <section className="py-8">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
               Where this shows up in the work
             </h2>
             <ul className="mt-5 space-y-3">
@@ -238,13 +238,13 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
         )}
 
         <section className="py-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
             What an engagement looks like
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600 max-w-measure">{service.shape}</p>
           {/* Saying who this is not for stops bad-fit calls before they book —
               that is the whole reason the field exists, so it is not buried. */}
-          <div className="mt-5 space-y-3 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700 max-w-measure">
+          <div className="mt-5 space-y-3 rounded-xl border border-amber-200 bg-amber-50/60 p-5 leading-relaxed text-slate-700">
             {service.notFor.split("\n\n").map((reason, i) => (
               <p key={reason}>
                 {i === 0 && <span className="font-medium text-slate-900">Not for: </span>}
@@ -257,7 +257,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
 
         {service.faqs.length > 0 && (
           <section className="py-8">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
               Questions
             </h2>
             <dl className="mt-5 space-y-6">
@@ -272,7 +272,7 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
         )}
 
         <section className="mt-6 rounded-2xl bg-slate-900 p-8 text-center">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-white">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-white">
             Think this is the one you need?
           </h2>
           <p className="mx-auto mt-3 max-w-md leading-relaxed text-white/70">
