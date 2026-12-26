@@ -43,9 +43,12 @@ const SprintZeroSection: React.FC<SprintZeroSectionProps> = ({
   //
   // A row with no image takes the same span: /project/herbalink has no second
   // board, and at 768 its decision wrapped into 288px beside empty space.
+  //
+  // Stacked text is centred under the centred title and board, as in the other
+  // sections. text-lg makes the ch measure here match the paragraph's own.
   const rowText = (i: number) =>
     !images?.[i] || isWideBoard(images[i].src)
-      ? "md:col-span-full max-w-[46rem]"
+      ? "md:col-span-full mx-auto w-full max-w-measure text-lg"
       : "md:col-span-6";
 
   return (

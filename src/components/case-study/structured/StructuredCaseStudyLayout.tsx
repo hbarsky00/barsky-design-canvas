@@ -313,7 +313,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               <div className="content-rail-left mb-8">
                 <CaseStudyProse
                   text={caseStudyData.userTestingSection.description}
-                  className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+                  className="text-lg text-muted-foreground leading-relaxed max-w-measure mx-auto"
                 />
               </div>
 
@@ -395,7 +395,7 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
               <div className="content-rail-left mb-8">
                 <CaseStudyProse
                   text={caseStudyData.finalProductSection.description}
-                  className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+                  className="text-lg text-muted-foreground leading-relaxed max-w-measure mx-auto"
                 />
               </div>
 
@@ -493,15 +493,15 @@ const StructuredCaseStudyLayout: React.FC<StructuredCaseStudyLayoutProps> = ({
                   </h2>
                 </motion.div>
 
-                <div className="max-w-3xl">
+                <div className="max-w-3xl mx-auto">
                   <CaseStudyProse
                     text={caseStudyData.outcomeSection.description}
-                    className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-measure"
+                    className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-measure mx-auto"
                   />
 
                   {/* Metrics */}
                   {caseStudyData.outcomeSection.metrics && caseStudyData.outcomeSection.metrics.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${caseStudyData.outcomeSection.metrics.length > 2 ? "lg:grid-cols-3" : ""}`}>
                       {caseStudyData.outcomeSection.metrics.map((metric, index) => (
                         <motion.div
                           key={index}
