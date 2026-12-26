@@ -23,7 +23,9 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <Card className="flex h-full flex-col overflow-hidden">
-      <div className="relative flex aspect-[16/7] flex-col justify-between bg-slate-900 p-6">
+      {/* From sm a two-line name needs more height than 16/7 gives a narrow
+          card, so the two covers ended at different heights side by side. */}
+      <div className="relative flex aspect-[16/7] flex-col justify-between bg-slate-900 p-6 sm:min-h-[9.5rem]">
         <div className="flex items-start justify-between gap-4">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50">
             Template pack

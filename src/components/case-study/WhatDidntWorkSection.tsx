@@ -65,7 +65,7 @@ const WhatDidntWorkSection: React.FC<WhatDidntWorkSectionProps> = ({
       <div className="content-rail-left mb-8">
         <CaseStudyProse
           text={whatDidntWorkData.content}
-          className="text-lg text-muted-foreground leading-relaxed max-w-measure"
+          className="text-lg text-muted-foreground leading-relaxed max-w-measure mx-auto"
         />
       </div>
 

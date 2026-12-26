@@ -216,7 +216,12 @@ const MaximizableImage: React.FC<MaximizableImageProps> = ({
          about what gets painted; it just stops reserving room for pixels the
          image was never going to draw. */}
       <div
-        className="relative overflow-hidden w-full cursor-pointer"
+        /* This box clips to the picture's edge, so the site's focus outline,
+           drawn outside the <img>, was cut off entirely: every case-study
+           image took keyboard focus with nothing to show for it. The ring is
+           painted inside the box, blue with a white line so it reads on light
+           and dark pictures alike. */
+        className="relative overflow-hidden w-full cursor-pointer after:pointer-events-none after:absolute after:inset-0 after:rounded-lg has-[:focus-visible]:after:content-[''] has-[:focus-visible]:after:shadow-[inset_0_0_0_3px_hsl(var(--ring)),inset_0_0_0_5px_white]"
         style={knownAspectRatio ? { aspectRatio: knownAspectRatio, maxHeight: '70vh' } : undefined}
       >
 

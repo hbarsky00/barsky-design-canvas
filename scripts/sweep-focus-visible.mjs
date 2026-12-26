@@ -69,8 +69,16 @@ const ROUTES = [
   '/services/prototype-to-ship',
   '/contact',
   '/projects',
+  '/project/dae-search',
+  '/project/herbalink',
   '/blog/trust-is-a-design-material',
 ].filter((r) => r.includes(FILTER));
+
+// A filter that matches nothing used to print "clean" over 0 routes and exit 0.
+if (!ROUTES.length) {
+  console.error(`✗ sweep-focus-visible: no route matched "${FILTER}" — nothing was measured.`);
+  process.exit(1);
+}
 
 if (!existsSync(CHROME)) {
   console.error(`✗ sweep: no Chrome at ${CHROME}. The bundled Chromium is not installed in this repo.`);

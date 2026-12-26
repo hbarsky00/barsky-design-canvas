@@ -4374,3 +4374,24 @@ stay inside the free allowance.
 
 No new article: the named queries are the same AI-article queries as yesterday,
 and the article that draws them already links to its service page.
+
+## 2026-12-25 — morning run
+
+No new growth initiative on the site. Prospect search: nothing new qualified;
+details private. Analytics not read, left to the evening run.
+
+## 2026-12-25 — evening run
+
+**G1. New search title and description for
+`/blog/chatgpt-vs-claude-vs-gemini-for-ux`.** It is the most shown page on the
+site (128 of 222 impressions, average position 5.4, 0 clicks; Search Console,
+2026-12-12 onward). The old description said the three tools differ without
+saying how; the new one gives the article's own answer. The page itself is
+unchanged. Metric: click-through rate on this page. Check on 2027-01-22, not
+before, and leave the title alone until then. No result is claimed. The queries
+are mostly anonymised, so some of these impressions may not be people choosing.
+
+**G2. Search Console, read once:** see `growth-metrics.md`. GA4 not read, to
+stay inside the free allowance.
+
+**G3. Prospect search:** nothing new qualified. Details private.

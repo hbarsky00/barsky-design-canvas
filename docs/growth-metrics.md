@@ -353,3 +353,14 @@ Partial window again; it overlaps yesterday's, so the two are not a trend.
   named query reaches a service page.
 - Largest: "ai interfaces" 8 at 59.4, "ai interface design" 4 at 71.3,
   "ai product designer" 3 at 24.3.
+
+## 2026-12-25 (evening) — Search Console by page, 2026-12-12 onward
+
+Partial window; read by page this time, so it is not comparable with the query
+readings above.
+
+- 0 clicks, 222 impressions on 19 pages.
+- `/blog/chatgpt-vs-claude-vs-gemini-for-ux` 128 at 5.4;
+  `/blog/what-is-an-ai-first-product-designer` 47 at 10.1;
+  `/blog/designing-ai-native-interfaces` 18 at 49.9.
+- Service pages: 2 impressions between them. `/contact` 3, `/` 5, `/about` 7.

@@ -10,7 +10,8 @@ const ProfessionalJourney: React.FC = () => {
   // the homepage timeline shows.
   const milestones = workHistory.map(r => ({
     year: r.duration,
-    title: `${r.role} - ${r.company}`,
+    // The space before the dash does not break, so a phone never starts a line with "- Bank of America".
+    title: `${r.role}\u00a0- ${r.company}`,
     description: r.detail ?? r.blurb
   }));
 
