@@ -21,7 +21,7 @@ preview before turning AI mode on.
 
 ## Rules
 
-- It never opens itself, and it always says it is not Hiram.
+- It opens from its button or a "Start a conversation" link, never by itself, and it always says it is not Hiram.
 - It never quotes prices, how projects are billed, project lengths or availability.
   The service pages print typical project lengths. The concierge does not repeat them
   until Hiram approves that.
@@ -57,6 +57,15 @@ A brief uses the same two steps as the contact form: Netlify Forms, then
 
 The daily limit resets when Netlify starts a new instance, so also set a spend limit
 with the provider.
+
+## "Start a conversation" links
+
+Since 2026-12-26 these links open the concierge, at Hiram's request: the case
+study heroes, the four long service pages and the homepage product list. Each uses
+`openConcierge` and keeps its contact form address for new tabs, for pages whose
+script has not loaded, and for when the concierge is off. Links with other words
+("Contact Me", "Get in touch") still go to the form. Do not give a link this label
+unless it opens the concierge.
 
 ## Booking
 

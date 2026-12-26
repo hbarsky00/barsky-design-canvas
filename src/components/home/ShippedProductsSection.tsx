@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageSquareText } from "lucide-react";
 import { imgDims } from "@/utils/imageDims";
 import { srcSetFor } from "@/utils/responsiveImage";
+import { openConcierge } from "@/components/concierge/openConcierge";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { SHIPPED_PRODUCTS } from "@/data/shippedProducts";
 
@@ -107,6 +108,8 @@ const ShippedProductsSection: React.FC = () => {
           >
             <Link
               to="/contact"
+              onClick={openConcierge}
+              aria-haspopup="dialog"
               className="group flex h-full flex-col justify-center rounded-2xl border border-primary/30 bg-primary/5 p-6 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <h3 className="text-subsection-title font-semibold leading-tight text-foreground">
@@ -118,10 +121,7 @@ const ShippedProductsSection: React.FC = () => {
               </p>
               <span className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-primary">
                 Start a conversation
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
           </motion.li>

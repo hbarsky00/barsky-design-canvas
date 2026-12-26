@@ -332,7 +332,32 @@ const keyboardOnly = async (viewport) => {
   await context.close();
 };
 
+// --- "Start a conversation" opens it, and is still a contact link without it.
+const links = async (path, viewport) => {
+  const name = `link on ${path} @${viewport.width}`;
+  const { page, seen, context } = await visit(path, viewport);
+  const link = page.locator('a:has-text("Start a conversation")').first();
+  await link.scrollIntoViewIfNeeded();
+  await link.click();
+  const opened = await page.locator(PANEL).waitFor({ timeout: 5000 }).then(() => true, () => false);
+  check(`${name}: opens the concierge`, opened);
+  check(`${name}: stays on the page`, new URL(page.url()).pathname === path && !new URL(page.url()).hash);
+  await page.locator(`${PANEL} button[aria-label="Close"]`).click();
+  await page.waitForSelector(PANEL, { state: "detached" });
+  const back = await page
+    .waitForFunction(() => /Start a conversation/.test(document.activeElement?.textContent ?? ""), null, { timeout: 1000 })
+    .then(() => true, () => false);
+  check(`${name}: focus returns to the link`, back);
+  check(`${name}: still a contact address`, /\/contact$|#contact-section$/.test(await link.getAttribute("href")));
+  check(`${name}: no page errors`, seen.errors.length === 0, seen.errors.join("; "));
+  await context.close();
+};
+const LINK_PAGES = ["/", "/project/dae-search", "/services/prototype-to-ship"];
+
 const runs = [
+  ...LINK_PAGES.flatMap((path) =>
+    [375, 1440].map((width) => [`link ${path} ${width}`, () => links(path, { width, height: 850 })]),
+  ),
   ["keyboard 375", () => keyboardOnly({ width: 375, height: 812 })],
   ["keyboard 1440", () => keyboardOnly({ width: 1440, height: 900 })],
   ["phone", () => journey("phone", { width: 375, height: 812 })],

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageSquareText } from "lucide-react";
+import { openConcierge } from "@/components/concierge/openConcierge";
 import { Button } from "@/components/ui/button";
 import { Service } from "@/data/servicesDetail";
 import { getStructuredCaseStudy } from "@/data/structuredCaseStudies?list";
@@ -107,9 +108,9 @@ const ServiceLongform: React.FC<{ service: Service }> = ({ service }) => {
 
           <div className="mt-9">
             <Button asChild variant="brand" size="lg">
-              <Link to="/contact">
+              <Link to="/contact" onClick={openConcierge} aria-haspopup="dialog">
                 Start a conversation
-                <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+                <MessageSquareText className="ml-2 h-5 w-5" aria-hidden="true" />
               </Link>
             </Button>
           </div>
