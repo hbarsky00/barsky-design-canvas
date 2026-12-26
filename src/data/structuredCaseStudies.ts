@@ -1875,11 +1875,33 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         "Unified platform with: Smart priority dashboard, Automated invoicing, Connected scheduling, and fewer operation errors",
       eyebrow: "The Result",
       images: [
+        // Was case-study-board.webp — a generated six-panel board walking
+        // research → ideation → wireframes → hi-fi, with the same stock faces
+        // and invented quotes as the research board, and an "SMB" product that
+        // is not this one. A section called The Final Product should show the
+        // final product, so here are three of its screens instead. Three is
+        // deliberate: at four or more this section switches to a carousel, and
+        // these are wide screens that read better stacked at full width.
         {
-          src: "/images/business-management/v2/case-study-board.webp",
+          src: "/images/business-management/v2/product-catalog.webp",
           alt:
-            "Case study board: research interviews, ideation sketches, wireframes and the finished operations screens",
-          caption: "Research through to finished screens, on one board.",
+            "The Food & Beverage product catalog: a search field, category filters, and product cards carrying SKU, description, price, stock level and an Add to Order button",
+          caption:
+            "The catalog and the inventory behind it on one screen, each card carrying the SKU, the price and the units left.",
+        },
+        {
+          src: "/images/business-management/v2/driver-management.webp",
+          alt:
+            "Driver management: counts for total, enabled, available and off-duty drivers above a roster showing each driver's status, vehicle, licence, live location and last update",
+          caption:
+            "Dispatch's view of the roster: who is enabled, who is free right now, and where each active driver last reported in.",
+        },
+        {
+          src: "/images/business-management/v2/delivery-system.webp",
+          alt:
+            "The delivery management system: 15 out for delivery, 15 awaiting dispatch, 197 delivered and an 84% delivery rate, over live order tracking and a recent-orders list",
+          caption:
+            "Where the whole thing lands: 197 of 234 orders delivered, 15 still waiting on a driver, and every recent order and its status in the same view.",
         },
       ],
     },
