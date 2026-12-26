@@ -69,6 +69,8 @@ const ROUTES = [
   '/services/prototype-to-ship',
   '/contact',
   '/projects',
+  '/project/dae-search',
+  '/project/herbalink',
   '/blog/trust-is-a-design-material',
 ].filter((r) => r.includes(FILTER));
 
