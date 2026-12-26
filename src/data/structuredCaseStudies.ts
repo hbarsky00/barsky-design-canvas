@@ -1788,10 +1788,15 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         },
       ],
       researchImages: [
+        // Was research-small-business-owners.webp — a generated board: stock
+        // headshots, invented quotes, and a mocked-up "SMB" laptop that is not
+        // this product. The sign-in is the real screen, and it carries the
+        // thing the research settled: three roles, each with its own way in.
         {
-          src: "/images/business-management/v2/research-small-business-owners.webp",
-          alt: "Research board: interviews with landscaping, cleaning and home-services owners, on tool sprawl and manual error",
-          caption: "Interviews with owners, and the four things every one of them said.",
+          src: "/images/business-management/v2/sign-in.webp",
+          alt: "QuickFlow sign-in: a username and password form beside a panel reading 'Every order, every cost, one ledger', with read-only demo entries for owner, driver and distributor",
+          caption:
+            "The way in, and the shape of the answer: one ledger over 100 catalogue items and 40 customers, with a read-only door for each of the three roles the product serves — owner, driver and distributor.",
         },
       ],
     },
@@ -1913,8 +1918,18 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     },
     sections: [],
     seoData: {
-      image:
-        "/images/business-management/v2/hifi-end-to-end-flow.webp",
+      // NOT the share image: /project/business-management has an entry in
+      // seoData.ts, and UnifiedSEO takes the override whole when a study has
+      // one, so og:image and twitter:image are /images/og/business-management.png
+      // (verified in the built page). This field is read in one place —
+      // CaseStudyHero's poster fallback, used only when the hero config has no
+      // `primary` media, which this study does have. So it renders nothing
+      // today and is here as the fallback if that config ever changes.
+      //
+      // It pointed at hifi-end-to-end-flow.webp, a flow diagram of a different
+      // product (sManage). A dead pointer is still the wrong picture the day it
+      // stops being dead, so it now names the same dashboard the hero uses.
+      image: "/images/business-management/v2/overview.webp",
       projectName: "One System Instead of Six: Fewer Errors and Less Admin Time",
       results: [
         // Softened from "68% Fewer Operation Errors" / "35% faster processing" /
