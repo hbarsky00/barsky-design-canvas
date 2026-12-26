@@ -606,8 +606,8 @@ export const BLOG_SEO_MAP: Record<string, { title?: string; description?: string
     modified: "2026-12-04"
   },
   "chatgpt-vs-claude-vs-gemini-for-ux": {
-    title: "ChatGPT vs Claude vs Gemini for UX Workflows — Barsky Design",
-    description: "I ran the same week of design work through all three. Here is where each one actually pulled its weight.",
+    title: "ChatGPT vs Claude vs Gemini for UX: Same Work, One Week",
+    description: "Claude won synthesis and IA, ChatGPT fast ideation, Gemini reading screenshots. Same four UX tasks through all three, and how each one failed.",
     modified: "2026-12-04"
   },
   "ai-powered-prototype-weekend": {
