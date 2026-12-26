@@ -8100,3 +8100,26 @@ which is how #1 went unseen; this run used a temporary list.
 
 **Left alone:** the last of three article cards sits alone at 768 on the
 homepage. Filling the row would blow its cover up to twice the size.
+
+# 2026-12-25 — evening run
+
+Looked at the homepage, `/services`, `/about`, `/blog`, `/contact`, one service
+page and the five case studies, at 375, 768 or 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | all five case studies, from 768 up, "My Thought Process", "What I Cut", testing and final product | text sat in the left of its column, 60px off the centred title above it at 1440 | centred under the title (434 to 1006px, title at 720) |
+| 2 | all five, "Outcome" | text and result cards pinned to the page's left edge, 314px off their own title at 1440 | same centre as the title |
+| 3 | DAE Search, HerbaLink, "Outcome" | two result cards in three columns, so a gap where a third would be | two columns, full row |
+| 4 | DAE Search, HerbaLink, business-management, "Exploration" and "Decision Point" | text at the left under a centred title and board | centred under the board |
+| 5 | `/about`, phones | the page title broke inside "Front-End" | "Front-End" stays whole |
+| 6 | `/about`, phones | two job titles started a line with a dash ("- Bank of America") | the dash stays with the job title |
+| 7 | `/about`, desktop | the introduction ended on one stray word | no stray word |
+
+No visible words changed.
+
+**Focus sweeps:** two case studies joined the standing route list, so the gap
+the noon run found by hand is now watched.
+
+**Not a defect:** the empty video boxes in two case studies here. The recordings
+are on Loom, which the test machine cannot reach.
