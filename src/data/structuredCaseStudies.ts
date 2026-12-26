@@ -599,16 +599,10 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       ],
       researchImages: [
         {
-          src: "/images/dae-search/research-interviews.webp",
-          alt: "Research board: 12 interviews with analysts, consultants and data stewards, 4 personas, 25+ search scenarios",
+          src: "/images/dae-search/search-home.webp",
+          alt: "The DAE Data Assets screen: a plain-language query for non-small cell lung cancer, two advanced filters and one metadata filter stacked above a two-row result table",
           caption:
-            "Twelve interviews reduced to five recurring problems, and one takeaway: people needed to trust a dataset, not just locate it.",
-        },
-        {
-          src: "/images/dae-search/research-current-experience.webp",
-          alt: "Annotated walkthrough of the existing DAE search screen, marking where users lost the thread",
-          caption:
-            "The old search screen, with the four places people lost the thread marked on it: what to type, which filter to use, what a result meant, and whether it could be trusted.",
+            "The screen people were actually searching in: 350 catalogued assets behind one query box, three stacked filter groups, and two results left to choose between.",
         },
       ],
     },
@@ -685,9 +679,10 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         "Early versions tried to replicate consumer search patterns, but enterprise users needed more structure and context. A flat results list confused users who needed to understand data quality and permissions upfront. We also learned that auto-complete suggestions backfired when they exposed restricted content, creating security concerns.",
       images: [
         {
-          src: "/images/dae-search/the-problem.webp",
-          alt: "Learning from design iterations that didn't meet enterprise needs",
-          caption: "Learning from design iterations that didn't meet enterprise user requirements",
+          src: "/images/dae-search/data-asset-profile.webp",
+          alt: "The Cancer Registry Dataset profile: user-added and auto-suggested tags, and a Related Content rail listing 10 data assets, 2 analyses, 2 standard cohorts, 2 reports, 50 background papers and 20 publications",
+          caption:
+            "What a flat result list could never do: one asset opened up, its tags split into user-added and auto-suggested, and everything hanging off it — 10 related datasets, 50 background papers, 20 publications — on a single rail.",
         },
       ],
     },
