@@ -191,9 +191,13 @@ export const CASE_STUDY_HEROES: Record<string, CaseStudyHeroConfig> = {
         alt: "The operations dashboard: today\u2019s jobs, invoice status and the task list on one screen",
         role: "primary",
       },
+      // The inset was mobile-overview.webp, the same dashboard on a phone. It
+      // showed the product twice over and said nothing new. The orders screen
+      // is the second surface, and it pairs the hero with the homepage card,
+      // which lays these same two over each other.
       {
-        src: "/images/business-management/v2/mobile-overview.webp",
-        alt: "The QuickFlow operations overview: the day\u2019s sales, revenue and orders delivered on one screen",
+        src: "/images/business-management/v2/orders.webp",
+        alt: "QuickFlow order management: 234 orders all time, 15 awaiting delivery, 197 completed, and a recent-orders table with customer, items, total and status",
         role: "inset",
       },
       // Without this, CaseStudyHero falls back to the inset as the phone image
