@@ -8147,3 +8147,12 @@ Looked at `/blog/chatgpt-vs-claude-vs-gemini-for-ux` and
 `/services/prototype-to-ship` whole, and opened the concierge from its link on
 `/project/dae-search` at 375 and on `/services/prototype-to-ship` at 1440. The
 page stays where it was and the chat opens. Nothing else needed fixing.
+
+# 2026-12-27 — noon run
+
+`/project/business-management`: the sign-in screenshot was captured with a
+saved login filled in. Both fields are now empty, in all three sizes. The rest
+of the picture is unchanged.
+
+Looked at the screenshots added in PR 4 on the homepage, `/project/dae-search`
+and `/project/business-management` at 375 and 1440. All load, none overflow.
