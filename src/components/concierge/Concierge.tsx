@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { ConciergeMode } from "./contract";
 import { EMPTY_BRIEF, type Brief } from "./brief";
 import type { Exchange } from "./ConciergePanel";
+import { OPEN_CONCIERGE } from "./openConcierge";
 
 type Panel = typeof import("./ConciergePanel").default;
 const loadPanel = () => import("./ConciergePanel").then((m) => m.default);
@@ -16,12 +17,15 @@ const loadPanel = () => import("./ConciergePanel").then((m) => m.default);
  *
  * This file is on every page, so it holds only the button and the state that
  * has to survive closing the panel or changing page. The panel is loaded when
- * someone asks for it. It never opens itself.
+ * someone asks for it, with the button or a "Start a conversation" link. It
+ * never opens itself.
  */
 const Concierge: React.FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const launcher = useRef<HTMLButtonElement>(null);
+  // The link that opened it, or null for the button. Focus goes back there.
+  const opener = useRef<HTMLElement | null>(null);
   const [Panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState(false);
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
@@ -31,12 +35,13 @@ const Concierge: React.FC = () => {
   // Focus returns to the button on close, even where it would be out of the way.
   const [holding, setHolding] = useState(false);
 
-  const show = async () => {
+  const show = async (from: HTMLElement | null) => {
+    opener.current = from;
     try {
       const Loaded = Panel ?? (await loadPanel());
       setPanel(() => Loaded);
       setOpen(true);
-      trackEvent("concierge_open", "concierge", pathname);
+      trackEvent("concierge_open", "concierge", from ? `${pathname} link` : pathname);
     } catch {
       // A page left open across a deploy can ask for a file that is gone.
       navigate("/contact");
@@ -44,8 +49,25 @@ const Concierge: React.FC = () => {
   };
 
   const close = useCallback(() => {
-    setHolding(true);
+    // The link is gone if the visitor changed page with the panel open.
+    if (!opener.current?.isConnected) opener.current = null;
+    setHolding(!opener.current);
     setOpen(false);
+  }, []);
+
+  const showLatest = useRef(show);
+  useEffect(() => {
+    showLatest.current = show;
+  });
+  useEffect(() => {
+    const onRequest = (e: Event) => {
+      e.preventDefault();
+      // Already open beside the page: take them to it.
+      document.getElementById("concierge-question")?.focus();
+      void showLatest.current((e as CustomEvent<HTMLElement>).detail);
+    };
+    window.addEventListener(OPEN_CONCIERGE, onRequest);
+    return () => window.removeEventListener(OPEN_CONCIERGE, onRequest);
   }, []);
 
   return (
@@ -59,7 +81,7 @@ const Concierge: React.FC = () => {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Ask Barsky Design"
-        onClick={show}
+        onClick={() => void show(null)}
         onPointerEnter={() => void loadPanel().catch(() => {})}
         onBlur={() => setHolding(false)}
         className={cn(
@@ -85,7 +107,7 @@ const Concierge: React.FC = () => {
         <Panel
           open={open}
           onClose={close}
-          returnFocus={() => launcher.current?.focus({ preventScroll: true })}
+          returnFocus={() => (opener.current ?? launcher.current)?.focus({ preventScroll: true })}
           exchanges={exchanges}
           setExchanges={setExchanges}
           brief={brief}

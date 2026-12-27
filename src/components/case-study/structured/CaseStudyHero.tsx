@@ -1,7 +1,8 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { openConcierge } from "@/components/concierge/openConcierge";
 import ProjectActionsCompact from "@/components/project/ProjectActionsCompact";
 import { useImageMaximizer } from "@/context/ImageMaximizerContext";
 import { imgDims } from "@/utils/imageDims";
@@ -491,12 +492,14 @@ const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
                 /* Pathname included: index.html sets <base href="/">, so a bare
                    "#contact-section" leaves for the homepage. */
                 href={`${location.pathname}#contact-section`}
+                onClick={openConcierge}
+                aria-haspopup="dialog"
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 ${
                   dark ? "text-white" : "text-primary"
                 }`}
               >
                 Start a conversation
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
               </a>
             </p>
           </motion.div>

@@ -8103,8 +8103,8 @@ homepage. Filling the row would blow its cover up to twice the size.
 
 # 2026-12-25 — evening run
 
-Looked at the homepage, `/services`, `/about`, `/blog`, `/contact`, one service
-page and the five case studies, at 375, 768 or 1440.
+Looked at the homepage, `/services`, `/about`, `/blog`, `/contact`
+and the five case studies, at 375, 768 or 1440.
 
 | # | surface | before | after |
 |---|---|---|---|
@@ -8123,3 +8123,27 @@ the noon run found by hand is now watched.
 
 **Not a defect:** the empty video boxes in two case studies here. The recordings
 are on Loom, which the test machine cannot reach.
+
+# 2026-12-26 — morning run (held for the evening deploy)
+
+Looked at `/store` on a phone and at five of the seven service pages, at 375
+or 1440.
+
+| # | surface | before | after |
+|---|---|---|---|
+| 1 | four long service pages, desktop | the "Not for" box was 509px wide under a column of 720px cards, so it stopped short of every box above and below it | 720px, the same as the other cards |
+| 2 | same four, from 768 up | section titles were 24px; the other three service pages use 30px | 30px on all seven |
+| 3 | same four, phones | page title 32px against 36px on the other three | 36px on all seven; "UX Strategy & Research" now takes two lines |
+
+No visible words changed.
+
+# 2026-12-26 — evening run
+
+No new site change. Publishes the two held batches: "Start a conversation"
+opens the concierge in place of the contact form, and the four long service
+pages match the other three (morning entry above).
+
+Looked at `/blog/chatgpt-vs-claude-vs-gemini-for-ux` and
+`/services/prototype-to-ship` whole, and opened the concierge from its link on
+`/project/dae-search` at 375 and on `/services/prototype-to-ship` at 1440. The
+page stays where it was and the chat opens. Nothing else needed fixing.
