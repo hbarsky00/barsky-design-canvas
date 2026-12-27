@@ -599,16 +599,10 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
       ],
       researchImages: [
         {
-          src: "/images/dae-search/research-interviews.webp",
-          alt: "Research board: 12 interviews with analysts, consultants and data stewards, 4 personas, 25+ search scenarios",
+          src: "/images/dae-search/search-home.webp",
+          alt: "The DAE Data Assets screen: a plain-language query for non-small cell lung cancer, two advanced filters and one metadata filter stacked above a two-row result table",
           caption:
-            "Twelve interviews reduced to five recurring problems, and one takeaway: people needed to trust a dataset, not just locate it.",
-        },
-        {
-          src: "/images/dae-search/research-current-experience.webp",
-          alt: "Annotated walkthrough of the existing DAE search screen, marking where users lost the thread",
-          caption:
-            "The old search screen, with the four places people lost the thread marked on it: what to type, which filter to use, what a result meant, and whether it could be trusted.",
+            "The screen people were actually searching in: 350 catalogued assets behind one query box, three stacked filter groups, and two results left to choose between.",
         },
       ],
     },
@@ -685,9 +679,10 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         "Early versions tried to replicate consumer search patterns, but enterprise users needed more structure and context. A flat results list confused users who needed to understand data quality and permissions upfront. We also learned that auto-complete suggestions backfired when they exposed restricted content, creating security concerns.",
       images: [
         {
-          src: "/images/dae-search/the-problem.webp",
-          alt: "Learning from design iterations that didn't meet enterprise needs",
-          caption: "Learning from design iterations that didn't meet enterprise user requirements",
+          src: "/images/dae-search/data-asset-profile.webp",
+          alt: "The Cancer Registry Dataset profile: user-added and auto-suggested tags, and a Related Content rail listing 10 data assets, 2 analyses, 2 standard cohorts, 2 reports, 50 background papers and 20 publications",
+          caption:
+            "What a flat result list could never do: one asset opened up, its tags split into user-added and auto-suggested, and everything hanging off it — 10 related datasets, 50 background papers, 20 publications — on a single rail.",
         },
       ],
     },
@@ -1793,10 +1788,15 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         },
       ],
       researchImages: [
+        // Was research-small-business-owners.webp — a generated board: stock
+        // headshots, invented quotes, and a mocked-up "SMB" laptop that is not
+        // this product. The sign-in is the real screen, and it carries the
+        // thing the research settled: three roles, each with its own way in.
         {
-          src: "/images/business-management/v2/research-small-business-owners.webp",
-          alt: "Research board: interviews with landscaping, cleaning and home-services owners, on tool sprawl and manual error",
-          caption: "Interviews with owners, and the four things every one of them said.",
+          src: "/images/business-management/v2/sign-in.webp",
+          alt: "QuickFlow sign-in: a username and password form beside a panel reading 'Every order, every cost, one ledger', with read-only demo entries for owner, driver and distributor",
+          caption:
+            "The way in, and the shape of the answer: one ledger over 100 catalogue items and 40 customers, with a read-only door for each of the three roles the product serves — owner, driver and distributor.",
         },
       ],
     },
@@ -1875,11 +1875,33 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
         "Unified platform with: Smart priority dashboard, Automated invoicing, Connected scheduling, and fewer operation errors",
       eyebrow: "The Result",
       images: [
+        // Was case-study-board.webp — a generated six-panel board walking
+        // research → ideation → wireframes → hi-fi, with the same stock faces
+        // and invented quotes as the research board, and an "SMB" product that
+        // is not this one. A section called The Final Product should show the
+        // final product, so here are three of its screens instead. Three is
+        // deliberate: at four or more this section switches to a carousel, and
+        // these are wide screens that read better stacked at full width.
         {
-          src: "/images/business-management/v2/case-study-board.webp",
+          src: "/images/business-management/v2/product-catalog.webp",
           alt:
-            "Case study board: research interviews, ideation sketches, wireframes and the finished operations screens",
-          caption: "Research through to finished screens, on one board.",
+            "The Food & Beverage product catalog: a search field, category filters, and product cards carrying SKU, description, price, stock level and an Add to Order button",
+          caption:
+            "The catalog and the inventory behind it on one screen, each card carrying the SKU, the price and the units left.",
+        },
+        {
+          src: "/images/business-management/v2/driver-management.webp",
+          alt:
+            "Driver management: counts for total, enabled, available and off-duty drivers above a roster showing each driver's status, vehicle, licence, live location and last update",
+          caption:
+            "Dispatch's view of the roster: who is enabled, who is free right now, and where each active driver last reported in.",
+        },
+        {
+          src: "/images/business-management/v2/delivery-system.webp",
+          alt:
+            "The delivery management system: 15 out for delivery, 15 awaiting dispatch, 197 delivered and an 84% delivery rate, over live order tracking and a recent-orders list",
+          caption:
+            "Where the whole thing lands: 197 of 234 orders delivered, 15 still waiting on a driver, and every recent order and its status in the same view.",
         },
       ],
     },
@@ -1918,8 +1940,18 @@ export const structuredCaseStudies: Record<string, StructuredCaseStudyData> = {
     },
     sections: [],
     seoData: {
-      image:
-        "/images/business-management/v2/hifi-end-to-end-flow.webp",
+      // NOT the share image: /project/business-management has an entry in
+      // seoData.ts, and UnifiedSEO takes the override whole when a study has
+      // one, so og:image and twitter:image are /images/og/business-management.png
+      // (verified in the built page). This field is read in one place —
+      // CaseStudyHero's poster fallback, used only when the hero config has no
+      // `primary` media, which this study does have. So it renders nothing
+      // today and is here as the fallback if that config ever changes.
+      //
+      // It pointed at hifi-end-to-end-flow.webp, a flow diagram of a different
+      // product (sManage). A dead pointer is still the wrong picture the day it
+      // stops being dead, so it now names the same dashboard the hero uses.
+      image: "/images/business-management/v2/overview.webp",
       projectName: "One System Instead of Six: Fewer Errors and Less Admin Time",
       results: [
         // Softened from "68% Fewer Operation Errors" / "35% faster processing" /

@@ -60,9 +60,27 @@ export const caseStudies: CaseStudy[] = [
     impact: "Fewer operation errors in testing",
     url: "/project/business-management",
     images: {
-      primary: "/images/business-management/v2/hifi-end-to-end-flow.webp",
-      alt: "Business management warehouse operations and inventory tracking system"
+      primary: "/images/business-management/v2/overview.webp",
+      alt: "QuickFlow Operations dashboard: today's sales against the daily target, total revenue, orders delivered and active customers, over a weekly sales chart",
     },
+    // The primary was hifi-end-to-end-flow.webp — a nine-step flow diagram of a
+    // DIFFERENT product (sManage), standing in for the product this study is
+    // about. Two real QuickFlow screens replace it: the dashboard, and the
+    // orders screen laid over its lower-right corner. Both were already in the
+    // repo at 2300x1438 and the dashboard carries real figures, where the
+    // screenshots offered for this showed the $0 empty state.
+    //
+    // The overlay goes in `screens`, which `editorialSplit` now draws the same
+    // way the other layered compositions do. The composition is unchanged on
+    // purpose: a second screen here is absolutely positioned, so the band is
+    // still exactly as tall as the dashboard, and the homepage keeps its
+    // rhythm. A two-up row was tried first and grew the section.
+    screens: [
+      {
+        src: "/images/business-management/v2/orders.webp",
+        alt: "QuickFlow order management laid over the dashboard: 234 orders all time, 15 awaiting delivery, 197 completed, and a recent-orders table with customer, items, total and status",
+      },
+    ],
     layout: "side-by-side",
     variant: "editorialSplit",
   },

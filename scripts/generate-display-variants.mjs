@@ -51,6 +51,11 @@ const studySrc = read("src/data/structuredCaseStudies.ts") + read("src/data/case
 
 const targets = new Set([
   ...[...homeSrc.matchAll(/primary:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g)].map((m) => m[1]),
+  // The `screens` entries of a card, which the layered compositions paint at
+  // much the same sizes as a primary. Only primaries were collected here, so
+  // business-management's overlay shipped its 2300px original into a panel the
+  // homepage paints at ~300px.
+  ...[...homeSrc.matchAll(/^\s*src:\s*"(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))"/gm)].map((m) => m[1]),
   ...[...shippedSrc.matchAll(/^\s*slug:\s*"([a-z0-9-]+)"/gm)].map((m) => `/images/shipped/${m[1]}.webp`),
   ...[...heroSrc.matchAll(/^const [A-Z_]+ = "(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))";/gm)].map((m) => m[1]),
   // Thirteen posts set `coverImage: someImport` rather than a path. Those are

@@ -335,13 +335,27 @@ const CaseStudyFeature: React.FC<{
       <Band headingId={headingId} first={priority} className="bg-slate-50/80 border-y border-border/40">
         <div className="grid items-center gap-10 lg:gap-14 lg:grid-cols-2">
           <Reveal className="order-1 lg:-ml-14 xl:-ml-24">
-            <MediaLink project={project} className="group/media block">
+            <MediaLink project={project} className="group/media relative block">
               <div
                 className="overflow-hidden rounded-xl ring-1 ring-black/5 shadow-2xl bg-white
                            transition-transform duration-500 motion-safe:group-hover/media:scale-[1.01]"
               >
                 <Screen src={project.images.primary} alt={project.images.alt} priority={priority} />
               </div>
+              {/* A second screen laid over the first's lower-right corner, which
+                  is the corner facing the copy. It is absolutely positioned, so
+                  it changes nothing about the band's height — the row is still
+                  as tall as the primary — and `overflow-hidden` stays on the
+                  inner box so only this panel breaks the edge. */}
+              {screens[0] && (
+                <div
+                  className="hidden md:block absolute -bottom-6 -right-6 w-[44%] rounded-lg overflow-hidden
+                             ring-1 ring-black/5 shadow-2xl bg-white
+                             transition-transform duration-500 motion-safe:group-hover/media:-translate-y-1"
+                >
+                  <Screen src={screens[0].src} alt={screens[0].alt} />
+                </div>
+              )}
             </MediaLink>
           </Reveal>
           <Reveal delay={0.12} className="order-2 lg:pl-6">
