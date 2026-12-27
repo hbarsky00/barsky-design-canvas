@@ -8136,3 +8136,14 @@ or 1440.
 | 3 | same four, phones | page title 32px against 36px on the other three | 36px on all seven; "UX Strategy & Research" now takes two lines |
 
 No visible words changed.
+
+# 2026-12-26 — evening run
+
+No new site change. Publishes the two held batches: "Start a conversation"
+opens the concierge in place of the contact form, and the four long service
+pages match the other three (morning entry above).
+
+Looked at `/blog/chatgpt-vs-claude-vs-gemini-for-ux` and
+`/services/prototype-to-ship` whole, and opened the concierge from its link on
+`/project/dae-search` at 375 and on `/services/prototype-to-ship` at 1440. The
+page stays where it was and the chat opens. Nothing else needed fixing.

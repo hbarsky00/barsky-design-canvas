@@ -364,3 +364,14 @@ readings above.
   `/blog/what-is-an-ai-first-product-designer` 47 at 10.1;
   `/blog/designing-ai-native-interfaces` 18 at 49.9.
 - Service pages: 2 impressions between them. `/contact` 3, `/` 5, `/about` 7.
+
+## 2026-12-26 (evening) — Search Console by page, 2026-12-13 onward
+
+Partial window; it overlaps last night's, so the two are not a trend.
+
+- 1 click, 220 impressions on 18 pages. The click went to `/project/dae-search`.
+- `/blog/chatgpt-vs-claude-vs-gemini-for-ux` 135 at 5.6, still 0 clicks; its
+  new title has been live one day, so this says nothing about it yet.
+  `/blog/what-is-an-ai-first-product-designer` 43 at 9.5;
+  `/blog/designing-ai-native-interfaces` 13 at 39.2.
+- Service pages: 1 impression between them. `/contact` 3, `/` 5, `/about` 7.
