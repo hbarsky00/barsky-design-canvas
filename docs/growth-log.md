@@ -4395,3 +4395,9 @@ are mostly anonymised, so some of these impressions may not be people choosing.
 stay inside the free allowance.
 
 **G3. Prospect search:** nothing new qualified. Details private.
+
+## 2026-12-27 — evening run
+
+No new growth initiative on the site. Search Console and GA4 each read once: see
+`growth-metrics.md`. Prospect search: nothing new qualified; details private.
+Weekly review: `weekly-review-2026-12-27.md`.

@@ -375,3 +375,13 @@ Partial window; it overlaps last night's, so the two are not a trend.
   `/blog/what-is-an-ai-first-product-designer` 43 at 9.5;
   `/blog/designing-ai-native-interfaces` 13 at 39.2.
 - Service pages: 1 impression between them. `/contact` 3, `/` 5, `/about` 7.
+
+## 2026-12-27 (evening) — Search Console, 2026-12-14 onward; GA4, last 7 days
+
+Partial Search Console window; it overlaps the earlier readings.
+
+- 1 click, 219 impressions. 203 are anonymised, average position 6.3. 15 named
+  queries, 16 impressions, all on three AI articles.
+- GA4: 77 sessions, 19 engaged. Homepage 27, organic search 3, all engaged.
+  35 articles got one or two direct visits each, none engaged, which looks like
+  a crawler.

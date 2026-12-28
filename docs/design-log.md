@@ -8156,3 +8156,12 @@ of the picture is unchanged.
 
 Looked at the screenshots added in PR 4 on the homepage, `/project/dae-search`
 and `/project/business-management` at 375 and 1440. All load, none overflow.
+
+# 2026-12-27 — evening run
+
+No new site change. Publishes the noon fix above.
+
+Looked at `/`, `/services`, `/project/herbalink` and
+`/project/business-management` whole at 375 and 1440. Nothing broken. In a
+full-page capture the first homepage picture came out blank; in a normal visit it
+loads at both sizes, so do not chase it.
