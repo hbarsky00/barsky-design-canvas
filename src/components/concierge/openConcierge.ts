@@ -3,7 +3,7 @@ import type { MouseEvent } from "react";
 export const OPEN_CONCIERGE = "concierge-open";
 
 /**
- * Put this on a link that says "Start a conversation". It opens the concierge.
+ * Put this on a link that says "Start a conversation" or "Start with a call". It opens the concierge.
  * The link keeps its address, so it still goes to the contact form in a new
  * tab, before the page's script has loaded, and when the concierge is off.
  */

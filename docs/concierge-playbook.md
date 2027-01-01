@@ -1,6 +1,7 @@
 # Visitor concierge
 
-"Ask Barsky Design", the assistant in the bottom right corner. Hiram authorized it
+"Ask Barsky Design", the assistant in the bottom right corner. Over the homepage
+hero its button sits in the header bar instead, so it covers no text there. Hiram authorized it
 on 2026-12-22 as the one exception to the no-chatbot rule. It answers questions
 from published facts, points people to relevant work, and helps them write to Hiram.
 
@@ -21,7 +22,7 @@ preview before turning AI mode on.
 
 ## Rules
 
-- It opens from its button or a "Start a conversation" link, never by itself, and it always says it is not Hiram.
+- It opens from its button, or a "Start a conversation" or "Start with a call" link, never by itself, and it always says it is not Hiram.
 - It never quotes prices, how projects are billed, project lengths or availability.
   The service pages print typical project lengths. The concierge does not repeat them
   until Hiram approves that.
@@ -58,14 +59,17 @@ A brief uses the same two steps as the contact form: Netlify Forms, then
 The daily limit resets when Netlify starts a new instance, so also set a spend limit
 with the provider.
 
-## "Start a conversation" links
+## Links that open it
 
-Since 2026-12-26 these links open the concierge, at Hiram's request: the case
+Since 2026-12-26 "Start a conversation" links open the concierge, at Hiram's request: the case
 study heroes, the four long service pages and the homepage product list. Each uses
 `openConcierge` and keeps its contact form address for new tabs, for pages whose
 script has not loaded, and for when the concierge is off. Links with other words
-("Contact Me", "Get in touch") still go to the form. Do not give a link this label
-unless it opens the concierge.
+("Contact Me", "Get in touch") still go to the form.
+
+Since 2027-01-01 the "Start with a call" button at the top of `/services` and its
+three short service pages opens it too, because only the concierge offers a call.
+Do not give a link either label unless it opens the concierge.
 
 ## Booking
 

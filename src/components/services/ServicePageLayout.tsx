@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openConcierge } from "@/components/concierge/openConcierge";
 import { SERVICES_CTA, SERVICES_HERO } from "@/data/services";
 import { SERVICES_OVERVIEW, type RelatedLink } from "@/data/serviceContent";
 import { services } from "@/data/servicesDetail";
@@ -54,7 +55,7 @@ const ServicePageLayout: React.FC = () => {
             </p>
             <div className="pt-2">
               <Button asChild variant="brand" size="lg">
-                <Link to="/contact">
+                <Link to="/contact" onClick={openConcierge} aria-haspopup="dialog">
                   {SERVICES_HERO.buttonText}
                   <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
                 </Link>

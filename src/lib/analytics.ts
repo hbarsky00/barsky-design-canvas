@@ -125,10 +125,15 @@ export const calendlyUrl = (source: string) => {
   return `${CALENDLY_BASE}?${q.toString()}`;
 };
 
-export const trackBookCall = (source: string) => {
+/**
+ * `placement`, never `source`: GA4 reads an event parameter called `source` as
+ * the visit's traffic source, so a visitor from Google who clicked to book was
+ * filed under "concierge".
+ */
+export const trackBookCall = (placement: string) => {
   if (typeof window !== 'undefined' && window.gtag) {
     window.gtag('event', 'book_call_click', {
-      source,
+      placement,
       page_path: window.location.pathname,
     });
   }

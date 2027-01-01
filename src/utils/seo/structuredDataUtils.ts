@@ -162,7 +162,7 @@ export const generateStructuredData = (seoData: SEOData) => {
     // property an assistant resolves it by, so two strings for it is the one
     // ambiguity worth least.
     url: `${SITE}/`,
-    logo: `${SITE}/logo.png`,
+    logo: `${SITE}/icon-512.png`,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
