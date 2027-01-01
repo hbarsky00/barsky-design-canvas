@@ -19,8 +19,9 @@ import { trackEvent } from "@/lib/analytics";
  * rotation and the two cannot disagree.
  *
  * The rotation stops for good when the visitor picks a scene or presses Pause,
- * and waits while the stage is hovered, focused, off screen or in a background
- * tab. With reduced motion it never starts.
+ * and waits while a caption is hovered, the stage has keyboard focus, or it is
+ * off screen or in a background tab. Hovering the screens does not hold it: with
+ * the mouse resting there it looked stuck. With reduced motion it never starts.
  */
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -52,6 +53,7 @@ const ShotLink: React.FC<{ shot: HeroShot; scene: string; className: string }> =
     className={`group/shot absolute inset-0 rounded-lg lg:rounded-xl ${RING}`}
   >
     <span
+      data-hold=""
       className={`absolute inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/10
                   bg-slate-900/85 px-3 py-2 shadow-lg shadow-black/40 backdrop-blur-sm transition-colors
                   group-hover/shot:border-white/40 ${className}`}
@@ -358,7 +360,9 @@ const HeroShowcase: React.FC = () => {
       role="region"
       aria-roledescription="carousel"
       aria-label="Selected product work"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerOver={(e) =>
+        setHovered(e.pointerType === "mouse" && (e.target as Element).closest("[data-hold]") !== null)
+      }
       onPointerLeave={() => {
         setHovered(false);
         setInsisted(false);
