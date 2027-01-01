@@ -379,6 +379,59 @@
   outline: none;
 }
 
+/* Homepage hero scenes (HeroShowcase.tsx). Opacity and transform only, and the
+   box is sized by the first scene, so a change moves nothing on the page.
+   `visibility` takes the scenes not on show out of the tab order and away from
+   screen readers; it flips at once on the way in and after the fade on the way
+   out. "idle" has no transition: it is the unseen reset to the starting side. */
+.hero-scene {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(16px) scale(0.985);
+}
+.hero-scene[data-state="active"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 600ms var(--ease-out-quart),
+    transform 600ms var(--ease-out-quart),
+    visibility 0s;
+}
+.hero-scene[data-state="leaving"] {
+  transform: translateX(-12px);
+  transition:
+    opacity 450ms ease-out,
+    transform 600ms var(--ease-out-quart),
+    visibility 0s 600ms;
+}
+/* The screen in front lands a beat after the one behind it. */
+.hero-scene-front {
+  opacity: 0;
+  transform: translate(12px, 12px);
+}
+[data-state="active"] > * > .hero-scene-front {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms var(--ease-out-quart) 160ms,
+    transform 700ms var(--ease-out-quart) 160ms;
+}
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress 6.5s linear both;
+}
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene[data-state],
+  [data-state] > * > .hero-scene-front {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Mobile-specific utilities */
 @layer utilities {
   /* Hero Utilities */
