@@ -2,15 +2,14 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Layers, Monitor, Sparkles, Users } from "lucide-react";
-import { imgDims } from "@/utils/imageDims";
-import { srcSetFor } from "@/utils/responsiveImage";
+import HeroShowcase from "@/components/hero/HeroShowcase";
 
 /**
  * The homepage opening spread.
  *
- * The visual focus is the product work rather than a portrait: HerbaLink's real
- * desktop home screen and a real CatchBuddy phone screen, both shipped assets
- * lifted from those case studies, not mockups drawn for this page.
+ * The visual focus is the product work rather than a portrait: real screens
+ * lifted from the case studies, not mockups drawn for this page. HeroShowcase
+ * rotates them; the copy and the two actions never move or wait for it.
  *
  * This is a dark SECTION, not a dark theme — no toggle, no tokens redefined for
  * dark, and every other surface on the site stays light.
@@ -61,9 +60,6 @@ const CAPABILITIES = [
  */
 const AVAILABILITY: string | null = "Available for new projects";
 
-const HERBALINK = "/images/herbalink/hero-desktop.webp";
-const CATCHBUDDY = "/images/catchbuddy/hero-phone.webp";
-
 const Responsive: React.FC<{ full: string; short?: string; className?: string }> = ({
   full,
   short,
@@ -80,21 +76,6 @@ const Responsive: React.FC<{ full: string; short?: string; className?: string }>
   ) : (
     <span className={className}>{full}</span>
   );
-
-/** A product annotation — a caption, deliberately not an advert. */
-const ProductTag: React.FC<{ name: string; kind: string; className?: string }> = ({
-  name,
-  kind,
-  className = "",
-}) => (
-  <span
-    className={`inline-flex flex-col rounded-xl border border-white/10 bg-slate-900/85 px-3 py-2
-                backdrop-blur-sm shadow-lg shadow-black/40 ${className}`}
-  >
-    <span className="text-sm font-semibold leading-tight text-white">{name}</span>
-    <span className="text-xs leading-tight text-white/60">{kind}</span>
-  </span>
-);
 
 const EditorialHero: React.FC = () => {
   const reduce = useReducedMotion();
@@ -211,81 +192,9 @@ const EditorialHero: React.FC = () => {
             initial={reduce ? false : { opacity: 0, scale: 0.98 }}
             animate={reduce ? undefined : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 relative"
+            className="order-2 relative min-w-0"
           >
-            {/* Phone in front on the left, web behind on the right. The phone
-                sits in normal flow so it sets the height of the box; an
-                aspect-ratio wrapper with overflow-hidden cropped the top of the
-                phone and the left of the web screen. Nothing here is clipped. */}
-            <div className="relative w-full">
-              {/* HerbaLink — the web product, behind and to the right */}
-              <figure className="absolute right-0 top-[10%] w-[64%] sm:w-[62%] lg:w-[70%]">
-                <img
-                  {...imgDims(HERBALINK)}
-                  src={HERBALINK}
-                  srcSet={srcSetFor(HERBALINK)}
-                  alt="HerbaLink web app: the home screen for finding a certified herbalist, with the herb field guide alongside"
-                  fetchPriority="high"
-                  decoding="async"
-                  sizes="(max-width: 767px) 62vw, (max-width: 1023px) 58vw, 40vw"
-                  className="w-full rounded-lg ring-1 ring-white/10 shadow-2xl shadow-black/60 lg:rounded-xl"
-                />
-                <ProductTag
-                  name="HerbaLink"
-                  kind="Healthcare Marketplace"
-                  className="absolute -top-3 right-0 scale-90 origin-top-right sm:scale-100 lg:-top-4"
-                />
-                {/* Was "3× more bookings", on the grounds that it was
-                    HerbaLink's own case-study figure rather than a new claim.
-                    Corrected 2026-11-19: the figure was wrong at the source.
-                    herbalink.live reads "We're building our founding
-                    practitioner network — join our first cohort", so there are
-                    no bookings to multiply, and this badge sits above the fold
-                    one scroll from the "View live" link that disproves it.
-                    States what is true and checkable instead. */}
-                <span
-                  className="absolute -bottom-3 right-1 inline-flex items-baseline gap-1.5 rounded-xl
-                             border border-emerald-400/25 bg-emerald-950/85 px-2.5 py-1.5 sm:px-3 sm:py-2
-                             backdrop-blur-sm shadow-lg shadow-black/40"
-                >
-                  <span className="text-sm font-bold text-emerald-300">Live</span>
-                  <span className="text-xs text-white/70">credential-gated booking</span>
-                </span>
-              </figure>
-
-              {/* CatchBuddy — the phone, in front on the left, and the element
-                  that gives this box its height. */}
-              <figure className="relative z-10 w-[46%] sm:w-[42%] lg:w-[36%]">
-                <img
-                  {...imgDims(CATCHBUDDY)}
-                  src={CATCHBUDDY}
-                  srcSet={srcSetFor(CATCHBUDDY)}
-                  alt="CatchBuddy phone app: nearby pickup games at Riverside Park, Maplewood Courts and Lincoln Park, each showing how many players are going"
-                  /* High priority too, because at the widths Google grades this
-                     page on, THIS is the LCP element -- not the HerbaLink
-                     screenshot above it, which was the only one marked.
-                     Painted area measured on the build of 2026-12-19:
-                       375px   phone 49,662px²  vs herbalink 28,758px²  (1.7x)
-                       768px   phone 174,627px² vs herbalink 113,841px² (1.5x)
-                       1440px  phone 151,256px² vs herbalink 171,094px² (0.88x)
-                     A phone mockup is tall where a web screenshot is wide, so
-                     the narrower column still paints the bigger box until the
-                     layout goes side by side. Chrome agreed unprompted: LCP on
-                     production at 375 resolved to hero-phone.webp at 3368ms --
-                     needs-improvement band -- while the image that WAS marked
-                     high got fetched ahead of it. */
-                  fetchPriority="high"
-                  decoding="async"
-                  sizes="(max-width: 767px) 46vw, (max-width: 1023px) 38vw, 20vw"
-                  className="w-full drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)]"
-                />
-                <ProductTag
-                  name="CatchBuddy"
-                  kind="Sports Meetup App"
-                  className="absolute -top-3 left-0 scale-90 origin-top-left whitespace-nowrap sm:scale-100 lg:-top-4"
-                />
-              </figure>
-            </div>
+            <HeroShowcase />
           </motion.div>
         </div>
 

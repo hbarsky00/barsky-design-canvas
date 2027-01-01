@@ -28,8 +28,8 @@
 // and `-thumb` is retired.
 //
 // The list is DERIVED, not hand-written: homeCaseStudies.ts primaries, one
-// /images/shipped/<slug>.webp per shipped product, the two constants
-// EditorialHero.tsx declares, and every quoted coverImage in blogData.ts. A new
+// /images/shipped/<slug>.webp per shipped product, the screens in
+// heroScenes.ts, and every quoted coverImage in blogData.ts. A new
 // case study or post therefore gets variants by re-running this; forgetting to
 // run it is survivable, because srcSetFor() checks the manifest and omits any
 // width that is not on disk, leaving a correct full-size image.
@@ -45,7 +45,7 @@ const WIDTHS = [700, 1100];
 const read = (p) => readFileSync(p, "utf8");
 const homeSrc = read("src/data/homeCaseStudies.ts");
 const shippedSrc = read("src/data/shippedProducts.ts");
-const heroSrc = read("src/components/hero/EditorialHero.tsx");
+const heroSrc = read("src/data/heroScenes.ts");
 const blogSrc = read("src/data/blogData.ts");
 const studySrc = read("src/data/structuredCaseStudies.ts") + read("src/data/caseStudyHeroes.ts");
 
@@ -57,7 +57,7 @@ const targets = new Set([
   // homepage paints at ~300px.
   ...[...homeSrc.matchAll(/^\s*src:\s*"(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))"/gm)].map((m) => m[1]),
   ...[...shippedSrc.matchAll(/^\s*slug:\s*"([a-z0-9-]+)"/gm)].map((m) => `/images/shipped/${m[1]}.webp`),
-  ...[...heroSrc.matchAll(/^const [A-Z_]+ = "(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))";/gm)].map((m) => m[1]),
+  ...[...heroSrc.matchAll(/^\s*src:\s*"(\/images\/[^"]+\.(?:webp|jpg|jpeg|png))"/gm)].map((m) => m[1]),
   // Thirteen posts set `coverImage: someImport` rather than a path. Those are
   // bundled by Vite under /assets/ with a content hash, so there is no stable
   // path to write a variant beside; they fall through to the full image.

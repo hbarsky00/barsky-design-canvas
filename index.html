@@ -92,6 +92,9 @@
       .taking-over [style*="opacity: 0"][style*="transform:"]:not([style*="opacity: 0."]) { opacity: 1 !important; transform: none !important; }
     </style>
 
+    <!-- Controls that are in the served page but do nothing without JavaScript. -->
+    <noscript><style>[data-needs-js] { visibility: hidden; }</style></noscript>
+
     <!-- SEO meta tags dynamically rendered by React Helmet in UnifiedSEO.tsx -->
 
     <!-- LocalBusiness JSON-LD.
