@@ -192,7 +192,7 @@ const EditorialHero: React.FC = () => {
             initial={reduce ? false : { opacity: 0, scale: 0.98 }}
             animate={reduce ? undefined : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 relative"
+            className="order-2 relative min-w-0"
           >
             <HeroShowcase />
           </motion.div>

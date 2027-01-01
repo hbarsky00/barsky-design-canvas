@@ -84,7 +84,7 @@ export const HERO_SCENES: HeroScene[] = [
     shots: [
       {
         src: "/images/email-creation-ai/hifi-screens-centre.webp",
-        alt: "ManuscriptRx concept: the email composer between the template picker and the refine controls",
+        alt: "ManuscriptRx concept: the email composer, with the draft, formatting tools and a send button",
         name: "ManuscriptRx",
         kind: "Self-initiated Concept",
         to: "/project/email-creation-ai",

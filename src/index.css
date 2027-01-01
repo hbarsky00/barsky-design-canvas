@@ -405,6 +405,11 @@
     transform 600ms var(--ease-out-quart),
     visibility 0s 600ms;
 }
+/* `a { transition: all }` further down would animate the inherited visibility as
+   well, leaving a link focusable for 300ms after its scene has gone. */
+.hero-scene a {
+  transition: none;
+}
 /* The screen in front lands a beat after the one behind it. */
 .hero-scene-front {
   opacity: 0;

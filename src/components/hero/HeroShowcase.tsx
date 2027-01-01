@@ -118,11 +118,11 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
         )}
         {/* High priority as well as the web screen: below 1024px the phone is
             the larger of the two and is the page's LCP element. */}
-        <figure className="relative z-10 w-[46%] sm:w-[42%] lg:w-[33%]">
+        <figure className="relative z-10 w-[46%] sm:w-[34%] sm:max-w-60 lg:w-[33%] lg:max-w-none">
           <Shot
             shot={phone}
             fetchPriority="high"
-            sizes="(max-width: 767px) 46vw, (max-width: 1023px) 38vw, 20vw"
+            sizes="(max-width: 639px) 46vw, (max-width: 1023px) 240px, 20vw"
             className="w-full drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)]"
           />
           <ShotLink
@@ -188,7 +188,8 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
         shot={scene.shots[0]}
         sizes={WIDE}
         className="h-full w-full object-cover sm:h-auto
-                   [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]"
+                   [mask-composite:intersect]
+                   [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent),linear-gradient(transparent,#000_6%,#000_94%,transparent)]"
       />
       <ShotLink
         shot={scene.shots[0]}
@@ -385,7 +386,7 @@ const HeroShowcase: React.FC = () => {
         })}
       </div>
 
-      <div data-needs-js="" className="mt-5 flex items-start gap-3 sm:gap-4 lg:mt-6">
+      <div data-needs-js="" className="mt-5 flex items-start gap-2 xs:gap-3 sm:gap-4 lg:mt-6">
         {reduce ? (
           // The served HTML is captured with reduced motion on. This keeps the
           // button's place in it, for visitors who are about to get the button.
@@ -405,7 +406,7 @@ const HeroShowcase: React.FC = () => {
             )}
           </button>
         )}
-        <div role="group" aria-label="Choose what to show" className="flex min-w-0 flex-1 gap-2 sm:gap-3">
+        <div role="group" aria-label="Choose what to show" className="flex min-w-0 flex-1 gap-1.5 xs:gap-2 sm:gap-3">
           {HERO_SCENES.map((scene, index) => {
             const isActive = index === active;
             return (
@@ -416,8 +417,8 @@ const HeroShowcase: React.FC = () => {
                 aria-busy={request?.manual && request.index === index ? true : undefined}
                 onClick={() => select(index)}
                 onPointerEnter={() => load(index)}
-                className={`flex min-h-11 min-w-0 flex-1 flex-col gap-2 rounded pt-2 text-left text-xs transition-colors
-                            max-[374px]:flex-auto max-[374px]:text-[11px] sm:text-sm ${isActive ? "font-medium text-white" : "text-white/60 hover:text-white"}
+                className={`flex min-h-11 min-w-0 flex-auto flex-col gap-2 rounded pt-2 text-left text-[11px]
+                            transition-colors xs:flex-1 xs:text-xs sm:text-sm ${isActive ? "font-medium text-white" : "text-white/60 hover:text-white"}
                             aria-busy:text-white motion-safe:aria-busy:animate-pulse ${RING}`}
               >
                 <span aria-hidden="true" className="block h-0.5 w-full overflow-hidden rounded-full bg-white/20">
