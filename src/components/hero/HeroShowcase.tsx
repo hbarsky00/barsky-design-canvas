@@ -325,6 +325,14 @@ const HeroShowcase: React.FC = () => {
     // has no images to wait for until the render that adds it.
   }, [active, attempts, failed, held, load, nextFrom, request, rotating]);
 
+  // A scene that is fading out is still painted, so without this Tab could land
+  // on its links and lose its place when they go. React 18 has no `inert` prop.
+  useEffect(() => {
+    scenes.current.forEach((el, index) => {
+      if (el) el.inert = index !== active;
+    });
+  }, [active, attempts]);
+
   const seen = useRef(new Set<string>());
   useEffect(() => {
     const { id } = HERO_SCENES[active];

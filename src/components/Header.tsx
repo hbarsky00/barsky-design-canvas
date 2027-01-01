@@ -38,46 +38,18 @@ const Header: React.FC = () => {
      JSX, under a comment that says otherwise, is how the next reader comes to
      believe a behaviour the site does not have. */
 
-  // Hide header on homepage until scrolled past hero
-  const shouldShowHeader = !isHomePage || isScrolledPastHero;
+  /* On the homepage the header sits over the dark hero as a slim dark bar, then
+     becomes the usual white one once the hero has gone by. Until 2027-01-01 it
+     was hidden there, so the first screen had no menu by mouse, touch or
+     keyboard. `data-over-hero` is what the badge, the links, the menu button and
+     the concierge button restyle themselves from. */
+  const overHero = isHomePage && !isScrolledPastHero;
 
   const headerRef = React.useRef<HTMLElement | null>(null);
 
-  /* `inert` while the header is hidden — WCAG 2.4.7 Focus Visible.
-
-     The class list below hides the homepage header by taking it off-screen
-     (`-translate-y-full opacity-0`), and the comment there, from 2026-11-26,
-     says that removes both the hit-testability and the "tab stops before any
-     content". It removed the first and not the second. A transform moves an
-     element visually; it does not take it out of the tab order.
-
-     Measured 2026-12-04 on the built homepage, Tab pressed from scrollY 0:
-
-       1440px  stop  1  "Skip to main content"   effOpacity 1  on screen
-               stops 2-8  Go to homepage / Case Studies / Services / Store /
-                          Blog / About / Contact Me
-                          effOpacity 0, onScreen false, scrollY stays 0
-               stop  9  "See My Work"            effOpacity 1  on screen
-        390px  stops 2-3  Go to homepage, Open navigation menu — same
-
-     Because the header is `position: fixed`, the browser cannot scroll those
-     stops into view either, so a keyboard user presses Tab seven times with
-     the focus ring nowhere on screen before reaching anything visible. This
-     is homepage-only — `/services`, `/blog` and the case studies show the
-     header from scrollY 0, which is why no route-wide sweep ever caught it.
-     Reproduced identically on production before being fixed here.
-
-     `inert` is the native answer: it removes the subtree from the tab order
-     and from hit-testing in one attribute, and lifts the moment the header
-     reveals. Set imperatively on the ref that already exists here because
-     React 18 does not type `inert` as a JSX attribute. */
   React.useEffect(() => {
-    const el = headerRef.current;
-    if (el) el.inert = !shouldShowHeader;
-  }, [shouldShowHeader]);
-
-  React.useEffect(() => {
-    if (typeof window === 'undefined') return;
+    // The slim bar is never the header an anchor jump lands under.
+    if (typeof window === 'undefined' || overHero) return;
     
     const updateVar = () => {
       if (typeof document === 'undefined') return;
@@ -91,7 +63,7 @@ const Header: React.FC = () => {
       window.addEventListener('resize', updateVar);
       return () => window.removeEventListener('resize', updateVar);
     }
-  }, [isScrolled]);
+  }, [isScrolled, overHero]);
 
   return (
     <>
@@ -131,20 +103,13 @@ const Header: React.FC = () => {
       >
         Skip to main content
       </a>
-      <header ref={headerRef} className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        "pointer-events-auto",
-        "py-3 sm:py-4",
-        "bg-background border-b border-border shadow-sm",
-        /* The hidden state must leave the viewport, not just fade out. A stray
-           `md:translate-y-0` used to win over `-translate-y-full` at >=768px
-           while `opacity-0` had no md variant, so on the homepage the header sat
-           at top:0 fully transparent and fully hit-testable: measured 2026-11-26,
-           elementFromPoint(720, 30) returned a nav-link at 1440px and the
-           "Open navigation menu" button at 768px — invisible controls over the
-           hero, and tab stops before any content. Off-screen costs nothing
-           visually (it was already invisible) and removes both. */
-        shouldShowHeader ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+      <header ref={headerRef} data-over-hero={overHero ? "" : undefined} className={cn(
+        "fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300",
+        // The transform makes this the box the phone menu is placed against.
+        "pointer-events-auto translate-y-0 transform",
+        overHero
+          ? "border-white/10 bg-slate-950/85 backdrop-blur-md"
+          : "border-border bg-background py-3 shadow-sm sm:py-4",
       )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("flex justify-between items-center", "h-16 sm:h-18")}>
@@ -161,7 +126,8 @@ const Header: React.FC = () => {
             isLinkActive={isLinkActive}
           />
 
-          <div className="flex items-center gap-3">
+          {/* The width on large screens is the concierge button's place. */}
+          <div className={cn("flex items-center gap-3", overHero && "lg:w-16 xl:w-52")}>
             {/* Mobile menu */}
             <div className="lg:hidden">
               <MobileMenu 

@@ -94,7 +94,7 @@ const EditorialHero: React.FC = () => {
                    [background:radial-gradient(60%_55%_at_72%_38%,rgba(59,130,246,0.22),transparent_70%),radial-gradient(45%_45%_at_96%_88%,rgba(139,92,246,0.16),transparent_70%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 lg:px-14 pt-10 md:pt-12 pb-10 lg:pb-12">
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 lg:px-14 pt-[5.75rem] md:pt-[6.5rem] lg:pt-[5.5rem] pb-10 lg:pb-14">
         <div className="grid items-center gap-12 lg:gap-10 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]">
           {/* ------------------------------------------------------- copy */}
           <div className="order-1">
