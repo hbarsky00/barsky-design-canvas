@@ -82,7 +82,15 @@ const Shot: React.FC<
   />
 );
 
-const WIDE = "(max-width: 639px) 142vw, (max-width: 1023px) 94vw, 54vw";
+const WIDE = "(max-width: 639px) 142vw, (max-width: 1023px) 592px, 54vw";
+
+/**
+ * Keeps the later scenes from painting a bigger image than the phone in scene
+ * one on a tablet. The largest image painted before the visitor does anything is
+ * the page's LCP, so a wider one arriving with its scene moved that from 3.0s to
+ * 9.7s at 768px (measured 2026-12-31).
+ */
+const CAP = "sm:mx-auto sm:max-w-[37rem] lg:max-w-none";
 
 /** How each scene is arranged. Only the first may set the stage's height. */
 const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
@@ -138,7 +146,7 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
   // On a phone the whole dashboard would be 350px wide and unreadable, so it is
   // cropped to the search itself.
   "enterprise-search": ({ scene }) => (
-    <figure className="relative h-[86%] w-full sm:h-auto">
+    <figure className={`relative h-[80%] w-full sm:h-auto ${CAP}`}>
       <Shot
         shot={scene.shots[0]}
         sizes={WIDE}
@@ -155,11 +163,11 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
   operations: ({ scene }) => {
     const [overview, orders] = scene.shots;
     return (
-      <div className="relative h-[86%] w-full sm:h-full">
+      <div className={`relative h-[80%] w-full sm:h-full ${CAP}`}>
         <figure className="relative h-full w-full sm:absolute sm:left-0 sm:top-[4%] sm:h-auto sm:w-[84%]">
           <Shot
             shot={overview}
-            sizes="(max-width: 639px) 132vw, (max-width: 1023px) 80vw, 46vw"
+            sizes="(max-width: 639px) 132vw, (max-width: 1023px) 498px, 46vw"
             className={`h-full w-full object-cover object-[34%_0] sm:h-auto ${FRAME}`}
           />
           <ShotLink
@@ -173,7 +181,7 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
             <Shot
               shot={orders}
               loading="lazy"
-              sizes="(max-width: 1023px) 58vw, 34vw"
+              sizes="(max-width: 1023px) 368px, 34vw"
               className={`w-full ${FRAME}`}
             />
           </div>
@@ -183,7 +191,7 @@ const LAYOUTS: Record<string, React.FC<{ scene: HeroScene }>> = {
   },
 
   "regulated-ai": ({ scene }) => (
-    <figure className="relative h-[86%] w-full sm:h-auto">
+    <figure className={`relative h-[80%] w-full sm:h-auto ${CAP}`}>
       <Shot
         shot={scene.shots[0]}
         sizes={WIDE}
