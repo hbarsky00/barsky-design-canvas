@@ -10,8 +10,8 @@
 
 | State | Behavior |
 |-------|----------|
-| Homepage, above hero | Header is hidden (`-translate-y-full opacity-0`) |
-| Homepage, past hero | Header slides in from top (500ms transition) |
+| Homepage, over the hero | Slim dark bar, always visible, with the concierge button in it |
+| Homepage, past hero | The usual white header; the concierge button moves to the corner |
 | Non-homepage | Header always visible |
 | Scrolled | `bg-background border-b border-border shadow-sm` |
 | Mobile (<1024px) | Hamburger menu replaces horizontal nav |

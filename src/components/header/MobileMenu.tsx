@@ -121,7 +121,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
         /* 24px icon + p-1 measured 32x32 on a phone — the primary mobile nav
            control, 12px under the 44x44 minimum. The icon stays 24px; the hit
            area grows around it. */
-        className="text-barsky-dark inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 hover:text-[hsl(var(--blue-accent))] focus-visible:text-[hsl(var(--blue-accent))] focus-visible:outline-2 focus-visible:outline-[hsl(var(--blue-accent))] focus-visible:outline-offset-2 focus:outline-none" 
+        className="text-barsky-dark [[data-over-hero]_&]:text-white inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 hover:text-[hsl(var(--blue-accent))] focus-visible:text-[hsl(var(--blue-accent))] focus-visible:outline-2 focus-visible:outline-[hsl(var(--blue-accent))] focus-visible:outline-offset-2 focus:outline-none" 
         onClick={toggleMobileMenu}
         aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={isMobileMenuOpen}
@@ -138,7 +138,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                application-menu widget: it promises menuitem children and
                arrow-key navigation, neither of which exists here. This is a
                list of page links, so it is navigation. */
-            className="fixed inset-x-0 top-[var(--header-height,64px)] w-screen max-w-none rounded-none border-t border-gray-200/60 bg-white shadow-lg z-40 p-2"
+            className="fixed inset-x-0 top-full w-screen max-w-none rounded-none border-t border-gray-200/60 bg-white shadow-lg z-40 p-2"
           >
             <nav aria-label="Site navigation" className="flex flex-col space-y-1">
               {menuLinks.map((link) => {
