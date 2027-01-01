@@ -1578,6 +1578,42 @@ button, a, .interactive, [role="button"], input[type="submit"], input[type="butt
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Over the homepage hero the concierge button sits in the header bar. In the
+   corner it covered a caption on phones and the capability strip on desktop. */
+body:has([data-over-hero]) [data-concierge-launcher] {
+  z-index: 51;
+  top: 0.5rem;
+  right: 3.75rem !important;
+  bottom: auto !important;
+  border-color: rgb(255 255 255 / 0.2) !important;
+  background: rgb(255 255 255 / 0.1) !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+body:has([data-over-hero]) [data-concierge-launcher]:hover {
+  background: rgb(255 255 255 / 0.2) !important;
+}
+@media (min-width: 375px) {
+  body:has([data-over-hero]) [data-concierge-launcher] {
+    right: 4.25rem !important;
+  }
+}
+@media (min-width: 640px) {
+  body:has([data-over-hero]) [data-concierge-launcher] {
+    right: 4.75rem !important;
+  }
+}
+@media (min-width: 1024px) {
+  body:has([data-over-hero]) [data-concierge-launcher] {
+    right: max(2rem, calc((100vw - 80rem) / 2 + 2rem)) !important;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body:has([data-over-hero]) [data-concierge-launcher] span {
+    display: none;
+  }
+}
+
 /* Simple navigation hover - just color change */
 .nav-clean:hover {
   color: hsl(var(--primary)) !important;

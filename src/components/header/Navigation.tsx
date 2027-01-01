@@ -59,7 +59,7 @@ const Navigation: React.FC<NavigationProps> = ({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link nav-clean flex items-center py-2.5 px-1 transition-colors duration-200"
+              className="nav-link nav-clean flex items-center py-2.5 px-1 transition-colors duration-200 [[data-over-hero]_&]:text-white/80 [[data-over-hero]_&]:hover:!text-white"
             >
               {getIcon(link.name)}
               {link.name}
@@ -90,7 +90,7 @@ const Navigation: React.FC<NavigationProps> = ({
                knows which one it is; aria-current says so to a screen reader. */
             aria-current={isLinkActive(link.href) ? 'page' : undefined}
             className={cn(
-              "nav-link nav-clean flex items-center py-2.5 px-1 transition-colors duration-200",
+              "nav-link nav-clean flex items-center py-2.5 px-1 transition-colors duration-200 [[data-over-hero]_&]:text-white/80 [[data-over-hero]_&]:hover:!text-white",
               isLinkActive(link.href) && "active text-primary"
             )}
           >

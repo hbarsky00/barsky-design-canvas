@@ -116,7 +116,7 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
           "transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
         )}
       >
-        <Avatar className={cn("rounded-full bg-background overflow-hidden", s.avatar)}>
+        <Avatar className={cn("rounded-full bg-background overflow-hidden", s.avatar, "[[data-over-hero]_&]:h-10 [[data-over-hero]_&]:w-10")}>
           <AvatarImage
             src={imageSrc}
             alt={`${name} profile photo`}
@@ -178,7 +178,7 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
           className={cn(
             s.name,
             "font-semibold tracking-tight leading-none",
-            "text-slate-800"
+            "text-slate-800 [[data-over-hero]_&]:text-white"
           )}
         >
           {name}
@@ -195,7 +195,9 @@ const IdentityBadge: React.FC<IdentityBadgeProps> = React.memo(({
                    4.5 requirement — a fail by 0.03, on every page, in the one
                    element that says what Hiram does. blue-700 is 5.80:1.
                    Measured by scripts/contrast-walk.mjs, not eyeballed. */
-                "bg-blue-500/10 text-blue-700"
+                "bg-blue-500/10 text-blue-700",
+                // The hero says this right below the slim bar.
+                "[[data-over-hero]_&]:hidden"
               )}
             >
               {subtitle}

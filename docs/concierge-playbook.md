@@ -1,6 +1,7 @@
 # Visitor concierge
 
-"Ask Barsky Design", the assistant in the bottom right corner. Hiram authorized it
+"Ask Barsky Design", the assistant in the bottom right corner. Over the homepage
+hero its button sits in the header bar instead, so it covers no text there. Hiram authorized it
 on 2026-12-22 as the one exception to the no-chatbot rule. It answers questions
 from published facts, points people to relevant work, and helps them write to Hiram.
 
