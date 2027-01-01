@@ -332,11 +332,11 @@ const keyboardOnly = async (viewport) => {
   await context.close();
 };
 
-// --- "Start a conversation" opens it, and is still a contact link without it.
-const links = async (path, viewport) => {
+// --- These labels open it, and are still contact links without it.
+const links = async (path, viewport, label) => {
   const name = `link on ${path} @${viewport.width}`;
   const { page, seen, context } = await visit(path, viewport);
-  const link = page.locator('a:has-text("Start a conversation")').first();
+  const link = page.locator(`a:has-text("${label}")`).first();
   await link.scrollIntoViewIfNeeded();
   await link.click();
   const opened = await page.locator(PANEL).waitFor({ timeout: 5000 }).then(() => true, () => false);
@@ -345,18 +345,21 @@ const links = async (path, viewport) => {
   await page.locator(`${PANEL} button[aria-label="Close"]`).click();
   await page.waitForSelector(PANEL, { state: "detached" });
   const back = await page
-    .waitForFunction(() => /Start a conversation/.test(document.activeElement?.textContent ?? ""), null, { timeout: 1000 })
+    .waitForFunction((text) => (document.activeElement?.textContent ?? "").includes(text), label, { timeout: 1000 })
     .then(() => true, () => false);
   check(`${name}: focus returns to the link`, back);
   check(`${name}: still a contact address`, /\/contact$|#contact-section$/.test(await link.getAttribute("href")));
   check(`${name}: no page errors`, seen.errors.length === 0, seen.errors.join("; "));
   await context.close();
 };
-const LINK_PAGES = ["/", "/project/dae-search", "/services/prototype-to-ship"];
+const LINK_PAGES = [
+  ...["/", "/project/dae-search", "/services/prototype-to-ship"].map((path) => [path, "Start a conversation"]),
+  ...["/services", "/services/ux-ui-design"].map((path) => [path, "Start with a call"]),
+];
 
 const runs = [
-  ...LINK_PAGES.flatMap((path) =>
-    [375, 1440].map((width) => [`link ${path} ${width}`, () => links(path, { width, height: 850 })]),
+  ...LINK_PAGES.flatMap(([path, label]) =>
+    [375, 1440].map((width) => [`link ${path} ${width}`, () => links(path, { width, height: 850 }, label)]),
   ),
   ["keyboard 375", () => keyboardOnly({ width: 375, height: 812 })],
   ["keyboard 1440", () => keyboardOnly({ width: 1440, height: 900 })],
@@ -377,6 +380,15 @@ const booking = async (question) => {
   await ask(page, question);
   const link = page.locator(`${PANEL} a[href^="https://calendly.com/"]`);
   check(`"${question}" offers the booking link`, (await link.count()) === 1);
+  // GA4 takes a parameter called `source` as the visit's traffic source.
+  await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault(), true));
+  await link.click();
+  const sent = await page.evaluate(() => window.dataLayer.map((a) => Array.from(a)).filter((a) => a[1] === "book_call_click"));
+  check(
+    `"${question}" booking click keeps the traffic source`,
+    sent.length === 1 && sent[0][2].placement === "concierge" && !("source" in sent[0][2]),
+    JSON.stringify(sent),
+  );
   check(`"${question}" causes no script errors`, seen.errors.length === 0, seen.errors.join("; "));
   await context.close();
 };

@@ -119,7 +119,7 @@ export const handler = async (event) => {
     body: JSON.stringify({
       from: FROM,
       to: [TO],
-      reply_to: email || undefined,
+      reply_to: replyTo,
       subject: `barskydesign.pro — ${subject || "New enquiry"} (from ${name || "unknown"})`,
       html:
         `<h2 style="font:600 18px system-ui;margin:0 0 16px">New message from barskydesign.pro</h2>` +

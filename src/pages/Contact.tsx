@@ -23,11 +23,13 @@ const Contact: React.FC = () => {
 
             <div className="rounded-2xl bg-white border border-border/60 shadow-sm overflow-hidden">
               <div className="grid md:grid-cols-[1fr_1.2fr]">
-                <div className="p-6 md:p-8 bg-gradient-to-br from-primary/5 via-white to-purple-50 border-b md:border-b-0 md:border-r border-border/60">
-                  <ContactInformation />
-                </div>
+                {/* Form first, so a phone opens on it instead of a screen of
+                    contact details. From md up the details sit on its left. */}
                 <div className="p-6 md:p-8">
                   <ContactForm />
+                </div>
+                <div className="p-6 md:p-8 bg-gradient-to-br from-primary/5 via-white to-purple-50 border-t md:order-first md:border-t-0 md:border-r border-border/60">
+                  <ContactInformation />
                 </div>
               </div>
             </div>

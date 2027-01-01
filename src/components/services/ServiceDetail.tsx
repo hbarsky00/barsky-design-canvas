@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openConcierge } from "@/components/concierge/openConcierge";
 import type { ServicePageContent } from "@/data/serviceContent";
 import type { ServicePath } from "@/data/serviceLinks";
 import { SERVICES_HERO } from "@/data/services";
@@ -29,7 +30,7 @@ const ServiceDetail: React.FC<{ content: ServicePageContent; path: ServicePath }
       </h1>
       <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-measure">{content.standfirst}</p>
       <Button asChild variant="brand" size="lg" className="mt-7">
-        <Link to="/contact">
+        <Link to="/contact" onClick={openConcierge} aria-haspopup="dialog">
           {SERVICES_HERO.buttonText}
           <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
         </Link>
